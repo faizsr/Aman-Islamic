@@ -1,0 +1,95 @@
+import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
+
+class BottomNav extends StatelessWidget {
+  const BottomNav({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: indexChangeNotifier,
+      builder: (context, int newIndex, _) {
+        return Container(
+          decoration: const BoxDecoration(color: Colors.white),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              kIconButton(
+                index: 0,
+                text: 'Home',
+                context: context,
+                filledIcon: AppIcons.homeFilled,
+              ),
+              kIconButton(
+                index: 1,
+                text: 'Prayer',
+                context: context,
+                filledIcon: AppIcons.prayerFilled,
+              ),
+              kIconButton(
+                index: 2,
+                text: 'Quran',
+                context: context,
+                filledIcon: AppIcons.quranFilled,
+              ),
+              kIconButton(
+                index: 3,
+                text: 'Profile',
+                context: context,
+                filledIcon: AppIcons.profileFilled,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget kIconButton({
+    required int index,
+    required BuildContext context,
+    required String text,
+    required String filledIcon,
+  }) {
+    final selected = indexChangeNotifier.value == index;
+
+    return GestureDetector(
+      onTap: () {
+        indexChangeNotifier.value = index;
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        padding: const EdgeInsets.fromLTRB(0, 0, 0, 8),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              height: 3,
+              width: selected ? 35 : 0,
+              decoration: BoxDecoration(
+                color: AppColors.darkGreen,
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            vSpace4,
+            vSpace2,
+            Iconify(filledIcon),
+            vSpace4,
+            Text(
+              text,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelMedium
+                  ?.copyWith(color: AppColors.darkGreen),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
