@@ -15,6 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Aman App',
       theme: AppTheme.light,
+      themeMode: ThemeMode.light,
       home: const BottomNavPage(),
     );
   }

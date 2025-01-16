@@ -72,7 +72,7 @@ class BottomNav extends StatelessWidget {
               height: 3,
               width: selected ? 35 : 0,
               decoration: BoxDecoration(
-                color: AppColors.darkGreen,
+                color: AppColors.green,
                 borderRadius: BorderRadius.circular(20),
               ),
             ),
@@ -85,7 +85,7 @@ class BottomNav extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .labelMedium
-                  ?.copyWith(color: AppColors.darkGreen),
+                  ?.copyWith(color: AppColors.green),
             ),
           ],
         ),

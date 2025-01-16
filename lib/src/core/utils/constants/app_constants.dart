@@ -26,6 +26,10 @@ const hSpace32 = SizedBox(width: 32);
 const hSpace40 = SizedBox(width: 40);
 
 final separator = Divider(
-  color: AppColors.black.withOpacity(0.1),
+  color: AppColors.white.withValues(alpha: 0.8),
+  height: 1,
+);
+final separator2 = Divider(
+  color: AppColors.darkGreen.withValues(alpha: 0.4),
   height: 1,
 );

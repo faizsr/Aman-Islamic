@@ -1,0 +1,28 @@
+class AppAssets {
+  static String amanLogo = 'assets/images/aman_logo.png';
+  static String artBoard = 'assets/images/art_board.png';
+  static String mosque = 'assets/images/mosque.png';
+  static String pointCoin = 'assets/images/point_coin.png';
+  static String profile = 'assets/images/profile.png';
+
+  // Feature Vectors
+  static String zakat = 'assets/vectors/zakat.png';
+  static String tasbih = 'assets/vectors/tasbih.png';
+  static String store = 'assets/vectors/store.png';
+  static String quran = 'assets/vectors/quran.png';
+  static String qibla = 'assets/vectors/qibla.png';
+  static String news = 'assets/vectors/news.png';
+  static String masjid = 'assets/vectors/masjid.png';
+  static String hadith = 'assets/vectors/hadith.png';
+  static String fasting = 'assets/vectors/fasting.png';
+  static String duas = 'assets/vectors/duas.png';
+  static String donation = 'assets/vectors/donation.png';
+  static String calender = 'assets/vectors/calender.png';
+  static String nintyNinenNames = 'assets/vectors/99-names.png';
+
+  // Ummah Images
+  static String ummah1 = 'assets/images/ummah_img_1.png';
+  static String ummah2 = 'assets/images/ummah_img_2.png';
+  static String ummah3 = 'assets/images/ummah_img_3.png';
+  static String ummah4 = 'assets/images/ummah_img_4.png';
+}
