@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:flutter/material.dart';
 
 const bricolageGrotesque = 'Bricolage-Grotesque';
+const sfPro = 'SF-Pro';
 
 const vSpace2 = SizedBox(height: 2);
 const vSpace4 = SizedBox(height: 4);
@@ -31,5 +32,9 @@ final separator = Divider(
 );
 final separator2 = Divider(
   color: AppColors.darkGreen.withValues(alpha: 0.4),
+  height: 1,
+);
+final separator3 = Divider(
+  color: AppColors.darkGreen.withValues(alpha: 0.2),
   height: 1,
 );

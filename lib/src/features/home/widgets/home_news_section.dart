@@ -23,19 +23,19 @@ class HomeNewsSection extends StatelessWidget {
         vSpace4,
         buildNewsMainTile(context),
         vSpace12,
-        separator2,
+        separator3,
         vSpace12,
         buildNewsTile(w, context),
         vSpace12,
-        separator2,
+        separator3,
         vSpace12,
         buildNewsTile(w, context),
         vSpace12,
-        separator2,
+        separator3,
         vSpace12,
         buildNewsTile(w, context),
         vSpace12,
-        separator2,
+        separator3,
         vSpace12,
         buildNewsTile(w, context),
       ],
@@ -61,11 +61,16 @@ class HomeNewsSection extends StatelessWidget {
             children: [
               Text(
                 'Lorem Ipsum dolor sit amet consectetuer Duis tellus.',
-                style: Theme.of(context).textTheme.titleMedium,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleSmall
+                    ?.copyWith(fontFamily: sfPro),
               ),
+              vSpace4,
               Text(
                 'Lorem Ipsum dolor sit amet, conse...',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontFamily: sfPro,
                     color: AppColors.darkGreen.withValues(alpha: 0.6)),
               ),
               vSpace4,
@@ -73,10 +78,8 @@ class HomeNewsSection extends StatelessWidget {
                 alignment: Alignment.bottomRight,
                 child: Text(
                   '7 hours ago',
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: AppColors.darkGreen),
+                  style: AppTextstyles.extraSmall
+                      .copyWith(color: AppColors.darkGreen, fontFamily: sfPro),
                 ),
               )
             ],
@@ -101,12 +104,20 @@ class HomeNewsSection extends StatelessWidget {
         vSpace8,
         Text(
           'Lorem Ipsum dolor sit amet, consectetuer adipiscingelit. Duis tellus.',
-          style: AppTextstyles.subTitlemd,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context)
+              .textTheme
+              .titleMedium
+              ?.copyWith(fontFamily: sfPro),
         ),
         vSpace2,
         Text(
           'Lorem Ipsum dolor sit amet, consectetuer adipiscingelit. Duis tellus. Donec ante dolor, iaculis nec, gravidaac...',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontFamily: sfPro,
                 color: AppColors.darkGreen.withValues(alpha: 0.6),
               ),
         ),

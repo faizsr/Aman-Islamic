@@ -49,4 +49,12 @@ flutter:
         - asset: assets/fonts/Bricolage-Grotesque/BricolageGrotesque-SemiBold.ttf
         - asset: assets/fonts/Bricolage-Grotesque/BricolageGrotesque-Bold.ttf
         - asset: assets/fonts/Bricolage-Grotesque/BricolageGrotesque-ExtraBold.ttf
+    - family: SF-Pro
+      fonts:
+        - asset: assets/fonts/SF-Pro/SF-Pro-Text-Light.otf
+        - asset: assets/fonts/SF-Pro/SF-Pro-Text-Regular.otf
+        - asset: assets/fonts/SF-Pro/SF-Pro-Text-Medium.otf
+        - asset: assets/fonts/SF-Pro/SF-Pro-Text-Semibold.otf
+        - asset: assets/fonts/SF-Pro/SF-Pro-Text-Bold.otf
+        - asset: assets/fonts/SF-Pro/SF-Pro-Text-Heavy.otf
   

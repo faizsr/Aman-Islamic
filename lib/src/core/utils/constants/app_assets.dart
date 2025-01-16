@@ -25,4 +25,10 @@ class AppAssets {
   static String ummah2 = 'assets/images/ummah_img_2.png';
   static String ummah3 = 'assets/images/ummah_img_3.png';
   static String ummah4 = 'assets/images/ummah_img_4.png';
+
+  // Salah Images
+  static String salah1 = 'assets/images/salah_img_1.png';
+  static String salah2 = 'assets/images/salah_img_2.png';
+
+  static String quranNumCount = 'assets/vectors/quran_num_cover.png';
 }

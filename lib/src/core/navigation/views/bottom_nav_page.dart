@@ -6,7 +6,7 @@ import 'package:aman_mobile/src/features/profile/views/profile_page.dart';
 import 'package:aman_mobile/src/features/quran/views/quran_page.dart';
 import 'package:flutter/material.dart';
 
-ValueNotifier<int> indexChangeNotifier = ValueNotifier(0);
+ValueNotifier<int> indexChangeNotifier = ValueNotifier(2);
 
 class BottomNavPage extends StatefulWidget {
   const BottomNavPage({super.key});
