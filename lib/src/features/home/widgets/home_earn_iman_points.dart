@@ -8,8 +8,15 @@ import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:flutter/material.dart';
 
 class HomeEarnImanPoints extends StatelessWidget {
+  final double lPadding;
+  final TextStyle? subTitleStyle;
+  final Color? cardBg;
+
   const HomeEarnImanPoints({
     super.key,
+    this.lPadding = 14,
+    this.subTitleStyle,
+    this.cardBg,
   });
 
   @override
@@ -20,16 +27,15 @@ class HomeEarnImanPoints extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 0, 0, 0),
+          padding: EdgeInsets.fromLTRB(lPadding, 0, 0, 0),
           child: Text(
             'Earn Iman Points',
-            style: AppTextstyles.subTitleLg,
+            style: subTitleStyle ?? AppTextstyles.subTitleLg,
           ),
         ),
-        vSpace2,
+        subTitleStyle != null ? vSpace4 : vSpace2,
         SingleChildScrollView(
-          clipBehavior: Clip.none,
-          padding: const EdgeInsets.fromLTRB(14, 0, 14, 0),
+          padding: EdgeInsets.fromLTRB(lPadding, 0, 14, 0),
           scrollDirection: Axis.horizontal,
           physics: const BouncingScrollPhysics(),
           child: Wrap(
@@ -52,7 +58,7 @@ class HomeEarnImanPoints extends StatelessWidget {
     return Container(
       width: w / 3.4,
       decoration: BoxDecoration(
-        color: AppColors.green,
+        color: cardBg ?? AppColors.green,
         borderRadius: BorderRadius.circular(5),
       ),
       child: Stack(

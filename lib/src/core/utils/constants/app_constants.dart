@@ -30,6 +30,10 @@ final separator = Divider(
   color: AppColors.white.withValues(alpha: 0.8),
   height: 1,
 );
+final separator4 = Divider(
+  color: AppColors.white.withValues(alpha: 0.4),
+  height: 1,
+);
 final separator2 = Divider(
   color: AppColors.darkGreen.withValues(alpha: 0.4),
   height: 1,

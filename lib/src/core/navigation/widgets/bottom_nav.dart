@@ -62,8 +62,9 @@ class BottomNav extends StatelessWidget {
         indexChangeNotifier.value = index;
       },
       child: AnimatedContainer(
+        color: Colors.white,
         duration: const Duration(milliseconds: 250),
-        padding: const EdgeInsets.fromLTRB(0, 0, 0, 8),
+        padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
