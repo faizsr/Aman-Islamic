@@ -41,6 +41,7 @@ class BottomNav extends StatelessWidget {
                 text: 'Profile',
                 context: context,
                 filledIcon: AppIcons.profileFilled,
+                iconSize: 22,
               ),
             ],
           ),
@@ -54,6 +55,7 @@ class BottomNav extends StatelessWidget {
     required BuildContext context,
     required String text,
     required String filledIcon,
+    double iconSize = 24,
   }) {
     final selected = indexChangeNotifier.value == index;
 
@@ -62,8 +64,9 @@ class BottomNav extends StatelessWidget {
         indexChangeNotifier.value = index;
       },
       child: AnimatedContainer(
+        color: Colors.white,
         duration: const Duration(milliseconds: 250),
-        padding: const EdgeInsets.fromLTRB(0, 0, 0, 8),
+        padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -72,20 +75,23 @@ class BottomNav extends StatelessWidget {
               height: 3,
               width: selected ? 35 : 0,
               decoration: BoxDecoration(
-                color: AppColors.darkGreen,
+                color: AppColors.green,
                 borderRadius: BorderRadius.circular(20),
               ),
             ),
             vSpace4,
             vSpace2,
-            Iconify(filledIcon),
+            SizedBox(
+              height: 24,
+              child: Iconify(filledIcon, size: iconSize),
+            ),
             vSpace4,
             Text(
               text,
               style: Theme.of(context)
                   .textTheme
                   .labelMedium
-                  ?.copyWith(color: AppColors.darkGreen),
+                  ?.copyWith(color: AppColors.green),
             ),
           ],
         ),

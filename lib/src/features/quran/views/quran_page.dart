@@ -1,3 +1,6 @@
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/quran/widgets/quran_page_appbar.dart';
+import 'package:aman_mobile/src/features/quran/widgets/quran_surah_juz_tile.dart';
 import 'package:flutter/material.dart';
 
 class QuranPage extends StatelessWidget {
@@ -5,10 +8,42 @@ class QuranPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Quran Page'),
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: const QuranPageAppbar(),
+        body: TabBarView(
+          children: [
+            buildSurahList(),
+            buildJuzList(),
+          ],
+        ),
       ),
     );
   }
-} 
+
+  ListView buildSurahList() {
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(12, 16, 16, 16),
+      itemCount: 114,
+      separatorBuilder: (context, index) => Column(
+        children: [vSpace16, separator3, vSpace12],
+      ),
+      itemBuilder: (context, index) => SurahJuzTile(count: index + 1),
+    );
+  }
+
+  ListView buildJuzList() {
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(12, 16, 16, 16),
+      itemCount: 30,
+      separatorBuilder: (context, index) => Column(
+        children: [vSpace16, separator3, vSpace12],
+      ),
+      itemBuilder: (context, index) => SurahJuzTile(
+        count: index + 1,
+        isJuz: true,
+      ),
+    );
+  }
+}

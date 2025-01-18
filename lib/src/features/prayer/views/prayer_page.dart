@@ -1,3 +1,5 @@
+import 'package:aman_mobile/src/features/prayer/views/salah_view.dart';
+import 'package:aman_mobile/src/features/prayer/widgets/prayer_page_appbar.dart';
 import 'package:flutter/material.dart';
 
 class PrayerPage extends StatelessWidget {
@@ -5,9 +7,25 @@ class PrayerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Prayer Page'),
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: const PrayerPageAppbar(),
+        body: TabBarView(
+          children: [
+            const SalahView(),
+            SingleChildScrollView(
+              child: Container(
+                height: 1000,
+              ),
+            ),
+            SingleChildScrollView(
+              child: Container(
+                height: 1000,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

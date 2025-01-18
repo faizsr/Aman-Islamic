@@ -1,3 +1,9 @@
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/profile/widgets/action_tile_widget.dart';
+import 'package:aman_mobile/src/features/profile/widgets/profile_action_card.dart';
+import 'package:aman_mobile/src/features/profile/widgets/profile_header_card.dart';
 import 'package:flutter/material.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -5,9 +11,25 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Profile Page'),
+    return Scaffold(
+      appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.white),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const ProfileHeaderCard(),
+            vSpace16,
+            const ProfileActionCard(),
+            vSpace16,
+            ActionTileWidget(
+              leading: AppIcons.settings,
+              title: 'Settings',
+              hPadding: 16,
+              vPadding: 12,
+              enableBg: true,
+            ),
+          ],
+        ),
       ),
     );
   }
