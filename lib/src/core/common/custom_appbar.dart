@@ -26,11 +26,7 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: AppColors.lightGreen,
       leading: IconButton(
         onPressed: () => Get.back(),
-        icon: Iconify(
-          AppIcons.arrowRight,
-          size: 16,
-          color: AppColors.black,
-        ),
+        icon: Iconify(AppIcons.arrowRight, size: 14, color: AppColors.black),
       ),
       titleSpacing: 4,
       title: Column(

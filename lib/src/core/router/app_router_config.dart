@@ -1,5 +1,6 @@
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/quran/views/quran_surah_page.dart';
+import 'package:aman_mobile/src/features/store/view/store_products_list_page.dart';
 import 'package:get/get.dart';
 
 class AppRouterConfig {
@@ -9,5 +10,10 @@ class AppRouterConfig {
       page: () => const QuranSurahPage(),
       transition: Transition.fade,
     ),
+    GetPage(
+      name: AppRouterConstants.store,
+      page: () => const StoreProductsListPage(),
+      transition: Transition.fade,
+    )
   ];
 }

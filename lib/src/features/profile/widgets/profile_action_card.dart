@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -5,6 +6,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/home/widgets/home_earn_iman_points.dart';
 import 'package:aman_mobile/src/features/profile/widgets/action_tile_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class ProfileActionCard extends StatelessWidget {
@@ -55,6 +57,7 @@ class ProfileActionCard extends StatelessWidget {
           ActionTileWidget(
             title: 'Store',
             leading: AppIcons.store,
+            onTap: () => Get.toNamed(AppRouterConstants.store),
           ),
           separator4,
           ActionTileWidget(

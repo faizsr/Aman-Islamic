@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/profile/widgets/action_tile_widget.dart';
@@ -11,6 +12,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.white),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),

@@ -41,6 +41,7 @@ class BottomNav extends StatelessWidget {
                 text: 'Profile',
                 context: context,
                 filledIcon: AppIcons.profileFilled,
+                iconSize: 22,
               ),
             ],
           ),
@@ -54,6 +55,7 @@ class BottomNav extends StatelessWidget {
     required BuildContext context,
     required String text,
     required String filledIcon,
+    double iconSize = 24,
   }) {
     final selected = indexChangeNotifier.value == index;
 
@@ -79,7 +81,10 @@ class BottomNav extends StatelessWidget {
             ),
             vSpace4,
             vSpace2,
-            Iconify(filledIcon),
+            SizedBox(
+              height: 24,
+              child: Iconify(filledIcon, size: iconSize),
+            ),
             vSpace4,
             Text(
               text,
