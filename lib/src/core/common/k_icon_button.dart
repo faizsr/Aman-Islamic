@@ -8,6 +8,7 @@ class KIconButton extends StatelessWidget {
   final void Function()? onPressed;
   final double iconSize;
   final Color? color;
+  final Color? bgColor;
 
   const KIconButton({
     super.key,
@@ -16,6 +17,7 @@ class KIconButton extends StatelessWidget {
     this.onPressed,
     this.iconSize = 24,
     this.color,
+    this.bgColor,
   });
 
   @override
@@ -23,6 +25,7 @@ class KIconButton extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
+        color: bgColor,
         gradient: gradient
             ? LinearGradient(
                 colors: [AppColors.green, AppColors.black],

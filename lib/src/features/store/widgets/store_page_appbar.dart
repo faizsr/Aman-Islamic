@@ -28,7 +28,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
       leading: IconButton(
         onPressed: () => Get.back(),
         icon: Iconify(
-          AppIcons.arrowRight,
+          AppIcons.arrowLeft,
           size: 14,
           color: AppColors.black,
         ),
@@ -61,7 +61,12 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
                         .labelLarge
                         ?.copyWith(fontFamily: sfPro),
                   ),
-                  const KTextButton(),
+                  KTextButton(
+                    label: 'Filter',
+                    labelSmall: true,
+                    icon: AppIcons.filter,
+                    borderColor: AppColors.lightGreen.withValues(alpha: 0.6),
+                  ),
                 ],
               ),
             ),

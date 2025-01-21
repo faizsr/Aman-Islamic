@@ -7,4 +7,5 @@ class AppColors {
   static Color lightGreen = const Color(0xFF20A091);
   static Color green = const Color(0xFF0F6056);
   static Color darkGreen = const Color(0xFF0C3A35);
+  static Color teal = const Color(0xFF51ada1);
 }

@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:ui';
 
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
@@ -32,17 +31,15 @@ class HomeAllPrayerTimeCard extends StatelessWidget {
               children: [
                 buildDaySwitcherTile(context),
                 vSpace12,
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(5),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: AppColors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: ListView.separated(
+                Container(
+                  decoration: BoxDecoration(
+                    color: AppColors.teal,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Stack(
+                    children: [
+                      ListView.separated(
+                        padding: const EdgeInsets.all(8),
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         separatorBuilder: (context, index) => vSpace24,
@@ -59,7 +56,7 @@ class HomeAllPrayerTimeCard extends StatelessWidget {
                           );
                         },
                       ),
-                    ),
+                    ],
                   ),
                 )
               ],
@@ -159,15 +156,17 @@ class HomeAllPrayerTimeCard extends StatelessWidget {
       top: -30,
       left: -250,
       right: 250,
-      child: Transform.scale(
-        scale: 1.3,
-        child: Transform.rotate(
-          angle: pi / 40,
-          child: Opacity(
-            opacity: 0.5,
-            child: Image.asset(
-              AppAssets.artBoard,
-              fit: BoxFit.cover,
+      child: IgnorePointer(
+        child: Transform.scale(
+          scale: 1.3,
+          child: Transform.rotate(
+            angle: pi / 40,
+            child: Opacity(
+              opacity: 0.5,
+              child: Image.asset(
+                AppAssets.artBoard,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),
@@ -175,14 +174,19 @@ class HomeAllPrayerTimeCard extends StatelessWidget {
     );
   }
 
-  Container buildArrowBtn(String icon) {
-    return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: AppColors.darkGreen,
-        borderRadius: BorderRadius.circular(8),
+  Widget buildArrowBtn(String icon) {
+    return GestureDetector(
+      onTap: () {
+        debugPrint('Working');
+      },
+      child: Container(
+        padding: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          color: AppColors.darkGreen,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Iconify(icon, color: AppColors.white, size: 22),
       ),
-      child: Iconify(icon, color: AppColors.white, size: 22),
     );
   }
 }
