@@ -18,27 +18,27 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.white),
       body: SafeArea(
         child: ListView(
-          children: [
-            ListView(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(14, 14, 14, 0),
-              children: const [
-                HomeHeader(),
-                vSpace16,
-                HomePrayerTimeLocationCard(),
-                vSpace16,
-                HomeAllPrayerTimeCard(),
-                vSpace16,
-                HomeFeatureListCard(),
-                vSpace20,
-                HomeUmmahSection(),
-                vSpace20,
-              ],
+          children: const [
+            Padding(
+              padding: EdgeInsets.fromLTRB(14, 14, 14, 0),
+              child: Column(
+                children: [
+                  HomeHeader(),
+                  vSpace16,
+                  HomePrayerTimeLocationCard(),
+                  vSpace16,
+                  HomeAllPrayerTimeCard(),
+                  vSpace16,
+                  HomeFeatureListCard(),
+                  vSpace20,
+                  HomeUmmahSection(),
+                  vSpace20,
+                ],
+              ),
             ),
-            const HomeEarnImanPoints(),
+            HomeEarnImanPoints(),
             vSpace24,
-            const HomeNewsSection(),
+            HomeNewsSection(),
             vSpace20,
           ],
         ),
