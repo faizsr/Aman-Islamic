@@ -32,7 +32,7 @@ class AppIcons {
   static String arrowRightIos =
       '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="m10 17l5-5m0 0l-5-5"/></svg>';
 
-  static String arrowRight =
+  static String arrowLeft =
       '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="14" viewBox="0 0 17 14" fill="none"><g clip-path="url(#clip0_146_1726)"><path d="M8 0C8 0.742 7.267 1.85 6.525 2.78C5.571 3.98 4.431 5.027 3.124 5.826C2.144 6.425 0.956 7 0 7M0 7C0.956 7 2.145 7.575 3.124 8.174C4.431 8.974 5.571 10.021 6.525 11.219C7.267 12.15 8 13.26 8 14M0 7H17" stroke="black" stroke-width="1.5"/></g><defs><clipPath id="clip0_146_1726"><rect width="17" height="14" fill="white"/></clipPath></defs></svg>';
 
   static String check =
@@ -130,4 +130,13 @@ class AppIcons {
 
   static String filter =
       '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7H21" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"/><path d="M6 12H18" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"/><path d="M10 17H14" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+  static String minus =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12H18" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  static String plus =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12H18" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 18V6" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  static String bag =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 7.67001V6.70001C7.5 4.45001 9.31 2.24001 11.56 2.03001C14.24 1.77001 16.5 3.88001 16.5 6.51001V7.89001" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.99999 22H15C19.02 22 19.74 20.39 19.95 18.43L20.7 12.43C20.97 9.99 20.27 8 16 8H7.99999C3.72999 8 3.02999 9.99 3.29999 12.43L4.04999 18.43C4.25999 20.39 4.97999 22 8.99999 22Z" stroke="#292D32" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.4955 12H15.5045" stroke="#292D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.49451 12H8.50349" stroke="#292D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }

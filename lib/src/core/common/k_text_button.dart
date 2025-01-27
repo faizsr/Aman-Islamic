@@ -5,8 +5,21 @@ import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class KTextButton extends StatelessWidget {
+  final Color? bgColor;
+  final String icon;
+  final String label;
+  final bool labelSmall;
+  final Color? borderColor;
+  final double borderRadius;
+
   const KTextButton({
     super.key,
+    this.bgColor,
+    this.icon = '',
+    this.label = '',
+    this.labelSmall = false,
+    this.borderRadius = 6,
+    this.borderColor,
   });
 
   @override
@@ -16,22 +29,24 @@ class KTextButton extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
         minimumSize: const Size(0, 0),
+        backgroundColor: bgColor,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(borderRadius),
           side: BorderSide(
-            color: AppColors.lightGreen.withValues(alpha: 0.6),
+            color: borderColor ?? AppColors.transparent,
           ),
         ),
       ),
-      icon: Iconify(
-        AppIcons.filter,
-        size: 16,
-      ),
+      icon: icon.isNotEmpty ? Iconify(AppIcons.filter, size: 16) : null,
       onPressed: () {},
       label: Text(
-        'Filter',
-        style:
-            Theme.of(context).textTheme.bodySmall?.copyWith(fontFamily: sfPro),
+        label,
+        style: labelSmall
+            ? Theme.of(context).textTheme.bodySmall?.copyWith(fontFamily: sfPro)
+            : Theme.of(context)
+                .textTheme
+                .labelLarge
+                ?.copyWith(fontFamily: sfPro, color: AppColors.white),
       ),
     );
   }
