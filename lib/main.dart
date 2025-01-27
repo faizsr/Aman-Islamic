@@ -1,10 +1,13 @@
+import 'package:aman_mobile/src/core/di/dependency_injection.dart';
 import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
 import 'package:aman_mobile/src/core/router/app_router_config.dart';
 import 'package:aman_mobile/src/core/styles/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initInjections();
   runApp(const MyApp());
 }
 

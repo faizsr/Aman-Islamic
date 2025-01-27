@@ -1,0 +1,116 @@
+import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
+import 'package:flutter/material.dart';
+
+class HomeEarnImanPoints extends StatelessWidget {
+  final double lPadding;
+  final TextStyle? subTitleStyle;
+  final Color? cardBg;
+
+  const HomeEarnImanPoints({
+    super.key,
+    this.lPadding = 14,
+    this.subTitleStyle,
+    this.cardBg,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    double w = ResponsiveHelper.getWidth(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(lPadding, 0, 0, 0),
+          child: Text(
+            'Earn Iman Points',
+            style: subTitleStyle ?? AppTextstyles.subTitleLg,
+          ),
+        ),
+        subTitleStyle != null ? vSpace4 : vSpace2,
+        SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(lPadding, 0, 14, 0),
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          child: Wrap(
+            spacing: 8,
+            children: List.generate(
+              5,
+              (index) {
+                var imanPointModel = imanPointDummyData[index];
+                return buildCard(w, imanPointModel, context);
+              },
+            ),
+          ),
+        )
+      ],
+    );
+  }
+
+  Container buildCard(
+      double w, ImanTestPointModel imanPointModel, BuildContext context) {
+    return Container(
+      width: w / 3.4,
+      decoration: BoxDecoration(
+        color: cardBg ?? AppColors.green,
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            right: -90,
+            left: 10,
+            child: Transform.rotate(
+              angle: 2.1,
+              child: Opacity(
+                opacity: 0.5,
+                child: Image.asset(
+                  AppAssets.artBoard,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              children: [
+                vSpace4,
+                Iconify(imanPointModel.icon),
+                vSpace12,
+                Text(
+                  imanPointModel.title,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelSmall
+                      ?.copyWith(color: AppColors.white),
+                ),
+                vSpace12,
+                Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.lightGreen,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
+                  child: Text(
+                    'Know more',
+                    style: AppTextstyles.extraSmall
+                        .copyWith(color: AppColors.white),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

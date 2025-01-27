@@ -1,7 +1,7 @@
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
-import 'package:aman_mobile/src/features/quran/views/quran_surah_page.dart';
-import 'package:aman_mobile/src/features/store/view/product_detail_page.dart';
-import 'package:aman_mobile/src/features/store/view/store_products_list_page.dart';
+import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/product_detail_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/store_products_list_page.dart';
 import 'package:get/get.dart';
 
 class AppRouterConfig {

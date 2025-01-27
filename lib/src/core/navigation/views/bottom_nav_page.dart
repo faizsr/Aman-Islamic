@@ -1,9 +1,9 @@
 import 'package:aman_mobile/src/core/navigation/widgets/bottom_nav.dart';
 import 'package:aman_mobile/src/core/navigation/widgets/indexed_stack_transition_switcher.dart';
-import 'package:aman_mobile/src/features/home/views/home_page.dart';
-import 'package:aman_mobile/src/features/prayer/views/prayer_page.dart';
-import 'package:aman_mobile/src/features/profile/views/profile_page.dart';
-import 'package:aman_mobile/src/features/quran/views/quran_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/home_page.dart';
+import 'package:aman_mobile/src/features/prayer/presentation/views/prayer_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/profile_page.dart';
+import 'package:aman_mobile/src/features/quran/presentation/views/quran_page.dart';
 import 'package:flutter/material.dart';
 
 ValueNotifier<int> indexChangeNotifier = ValueNotifier(0);
