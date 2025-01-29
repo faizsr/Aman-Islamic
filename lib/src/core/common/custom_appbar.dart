@@ -9,12 +9,16 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final String subTitle;
   final List<Widget> actions;
+  final Color? bgColor;
+  final bool centerTitle;
 
   const CustomAppbar({
     super.key,
     required this.title,
-    required this.subTitle,
-    required this.actions,
+    this.subTitle = '',
+    this.actions = const [],
+    this.bgColor,
+    this.centerTitle = false,
   });
 
   @override
@@ -23,11 +27,12 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.lightGreen,
+      backgroundColor: bgColor ?? AppColors.lightGreen,
       leading: IconButton(
         onPressed: () => Get.back(),
         icon: Iconify(AppIcons.arrowLeft, size: 14, color: AppColors.black),
       ),
+      centerTitle: centerTitle,
       titleSpacing: 4,
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,13 +41,14 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
             title,
             style: Theme.of(context).textTheme.titleMedium,
           ),
-          Text(
-            subTitle,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
-          )
+          if (subTitle.isNotEmpty)
+            Text(
+              subTitle,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
+            )
         ],
       ),
       actions: actions,

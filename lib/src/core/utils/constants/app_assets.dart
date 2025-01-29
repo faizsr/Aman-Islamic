@@ -1,6 +1,7 @@
 class AppAssets {
   static String amanLogo = 'assets/images/aman_logo.png';
   static String artBoard = 'assets/images/art_board.png';
+  static String artBoard2 = 'assets/images/art_board_2.png';
   static String mosque = 'assets/images/mosque.png';
   static String pointCoin = 'assets/images/point_coin.png';
   static String profile = 'assets/images/profile.png';
@@ -31,4 +32,9 @@ class AppAssets {
   static String salah2 = 'assets/images/salah_img_2.png';
 
   static String quranNumCount = 'assets/vectors/quran_num_cover.png';
+
+  // Qibla Images
+  static String compass = 'assets/images/compass.png';
+  static String mecca1 = 'assets/images/mecca_1.png';
+  static String mecca2 = 'assets/images/mecca_2.png';
 }

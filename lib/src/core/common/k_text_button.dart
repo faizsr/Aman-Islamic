@@ -11,6 +11,10 @@ class KTextButton extends StatelessWidget {
   final bool labelSmall;
   final Color? borderColor;
   final double borderRadius;
+  final Color? iconColor;
+  final double iconSize;
+  final EdgeInsets? padding;
+  final FontWeight? labelWeight;
 
   const KTextButton({
     super.key,
@@ -20,6 +24,10 @@ class KTextButton extends StatelessWidget {
     this.labelSmall = false,
     this.borderRadius = 6,
     this.borderColor,
+    this.iconColor,
+    this.iconSize = 16,
+    this.padding,
+    this.labelWeight,
   });
 
   @override
@@ -27,7 +35,7 @@ class KTextButton extends StatelessWidget {
     return TextButton.icon(
       style: TextButton.styleFrom(
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+        padding: padding ?? const EdgeInsets.fromLTRB(8, 4, 8, 4),
         minimumSize: const Size(0, 0),
         backgroundColor: bgColor,
         shape: RoundedRectangleBorder(
@@ -37,16 +45,23 @@ class KTextButton extends StatelessWidget {
           ),
         ),
       ),
-      icon: icon.isNotEmpty ? Iconify(AppIcons.filter, size: 16) : null,
+      icon: Iconify(
+        icon.isEmpty ? AppIcons.filter : icon,
+        size: iconSize,
+        color: iconColor,
+      ),
       onPressed: () {},
       label: Text(
         label,
         style: labelSmall
-            ? Theme.of(context).textTheme.bodySmall?.copyWith(fontFamily: sfPro)
-            : Theme.of(context)
+            ? Theme.of(context)
                 .textTheme
-                .labelLarge
-                ?.copyWith(fontFamily: sfPro, color: AppColors.white),
+                .bodySmall
+                ?.copyWith(fontFamily: sfPro, color: iconColor)
+            : Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontFamily: sfPro,
+                color: iconColor ?? AppColors.white,
+                fontWeight: labelWeight),
       ),
     );
   }

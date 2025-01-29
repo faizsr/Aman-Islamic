@@ -1,4 +1,5 @@
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/product_detail_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/store_products_list_page.dart';
@@ -20,6 +21,11 @@ class AppRouterConfig {
       name: AppRouterConstants.product,
       page: () => const ProductDetailPage(),
       transition: Transition.fade,
-    )
+    ),
+    GetPage(
+      name: AppRouterConstants.qibla,
+      page: () => const QiblaPage(),
+      transition: Transition.fade,
+    ),
   ];
 }
