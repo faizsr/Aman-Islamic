@@ -1,12 +1,12 @@
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_all_prayer_time_card.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_earn_iman_points.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_feature_list_card.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_header.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_news_section.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_prayer_time_location_card.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_ummah_section.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_all_prayer_time_card.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_earn_iman_points.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_feature_list_card.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_header.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_news_section.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_prayer_time_location_card.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_ummah_section.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {

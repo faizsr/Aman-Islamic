@@ -1,6 +1,5 @@
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
@@ -15,6 +14,7 @@ class KTextButton extends StatelessWidget {
   final double iconSize;
   final EdgeInsets? padding;
   final FontWeight? labelWeight;
+  final void Function()? onPressed;
 
   const KTextButton({
     super.key,
@@ -28,6 +28,7 @@ class KTextButton extends StatelessWidget {
     this.iconSize = 16,
     this.padding,
     this.labelWeight,
+    this.onPressed,
   });
 
   @override
@@ -45,12 +46,10 @@ class KTextButton extends StatelessWidget {
           ),
         ),
       ),
-      icon: Iconify(
-        icon.isEmpty ? AppIcons.filter : icon,
-        size: iconSize,
-        color: iconColor,
-      ),
-      onPressed: () {},
+      icon: icon.isNotEmpty
+          ? Iconify(icon, size: iconSize, color: iconColor)
+          : null,
+      onPressed: onPressed,
       label: Text(
         label,
         style: labelSmall

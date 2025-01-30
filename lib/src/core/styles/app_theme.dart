@@ -6,10 +6,11 @@ class AppTheme {
   static ThemeData light = ThemeData(
     fontFamily: bricolageGrotesque,
     scaffoldBackgroundColor: AppColors.white,
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       elevation: 0,
       scrolledUnderElevation: 0,
-      surfaceTintColor: Colors.transparent,
+      surfaceTintColor: AppColors.transparent,
+      backgroundColor: AppColors.transparent,
     ),
   );
 }

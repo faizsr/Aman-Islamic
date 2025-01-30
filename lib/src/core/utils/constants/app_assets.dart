@@ -3,6 +3,7 @@ class AppAssets {
   static String artBoard = 'assets/images/art_board.png';
   static String artBoard2 = 'assets/images/art_board_2.png';
   static String mosque = 'assets/images/mosque.png';
+  static String mosque2 = 'assets/images/mosque_2.png';
   static String pointCoin = 'assets/images/point_coin.png';
   static String profile = 'assets/images/profile.png';
 
@@ -37,4 +38,11 @@ class AppAssets {
   static String compass = 'assets/images/compass.png';
   static String mecca1 = 'assets/images/mecca_1.png';
   static String mecca2 = 'assets/images/mecca_2.png';
+
+  // Tasbih Images
+  static String lightLamp = 'assets/images/light-lamp.png';
+  static String tasbihBorder = 'assets/images/tasbih-border.png';
+  static String tasbihCounterBase = 'assets/images/tasbih-counter-base.png';
+  // Tasbih Sounds
+  static String tasbihSound = 'assets/audio/tasbih.mp3';
 }

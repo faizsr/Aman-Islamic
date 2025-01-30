@@ -2,12 +2,13 @@ import 'dart:math';
 
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
+import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/qibla_controller.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/compass_widget.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/qibla/compass_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:get/get.dart';
@@ -35,6 +36,7 @@ class _QiblaPageState extends State<QiblaPage>
       body: Stack(
         children: [
           buildBackground(),
+          buildLocationTile(),
           StreamBuilder(
             stream: FlutterCompass.events,
             builder: (context, snapshot) {
@@ -86,7 +88,6 @@ class _QiblaPageState extends State<QiblaPage>
               );
             },
           ),
-          buildLocationTile(),
         ],
       ),
     );
@@ -120,12 +121,20 @@ class _QiblaPageState extends State<QiblaPage>
   }
 
   Positioned buildBackground() {
+    double w = ResponsiveHelper.getWidth(context);
     return Positioned(
-      right: -120,
+      top: 40,
+      bottom: 0,
+      left: -w,
       child: IgnorePointer(
-        child: Opacity(
-          opacity: 0.3,
-          child: Image.asset(AppAssets.artBoard2),
+        child: Transform.rotate(
+          angle: 1.57,
+          child: Opacity(
+            opacity: 0.3,
+            child: Image.asset(
+              AppAssets.artBoard2,
+            ),
+          ),
         ),
       ),
     );

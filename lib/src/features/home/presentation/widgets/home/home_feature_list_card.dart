@@ -81,6 +81,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(0, 16, 0, 0),
       child: Row(
+        spacing: 8,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           buildFeatureTile(
@@ -88,22 +89,16 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             context: context,
             image: AppAssets.masjid,
           ),
-          hSpace4,
-          hSpace2,
           buildFeatureTile(
             title: 'Donation',
             context: context,
             image: AppAssets.donation,
           ),
-          hSpace4,
-          hSpace2,
           buildFeatureTile(
             title: 'News',
             context: context,
             image: AppAssets.news,
           ),
-          hSpace4,
-          hSpace2,
           buildFeatureTile(
             title: '99 Names',
             context: context,
@@ -141,6 +136,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: 'Tasbih',
             context: context,
             image: AppAssets.tasbih,
+            onTap: () => Get.toNamed(AppRouterConstants.tasbih),
           ),
           buildFeatureTile(
             title: 'Store',

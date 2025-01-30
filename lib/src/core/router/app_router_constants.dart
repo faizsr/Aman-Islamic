@@ -5,4 +5,6 @@ class AppRouterConstants {
   static const String product = '/product';
 
   static const String qibla = '/qibla';
+
+  static const String tasbih = '/tashih';
 }

@@ -3,7 +3,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home_earn_iman_points.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_earn_iman_points.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/action_tile_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
