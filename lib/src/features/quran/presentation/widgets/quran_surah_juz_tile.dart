@@ -3,22 +3,28 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/quran/data/models/juz_model.dart';
+import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class SurahJuzTile extends StatelessWidget {
   final int count;
-  final bool isJuz;
+  final JuzModel? juz;
+  final SurahModel? surah;
 
   const SurahJuzTile({
     super.key,
     required this.count,
-    this.isJuz = false,
+    this.juz,
+    this.surah,
   });
 
   @override
   Widget build(BuildContext context) {
+    bool isJuz = juz != null;
+
     return GestureDetector(
       onTap: () {
         Get.toNamed(AppRouterConstants.quranSurah);
@@ -49,7 +55,7 @@ class SurahJuzTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isJuz ? 'Juz $count' : 'Al -Fathiha',
+                  isJuz ? 'Juz $count' : surah!.enName,
                   style: Theme.of(context)
                       .textTheme
                       .labelLarge
@@ -57,7 +63,7 @@ class SurahJuzTile extends StatelessWidget {
                 ),
                 vSpace2,
                 Text(
-                  isJuz ? 'Page 1 - 100' : '7 - Verses',
+                  isJuz ? '${juz!.surahEnName} ${juz!.surah}:${juz!.ayah}' : '${surah!.numberOfAyahs} - Ayahs',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontFamily: sfPro,
                         color: AppColors.black.withValues(alpha: 0.8),
@@ -66,7 +72,7 @@ class SurahJuzTile extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            if (!isJuz) const Text('سورة الفاتحة'),
+            if (!isJuz) Text(surah!.arName),
             if (isJuz)
               Iconify(
                 AppIcons.arrowRightIos,

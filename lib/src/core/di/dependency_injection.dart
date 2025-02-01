@@ -1,8 +1,10 @@
 import 'package:aman_mobile/src/features/home/presentation/home_injections.dart';
+import 'package:aman_mobile/src/features/quran/presentation/quran_injections.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initInjections() async {
   await initHomeInjections();
+  await initQuranInjections();
 }
