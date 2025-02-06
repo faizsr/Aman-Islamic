@@ -6,18 +6,12 @@ import 'package:haptic_feedback/haptic_feedback.dart';
 import 'package:just_audio/just_audio.dart';
 
 class TasbihController extends GetxController {
-  late AudioPlayer player;
+  AudioPlayer player = AudioPlayer();
 
   RxString tempLimit = '33'.obs;
   RxString limit = '33'.obs;
   RxInt count = 0.obs;
   RxInt round = 1.obs;
-
-  @override
-  void onInit() {
-    player = AudioPlayer();
-    super.onInit();
-  }
 
   void changeLimit({String customLimit = ''}) {
     if (customLimit.isNotEmpty) {
@@ -41,8 +35,10 @@ class TasbihController extends GetxController {
     } else {
       // Tap sound
       try {
-        await player.setAsset(AppAssets.tasbihSound);
-        player.play();
+        AudioSource source = AudioSource.asset(AppAssets.tasbihSound);
+        await player.setAudioSource(source);
+        await player.play();
+        log('Finished');
       } catch (e) {
         log('Exception on sound: $e');
       }

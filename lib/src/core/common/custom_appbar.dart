@@ -11,6 +11,8 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget> actions;
   final Color? bgColor;
   final bool centerTitle;
+  final bool border;
+  final bool borderLight;
 
   const CustomAppbar({
     super.key,
@@ -19,6 +21,8 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.actions = const [],
     this.bgColor,
     this.centerTitle = false,
+    this.border = true,
+    this.borderLight = false,
   });
 
   @override
@@ -54,7 +58,11 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions,
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
-        child: separator2,
+        child: border
+            ? borderLight
+                ? separator3
+                : separator2
+            : const SizedBox.shrink(),
       ),
     );
   }

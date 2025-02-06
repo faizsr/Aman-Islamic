@@ -1,0 +1,122 @@
+import 'dart:developer';
+
+import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
+import 'package:get/get.dart';
+import 'package:just_audio/just_audio.dart';
+
+class AudioController extends GetxController {
+  AudioPlayer player = AudioPlayer();
+  Rx<Stream<int?>> currentPositionStream = Rx(Stream.value(-1));
+  RxList<LoopingAudioSource> playList = <LoopingAudioSource>[].obs;
+  final List<String> _playList = <String>[];
+
+  RxInt currentPosition = RxInt(-1);
+  RxString currentAyah = RxString('');
+  RxBool isPlaying = RxBool(false);
+
+  Future<void> createPlayList({
+    SurahModel? audioSurah,
+    List<SurahModel>? audioJuzSurahs,
+  }) async {
+    // Initialize audio player
+    player = AudioPlayer();
+    currentPositionStream.value = player.currentIndexStream;
+    // Adding all audios to playlist
+    if (playList.isNotEmpty) {
+      playList.clear();
+      _playList.clear();
+    }
+    // Surah Playlist
+    if (audioSurah != null) {
+      for (var ayah in audioSurah.ayahs) {
+        playList.add(LoopingAudioSource(
+          count: 1,
+          child: AudioSource.uri(
+            Uri.parse(ayah.audio),
+            tag: [ayah.text, ayah.audio],
+          ),
+        ));
+      }
+    }
+    // Juz Playlist
+    else if (audioJuzSurahs != null) {
+      for (var surah in audioJuzSurahs) {
+        for (var ayah in surah.ayahs) {
+          playList.add(LoopingAudioSource(
+            count: 1,
+            child: AudioSource.uri(
+              Uri.parse(ayah.audio),
+              tag: [ayah.text, ayah.audio],
+            ),
+          ));
+          _playList.add(ayah.audio);
+        }
+      }
+    }
+    // Setting up source to audio player
+    final source = ConcatenatingAudioSource(children: playList);
+    try {
+      await player.setAudioSource(source);
+    } catch (e) {
+      log('Error in setting audio source: $e');
+    }
+    log('PlayList Completed');
+  }
+
+  // To update looping the audio of the playlist
+  void updatePlaylist(int index, int count) {
+    final existingAudio = playList[index].child;
+    playList[index] = LoopingAudioSource(child: existingAudio, count: count);
+  }
+
+  Future<void> playAudio(String ayahArText, String ayahAudio, int position,
+      [bool isMainController = false]) async {
+    currentAyah.value = ayahArText;
+    final currentAudio = player.sequenceState?.currentSource?.tag[1];
+    // Pausing if same audio is playing again
+    if (player.playing && currentAudio == ayahAudio) {
+      await player.pause();
+      // To disable playlist to start from beginning
+      int tempPosition = currentPosition.value;
+      currentPosition.value = -1;
+      if (isMainController) currentPosition.value = tempPosition;
+    } else {
+      // Continuing from position
+      player.playingStream.listen(
+        (event) => isPlaying.value = event,
+      );
+      player.currentIndexStream.listen(
+        (event) {
+          currentPosition.value = event ?? -1;
+        },
+      );
+      player.sequenceStateStream.listen(
+        (event) {
+          currentAyah.value = event?.currentSource?.tag[0];
+        },
+      );
+      // When page is initial
+      if (isMainController && position == -1) {
+        position = 0;
+      }
+      await playFromPosition(position, ayahAudio);
+    }
+  }
+
+  Future<void> playFromPosition(int position, String ayahAudio) async {
+    try {
+      // Seek to specific position in playlist (0-based index)
+      int index = _playList.indexWhere((element) => element == ayahAudio);
+      await player.seek(Duration.zero, index: index);
+      await player.play();
+    } catch (e) {
+      log('Error playing from position: $e');
+    }
+  }
+
+  Future<void> stopAudio() async {
+    await player.stop();
+    await player.dispose();
+    currentPosition.value = -1;
+  }
+}

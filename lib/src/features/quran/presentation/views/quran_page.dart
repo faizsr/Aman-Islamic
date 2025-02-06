@@ -29,10 +29,10 @@ class QuranPage extends StatelessWidget {
   Widget buildSurahList(QuranController quranCtlr) {
     return Obx(() {
       return ListView.separated(
-        padding: const EdgeInsets.fromLTRB(12, 16, 16, 16),
+        padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.surahs.length,
         separatorBuilder: (context, index) => Column(
-          children: [vSpace16, separator3, vSpace12],
+          children: [separator3],
         ),
         itemBuilder: (context, index) => SurahJuzTile(
           count: index + 1,
@@ -45,10 +45,10 @@ class QuranPage extends StatelessWidget {
   Widget buildJuzList(QuranController quranCtlr) {
     return Obx(() {
       return ListView.separated(
-        padding: const EdgeInsets.fromLTRB(12, 16, 16, 16),
+        padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.juzs.length,
         separatorBuilder: (context, index) => Column(
-          children: [vSpace16, separator3, vSpace12],
+          children: [separator3],
         ),
         itemBuilder: (context, index) => SurahJuzTile(
           count: index + 1,

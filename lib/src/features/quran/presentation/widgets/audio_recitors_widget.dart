@@ -5,6 +5,7 @@ import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AudioRecitorsWidget extends StatelessWidget {
   const AudioRecitorsWidget({
@@ -32,6 +33,7 @@ class AudioRecitorsWidget extends StatelessWidget {
                 icon: AppIcons.close,
                 iconSize: 30,
                 color: AppColors.black,
+                onPressed: () => Get.back(),
               )
             ],
           ),
@@ -40,7 +42,7 @@ class AudioRecitorsWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Text(
-            'Recitor',
+            'Recitors',
             style: AppTextstyles.subTitlemd.copyWith(
               color: AppColors.black,
               fontWeight: FontWeight.w500,
@@ -71,17 +73,14 @@ class AudioRecitorsWidget extends StatelessWidget {
           height: 140,
           width: w / 3,
           decoration: BoxDecoration(
-            color: AppColors.white.withValues(alpha: 0.2),
+            color: AppColors.green.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
         ),
         vSpace8,
         Container(
-          padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+          padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [AppColors.darkGreen, AppColors.green],
-            ),
             borderRadius: BorderRadius.circular(8),
           ),
           width: w / 3,
@@ -92,9 +91,7 @@ class AudioRecitorsWidget extends StatelessWidget {
                 'Abul Basit Abdus Samad',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.white.withValues(alpha: 0.8),
-                    ),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(),
               ),
               vSpace4,
               Text(
@@ -102,7 +99,7 @@ class AudioRecitorsWidget extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.white.withValues(alpha: 0.6),
+                      color: AppColors.black.withValues(alpha: 0.6),
                     ),
               ),
             ],

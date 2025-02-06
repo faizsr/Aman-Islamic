@@ -4,69 +4,132 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/quran/data/data_sources/utils/quran_ar_text_data.dart';
+import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AyatTile extends StatelessWidget {
   const AyatTile({
     super.key,
+    this.surahNo = 1,
+    this.ayahNo = 1,
+    this.audioArText = '',
+    required this.arText,
+    this.translatedText = '',
+    this.audio = '',
   });
+
+  final int surahNo;
+  final int ayahNo;
+  final String arText;
+  final String audioArText;
+  final String translatedText;
+  final String audio;
 
   @override
   Widget build(BuildContext context) {
+    final audioCtrl = Get.find<AudioController>();
     double w = ResponsiveHelper.getWidth(context);
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+    return Obx(() {
+      bool isPlaying1 = audioCtrl.currentAyah.value == audioArText;
+      bool isPlaying2 = audioCtrl.isPlaying.value;
+      Color color = isPlaying1 && isPlaying2 ? AppColors.teal : AppColors.white;
+      String icon = isPlaying1 && isPlaying2 ? AppIcons.pause : AppIcons.play;
+
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 400),
+        color: color,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: Column(
                 children: [
-                  Image.asset(
-                    AppAssets.quranNumCount,
-                    color: AppColors.darkGreen,
-                    width: 24,
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: buildArText(),
                   ),
-                  hSpace8,
-                  const Text(
-                    'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',
-                    style: TextStyle(fontSize: 20),
+                  vSpace16,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: SizedBox(
+                      width: w / 1.2,
+                      child: Text(
+                        translatedText,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                    ),
                   ),
                 ],
               ),
-              vSpace12,
-              Align(
-                alignment: Alignment.centerLeft,
-                child: SizedBox(
-                  width: w / 1.2,
-                  child: Text(
-                    'In the Name of Allah—the Most Compassionate, Most Merciful.',
-                    style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+              child: Row(
+                children: [
+                  KIconButton(
+                    icon: icon,
+                    color: AppColors.black,
+                    iconSize: 22,
+                    onPressed: () {
+                      audioCtrl.playAudio(arText, audio, ayahNo - 1);
+                    },
                   ),
-                ),
+                  const Spacer(),
+                  KIconButton(icon: AppIcons.addFavorite),
+                  KIconButton(icon: AppIcons.repeat),
+                  KIconButton(icon: AppIcons.more2),
+                ],
               ),
-            ],
-          ),
+            )
+          ],
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
-          child: Row(
-            children: [
-              KIconButton(
-                icon: AppIcons.play,
-                color: AppColors.black,
-                iconSize: 22,
-              ),
-              const Spacer(),
-              KIconButton(icon: AppIcons.addFavorite),
-              KIconButton(icon: AppIcons.repeat),
-              KIconButton(icon: AppIcons.more2),
-            ],
+      );
+    });
+  }
+
+  RichText buildArText() {
+    String? newText;
+    if (surahNo != 1 && ayahNo == 1 && arText.contains(bismillahText)) {
+      newText = arText.replaceAll(bismillahText, '');
+    }
+    return RichText(
+      textDirection: TextDirection.rtl,
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: newText ?? arText,
+            style: TextStyle(
+              fontSize: 22,
+              color: AppColors.black,
+              height: 1.5,
+            ),
           ),
-        )
-      ],
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image.asset(
+                    AppAssets.quranNumCount,
+                    color: AppColors.black,
+                    width: 32,
+                    height: 32,
+                  ),
+                  Text(
+                    '$ayahNo',
+                    style: const TextStyle(fontSize: 10),
+                  )
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

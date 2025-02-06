@@ -11,7 +11,7 @@ class CalenderController extends GetxController {
 
   @override
   void onInit() {
-    fetchByYear();
+    // fetchByYear();
     super.onInit();
   }
 

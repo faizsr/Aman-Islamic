@@ -1,0 +1,112 @@
+import 'package:aman_mobile/src/core/common/k_icon_button.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';
+import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
+import 'package:aman_mobile/src/features/quran/presentation/widgets/audio_recitors_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class SurahJuzAudioController extends StatefulWidget {
+  const SurahJuzAudioController({super.key});
+
+  @override
+  State<SurahJuzAudioController> createState() =>
+      _SurahJuzAudioControllerState();
+}
+
+class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
+  final quranCtlr = Get.find<QuranController>();
+  final audioCtlr = Get.find<AudioController>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      int currentPosition = audioCtlr.currentPosition.value;
+      final currentAyahText =
+          audioCtlr.player.sequenceState?.currentSource?.tag[0];
+      final currentAyah = audioCtlr.player.sequenceState?.currentSource?.tag[1];
+      final isPlaying = audioCtlr.isPlaying.value;
+      String icon = isPlaying ? AppIcons.pause : AppIcons.play;
+
+      return Container(
+        padding: const EdgeInsets.fromLTRB(0, 16, 0, 16),
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: AppColors.darkGreen.withValues(alpha: 0.2)),
+          ),
+        ),
+        child: IntrinsicHeight(
+          child: Row(
+            children: [
+              Container(
+                width: 65,
+                alignment: Alignment.center,
+                child: Text(
+                  '1.0x',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              const Spacer(),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      KIconButton(
+                        onPressed: () {},
+                        icon: AppIcons.backward,
+                        color: Colors.black,
+                      ),
+                      hSpace12,
+                      KIconButton(
+                        gradient: true,
+                        iconSize: 18,
+                        icon: icon,
+                        color: AppColors.white,
+                        onPressed: () {
+                          audioCtlr.playAudio(currentAyahText, currentAyah,
+                              currentPosition, true);
+                        },
+                      ),
+                      hSpace12,
+                      KIconButton(
+                        onPressed: () {},
+                        icon: AppIcons.forward,
+                        color: Colors.black,
+                      ),
+                    ],
+                  ),
+                  vSpace8,
+                  Text(
+                    'Abdul Rahman As Sudais',
+                    style: AppTextstyles.extraSmall,
+                  ),
+                ],
+              ),
+              const Spacer(),
+              Container(
+                width: 65,
+                alignment: Alignment.center,
+                child: KIconButton(
+                  onPressed: () {
+                    showModalBottomSheet(
+                      context: context,
+                      backgroundColor: AppColors.white,
+                      shape: const RoundedRectangleBorder(),
+                      builder: (context) => const AudioRecitorsWidget(),
+                    );
+                  },
+                  icon: AppIcons.audio,
+                  color: Colors.black,
+                ),
+              )
+            ],
+          ),
+        ),
+      );
+    });
+  }
+}
