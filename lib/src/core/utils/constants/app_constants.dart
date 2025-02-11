@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 const bricolageGrotesque = 'Bricolage-Grotesque';
 const sfPro = 'SF-Pro';
+const lexendDeca = 'Lexend-Deca';
 
 const vSpace2 = SizedBox(height: 2);
 const vSpace4 = SizedBox(height: 4);

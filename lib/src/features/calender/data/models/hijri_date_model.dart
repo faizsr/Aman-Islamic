@@ -1,5 +1,3 @@
-import 'package:aman_mobile/src/features/home/data/models/designation_model.dart';
-
 class Hijri {
   Hijri({
     required this.date,
@@ -8,7 +6,6 @@ class Hijri {
     required this.weekday,
     required this.month,
     required this.year,
-    required this.designation,
     required this.holidays,
     required this.adjustedHolidays,
   });
@@ -19,7 +16,6 @@ class Hijri {
   final HijriWeekday? weekday;
   final HijriMonth? month;
   final String? year;
-  final Designation? designation;
   final List<String> holidays;
   final List<dynamic> adjustedHolidays;
 
@@ -30,7 +26,6 @@ class Hijri {
     HijriWeekday? weekday,
     HijriMonth? month,
     String? year,
-    Designation? designation,
     List<String>? holidays,
     List<dynamic>? adjustedHolidays,
   }) {
@@ -41,7 +36,6 @@ class Hijri {
       weekday: weekday ?? this.weekday,
       month: month ?? this.month,
       year: year ?? this.year,
-      designation: designation ?? this.designation,
       holidays: holidays ?? this.holidays,
       adjustedHolidays: adjustedHolidays ?? this.adjustedHolidays,
     );
@@ -57,9 +51,6 @@ class Hijri {
           : HijriWeekday.fromJson(json["weekday"]),
       month: json["month"] == null ? null : HijriMonth.fromJson(json["month"]),
       year: json["year"],
-      designation: json["designation"] == null
-          ? null
-          : Designation.fromJson(json["designation"]),
       holidays: json["holidays"] == null
           ? []
           : List<String>.from(json["holidays"]!.map((x) => x)),
@@ -76,7 +67,6 @@ class Hijri {
         "weekday": weekday?.toJson(),
         "month": month?.toJson(),
         "year": year,
-        "designation": designation?.toJson(),
         "holidays": holidays.map((x) => x).toList(),
         "adjustedHolidays": adjustedHolidays.map((x) => x).toList(),
       };

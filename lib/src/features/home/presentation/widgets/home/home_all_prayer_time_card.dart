@@ -103,12 +103,12 @@ class HomeAllPrayerTimeCard extends StatelessWidget {
               .bodyMedium
               ?.copyWith(color: AppColors.white),
         ),
-        hSpace12,
-        Iconify(
-          isSilent ? AppIcons.volumeSlash : AppIcons.volumeHigh,
-          size: 18,
-          color: AppColors.darkGreen,
-        ),
+        // hSpace12,
+        // Iconify(
+        //   isSilent ? AppIcons.volumeSlash : AppIcons.volumeHigh,
+        //   size: 18,
+        //   color: AppColors.darkGreen,
+        // ),
         const Spacer(),
         Text(
           time,

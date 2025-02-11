@@ -1,5 +1,5 @@
-import 'package:aman_mobile/src/features/home/data/models/gregorian_date_model.dart';
-import 'package:aman_mobile/src/features/home/data/models/hijri_date_model.dart';
+import 'package:aman_mobile/src/features/calender/data/models/gregorian_date_model.dart';
+import 'package:aman_mobile/src/features/calender/data/models/hijri_date_model.dart';
 
 class Date {
   final String? readable;

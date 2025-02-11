@@ -7,4 +7,6 @@ class AppRouterConstants {
   static const String qibla = '/qibla';
 
   static const String tasbih = '/tashih';
+
+  static const String calender = '/calender';
 }

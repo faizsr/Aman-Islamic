@@ -48,10 +48,9 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
           if (subTitle.isNotEmpty)
             Text(
               subTitle,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.black.withValues(alpha: 0.6),
+                  fontFamily: lexendDeca),
             )
         ],
       ),

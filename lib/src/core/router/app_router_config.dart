@@ -1,4 +1,5 @@
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
+import 'package:aman_mobile/src/features/calender/presentation/views/calender_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
@@ -31,6 +32,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.tasbih,
       page: () => const TasbihCounterPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.calender,
+      page: () => const CalenderPage(),
       transition: Transition.fade,
     ),
   ];

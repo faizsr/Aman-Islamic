@@ -1,5 +1,3 @@
-import 'package:aman_mobile/src/features/home/data/models/designation_model.dart';
-
 class Gregorian {
   Gregorian({
     required this.date,
@@ -8,7 +6,6 @@ class Gregorian {
     required this.weekday,
     required this.month,
     required this.year,
-    required this.designation,
   });
 
   final String? date;
@@ -17,7 +14,6 @@ class Gregorian {
   final GregorianWeekday? weekday;
   final GregorianMonth? month;
   final String? year;
-  final Designation? designation;
 
   Gregorian copyWith({
     String? date,
@@ -26,7 +22,6 @@ class Gregorian {
     GregorianWeekday? weekday,
     GregorianMonth? month,
     String? year,
-    Designation? designation,
   }) {
     return Gregorian(
       date: date ?? this.date,
@@ -35,7 +30,6 @@ class Gregorian {
       weekday: weekday ?? this.weekday,
       month: month ?? this.month,
       year: year ?? this.year,
-      designation: designation ?? this.designation,
     );
   }
 
@@ -50,9 +44,6 @@ class Gregorian {
       month:
           json["month"] == null ? null : GregorianMonth.fromJson(json["month"]),
       year: json["year"],
-      designation: json["designation"] == null
-          ? null
-          : Designation.fromJson(json["designation"]),
     );
   }
 
@@ -63,7 +54,6 @@ class Gregorian {
         "weekday": weekday?.toJson(),
         "month": month?.toJson(),
         "year": year,
-        "designation": designation?.toJson(),
       };
 }
 

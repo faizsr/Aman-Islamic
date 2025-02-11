@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
@@ -121,6 +122,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: 'Calender',
             context: context,
             image: AppAssets.calender,
+            onTap: () => Get.toNamed(AppRouterConstants.calender),
           ),
           buildFeatureTile(
             title: 'Zakat',
@@ -142,6 +144,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: 'Store',
             context: context,
             image: AppAssets.store,
+            onTap: () => Get.toNamed(AppRouterConstants.store),
           ),
         ],
       ),
@@ -156,6 +159,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
           title: 'Quran',
           context: context,
           image: AppAssets.quran,
+          onTap: () => indexChangeNotifier.value = 2,
         ),
         buildFeatureTile(
           title: 'Duas',
