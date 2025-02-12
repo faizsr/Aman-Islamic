@@ -9,4 +9,8 @@ class AppRouterConstants {
   static const String tasbih = '/tashih';
 
   static const String calender = '/calender';
+
+  static const String hadithBooks = '/hadith-books';
+  static const String hadithChapters = '/hadith-chapters';
+  static const String hadiths = '/hadiths';
 }

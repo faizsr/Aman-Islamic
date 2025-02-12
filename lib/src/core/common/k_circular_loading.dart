@@ -1,0 +1,18 @@
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class KCircularLoading extends StatelessWidget {
+  const KCircularLoading({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: CircularProgressIndicator(
+        color: AppColors.teal,
+        strokeWidth: 1.5,
+      ),
+    );
+  }
+}

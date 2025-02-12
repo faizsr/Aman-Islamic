@@ -176,6 +176,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
           title: 'Hadith',
           context: context,
           image: AppAssets.hadith,
+          onTap: () => Get.toNamed(AppRouterConstants.hadithBooks),
         ),
         buildFeatureTile(
           title: showMore ? 'Less' : 'More',

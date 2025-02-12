@@ -1,5 +1,9 @@
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/calender/presentation/views/calender_page.dart';
+import 'package:aman_mobile/src/features/hadith/presentation/bindings/hadith_bindings.dart';
+import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_list_page.dart';
+import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
+import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
@@ -37,6 +41,22 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.calender,
       page: () => const CalenderPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.hadithBooks,
+      page: () => const HadithBookListPage(),
+      transition: Transition.fade,
+      binding: HadithBindings(),
+    ),
+    GetPage(
+      name: AppRouterConstants.hadithChapters,
+      page: () => const HadithChapterListPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.hadiths,
+      page: () => const HadithsListPage(),
       transition: Transition.fade,
     ),
   ];

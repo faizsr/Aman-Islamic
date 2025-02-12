@@ -53,6 +53,7 @@ flutter:
   assets:
     - assets/audio/
     - assets/images/
+    - assets/images/hadiths/
     - assets/vectors/
 
   # To add custom fonts to your application, add a fonts section here,
