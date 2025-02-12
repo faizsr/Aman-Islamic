@@ -165,6 +165,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
           title: 'Duas',
           context: context,
           image: AppAssets.duas,
+          onTap: () => Get.toNamed(AppRouterConstants.duas),
         ),
         buildFeatureTile(
           title: 'Qibla',

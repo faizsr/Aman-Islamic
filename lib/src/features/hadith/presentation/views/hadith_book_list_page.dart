@@ -17,6 +17,7 @@ class HadithBookListPage extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppbar(
         border: false,
+        centerTitle: true,
         bgColor: AppColors.white,
         title: 'Hadith Collections',
       ),

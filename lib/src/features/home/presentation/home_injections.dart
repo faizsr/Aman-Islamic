@@ -5,6 +5,11 @@ import 'package:aman_mobile/src/features/calender/data/repositories/calender_rep
 import 'package:aman_mobile/src/features/calender/domain/repositories/calender_repository.dart';
 import 'package:aman_mobile/src/features/calender/domain/usecases/fetch_calender_by_year_usecase.dart';
 import 'package:aman_mobile/src/features/calender/presentation/controllers/calender_controller.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/local/duas/duas_local_data_source.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/local/duas/duas_local_data_source_impl.dart';
+import 'package:aman_mobile/src/features/home/data/repositories/duas_repository_impl.dart';
+import 'package:aman_mobile/src/features/home/domain/repositories/duas_repository.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_duas_usecase.dart';
 import 'package:get/get.dart';
 
 Future<void> initHomeInjections() async {
@@ -12,15 +17,24 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton<CalenderDataSource>(
     () => CalenderDataSourceImpl(),
   );
+  sl.registerLazySingleton<DuasLocalDataSource>(
+    () => DuasLocalDataSourceImpl(),
+  );
 
   // Repository
   sl.registerLazySingleton<CalenderRepository>(
     () => CalenderRepositoryImp(calenderDataSource: sl()),
   );
+  sl.registerLazySingleton<DuasRepository>(
+    () => DuasRepositoryImpl(duasLocalDataSource: sl()),
+  );
 
   // Usecase
   sl.registerLazySingleton(
     () => FetchCalenderByYearUsecase(calenderRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => FetchAllDuasUsecase(duasRepository: sl()),
   );
 
   // Controller

@@ -13,4 +13,7 @@ class AppRouterConstants {
   static const String hadithBooks = '/hadith-books';
   static const String hadithChapters = '/hadith-chapters';
   static const String hadiths = '/hadiths';
+
+  static const String duas = '/duas';
+  static const String duaView = '/dua-view';
 }

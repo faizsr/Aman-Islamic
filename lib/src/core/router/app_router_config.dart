@@ -4,6 +4,8 @@ import 'package:aman_mobile/src/features/hadith/presentation/bindings/hadith_bin
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/dua_list_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/dua_view_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
@@ -57,6 +59,16 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.hadiths,
       page: () => const HadithsListPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.duas,
+      page: () => const DuaListPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.duaView,
+      page: () => const DuaViewPage(),
       transition: Transition.fade,
     ),
   ];
