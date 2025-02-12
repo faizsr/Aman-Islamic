@@ -6,6 +6,7 @@ import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapte
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_view_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/names_of_allah_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
@@ -69,6 +70,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.duaView,
       page: () => const DuaViewPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.names,
+      page: () => const NamesOfAllahListPage(),
       transition: Transition.fade,
     ),
   ];

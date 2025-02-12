@@ -104,6 +104,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: '99 Names',
             context: context,
             image: AppAssets.nintyNinenNames,
+            onTap: () => Get.toNamed(AppRouterConstants.names),
           ),
         ],
       ),
