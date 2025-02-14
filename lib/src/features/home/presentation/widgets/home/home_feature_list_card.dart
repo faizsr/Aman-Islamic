@@ -94,6 +94,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: 'Donation',
             context: context,
             image: AppAssets.donation,
+            onTap: () => Get.toNamed(AppRouterConstants.donation),
           ),
           buildFeatureTile(
             title: 'News',

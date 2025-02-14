@@ -18,4 +18,6 @@ class AppRouterConstants {
   static const String duaView = '/dua-view';
 
   static const String names = '/99names';
+
+  static const String donation = '/donation';
 }

@@ -4,6 +4,7 @@ import 'package:aman_mobile/src/features/hadith/presentation/bindings/hadith_bin
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/donation_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_view_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/names_of_allah_list_page.dart';
@@ -75,6 +76,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.names,
       page: () => const NamesOfAllahListPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.donation,
+      page: () => const DonationPage(),
       transition: Transition.fade,
     ),
   ];
