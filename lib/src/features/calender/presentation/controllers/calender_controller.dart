@@ -13,13 +13,16 @@ class CalenderController extends GetxController {
   Rx<CalenderModel> calender = CalenderModel().obs;
 
   Rx<DailyPrayer> currentDay = DailyPrayer().obs;
+  RxList<String> timings = <String>[].obs;
   Rx<DailyPrayer> monthData = DailyPrayer().obs;
 
   DailyPrayer tempDay = DailyPrayer();
 
+  final prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+
   @override
   void onInit() {
-    fetchByYear();
+    // fetchByYear();
     super.onInit();
   }
 

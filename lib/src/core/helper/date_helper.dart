@@ -43,3 +43,13 @@ int getNextPrayerIndex(List<String> prayerTimes) {
   // If all prayers have passed for today, return -1
   return -1;
 }
+
+DateTime convertToDateTime(String prayerTime) {
+  final now = DateTime.now();
+  final time = prayerTime.toString().split(' ')[0];
+  final list = time.split(':');
+  final hour = int.parse(list[0]);
+  final minute = int.parse(list[1]);
+  final dateTime = DateTime(now.year, now.month, now.day, hour, minute);
+  return dateTime;
+}

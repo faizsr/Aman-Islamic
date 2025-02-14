@@ -15,6 +15,7 @@ import 'package:aman_mobile/src/features/home/domain/repositories/duas_repositor
 import 'package:aman_mobile/src/features/home/domain/repositories/names_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_99_names_of_allah_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_duas_usecase.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:get/get.dart';
 
 Future<void> initHomeInjections() async {
@@ -54,5 +55,8 @@ Future<void> initHomeInjections() async {
   // Controller
   Get.put(
     CalenderController(fetchCalenderByYearUsecase: sl()),
+  );
+  Get.put(
+    PrayerTimesController(fetchCalenderByYearUsecase: sl()),
   );
 }

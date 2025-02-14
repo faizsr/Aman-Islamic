@@ -1,4 +1,15 @@
 class Hijri {
+  final String date;
+  final String format;
+  final String day;
+  final Map<String, String> weekday;
+  final Map<String, dynamic> month;
+  final String year;
+  final Map<String, String> designation;
+  final List<dynamic> holidays;
+  final List<dynamic> adjustedHolidays;
+  final String method;
+
   Hijri({
     required this.date,
     required this.format,
@@ -6,144 +17,39 @@ class Hijri {
     required this.weekday,
     required this.month,
     required this.year,
+    required this.designation,
     required this.holidays,
     required this.adjustedHolidays,
+    required this.method,
   });
-
-  final String? date;
-  final String? format;
-  final String? day;
-  final HijriWeekday? weekday;
-  final HijriMonth? month;
-  final String? year;
-  final List<String> holidays;
-  final List<dynamic> adjustedHolidays;
-
-  Hijri copyWith({
-    String? date,
-    String? format,
-    String? day,
-    HijriWeekday? weekday,
-    HijriMonth? month,
-    String? year,
-    List<String>? holidays,
-    List<dynamic>? adjustedHolidays,
-  }) {
-    return Hijri(
-      date: date ?? this.date,
-      format: format ?? this.format,
-      day: day ?? this.day,
-      weekday: weekday ?? this.weekday,
-      month: month ?? this.month,
-      year: year ?? this.year,
-      holidays: holidays ?? this.holidays,
-      adjustedHolidays: adjustedHolidays ?? this.adjustedHolidays,
-    );
-  }
 
   factory Hijri.fromJson(Map<String, dynamic> json) {
     return Hijri(
-      date: json["date"],
-      format: json["format"],
-      day: json["day"],
-      weekday: json["weekday"] == null
-          ? null
-          : HijriWeekday.fromJson(json["weekday"]),
-      month: json["month"] == null ? null : HijriMonth.fromJson(json["month"]),
-      year: json["year"],
-      holidays: json["holidays"] == null
-          ? []
-          : List<String>.from(json["holidays"]!.map((x) => x)),
-      adjustedHolidays: json["adjustedHolidays"] == null
-          ? []
-          : List<dynamic>.from(json["adjustedHolidays"]!.map((x) => x)),
+      date: json['date'],
+      format: json['format'],
+      day: json['day'],
+      weekday: Map<String, String>.from(json['weekday']),
+      month: json['month'],
+      year: json['year'],
+      designation: Map<String, String>.from(json['designation']),
+      holidays: json['holidays'],
+      adjustedHolidays: json['adjustedHolidays'],
+      method: json['method'],
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        "date": date,
-        "format": format,
-        "day": day,
-        "weekday": weekday?.toJson(),
-        "month": month?.toJson(),
-        "year": year,
-        "holidays": holidays.map((x) => x).toList(),
-        "adjustedHolidays": adjustedHolidays.map((x) => x).toList(),
-      };
-}
-
-class HijriMonth {
-  HijriMonth({
-    required this.number,
-    required this.en,
-    required this.ar,
-    required this.days,
-  });
-
-  final int? number;
-  final String? en;
-  final String? ar;
-  final int? days;
-
-  HijriMonth copyWith({
-    int? number,
-    String? en,
-    String? ar,
-    int? days,
-  }) {
-    return HijriMonth(
-      number: number ?? this.number,
-      en: en ?? this.en,
-      ar: ar ?? this.ar,
-      days: days ?? this.days,
-    );
+  Map<String, dynamic> toJson() {
+    return {
+      'date': date,
+      'format': format,
+      'day': day,
+      'weekday': weekday,
+      'month': month,
+      'year': year,
+      'designation': designation,
+      'holidays': holidays,
+      'adjustedHolidays': adjustedHolidays,
+      'method': method,
+    };
   }
-
-  factory HijriMonth.fromJson(Map<String, dynamic> json) {
-    return HijriMonth(
-      number: json["number"],
-      en: json["en"],
-      ar: json["ar"],
-      days: json["days"],
-    );
-  }
-
-  Map<String, dynamic> toJson() => {
-        "number": number,
-        "en": en,
-        "ar": ar,
-        "days": days,
-      };
-}
-
-class HijriWeekday {
-  HijriWeekday({
-    required this.en,
-    required this.ar,
-  });
-
-  final String? en;
-  final String? ar;
-
-  HijriWeekday copyWith({
-    String? en,
-    String? ar,
-  }) {
-    return HijriWeekday(
-      en: en ?? this.en,
-      ar: ar ?? this.ar,
-    );
-  }
-
-  factory HijriWeekday.fromJson(Map<String, dynamic> json) {
-    return HijriWeekday(
-      en: json["en"],
-      ar: json["ar"],
-    );
-  }
-
-  Map<String, dynamic> toJson() => {
-        "en": en,
-        "ar": ar,
-      };
 }

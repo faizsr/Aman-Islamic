@@ -13,7 +13,6 @@ class CalenderPrayerTimes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final calenderCtlr = Get.find<CalenderController>();
-    final prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,7 +48,7 @@ class CalenderPrayerTimes extends StatelessWidget {
                 return buildTimeTile(
                   context: context,
                   icon: prayer.icon,
-                  name: prayerNames[index],
+                  name: calenderCtlr.prayerNames[index],
                   time: prayerTimes[index] ?? '',
                   isDone: prayer.isDone,
                   isSilent: prayer.isSilent,
@@ -120,4 +119,3 @@ class CalenderPrayerTimes extends StatelessWidget {
     );
   }
 }
-

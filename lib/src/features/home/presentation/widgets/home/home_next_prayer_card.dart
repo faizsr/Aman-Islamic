@@ -1,0 +1,158 @@
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
+
+class HomeNextPrayerCard extends StatefulWidget {
+  const HomeNextPrayerCard({
+    super.key,
+  });
+
+  @override
+  State<HomeNextPrayerCard> createState() => _HomeNextPrayerCardState();
+}
+
+class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
+  final prayerTimesCtlr = Get.find<PrayerTimesController>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      return Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [AppColors.lightGreen, AppColors.green],
+          ),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Stack(
+          children: [
+            buildBackground(),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      buildLocationTile(context),
+                      const Spacer(),
+                      Iconify(
+                        AppIcons.settings,
+                        color: AppColors.lightGreen,
+                        size: 20,
+                      ),
+                    ],
+                  ),
+                  vSpace20,
+                  buildNextPrayerTile(context),
+                  vSpace24,
+                  buildNextPrayerInTimer(context),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  Row buildNextPrayerInTimer(BuildContext context) {
+    final timer = prayerTimesCtlr.timeUntilNextPrayer.value;
+    return Row(
+      children: [
+        Text(
+          'Next prayer in $timer',
+          style: Theme.of(context)
+              .textTheme
+              .labelLarge
+              ?.copyWith(height: 1, color: AppColors.white),
+        ),
+        hSpace12,
+        Expanded(child: separator),
+      ],
+    );
+  }
+
+  Column buildNextPrayerTile(BuildContext context) {
+    final prayerTime = prayerTimesCtlr.nextPrayerTime.value;
+    return Column(
+      children: [
+        Text(
+          prayerTimesCtlr.nextPrayerName.value,
+          style: AppTextstyles.subTitleLg.copyWith(color: AppColors.white),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              prayerTime.isNotEmpty ? prayerTime.split(' ')[0] : '',
+              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                  color: AppColors.white, fontWeight: FontWeight.bold),
+            ),
+            Text(
+              prayerTime.isNotEmpty ? ' ${prayerTime.split(' ')[1]}' : '',
+              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                  color: AppColors.lightGreen, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Container buildLocationTile(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: AppColors.green.withValues(alpha: 0.8),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppColors.lightGreen,
+              shape: BoxShape.circle,
+            ),
+            child: Iconify(
+              AppIcons.location,
+              size: 14,
+            ),
+          ),
+          hSpace8,
+          Text(
+            'Mecca, Saudi Arabia',
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: AppColors.white),
+          ),
+          hSpace8,
+        ],
+      ),
+    );
+  }
+
+  Positioned buildBackground() {
+    return Positioned.fill(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Opacity(
+          opacity: 0.2,
+          child: Image.asset(
+            AppAssets.mosque,
+            fit: BoxFit.cover,
+          ),
+        ),
+      ),
+    );
+  }
+}

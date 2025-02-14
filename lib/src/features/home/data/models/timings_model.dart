@@ -74,12 +74,11 @@ class Timings {
         "Sunrise": sunrise,
         "Dhuhr": dhuhr,
         "Asr": asr,
-        "Sunset": sunset,
         "Maghrib": maghrib,
         "Isha": isha,
-        "Imsak": imsak,
-        "Midnight": midnight,
-        "Firstthird": firstthird,
-        "Lastthird": lastthird,
+        // "Imsak": imsak,
+        // "Midnight": midnight,
+        // "Firstthird": firstthird,
+        // "Lastthird": lastthird,
       };
 }
