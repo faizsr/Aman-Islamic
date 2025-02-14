@@ -14,10 +14,13 @@ class AudioController extends GetxController {
   RxString currentAyah = RxString('');
   RxBool isPlaying = RxBool(false);
 
+  RxBool isLoading = RxBool(false);
+
   Future<void> createPlayList({
     SurahModel? audioSurah,
     List<SurahModel>? audioJuzSurahs,
   }) async {
+    isLoading(true);
     // Initialize audio player
     player = AudioPlayer();
     currentPositionStream.value = player.currentIndexStream;
@@ -36,6 +39,7 @@ class AudioController extends GetxController {
             tag: [ayah.text, ayah.audio],
           ),
         ));
+        _playList.add(ayah.audio);
       }
     }
     // Juz Playlist
@@ -60,6 +64,7 @@ class AudioController extends GetxController {
     } catch (e) {
       log('Error in setting audio source: $e');
     }
+    isLoading(false);
     log('PlayList Completed');
   }
 
@@ -71,6 +76,8 @@ class AudioController extends GetxController {
 
   Future<void> playAudio(String ayahArText, String ayahAudio, int position,
       [bool isMainController = false]) async {
+    log('Playlist: ${_playList.length} ${playList.length}');
+    log('Ayah: $ayahArText $ayahAudio $position');
     currentAyah.value = ayahArText;
     final currentAudio = player.sequenceState?.currentSource?.tag[1];
     // Pausing if same audio is playing again
@@ -104,9 +111,11 @@ class AudioController extends GetxController {
   }
 
   Future<void> playFromPosition(int position, String ayahAudio) async {
+    log('Position: $position ${_playList.length} ${playList.length}');
     try {
       // Seek to specific position in playlist (0-based index)
       int index = _playList.indexWhere((element) => element == ayahAudio);
+      log('Index from playing: $index');
       await player.seek(Duration.zero, index: index);
       await player.play();
     } catch (e) {

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
+import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';
@@ -90,13 +91,18 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
 
       return Scaffold(
         appBar: buildAppbar(),
-        body: ListView(
-          controller: _scrollController,
-          children: [
-            if (!isJuz) SurahListView(currentLastIndex: _currentLastIndex),
-            if (isJuz) JuzListView(currentLastIndex: _currentLastIndex),
-          ],
-        ),
+        body: Obx(() {
+          if (audioCtlr.isLoading.value) {
+            return const KCircularLoading();
+          }
+          return ListView(
+            controller: _scrollController,
+            children: [
+              if (!isJuz) SurahListView(currentLastIndex: _currentLastIndex),
+              if (isJuz) JuzListView(currentLastIndex: _currentLastIndex),
+            ],
+          );
+        }),
         bottomNavigationBar: const SurahJuzAudioController(),
       );
     });
