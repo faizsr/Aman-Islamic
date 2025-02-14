@@ -20,17 +20,21 @@ class CalenderController extends GetxController {
 
   final prayerNames = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
+  RxBool isLoading = RxBool(false);
+
   @override
   void onInit() {
-    // fetchByYear();
+    fetchByYear();
     super.onInit();
   }
 
   Future<void> fetchByYear() async {
+    isLoading(true);
     final result = await fetchCalenderByYearUsecase.call();
     if (result != null) calender.value = result;
     log('Calander Length: ${calender.value.monthlyPrayers['1']?.length}');
     selectDate(null, true);
+    isLoading(false);
   }
 
   List<DailyPrayer?> getExtentedCalender(List<DailyPrayer> monthlyCalendar) {

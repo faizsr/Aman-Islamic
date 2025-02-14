@@ -1,4 +1,5 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
+import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/calender/presentation/controllers/calender_controller.dart';
@@ -13,23 +14,29 @@ class CalenderPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final calenderCtlr = Get.find<CalenderController>();
     return Scaffold(
       appBar: buildAppbar(),
-      body: ListView(
-        padding: const EdgeInsets.all(12.0),
-        children: [
-          const CalenderWidget(),
-          vSpace8,
-          separator3,
-          vSpace16,
-          const CalenderPrayerTimes(),
-          vSpace8,
-          separator3,
-          vSpace16,
-          const CalenderDateWidget(),
-          vSpace12,
-        ],
-      ),
+      body: Obx(() {
+        if (calenderCtlr.isLoading.value) {
+          return const KCircularLoading();
+        }
+        return ListView(
+          padding: const EdgeInsets.all(12.0),
+          children: [
+            const CalenderWidget(),
+            vSpace8,
+            separator3,
+            vSpace16,
+            const CalenderPrayerTimes(),
+            vSpace8,
+            separator3,
+            vSpace16,
+            const CalenderDateWidget(),
+            vSpace12,
+          ],
+        );
+      }),
     );
   }
 
@@ -40,10 +47,13 @@ class CalenderPage extends StatelessWidget {
       preferredSize: const Size.fromHeight(kToolbarHeight),
       child: Obx(() {
         final currentDay = calendarCtlr.monthData.value;
-        final gregorian = currentDay.date!.gregorian;
-        final hijri = currentDay.date!.hijri;
-        String title = '${gregorian.month['en']}, ${gregorian.year}';
-        String subTitle = """${hijri.month["en"]}, ${hijri.year}""";
+        final gregorian = currentDay.date?.gregorian;
+        final hijri = currentDay.date?.hijri;
+        String title = gregorian != null
+            ? '${gregorian.month['en']}, ${gregorian.year}'
+            : '';
+        String subTitle =
+            hijri != null ? "${hijri.month["en"]}, ${hijri.year}" : '';
 
         return CustomAppbar(
           title: title,
