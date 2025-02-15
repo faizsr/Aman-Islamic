@@ -8,17 +8,17 @@ import 'package:dio/dio.dart';
 class CalenderDataSourceImpl implements CalenderDataSource {
   @override
   Future<CalenderModel?> fetchByYear() async {
-    final dio = Dio();
-
+    final year = DateTime.now().year;
     CalenderModel? calenderModel;
+    final dio = Dio();
 
     try {
       final response = await dio.get(
-        '${NetworkConstants.calenderBaseUrl}/2025',
+        '${NetworkConstants.calenderBaseUrl}/$year',
         queryParameters: {
-          'city': 'Perinthalmanna',
-          'state': 'Kerala',
           'country': 'IN',
+          'state': 'Kerala',
+          'city': 'Perinthalmanna',
           'method': 3,
           'shafaq': 'general',
           'calendarMethod': 'UAQ',

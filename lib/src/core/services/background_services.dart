@@ -1,0 +1,60 @@
+import 'dart:developer';
+
+import 'package:aman_mobile/src/core/helper/date_helper.dart';
+import 'package:aman_mobile/src/core/services/api_service.dart';
+import 'package:aman_mobile/src/core/services/notification_services.dart';
+import 'package:aman_mobile/src/core/services/service_constants.dart';
+import 'package:flutter/foundation.dart';
+import 'package:workmanager/workmanager.dart';
+
+@pragma('vm:entry-point')
+void callbackDispatcher() {
+  final notificationService = NotificationServices();
+  Workmanager().executeTask(
+    (taskName, inputData) async {
+      try {
+        final dailyPrayer = await ApiService.fetchTodaysPrayerTimes();
+        final timings = dailyPrayer!.timings!.toJson();
+        timings.remove('Sunrise');
+        log('Timings: ${timings.keys.length}');
+
+        int notificationId = 1;
+
+        for (var key in timings.keys) {
+          final time = timings[key];
+          log('$key $time');
+
+          final dateTime = convertToDateTime(time);
+          final convertedTime = convert24To12Format(time);
+
+          notificationService.scheduleNotification(
+            id: notificationId,
+            title: 'Pray $key',
+            body: 'Time: $convertedTime',
+            time: dateTime,
+          );
+        }
+
+        return Future.value(true);
+      } catch (e) {
+        log('Error in work manager: $e');
+        return Future.value(false);
+      }
+    },
+  );
+}
+
+void initWorkManager() {
+  // Initializing work manager
+  Workmanager().initialize(callbackDispatcher, isInDebugMode: kDebugMode);
+
+  // Registering daily prayer time api calling and scheduling notification task
+  String dailyPrayerTimeTask = ServiceConstants.dailyPrayerTimeTask;
+  Workmanager().registerPeriodicTask(
+    dailyPrayerTimeTask,
+    dailyPrayerTimeTask,
+    frequency: const Duration(hours: 1, minutes: 20),
+    existingWorkPolicy: ExistingWorkPolicy.update,
+    constraints: Constraints(networkType: NetworkType.connected),
+  );
+}

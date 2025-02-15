@@ -75,7 +75,9 @@ class PrayerTimesController extends GetxController {
         break;
       }
     }
-    pageController.value.jumpToPage(currentDayIndex.value);
+    if (pageController.value.hasClients) {
+      pageController.value.jumpToPage(currentDayIndex.value);
+    }
     log('Today Date Position: $currentDayIndex');
   }
 
@@ -83,7 +85,9 @@ class PrayerTimesController extends GetxController {
     index == _todaysIndex ? isToday(true) : isToday(false);
     if (index >= 0 && index < daysList.length) {
       currentDayIndex.value = index;
-      pageController.value.jumpToPage(index);
+      if (pageController.value.hasClients) {
+        pageController.value.jumpToPage(index);
+      }
       currentDay.value = daysList[index];
     }
   }
