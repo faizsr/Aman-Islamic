@@ -25,8 +25,6 @@ class CalenderDataSourceImpl implements CalenderDataSource {
         },
       );
 
-      log(DateTime.now().toString());
-
       if (response.statusCode == 200) {
         calenderModel = CalenderModel.fromJson(response.data['data']);
         return calenderModel;

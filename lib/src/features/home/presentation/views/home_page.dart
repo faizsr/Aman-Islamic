@@ -6,7 +6,6 @@ import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_fea
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_header.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_news_section.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_next_prayer_card.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_ummah_section.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
@@ -30,8 +29,8 @@ class HomePage extends StatelessWidget {
                   HomeAllPrayerTimeCard(),
                   vSpace16,
                   HomeFeatureListCard(),
-                  vSpace20,
-                  HomeUmmahSection(),
+                  // vSpace20,
+                  // HomeUmmahSection(),
                   vSpace20,
                 ],
               ),

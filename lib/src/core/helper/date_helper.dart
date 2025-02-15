@@ -7,7 +7,7 @@ String convert24To12Format(String timeStr) {
   int hours = int.parse(parts[0]);
   int minutes = int.parse(parts[1]);
 
-  // Determine period
+  // Determine
   String period = hours >= 12 ? 'PM' : 'AM';
 
   // Convert hours to 12-hour format
@@ -44,7 +44,8 @@ int getNextPrayerIndex(List<String> prayerTimes) {
   return -1;
 }
 
-DateTime convertToDateTime(String prayerTime) {
+DateTime convertToDateTime(String prayerTime,
+    [int? year, int? month, int? day]) {
   final now = DateTime.now();
   final time = prayerTime.toString().split(' ')[0];
   final list = time.split(':');

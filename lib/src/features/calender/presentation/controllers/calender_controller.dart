@@ -91,7 +91,6 @@ class CalenderController extends GetxController {
         );
         monthData.value = currentDay.value;
       }
-      log('Current Date Map: ${currentDay.value.date?.gregorian.date}');
     }
     if (day != null && onPageChange) {
       monthData.value = day;

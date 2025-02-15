@@ -92,6 +92,7 @@ class PrayerTimesController extends GetxController {
     _timer?.cancel();
 
     final nextPrayer = _getNextPrayerTime();
+    log('Next Prayer: $nextPrayer');
     _updateCountdown(nextPrayer);
 
     // Start countdown timer that updates every second
@@ -102,6 +103,21 @@ class PrayerTimesController extends GetxController {
 
   void _updateCountdown(DateTime nextPrayer) {
     final now = DateTime.now();
+    final ishaTime = currentDay.value.timings!.isha;
+    final isha = convertToDateTime(ishaTime!);
+
+    // If Isha is over showing fajr time
+    if (isha.isBefore(now)) {
+      final newDayPrayerTime = daysList[currentDayIndex.value + 1];
+      final fajrTime = newDayPrayerTime.timings!.fajr;
+      final year = int.parse(newDayPrayerTime.date!.gregorian.year);
+      final month = newDayPrayerTime.date!.gregorian.month['number'];
+      final day = int.parse(newDayPrayerTime.date!.gregorian.day);
+      nextPrayer = convertToDateTime(fajrTime!, year, month, day);
+      nextPrayerName('Fajr');
+      nextPrayerTime(convert24To12Format(fajrTime));
+    }
+
     final difference = nextPrayer.difference(now);
 
     if (difference.isNegative) {
@@ -114,14 +130,14 @@ class PrayerTimesController extends GetxController {
     final minutes = difference.inMinutes.remainder(60);
     final seconds = difference.inSeconds.remainder(60);
 
-    timeUntilNextPrayer.value = '${hours.toString().padLeft(2, '0')}:'
-        '${minutes.toString().padLeft(2, '0')}:'
-        '${seconds.toString().padLeft(2, '0')}';
+    timeUntilNextPrayer.value = '${('$hours').padLeft(2, '0')}:'
+        '${('$minutes').padLeft(2, '0')}:'
+        '${('$seconds').padLeft(2, '0')}';
   }
 
   DateTime _getNextPrayerTime() {
     final now = DateTime.now();
-    DateTime nextPrayer = now;
+    DateTime? nextPrayer;
     final prayerTimes = currentDay.value.timings!.toJson();
 
     for (var key in prayerTimes.keys) {
@@ -130,9 +146,14 @@ class PrayerTimesController extends GetxController {
         nextPrayer = time;
         nextPrayerName(key);
         nextPrayerTime(convert24To12Format(prayerTimes[key]));
-        log('Next Prayer: $key $time');
         break;
       }
+    }
+
+    if (nextPrayer == null) {
+      nextPrayer = convertToDateTime(prayerTimes['Fajr']);
+      nextPrayerName('Fajr');
+      nextPrayerTime(convert24To12Format(prayerTimes['Fajr']));
     }
 
     return nextPrayer;
