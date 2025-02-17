@@ -41,42 +41,51 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
         children: [
           buildBackground(),
           Obx(() {
-            return Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                children: [
-                  const CalenderDateSwitcher(),
-                  vSpace12,
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.teal,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: SizedBox(
-                      height: h * 0.3,
-                      child: PageView.builder(
-                        controller: prayerTimesCtlr.pageController.value,
-                        itemCount: prayerTimesCtlr.daysList.length,
-                        onPageChanged: (value) {
-                          prayerTimesCtlr.changeDate(value);
-                        },
-                        itemBuilder: (context, index) {
-                          final day = prayerTimesCtlr.daysList[index];
-                          return buildPageView(day, context);
-                        },
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            );
+            if (prayerTimesCtlr.isLoading.value) {
+              return buildTimesCard(h, true);
+            }
+            return buildTimesCard(h);
           }),
         ],
       ),
     );
   }
 
-  Padding buildPageView(DailyPrayer day, BuildContext context) {
+  Padding buildTimesCard(double h, [bool isLoading = false]) {
+    return Padding(
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        children: [
+          const CalenderDateSwitcher(),
+          vSpace12,
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.teal,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: SizedBox(
+              height: h * 0.3,
+              child: isLoading
+                  ? buildPageView(context)
+                  : PageView.builder(
+                      controller: prayerTimesCtlr.pageController.value,
+                      itemCount: prayerTimesCtlr.daysList.length,
+                      onPageChanged: (value) {
+                        prayerTimesCtlr.changeDate(value);
+                      },
+                      itemBuilder: (context, index) {
+                        final day = prayerTimesCtlr.daysList[index];
+                        return buildPageView(context, day);
+                      },
+                    ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Padding buildPageView(BuildContext context, [DailyPrayer? day]) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
       child: Column(
@@ -84,17 +93,11 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
         children: List.generate(
           6,
           (index) {
-            final timings = day.timings;
-            final prayerTimes = [
-              timings?.fajr,
-              timings?.sunrise,
-              timings?.dhuhr,
-              timings?.asr,
-              timings?.maghrib,
-              timings?.isha
-            ];
+            String prayerTime = '';
+            if (day != null) {
+              prayerTime = getTime(day, index);
+            }
             var prayer = prayerDummyData[index];
-            final prayerTime = convert24To12Format(prayerTimes[index] ?? '');
             return buildTimeTile(
               context: context,
               icon: prayer.icon,
@@ -107,6 +110,20 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
         ),
       ),
     );
+  }
+
+  String getTime(DailyPrayer day, int index) {
+    final timings = day.timings;
+    final prayerTimes = [
+      timings?.fajr,
+      timings?.sunrise,
+      timings?.dhuhr,
+      timings?.asr,
+      timings?.maghrib,
+      timings?.isha
+    ];
+    final prayerTime = convert24To12Format(prayerTimes[index] ?? '');
+    return prayerTime;
   }
 
   Row buildTimeTile({

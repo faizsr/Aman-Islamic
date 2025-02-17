@@ -16,7 +16,7 @@ class PrayerTimesController extends GetxController {
   Rx<DailyPrayer> currentDay = DailyPrayer().obs;
   int _todaysIndex = 0;
   RxInt currentDayIndex = 0.obs;
-  RxBool isToday = RxBool(false);
+  RxBool isToday = RxBool(true);
 
   RxInt totalDays = 0.obs;
 
@@ -26,7 +26,9 @@ class PrayerTimesController extends GetxController {
   RxString nextPrayerTime = RxString('');
 
   Timer? _timer;
-  RxString timeUntilNextPrayer = RxString('');
+  RxString timeUntilNextPrayer = RxString('00:00:00');
+
+  RxBool isLoading = RxBool(false);
 
   @override
   void onInit() {
@@ -44,6 +46,7 @@ class PrayerTimesController extends GetxController {
   }
 
   void fetchCurrentYearPrayerTimes() async {
+    isLoading(true);
     final result = await fetchCalenderByYearUsecase.call();
     if (result != null) {
       for (var i = 1; i <= 12; i++) {
@@ -51,7 +54,7 @@ class PrayerTimesController extends GetxController {
         if (monthPrayerList != null) daysList.addAll(monthPrayerList);
       }
     }
-
+    isLoading(false);
     getTodaysCalenderIndex();
     _startMonitoring();
   }

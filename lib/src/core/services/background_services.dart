@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/services/api_service.dart';
 import 'package:aman_mobile/src/core/services/notification_services.dart';
-import 'package:aman_mobile/src/core/services/service_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/service_constants.dart';
 import 'package:flutter/foundation.dart';
 import 'package:workmanager/workmanager.dart';
 
@@ -28,7 +28,7 @@ void callbackDispatcher() {
           final convertedTime = convert24To12Format(time);
 
           notificationService.scheduleNotification(
-            id: notificationId,
+            id: notificationId++,
             title: 'Pray $key',
             body: 'Time: $convertedTime',
             time: dateTime,

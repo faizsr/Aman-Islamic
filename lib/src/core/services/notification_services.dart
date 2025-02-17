@@ -56,6 +56,9 @@ class NotificationServices {
   }) async {
     tz.initializeTimeZones();
     tz.setLocalLocation(tz.getLocation('UTC'));
+    // final now = DateTime.now();
+    // final testTime =
+    //     DateTime(now.year, now.month, now.day, now.hour, now.minute + 1);
     tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, tz.local);
     log('Scheduled Time: $scheduledTime (TZ) $time (DateTime)');
 
@@ -90,6 +93,7 @@ class NotificationServices {
         actions: [
           AndroidNotificationAction('pray_now', 'Pray Now'),
         ],
+        enableVibration: true,
       ),
     );
   }

@@ -1,0 +1,111 @@
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_background.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:aman_mobile/src/core/common/k_gradient_button.dart';
+import 'package:aman_mobile/src/core/common/k_rich_text.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class SignInPage extends StatefulWidget {
+  const SignInPage({super.key});
+
+  @override
+  State<SignInPage> createState() => _SignInPageState();
+}
+
+class _SignInPageState extends State<SignInPage> {
+  final formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return AuthBackground(
+      child: Scaffold(
+        backgroundColor: AppColors.transparent,
+        appBar: AppBar(toolbarHeight: 0),
+        body: SafeArea(
+          child: AuthLayoutBuilder(
+            child: AuthBgCard(
+              content: Form(
+                key: formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    buildTitle(context),
+                    vSpace4,
+                    buildSubTitle(context),
+                    vSpace28,
+                    AuthTextField(
+                      label: 'Email',
+                      onChanged: (value) {},
+                    ),
+                    vSpace16,
+                    AuthTextField(
+                      label: 'Password',
+                      onChanged: (value) {},
+                    ),
+                    vSpace28,
+                    buildBtn(context),
+                    vSpace16,
+                    buildOrSeperator(context),
+                    vSpace16,
+                    buildGoogleSignInBtn()
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  KGradientButton buildGoogleSignInBtn() {
+    return KGradientButton(
+      text: 'Continue with Google',
+      disableGradient: false,
+      icon: AppIcons.google,
+    );
+  }
+
+  Widget buildBtn(BuildContext context) {
+    return KGradientButton(
+      text: 'Sign In',
+      onPressed: () async {},
+    );
+  }
+
+  KRichText buildSubTitle(BuildContext context) {
+    return KRichText(
+      text1: 'Login below or ',
+      text2: 'Create an account',
+      text2Opc: 0.8,
+      onTap: () => Get.toNamed(AppRouterConstants.signUp),
+    );
+  }
+
+  Text buildTitle(BuildContext context) {
+    return Text(
+      'Welcome back!',
+      style: AppTextstyles.subTitleLg.copyWith(color: AppColors.white),
+    );
+  }
+
+  Center buildOrSeperator(BuildContext context) {
+    return Center(
+      child: Text(
+        'OR',
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
+      ),
+    );
+  }
+}

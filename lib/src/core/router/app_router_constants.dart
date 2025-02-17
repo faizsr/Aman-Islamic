@@ -20,4 +20,7 @@ class AppRouterConstants {
   static const String names = '/99names';
 
   static const String donation = '/donation';
+
+  static const String signIn = '/signIn';
+  static const String signUp = '/signUp';
 }

@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
       title: 'Aman App',
       theme: AppTheme.light,
       themeMode: ThemeMode.light,
-      home: const BottomNavPage(),
+      home: BottomNavPage(),
       getPages: AppRouterConfig.routes,
     );
   }

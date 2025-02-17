@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "C:\\Users\\Faiz-Victus\\Flutter Development\\flutter\\packages\\flutter_tools\\gradle\\src\\main\\groovy\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\Faiz-Victus\\AppData\\Local\\Android\\sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "D:\\Faiz\\Flutter projects\\369 Degree\\Aman Islamic\\aman_mobile\\android\\app\\.cxx\\Debug\\366401b2\\armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\Faiz-Victus\\AppData\\Local\\Android\\sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "D:\\Faiz\\Flutter projects\\369 Degree\\Aman Islamic\\aman_mobile\\android\\app\\.cxx\\Debug\\366401b2\\armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}

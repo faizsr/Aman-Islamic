@@ -1,0 +1,2 @@
+D:/Faiz/Flutter projects/369 Degree/Aman Islamic/aman_mobile/android/app/.cxx/RelWithDebInfo/6p2f421t/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/Faiz/Flutter projects/369 Degree/Aman Islamic/aman_mobile/android/app/.cxx/RelWithDebInfo/6p2f421t/armeabi-v7a/CMakeFiles/rebuild_cache.dir

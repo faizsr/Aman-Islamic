@@ -53,10 +53,8 @@ class KTextButton extends StatelessWidget {
       label: Text(
         label,
         style: labelSmall
-            ? Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(fontFamily: sfPro, color: iconColor)
+            ? Theme.of(context).textTheme.bodySmall?.copyWith(
+                fontFamily: sfPro, color: iconColor ?? AppColors.white)
             : Theme.of(context).textTheme.labelLarge?.copyWith(
                 fontFamily: sfPro,
                 color: iconColor ?? AppColors.white,
