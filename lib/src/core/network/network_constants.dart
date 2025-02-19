@@ -2,8 +2,14 @@ class NetworkConstants {
   static String calenderBaseUrl = 'https://api.aladhan.com/v1/calendarByCity';
   static String timingsBaseUrl = 'https://api.aladhan.com/v1/timingsByCity';
   static String quranBaseUrl = 'http://api.alquran.cloud/v1';
+  static String qiblaBaseUrl = 'https://api.aladhan.com/v1/qibla';
   static String hadithBaseUrl = 'https://hadithapi.com/api';
 
   static String hadithApiKey =
       '\$2y\$10\$vv4d2G52BNQYF7d4qOnKlOwpGKZaNYJcXUWnE7THxqGTvKsqsZW4e';
+
+  static String mapboxBaseUrl = 'https://api.mapbox.com';
+
+  static String mapboxApiKey =
+      'pk.eyJ1IjoiMzY5ZGVncmVldWFlIiwiYSI6ImNtNmtkbHJ5czBheGMyaW9sc2FiajB2c3kifQ.Gap9GZIuX2IvLRlW1VWsRA';
 }

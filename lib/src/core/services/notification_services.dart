@@ -60,7 +60,7 @@ class NotificationServices {
     // final testTime =
     //     DateTime(now.year, now.month, now.day, now.hour, now.minute + 1);
     tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, tz.local);
-    log('Scheduled Time: $scheduledTime (TZ) $time (DateTime)');
+    log('Id: $id Scheduled Time: $scheduledTime (TZ) $time (DateTime)');
 
     try {
       final notificationDetails = _notificationDetails();

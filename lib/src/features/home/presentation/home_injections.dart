@@ -9,25 +9,56 @@ import 'package:aman_mobile/src/features/home/data/data_sources/local/99_names/n
 import 'package:aman_mobile/src/features/home/data/data_sources/local/99_names/names_local_data_source_impl.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/local/duas/duas_local_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/local/duas/duas_local_data_source_impl.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/local/location/location_local_data_source.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/local/location/location_local_data_source_impl.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/remote/location/location_remote_data_source.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/remote/location/location_remote_data_source_impl.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/remote/qibla/qibla_remote_data_source.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/remote/qibla/qibla_remote_data_source_impl.dart';
+import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/duas_repository_impl.dart';
+import 'package:aman_mobile/src/features/home/data/repositories/location_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/names_repository_impl.dart';
+import 'package:aman_mobile/src/features/home/data/repositories/qibla_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/duas_repository.dart';
+import 'package:aman_mobile/src/features/home/domain/repositories/location_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/names_repository.dart';
+import 'package:aman_mobile/src/features/home/domain/repositories/qibla_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_99_names_of_allah_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_duas_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/get_qibla_direction_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:get/get.dart';
+import 'package:hive_ce/hive.dart';
 
 Future<void> initHomeInjections() async {
+  // Opening hive lazybox
+  Hive.registerAdapter(LocationModelAdapter());
+  await Hive.openLazyBox<LocationModel>('location');
+
   // Remote Data Source
   sl.registerLazySingleton<CalenderDataSource>(
     () => CalenderDataSourceImpl(),
   );
+  sl.registerLazySingleton<LocationRemoteDataSource>(
+    () => LocationRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<QiblaRemoteDataSource>(
+    () => QiblaRemoteDataSourceImpl(),
+  );
+
+  // Local Data Source
   sl.registerLazySingleton<DuasLocalDataSource>(
     () => DuasLocalDataSourceImpl(),
   );
   sl.registerLazySingleton<NamesLocalDataSource>(
     () => NamesLocalDataSourceImpl(),
+  );
+  sl.registerLazySingleton<LocationLocalDataSource>(
+    () => LocationLocalDataSourceImpl(),
   );
 
   // Repository
@@ -40,6 +71,15 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton<NamesRepository>(
     () => NamesRepositoryImpl(namesLocalDataSource: sl()),
   );
+  sl.registerLazySingleton<LocationRepository>(
+    () => LocationRepositoryImpl(
+      locationLocalDataSource: sl(),
+      locationRemoteDataSource: sl(),
+    ),
+  );
+  sl.registerLazySingleton<QiblaRepository>(
+    () => QiblaRepositoryImpl(qiblaRemoteDataSource: sl()),
+  );
 
   // Usecase
   sl.registerLazySingleton(
@@ -51,12 +91,18 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton(
     () => FetchAll99NamesOfAllahUsecase(namesRepository: sl()),
   );
+  sl.registerLazySingleton(
+    () => GetLocationUsecase(locationRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SaveLocationUsecase(locationRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetQiblaDirectionUsecase(qiblaRepository: sl()),
+  );
 
   // Controller
-  Get.put(
-    CalenderController(fetchCalenderByYearUsecase: sl()),
-  );
-  Get.put(
-    PrayerTimesController(fetchCalenderByYearUsecase: sl()),
-  );
+  Get.put(HomeController(getLocationUsecase: sl(), saveLocationUsecase: sl()));
+  Get.put(CalenderController(fetchCalenderByYearUsecase: sl()));
+  Get.put(PrayerTimesController(fetchCalenderByYearUsecase: sl()));
 }

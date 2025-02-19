@@ -89,6 +89,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: 'Masjid',
             context: context,
             image: AppAssets.masjid,
+            onTap: () => Get.toNamed(AppRouterConstants.masjidLocator),
           ),
           buildFeatureTile(
             title: 'Donation',

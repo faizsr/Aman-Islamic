@@ -3,6 +3,7 @@ import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,6 +20,7 @@ class HomeNextPrayerCard extends StatefulWidget {
 
 class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
   final prayerTimesCtlr = Get.find<PrayerTimesController>();
+  final homeCtlr = Get.find<HomeController>();
 
   @override
   Widget build(BuildContext context) {
@@ -108,6 +110,13 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
   }
 
   Container buildLocationTile(BuildContext context) {
+    String locationText = '';
+    final location = homeCtlr.location.value;
+    if (location != null &&
+        location.place.isNotEmpty &&
+        location.district.isNotEmpty) {
+      locationText = '${location.place}, ${location.district}';
+    }
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
@@ -129,7 +138,7 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
           ),
           hSpace8,
           Text(
-            'Mecca, Saudi Arabia',
+            locationText,
             style: Theme.of(context)
                 .textTheme
                 .bodySmall

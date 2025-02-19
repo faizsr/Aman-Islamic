@@ -35,6 +35,12 @@ dependencies:
       url: https://github.com/fluttercommunity/flutter_workmanager.git
       path: workmanager
       ref: main
+  geolocator: ^13.0.2
+  hive_ce: ^2.10.1
+  hive_ce_flutter: ^2.2.0
+  hive_ce_generator: ^1.8.2
+  build_runner: ^2.4.15
+  url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_test:

@@ -36,6 +36,7 @@ class AppAssets {
 
   // Qibla Images
   static String compass = 'assets/images/compass.png';
+  static String needle = 'assets/images/needle.png';
   static String mecca1 = 'assets/images/mecca_1.png';
   static String mecca2 = 'assets/images/mecca_2.png';
 

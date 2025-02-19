@@ -16,7 +16,13 @@ class CompassWidget extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-            color: isMecca ? Colors.yellow : null,
+            border: isMecca
+                ? Border.all(
+                    color: Colors.yellow,
+                    strokeAlign: -2,
+                    width: 4,
+                  )
+                : null,
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(

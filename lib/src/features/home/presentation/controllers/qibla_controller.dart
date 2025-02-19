@@ -1,10 +1,19 @@
+import 'dart:developer';
+
+import 'package:aman_mobile/src/features/home/domain/usecases/get_qibla_direction_usecase.dart';
 import 'package:get/get.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class QiblaController extends GetxController {
+  final GetQiblaDirectionUsecase getQiblaDirectionUsecase;
+
+  QiblaController({required this.getQiblaDirectionUsecase});
+
   RxBool hasPermission = false.obs;
   RxString text = ''.obs;
+  RxDouble qiblaDirection = 400.0.obs;
+  RxBool isLoading = RxBool(false);
 
   @override
   void onInit() async {
@@ -12,16 +21,21 @@ class QiblaController extends GetxController {
     super.onInit();
   }
 
-  double getQiblaAngle(double currentDirection) {
-    // Test qibla direction
-    const double qiblaDirection = 291.34688198764576;
+  Future<void> getQiblaDirection(double longitude, double latitude) async {
+    isLoading(true);
+    final value = await getQiblaDirectionUsecase.call(longitude, latitude);
+    if (value != null) qiblaDirection.value = value;
+    log('Qibla Direction: $qiblaDirection');
+    isLoading(false);
+  }
 
+  double getQiblaAngle(double currentDirection) {
     // Normalize both angles to 0-360 range
     currentDirection = currentDirection % 360;
     if (currentDirection < 0) currentDirection += 360;
 
     // Calculate the difference
-    double angle = qiblaDirection - currentDirection;
+    double angle = (qiblaDirection.value) - currentDirection;
 
     // Normalize the result to -180 to +180 range
     if (angle > 180) angle -= 360;

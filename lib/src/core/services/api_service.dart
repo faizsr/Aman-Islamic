@@ -2,7 +2,9 @@ import 'dart:developer';
 
 import 'package:aman_mobile/src/core/network/network_constants.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
+import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:dio/dio.dart';
+import 'package:hive_ce/hive.dart';
 
 class ApiService {
   static Future<DailyPrayer?> fetchTodaysPrayerTimes() async {
@@ -11,12 +13,14 @@ class ApiService {
     final dio = Dio();
 
     try {
+      var locationBox = Hive.lazyBox<LocationModel>('location');
+      var location = await locationBox.get('data');
       final response = await dio.get(
         '${NetworkConstants.timingsBaseUrl}/$date',
         queryParameters: {
-          "country": "IN",
-          "state": "Kerala",
-          "city": "Perinthalmanna",
+          'country': location?.countryCode ?? 'IN',
+          'state': location?.region ?? 'Kerala',
+          'city': location?.place ?? 'Perinthalmanna',
           "method": 3,
           "shafaq": "general",
         },

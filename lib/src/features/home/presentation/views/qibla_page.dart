@@ -7,6 +7,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/qibla_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/qibla/compass_widget.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +24,17 @@ class QiblaPage extends StatefulWidget {
 
 class _QiblaPageState extends State<QiblaPage>
     with SingleTickerProviderStateMixin {
-  final qiblaCtlr = Get.put(QiblaController());
+  final homeCtlr = Get.find<HomeController>();
+  final qiblaCtlr = Get.find<QiblaController>();
+
+  @override
+  void initState() {
+    final location = homeCtlr.location.value;
+    if (location != null) {
+      qiblaCtlr.getQiblaDirection(location.longitude, location.latitude);
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,8 +67,8 @@ class _QiblaPageState extends State<QiblaPage>
                     ),
                     vSpace12,
                     SizedBox(
-                      width: 300,
-                      height: 300,
+                      width: 320,
+                      height: 320,
                       child: Stack(
                         alignment: Alignment.center,
                         clipBehavior: Clip.none,
@@ -72,16 +83,25 @@ class _QiblaPageState extends State<QiblaPage>
                             angle: (-qiblaAngle * (pi / 180) * -1),
                             child: buildMeccaPointer(qiblaAngle, isMecca),
                           ),
+                          Transform.rotate(
+                            angle: (-qiblaAngle * (pi / 180) * -1),
+                            child: Transform.scale(
+                              scale: 0.64,
+                              child: Image.asset(AppAssets.needle),
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     vSpace40,
                     vSpace40,
                     vSpace20,
-                    Text(
-                      text,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
+                    Obx(() {
+                      return Text(
+                        qiblaCtlr.isLoading.value ? 'Please wait !!' : text,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      );
+                    }),
                     vSpace20,
                   ],
                 ),
@@ -95,7 +115,7 @@ class _QiblaPageState extends State<QiblaPage>
 
   Transform buildMeccaPointer(double qiblaAngle, bool isMecca) {
     return Transform.translate(
-      offset: const Offset(0, -140),
+      offset: const Offset(0, -150),
       child: SizedBox(
         width: 65,
         child: Transform.rotate(
@@ -110,13 +130,15 @@ class _QiblaPageState extends State<QiblaPage>
     return Positioned(
       top: 16,
       left: 12,
-      child: KTextButton(
-        icon: AppIcons.location,
-        iconColor: AppColors.black,
-        iconSize: 18,
-        label: 'Perinthalmanna',
-        labelWeight: FontWeight.normal,
-      ),
+      child: Obx(() {
+        return KTextButton(
+          icon: AppIcons.location,
+          iconColor: AppColors.black,
+          iconSize: 18,
+          label: homeCtlr.location.value?.place ?? '',
+          labelWeight: FontWeight.normal,
+        );
+      }),
     );
   }
 
