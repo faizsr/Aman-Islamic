@@ -2,8 +2,9 @@ import 'dart:developer';
 
 import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 class NotificationServices {
@@ -29,8 +30,9 @@ class NotificationServices {
     }
 
     // Intializing Flutter Timezone
+    final timezone = await FlutterTimezone.getLocalTimezone();
     tz.initializeTimeZones();
-    tz.setLocalLocation(tz.getLocation('UTC'));
+    tz.setLocalLocation(tz.getLocation(timezone));
     log('Local: ${tz.local}');
 
     // Android Notification Settings

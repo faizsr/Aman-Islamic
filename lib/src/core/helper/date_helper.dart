@@ -1,4 +1,9 @@
+import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
+import 'package:get/get.dart';
+import 'package:timezone/timezone.dart' as tz;
+
 String convert24To12Format(String timeStr) {
+  final homeCtlr = Get.find<HomeController>();
   // Extract the time part before (IST)
   String time = timeStr.split(' ')[0];
 
@@ -6,19 +11,33 @@ String convert24To12Format(String timeStr) {
   List<String> parts = time.split(':');
   int hours = int.parse(parts[0]);
   int minutes = int.parse(parts[1]);
+  final now = DateTime.now();
+  final utcTime =
+      DateTime(now.year, now.month, now.day, hours, minutes).toUtc();
+
+  // String timezone = await FlutterTimezone.getLocalTimezone();
+  // log('Timezone: $timezone');
+  String timezone = homeCtlr.currentTimezone.value.isNotEmpty
+      ? homeCtlr.currentTimezone.value
+      : 'Asia/Kolkata';
+
+  DateTime istTime = tz.TZDateTime.from(utcTime, tz.getLocation(timezone));
+
+  int newHour = istTime.hour;
+  int newMinute = istTime.minute;
 
   // Determine
-  String period = hours >= 12 ? 'PM' : 'AM';
+  String period = newHour >= 12 ? 'PM' : 'AM';
 
   // Convert hours to 12-hour format
-  if (hours > 12) {
-    hours -= 12;
-  } else if (hours == 0) {
-    hours = 12;
+  if (newHour > 12) {
+    newHour -= 12;
+  } else if (newHour == 0) {
+    newHour = 12;
   }
 
   // Format the time with padded zeros
-  return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')} $period';
+  return '${newHour.toString().padLeft(2, '0')}:${newMinute.toString().padLeft(2, '0')} $period';
 }
 
 int getNextPrayerIndex(List<String> prayerTimes) {

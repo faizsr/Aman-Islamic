@@ -40,53 +40,56 @@ class _CalenderDayTileState extends State<CalenderDayTile> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => calenderCtlr.selectDate(widget.day),
-      child: Obx(() {
-        return Stack(
-          children: [
-            Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: widget.isSelected && widget.isToday
-                    ? AppColors.lightGreen.withValues(alpha: 0.2)
-                    : widget.isSelected
-                        ? AppColors.lightGreen.withValues(alpha: 0.2)
-                        : null,
-                border:
-                    widget.isToday ? Border.all(color: AppColors.teal) : null,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    widget.day.date!.gregorian.day,
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  Text(
-                    widget.day.date!.hijri.day,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.black.withValues(alpha: 0.4)),
-                  ),
-                ],
-              ),
+      child: Stack(
+        children: [
+          Container(
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: widget.isSelected && widget.isToday
+                  ? AppColors.lightGreen.withValues(alpha: 0.2)
+                  : widget.isSelected
+                      ? AppColors.lightGreen.withValues(alpha: 0.2)
+                      : null,
+              border: widget.isToday ? Border.all(color: AppColors.teal) : null,
             ),
-            if (fastingCtlr != null &&
-                fastingCtlr!.checkInDays.contains(widget.day))
-              Positioned(
-                top: 2,
-                right: 4,
-                child: Container(
-                  height: 10,
-                  width: 10,
-                  decoration: BoxDecoration(
-                    color: AppColors.green,
-                    shape: BoxShape.circle,
-                  ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  widget.day.date!.gregorian.day,
+                  style: Theme.of(context).textTheme.labelLarge,
                 ),
-              ),
-          ],
-        );
-      }),
+                Text(
+                  widget.day.date!.hijri.day,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: AppColors.black.withValues(alpha: 0.4)),
+                ),
+              ],
+            ),
+          ),
+          if (fastingCtlr != null)
+            Positioned(
+              top: 2,
+              right: 4,
+              child: Obx(() {
+                return Visibility(
+                  visible: fastingCtlr!.checkInDays.contains(widget.day),
+                  child: Container(
+                    height: 10,
+                    width: 10,
+                    decoration: BoxDecoration(
+                      color: AppColors.green,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                );
+              }),
+            ),
+        ],
+      ),
     );
   }
 }

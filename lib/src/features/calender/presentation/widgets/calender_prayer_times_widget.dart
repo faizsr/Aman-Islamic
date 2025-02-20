@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -43,6 +45,7 @@ class CalenderPrayerTimes extends StatelessWidget {
               separatorBuilder: (context, index) => vSpace2,
               itemCount: 6,
               itemBuilder: (context, index) {
+                log('Length: ${prayerDummyData.length}');
                 var prayer = prayerDummyData[index];
 
                 return buildTimeTile(

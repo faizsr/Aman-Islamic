@@ -131,6 +131,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: 'Zakat',
             context: context,
             image: AppAssets.zakat,
+            onTap: () => Get.toNamed(AppRouterConstants.zakatCalculator),
           ),
           buildFeatureTile(
             title: 'Fasting',

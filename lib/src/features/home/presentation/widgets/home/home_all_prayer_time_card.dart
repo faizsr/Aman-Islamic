@@ -25,6 +25,14 @@ class HomeAllPrayerTimeCard extends StatefulWidget {
 
 class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   final prayerTimesCtlr = Get.find<PrayerTimesController>();
+  List<PrayerTestModel> prayerData = [];
+
+  @override
+  void initState() {
+    prayerData.addAll(prayerDummyData);
+    prayerData.removeAt(1);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +72,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
               borderRadius: BorderRadius.circular(6),
             ),
             child: SizedBox(
-              height: h * 0.3,
+              height: h * 0.28,
               child: isLoading
                   ? buildPageView(context)
                   : PageView.builder(
@@ -91,13 +99,13 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(
-          6,
+          5,
           (index) {
             String prayerTime = '';
             if (day != null) {
-              prayerTime = getTime(day, index);
+              prayerTime =  getTime(day, index);
             }
-            var prayer = prayerDummyData[index];
+            var prayer = prayerData[index];
             return buildTimeTile(
               context: context,
               icon: prayer.icon,
@@ -112,17 +120,16 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
     );
   }
 
-  String getTime(DailyPrayer day, int index) {
+  String getTime(DailyPrayer day, int index)  {
     final timings = day.timings;
     final prayerTimes = [
       timings?.fajr,
-      timings?.sunrise,
       timings?.dhuhr,
       timings?.asr,
       timings?.maghrib,
       timings?.isha
     ];
-    final prayerTime = convert24To12Format(prayerTimes[index] ?? '');
+    final prayerTime =  convert24To12Format(prayerTimes[index] ?? '');
     return prayerTime;
   }
 

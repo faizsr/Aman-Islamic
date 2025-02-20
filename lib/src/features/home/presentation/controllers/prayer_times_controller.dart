@@ -95,19 +95,19 @@ class PrayerTimesController extends GetxController {
     }
   }
 
-  void _startMonitoring() {
+  void _startMonitoring() async {
     _timer?.cancel();
 
     final nextPrayer = _getNextPrayerTime();
-    _updateCountdown(nextPrayer);
+    _updateCountdown(await nextPrayer);
 
     // Start countdown timer that updates every second
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      _updateCountdown(nextPrayer);
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) async {
+      _updateCountdown(await nextPrayer);
     });
   }
 
-  void _updateCountdown(DateTime nextPrayer) {
+  void _updateCountdown(DateTime nextPrayer) async {
     final now = DateTime.now();
     final ishaTime = currentDay.value.timings!.isha;
     final isha = convertToDateTime(ishaTime!);
@@ -141,7 +141,7 @@ class PrayerTimesController extends GetxController {
         '${('$seconds').padLeft(2, '0')}';
   }
 
-  DateTime _getNextPrayerTime() {
+  Future<DateTime> _getNextPrayerTime() async {
     final now = DateTime.now();
     DateTime? nextPrayer;
     final prayerTimes = currentDay.value.timings!.toJson();

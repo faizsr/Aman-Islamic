@@ -19,6 +19,8 @@ import 'package:aman_mobile/src/features/masjid_locator/presentation/views/mosqu
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/product_detail_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/store_products_list_page.dart';
+import 'package:aman_mobile/src/features/zakat_calculator/presentation/bindings/zakat_bindings.dart';
+import 'package:aman_mobile/src/features/zakat_calculator/presentation/views/zakat_calculator_page.dart';
 import 'package:get/get.dart';
 
 class AppRouterConfig {
@@ -110,6 +112,12 @@ class AppRouterConfig {
       page: () => const FastingPage(),
       transition: Transition.fade,
       binding: FastingBindings(),
+    ),
+    GetPage(
+      name: AppRouterConstants.zakatCalculator,
+      page: () => const ZakatCalculatorPage(),
+      transition: Transition.fade,
+      binding: ZakatBindings(),
     ),
   ];
 }

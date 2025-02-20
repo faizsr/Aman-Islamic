@@ -27,4 +27,6 @@ class AppRouterConstants {
   static const String masjidLocator = '/masjid-locator';
 
   static const String fasting = '/fasting';
+
+  static const String zakatCalculator = '/zakat-calculator';
 }

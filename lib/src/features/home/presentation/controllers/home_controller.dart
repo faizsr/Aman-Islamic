@@ -5,6 +5,7 @@ import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -27,9 +28,11 @@ class HomeController extends GetxController {
   RxDouble latitude = 0.0.obs;
   Rx<LocationModel?> location = LocationModel().obs;
   RxBool isLocationChanged = false.obs;
+  RxString currentTimezone = RxString('');
 
   @override
   void onInit() async {
+    await getCurrentTimezone();
     await requestPermissions();
     await _initializeLocation();
     super.onInit();
@@ -39,6 +42,11 @@ class HomeController extends GetxController {
   void onClose() {
     _positionStreamSubscription?.cancel();
     super.onClose();
+  }
+
+  Future<void> getCurrentTimezone() async {
+    currentTimezone.value = await FlutterTimezone.getLocalTimezone();
+    log('Local Time Zone: $currentTimezone');
   }
 
   Future<void> _initializeLocation() async {
