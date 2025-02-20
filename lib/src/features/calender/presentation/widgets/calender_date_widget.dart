@@ -7,7 +7,10 @@ import 'package:get/get.dart';
 class CalenderDateWidget extends StatelessWidget {
   const CalenderDateWidget({
     super.key,
+    this.disableTitle = false,
   });
+
+  final bool disableTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -16,14 +19,13 @@ class CalenderDateWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        buildTitle(),
-        vSpace16,
         Obx(() {
           final day = calendarCtlr.currentDay.value;
           final gDate =
               """${day.date?.gregorian.month['en']} ${day.date?.gregorian.day}, ${day.date?.gregorian.year}""";
           final hDate =
               """${day.date?.hijri.month['en']} ${day.date?.hijri.day}, ${day.date?.hijri.year}""";
+
           return Row(
             children: [
               buildDateTile(
@@ -31,7 +33,7 @@ class CalenderDateWidget extends StatelessWidget {
                 title: 'Gregorian Calender',
                 date: gDate,
               ),
-              hSpace16,
+              hSpace12,
               buildDateTile(
                 context: context,
                 title: 'Islamic Calender',
@@ -53,7 +55,7 @@ class CalenderDateWidget extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
         decoration: BoxDecoration(
-          color: AppColors.lightGreen.withValues(alpha: 0.2),
+          color: AppColors.lightGreen.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
@@ -78,17 +80,12 @@ class CalenderDateWidget extends StatelessWidget {
     );
   }
 
-  Container buildTitle() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: AppColors.lightGreen,
-      ),
+  Widget buildTitle(BuildContext context) {
+    return Opacity(
+      opacity: 0.6,
       child: Text(
         'Date',
-        style: TextStyle(color: AppColors.white),
+        style: Theme.of(context).textTheme.labelLarge,
       ),
     );
   }

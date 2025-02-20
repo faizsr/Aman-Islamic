@@ -113,6 +113,7 @@ class CalenderController extends GetxController {
   void init() {
     if (currentDay.value.timings == null) {
       currentDay.value = tempDay;
+      monthData.value = currentDay.value;
     }
   }
 }

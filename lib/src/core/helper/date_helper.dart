@@ -51,6 +51,7 @@ DateTime convertToDateTime(String prayerTime,
   final list = time.split(':');
   final hour = int.parse(list[0]);
   final minute = int.parse(list[1]);
-  final dateTime = DateTime(now.year, now.month, now.day, hour, minute);
+  final dateTime = DateTime(
+      year ?? now.year, month ?? now.month, day ?? now.day, hour, minute);
   return dateTime;
 }

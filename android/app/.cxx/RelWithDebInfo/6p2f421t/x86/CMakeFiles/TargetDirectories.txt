@@ -1,2 +1,0 @@
-D:/Faiz/Flutter projects/369 Degree/Aman Islamic/aman_mobile/android/app/.cxx/RelWithDebInfo/6p2f421t/x86/CMakeFiles/edit_cache.dir
-D:/Faiz/Flutter projects/369 Degree/Aman Islamic/aman_mobile/android/app/.cxx/RelWithDebInfo/6p2f421t/x86/CMakeFiles/rebuild_cache.dir

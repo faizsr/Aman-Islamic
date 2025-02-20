@@ -136,6 +136,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             title: 'Fasting',
             context: context,
             image: AppAssets.fasting,
+            onTap: () => Get.toNamed(AppRouterConstants.fasting),
           ),
           buildFeatureTile(
             title: 'Tasbih',

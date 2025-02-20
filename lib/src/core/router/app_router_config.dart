@@ -2,6 +2,8 @@ import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_in_page.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_up_page.dart';
 import 'package:aman_mobile/src/features/calender/presentation/views/calender_page.dart';
+import 'package:aman_mobile/src/features/fasting/presentation/bindings/fasting_bindings.dart';
+import 'package:aman_mobile/src/features/fasting/presentation/views/fasting_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/bindings/hadith_bindings.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
@@ -102,6 +104,12 @@ class AppRouterConfig {
       name: AppRouterConstants.masjidLocator,
       page: () => const MosquesListPage(),
       transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.fasting,
+      page: () => const FastingPage(),
+      transition: Transition.fade,
+      binding: FastingBindings(),
     ),
   ];
 }

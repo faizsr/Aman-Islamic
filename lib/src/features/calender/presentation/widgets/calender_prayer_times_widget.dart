@@ -17,8 +17,8 @@ class CalenderPrayerTimes extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        buildTitle(),
-        vSpace12,
+        buildTitle(context),
+        vSpace8,
         MediaQuery.removePadding(
           context: context,
           removeTop: true,
@@ -62,17 +62,21 @@ class CalenderPrayerTimes extends StatelessWidget {
     );
   }
 
-  Container buildTitle() {
+  Widget buildTitle(BuildContext context) {
     return Container(
+      alignment: Alignment.center,
+      padding: EdgeInsets.fromLTRB(12, 12, 12, 12),
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: AppColors.lightGreen,
+        borderRadius: BorderRadius.circular(12),
+        color: AppColors.green,
       ),
       child: Text(
         'Prayer Times',
-        style: TextStyle(color: AppColors.white),
+        style: Theme.of(context)
+            .textTheme
+            .labelLarge
+            ?.copyWith(color: AppColors.white),
       ),
     );
   }
@@ -93,7 +97,7 @@ class CalenderPrayerTimes extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color:
-            isNextPrayer ? AppColors.lightGreen.withValues(alpha: 0.2) : null,
+            isNextPrayer ? AppColors.lightGreen.withValues(alpha: 0.1) : null,
       ),
       child: Row(
         children: [

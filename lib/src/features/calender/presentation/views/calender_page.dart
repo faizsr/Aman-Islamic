@@ -25,13 +25,11 @@ class CalenderPage extends StatelessWidget {
           padding: const EdgeInsets.all(12.0),
           children: [
             const CalenderWidget(),
-            vSpace8,
+            vSpace12,
             separator3,
             vSpace16,
             const CalenderPrayerTimes(),
-            vSpace8,
-            separator3,
-            vSpace16,
+            vSpace12,
             const CalenderDateWidget(),
             vSpace12,
           ],
@@ -59,6 +57,7 @@ class CalenderPage extends StatelessWidget {
           title: title,
           subTitle: subTitle,
           bgColor: AppColors.white,
+          borderLight: true,
         );
       }),
     );

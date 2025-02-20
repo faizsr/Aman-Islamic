@@ -15,6 +15,7 @@ class KTextButton extends StatelessWidget {
   final EdgeInsets? padding;
   final FontWeight? labelWeight;
   final void Function()? onPressed;
+  final bool labelLarge;
 
   const KTextButton({
     super.key,
@@ -29,6 +30,7 @@ class KTextButton extends StatelessWidget {
     this.padding,
     this.labelWeight,
     this.onPressed,
+    this.labelLarge = false,
   });
 
   @override
@@ -52,13 +54,16 @@ class KTextButton extends StatelessWidget {
       onPressed: onPressed,
       label: Text(
         label,
-        style: labelSmall
-            ? Theme.of(context).textTheme.bodySmall?.copyWith(
+        style: labelLarge
+            ? Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontFamily: sfPro, color: iconColor ?? AppColors.white)
-            : Theme.of(context).textTheme.labelLarge?.copyWith(
-                fontFamily: sfPro,
-                color: iconColor ?? AppColors.white,
-                fontWeight: labelWeight),
+            : labelSmall
+                ? Theme.of(context).textTheme.bodySmall?.copyWith(
+                    fontFamily: sfPro, color: iconColor ?? AppColors.white)
+                : Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontFamily: sfPro,
+                    color: iconColor ?? AppColors.white,
+                    fontWeight: labelWeight),
       ),
     );
   }

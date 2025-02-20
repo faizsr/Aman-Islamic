@@ -99,7 +99,6 @@ class PrayerTimesController extends GetxController {
     _timer?.cancel();
 
     final nextPrayer = _getNextPrayerTime();
-    log('Next Prayer: $nextPrayer');
     _updateCountdown(nextPrayer);
 
     // Start countdown timer that updates every second
