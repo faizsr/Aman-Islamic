@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest.dart' as tz;
@@ -16,11 +17,15 @@ class NotificationServices {
   NotificationServices._interval();
 
   final _notificationPlugin = FlutterLocalNotificationsPlugin();
+  final permissionService = PermissionService();
 
   Future<void> init() async {
-    // Check notification permission
-    if (await Permission.notification.isDenied) {
-      await Permission.notification.request();
+    var permission = Permission.notification;
+    var result = await permissionService.checkPermissionStatus(permission);
+    if (result == PermissionStatus.denied) {
+      log('Notification Denied');
+    } else if (result == PermissionStatus.permanentlyDenied) {
+      log('Notification Denied Forever');
     }
 
     // Intializing Flutter Timezone
