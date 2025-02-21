@@ -37,7 +37,7 @@ class KRichText extends StatelessWidget {
         textAlign: textAlign,
         text: TextSpan(
           recognizer: TapGestureRecognizer()..onTap = onTap,
-          style: TextStyle(fontFamily: bricolageGrotesque),
+          style: textStyle ?? TextStyle(fontFamily: bricolageGrotesque),
           children: [
             if (text1.isNotEmpty)
               TextSpan(

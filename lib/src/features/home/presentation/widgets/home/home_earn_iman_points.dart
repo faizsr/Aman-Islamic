@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
@@ -29,11 +30,13 @@ class HomeEarnImanPoints extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(lPadding, 0, 0, 0),
           child: Text(
-            'Earn Iman Points',
+            subTitleStyle != null
+                ? 'How to Earn Iman Points?'
+                : 'Earn Iman Points',
             style: subTitleStyle ?? AppTextstyles.subTitleLg,
           ),
         ),
-        subTitleStyle != null ? vSpace4 : vSpace2,
+        subTitleStyle != null ? vSpace8 : vSpace2,
         SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(lPadding, 0, 14, 0),
           scrollDirection: Axis.horizontal,
@@ -54,7 +57,10 @@ class HomeEarnImanPoints extends StatelessWidget {
   }
 
   Container buildCard(
-      double w, ImanTestPointModel imanPointModel, BuildContext context) {
+    double w,
+    ImanTestPointModel imanPointModel,
+    BuildContext context,
+  ) {
     return Container(
       width: w / 3.4,
       decoration: BoxDecoration(
@@ -89,21 +95,17 @@ class HomeEarnImanPoints extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme
-                      .labelSmall
+                      .bodySmall
                       ?.copyWith(color: AppColors.white),
                 ),
                 vSpace12,
-                Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.lightGreen,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  padding: const EdgeInsets.fromLTRB(0, 4, 0, 4),
-                  child: Text(
-                    'Know more',
-                    style: AppTextstyles.extraSmall
-                        .copyWith(color: AppColors.white),
+                SizedBox(
+                  width: w,
+                  child: KTextButton(
+                    label: 'Know More',
+                    labelSmall: true,
+                    bgColor: AppColors.lightGreen,
+                    borderRadius: 4,
                   ),
                 )
               ],

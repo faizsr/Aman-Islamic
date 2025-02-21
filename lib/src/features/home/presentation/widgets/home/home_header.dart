@@ -1,7 +1,12 @@
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/utils.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({
@@ -38,45 +43,70 @@ class HomeHeader extends StatelessWidget {
                   width: 30,
                 ),
                 const Spacer(),
-                Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColors.white.withValues(alpha: 0.3),
-                    ),
-                    borderRadius: BorderRadius.circular(70),
-                  ),
-                  child: Row(
-                    children: [
-                      hSpace12,
-                      Image.asset(
-                        AppAssets.pointCoin,
-                        width: 16,
-                      ),
-                      hSpace8,
-                      Text(
-                        '0.00',
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelLarge
-                            ?.copyWith(color: AppColors.white),
-                      ),
-                      hSpace8,
-                      Container(
-                        height: 36,
-                        width: 36,
-                        margin: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(
-                            image: AssetImage(AppAssets.profile),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                )
+                buildUserTile(context, isLoggedIn)
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Container buildUserTile(BuildContext context, bool isLoggedIn) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: AppColors.white.withValues(alpha: 0.3),
+        ),
+        borderRadius: BorderRadius.circular(70),
+      ),
+      child: Row(
+        children: [
+          if (isLoggedIn) ...[
+            hSpace12,
+            Image.asset(
+              AppAssets.pointCoin,
+              width: 16,
+            ),
+            hSpace8,
+            Text(
+              '0.00',
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.copyWith(color: AppColors.white),
+            ),
+            hSpace8,
+          ],
+          if (!isLoggedIn) ...[
+            hSpace12,
+            GestureDetector(
+              onTap: () {
+                if (!isLoggedIn) {
+                  Get.toNamed(AppRouterConstants.signIn);
+                }
+              },
+              child: Text(
+                'Tap to Login!',
+                style: Theme.of(context)
+                    .textTheme
+                    .labelLarge
+                    ?.copyWith(color: AppColors.white),
+              ),
+            ),
+            hSpace8,
+          ],
+          Container(
+            height: 36,
+            width: 36,
+            margin: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              image: isLoggedIn
+                  ? DecorationImage(image: AssetImage(AppAssets.profile))
+                  : null,
+            ),
+            child: !isLoggedIn ? Iconify(AppIcons.userPlaceholder) : null,
           ),
         ],
       ),

@@ -25,6 +25,7 @@ class _SignInPageState extends State<SignInPage> {
   @override
   Widget build(BuildContext context) {
     return AuthBackground(
+      enablaBackBtn: true,
       child: Scaffold(
         backgroundColor: AppColors.transparent,
         appBar: AppBar(toolbarHeight: 0),

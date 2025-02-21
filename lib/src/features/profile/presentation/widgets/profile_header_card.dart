@@ -1,8 +1,11 @@
+import 'package:aman_mobile/src/core/common/k_rich_text.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class ProfileHeaderCard extends StatelessWidget {
@@ -48,25 +51,33 @@ class ProfileHeaderCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.white,
                     shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: AssetImage(AppAssets.profile),
-                    ),
+                    image: isLoggedIn
+                        ? DecorationImage(image: AssetImage(AppAssets.profile))
+                        : null,
                   ),
+                  child: !isLoggedIn ? Iconify(AppIcons.userPlaceholder) : null,
                 ),
                 hSpace12,
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Salaam, Malik',
-                      style: Theme.of(context)
+                    KRichText(
+                      text1: 'Salaam, ',
+                      text2: 'tap to Log in',
+                      disableUnderline: true,
+                      textStyle: Theme.of(context)
                           .textTheme
                           .titleMedium
                           ?.copyWith(color: AppColors.white),
+                      onTap: () {
+                        Get.toNamed(AppRouterConstants.signIn);
+                      },
                     ),
                     vSpace2,
                     Text(
-                      'Member since 12 Nov 2024',
+                      isLoggedIn
+                          ? 'Member since 12 Nov 2024'
+                          : 'Register for a personalised experience',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           fontFamily: sfPro,
                           color: AppColors.white.withValues(alpha: 0.6)),

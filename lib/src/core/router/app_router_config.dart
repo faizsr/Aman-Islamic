@@ -95,7 +95,7 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.signIn,
       page: () => const SignInPage(),
-      transition: Transition.fade,
+      transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRouterConstants.signUp,

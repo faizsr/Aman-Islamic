@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/iman_point_tile.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
@@ -61,7 +62,7 @@ class ProfileActionCard extends StatelessWidget {
           ),
           separator4,
           ActionTileWidget(
-            title: 'Saved Items',
+            title: 'Daily Checklist',
             leading: AppIcons.bookmark,
           ),
           separator4,
@@ -111,31 +112,17 @@ class ProfileActionCard extends StatelessWidget {
             children: [
               Iconify(
                 AppIcons.wallet,
-                size: 20,
+                size: 22,
                 color: AppColors.darkGreen,
               ),
               hSpace8,
               Text(
                 'Iman Points',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: AppColors.white),
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: AppColors.white, fontFamily: lexendDeca, height: 1),
               ),
               const Spacer(),
-              Image.asset(
-                AppAssets.pointCoin,
-                width: 16,
-              ),
-              hSpace8,
-              Text(
-                '0.00',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: AppColors.white),
-              ),
-              Iconify(AppIcons.arrowRightIos)
+              ImanPointCard(value: 0, isLoggedIn: false),
             ],
           ),
           vSpace12,

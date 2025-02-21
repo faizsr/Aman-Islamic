@@ -1,10 +1,8 @@
+import 'package:aman_mobile/src/core/common/iman_point_tile.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
 
 class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
   const QuranPageAppbar({super.key});
@@ -21,44 +19,20 @@ class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
         style: AppTextstyles.subTitleLg,
       ),
       actions: [
-        Container(
-          padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            gradient: LinearGradient(
-              colors: [
-                AppColors.black,
-                AppColors.green,
-              ],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-          child: Row(
-            children: [
-              Image.asset(
-                AppAssets.pointCoin,
-                width: 16,
-              ),
-              hSpace8,
-              Text(
-                '0.00',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: AppColors.white),
-              ),
-            ],
-          ),
+        ImanPointCard(
+          value: 0,
+          isLoggedIn: isLoggedIn,
+          decoration: true,
         ),
-        IconButton(
-          onPressed: () {},
-          icon: Iconify(
-            AppIcons.settings,
-            size: 22,
-            color: AppColors.darkGreen,
-          ),
-        ),
+        hSpace12,
+        // IconButton(
+        //   onPressed: () {},
+        //   icon: Iconify(
+        //     AppIcons.settings,
+        //     size: 22,
+        //     color: AppColors.darkGreen,
+        //   ),
+        // ),
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(40),
