@@ -20,9 +20,11 @@ class CalenderDataSourceImpl implements CalenderDataSource {
       final response = await dio.get(
         '${NetworkConstants.calenderBaseUrl}/$year',
         queryParameters: {
-          'country': location?.countryCode ?? 'IN',
-          'state': location?.region ?? 'Kerala',
-          'city': location?.place ?? 'Perinthalmanna',
+          // 'country': location?.countryCode ?? 'IN',
+          // 'state': location?.region ?? 'Kerala',
+          // 'city': location?.place ?? 'Perinthalmanna',
+          'latitude': location?.latitude ?? '9.9312',
+          'longitude': location?.longitude ?? '76.2673',
           'method': 3,
           'shafaq': 'general',
           'calendarMethod': 'UAQ',
@@ -30,6 +32,7 @@ class CalenderDataSourceImpl implements CalenderDataSource {
       );
 
       if (response.statusCode == 200) {
+        log('Api calling');
         calenderModel = CalenderModel.fromJson(response.data['data']);
         return calenderModel;
       }

@@ -29,6 +29,7 @@ class _KCheckBoxState extends State<KCheckBox> {
         setState(() {});
       },
       child: Container(
+        margin: EdgeInsets.all(4),
         height: 18,
         width: 18,
         alignment: Alignment.center,

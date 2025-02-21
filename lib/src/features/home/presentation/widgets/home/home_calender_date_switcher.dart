@@ -26,7 +26,7 @@ class CalenderDateSwitcher extends StatelessWidget {
               prayerTimesCtlr.changeDate(index - 1);
             },
           ),
-          hSpace8,
+          hSpace4,
           if (hijri != null)
             Text(
               '${hijri.day} ${hijri.month['en'] ?? ''} ${hijri.year} ${hijri.designation['abbreviated'] ?? ''}',
@@ -37,7 +37,7 @@ class CalenderDateSwitcher extends StatelessWidget {
             ),
           const Spacer(),
           buildTodayBtn(prayerTimesCtlr, isToday, context),
-          hSpace8,
+          hSpace4,
           buildArrowBtn(
             icon: AppIcons.arrowRightIos,
             onTap: () {
@@ -53,34 +53,32 @@ class CalenderDateSwitcher extends StatelessWidget {
   GestureDetector buildTodayBtn(PrayerTimesController prayerTimesCtlr,
       bool isToday, BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        prayerTimesCtlr.getTodaysCalenderIndex();
-      },
-      child: AnimatedOpacity(
-        opacity: !isToday ? 1.0 : 0.0,
+      onTap: !isToday ? () => prayerTimesCtlr.getTodaysCalenderIndex() : null,
+      child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
-          decoration: BoxDecoration(
-            color: AppColors.darkGreen,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(
-            'Today',
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
-          ),
+        padding: const EdgeInsets.fromLTRB(10, 2, 10, 2),
+        decoration: BoxDecoration(
+          color: !isToday ? AppColors.darkGreen : AppColors.teal,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(
+          'Today',
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: !isToday
+                    ? AppColors.white.withValues(alpha: 0.8)
+                    : AppColors.black,
+              ),
         ),
       ),
     );
   }
 
   Widget buildArrowBtn({required String icon, void Function()? onTap}) {
+    bool isRight = icon == AppIcons.arrowRightIos;
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        margin: EdgeInsets.fromLTRB(isRight ? 4 : 0, 4, isRight ? 0 : 4, 4),
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
           color: AppColors.darkGreen,

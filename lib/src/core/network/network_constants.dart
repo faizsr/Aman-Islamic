@@ -1,5 +1,6 @@
 class NetworkConstants {
-  static String calenderBaseUrl = 'https://api.aladhan.com/v1/calendarByCity';
+  // static String calenderBaseUrl = 'https://api.aladhan.com/v1/calendarByCity';
+  static String calenderBaseUrl = 'https://api.aladhan.com/v1/calendar';
   static String timingsBaseUrl = 'https://api.aladhan.com/v1/timingsByCity';
   static String quranBaseUrl = 'http://api.alquran.cloud/v1';
   static String qiblaBaseUrl = 'https://api.aladhan.com/v1/qibla';

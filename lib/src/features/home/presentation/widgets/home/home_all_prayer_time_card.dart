@@ -61,18 +61,18 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
 
   Padding buildTimesCard(double h, [bool isLoading = false]) {
     return Padding(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       child: Column(
         children: [
           const CalenderDateSwitcher(),
-          vSpace12,
+          vSpace8,
           Container(
             decoration: BoxDecoration(
               color: AppColors.teal,
               borderRadius: BorderRadius.circular(6),
             ),
             child: SizedBox(
-              height: h * 0.28,
+              height: h * 0.26,
               child: isLoading
                   ? buildPageView(context)
                   : PageView.builder(
@@ -95,7 +95,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
 
   Padding buildPageView(BuildContext context, [DailyPrayer? day]) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+      padding: const EdgeInsets.fromLTRB(12, 0, 8, 0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(
@@ -103,7 +103,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           (index) {
             String prayerTime = '';
             if (day != null) {
-              prayerTime =  getTime(day, index);
+              prayerTime = getTime(day, index);
             }
             var prayer = prayerData[index];
             return buildTimeTile(
@@ -120,7 +120,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
     );
   }
 
-  String getTime(DailyPrayer day, int index)  {
+  String getTime(DailyPrayer day, int index) {
     final timings = day.timings;
     final prayerTimes = [
       timings?.fajr,
@@ -129,11 +129,11 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       timings?.maghrib,
       timings?.isha
     ];
-    final prayerTime =  convert24To12Format(prayerTimes[index] ?? '');
+    final prayerTime = convert24To12Format(prayerTimes[index] ?? '');
     return prayerTime;
   }
 
-  Row buildTimeTile({
+  Widget buildTimeTile({
     required BuildContext context,
     required String name,
     required String icon,
@@ -161,7 +161,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           time,
           style: Theme.of(context).textTheme.labelLarge,
         ),
-        hSpace12,
+        hSpace8,
         const KCheckBox(),
       ],
     );

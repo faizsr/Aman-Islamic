@@ -15,6 +15,8 @@ String convert24To12Format(String timeStr) {
   final utcTime =
       DateTime(now.year, now.month, now.day, hours, minutes).toUtc();
 
+  // log('UTC Time: $utcTime');
+
   // String timezone = await FlutterTimezone.getLocalTimezone();
   // log('Timezone: $timezone');
   String timezone = homeCtlr.currentTimezone.value.isNotEmpty

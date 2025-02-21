@@ -35,6 +35,7 @@ class CalenderPrayerTimes extends StatelessWidget {
               timings?.maghrib,
               timings?.isha
             ];
+            log('Prayer times: $prayerTimes');
 
             final nextPrayerIndex =
                 getNextPrayerIndex(prayerTimes.map((t) => t ?? '').toList());
@@ -45,7 +46,6 @@ class CalenderPrayerTimes extends StatelessWidget {
               separatorBuilder: (context, index) => vSpace2,
               itemCount: 6,
               itemBuilder: (context, index) {
-                log('Length: ${prayerDummyData.length}');
                 var prayer = prayerDummyData[index];
 
                 return buildTimeTile(
@@ -93,6 +93,7 @@ class CalenderPrayerTimes extends StatelessWidget {
     bool isDone = false,
     required bool isNextPrayer,
   }) {
+    log('Time: $time');
     final convertedTime = convert24To12Format(time);
 
     return Container(

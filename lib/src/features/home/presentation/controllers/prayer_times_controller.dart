@@ -79,7 +79,10 @@ class PrayerTimesController extends GetxController {
       }
     }
     if (pageController.value.hasClients) {
+      log('Inside');
       pageController.value.jumpToPage(currentDayIndex.value);
+    } else {
+      pageController.value = PageController(initialPage: currentDayIndex.value);
     }
     log('Today Date Position: $currentDayIndex');
   }
