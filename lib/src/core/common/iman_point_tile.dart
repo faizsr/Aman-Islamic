@@ -62,7 +62,7 @@ class ImanPointCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (!isLoggedIn) {
-          Get.toNamed(AppRouterConstants.signIn);
+          Get.toNamed(AppRouterConstants.signInEmail);
         }
       },
       child: Container(

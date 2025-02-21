@@ -1,6 +1,8 @@
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/views/verify_otp_page.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_background.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
@@ -49,13 +51,8 @@ class _SignUpPageState extends State<SignUpPage> {
                         AuthTextField(
                           label: 'Email Address',
                           onChanged: (value) {},
-                          enableSuffix: true,
                         ),
                         vSpace16,
-                        AuthTextField(
-                          label: 'OTP',
-                          onChanged: (value) {},
-                        ),
                         vSpace12,
                         AuthTextField(
                           label: 'Password',
@@ -78,7 +75,12 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget buildBtn(BuildContext context) {
     return KGradientButton(
       text: 'Sign Up',
-      onPressed: () {},
+      onPressed: () {
+        Get.toNamed(
+          AppRouterConstants.verifyOtp,
+          arguments: {'otpType': OtpType.signUp, 'phone': '7902427009'},
+        );
+      },
     );
   }
 

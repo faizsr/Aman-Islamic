@@ -3,6 +3,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/views/verify_otp_page.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_background.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
@@ -11,6 +12,8 @@ import 'package:aman_mobile/src/core/common/k_gradient_button.dart';
 import 'package:aman_mobile/src/core/common/k_rich_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+enum SignInType { email, phone }
 
 class SignInPage extends StatefulWidget {
   const SignInPage({super.key});
@@ -21,6 +24,18 @@ class SignInPage extends StatefulWidget {
 
 class _SignInPageState extends State<SignInPage> {
   final formKey = GlobalKey<FormState>();
+  final arguments = Get.arguments;
+  SignInType signIntype = SignInType.email;
+  bool isPhone = false;
+
+  @override
+  void initState() {
+    if (arguments != null) {
+      signIntype = arguments['signInType'] as SignInType;
+      isPhone = signIntype == SignInType.phone;
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,21 +57,28 @@ class _SignInPageState extends State<SignInPage> {
                     vSpace4,
                     buildSubTitle(context),
                     vSpace28,
-                    AuthTextField(
-                      label: 'Email',
-                      onChanged: (value) {},
-                    ),
-                    vSpace16,
-                    AuthTextField(
-                      label: 'Password',
-                      onChanged: (value) {},
-                    ),
+                    if (!isPhone) ...[
+                      AuthTextField(
+                        label: 'Email',
+                        onChanged: (value) {},
+                      ),
+                      vSpace16,
+                      AuthTextField(
+                        label: 'Password',
+                        onChanged: (value) {},
+                      ),
+                    ],
+                    if (isPhone) ...[
+                      AuthTextField(label: 'Phone'),
+                    ],
                     vSpace28,
                     buildBtn(context),
                     vSpace16,
                     buildOrSeperator(context),
                     vSpace16,
-                    buildGoogleSignInBtn()
+                    buildGoogleSignInBtn(),
+                    vSpace16,
+                    buildPhoneAuthBtn(),
                   ],
                 ),
               ),
@@ -75,10 +97,35 @@ class _SignInPageState extends State<SignInPage> {
     );
   }
 
+  KGradientButton buildPhoneAuthBtn() {
+    return KGradientButton(
+      text: isPhone ? 'Contineu with Email' : 'Continue with Phone',
+      disableGradient: false,
+      icon: AppIcons.phone,
+      onPressed: () {
+        if (isPhone) {
+          Get.back();
+        } else {
+          Get.toNamed(
+            AppRouterConstants.signInPhone,
+            arguments: {'signInType': SignInType.phone},
+          );
+        }
+      },
+    );
+  }
+
   Widget buildBtn(BuildContext context) {
     return KGradientButton(
       text: 'Sign In',
-      onPressed: () async {},
+      onPressed: () {
+        if (isPhone) {
+          Get.toNamed(
+            AppRouterConstants.verifyOtp,
+            arguments: {'otpType': OtpType.signIn},
+          );
+        }
+      },
     );
   }
 

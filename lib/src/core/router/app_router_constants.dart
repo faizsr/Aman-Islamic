@@ -21,8 +21,10 @@ class AppRouterConstants {
 
   static const String donation = '/donation';
 
-  static const String signIn = '/signIn';
+  static const String signInEmail = '/signin-email';
+  static const String signInPhone = '/signin-phone';
   static const String signUp = '/signUp';
+  static const String verifyOtp = '/verify-otp';
 
   static const String masjidLocator = '/masjid-locator';
 

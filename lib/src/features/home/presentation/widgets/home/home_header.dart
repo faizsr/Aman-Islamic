@@ -5,7 +5,6 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/utils.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -83,7 +82,7 @@ class HomeHeader extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 if (!isLoggedIn) {
-                  Get.toNamed(AppRouterConstants.signIn);
+                  Get.toNamed(AppRouterConstants.signInEmail);
                 }
               },
               child: Text(

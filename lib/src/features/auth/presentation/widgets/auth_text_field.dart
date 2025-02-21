@@ -37,6 +37,7 @@ class AuthTextField extends StatelessWidget {
           vSpace8,
         ],
         TextFormField(
+          cursorColor: AppColors.white.withValues(alpha: 0.5),
           autovalidateMode: AutovalidateMode.onUserInteraction,
           controller: controller,
           onTapOutside: (event) =>

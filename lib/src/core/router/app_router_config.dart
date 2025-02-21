@@ -1,6 +1,7 @@
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_in_page.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_up_page.dart';
+import 'package:aman_mobile/src/features/auth/presentation/views/verify_otp_page.dart';
 import 'package:aman_mobile/src/features/calender/presentation/views/calender_page.dart';
 import 'package:aman_mobile/src/features/fasting/presentation/bindings/fasting_bindings.dart';
 import 'package:aman_mobile/src/features/fasting/presentation/views/fasting_page.dart';
@@ -93,13 +94,23 @@ class AppRouterConfig {
       transition: Transition.fade,
     ),
     GetPage(
-      name: AppRouterConstants.signIn,
+      name: AppRouterConstants.signInEmail,
+      page: () => const SignInPage(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
+      name: AppRouterConstants.signInPhone,
       page: () => const SignInPage(),
       transition: Transition.rightToLeft,
     ),
     GetPage(
       name: AppRouterConstants.signUp,
       page: () => const SignUpPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.verifyOtp,
+      page: () => VerifyOtpPage(),
       transition: Transition.fade,
     ),
     GetPage(

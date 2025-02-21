@@ -1,120 +1,111 @@
-// import 'package:community_marketplace_mobile/src/core/common/k_back_button.dart';
-// import 'package:community_marketplace_mobile/src/core/styles/app_colors.dart';
-// import 'package:community_marketplace_mobile/src/core/styles/app_text_styles.dart';
-// import 'package:community_marketplace_mobile/src/core/utils/constants/app_constants.dart';
-// import 'package:community_marketplace_mobile/src/core/styles/app_background.dart';
-// import 'package:community_marketplace_mobile/src/features/auth/domain/entities/user_entity.dart';
-// import 'package:community_marketplace_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
-// import 'package:community_marketplace_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
-// import 'package:community_marketplace_mobile/src/features/auth/presentation/widgets/auth_otp_field.dart';
-// import 'package:community_marketplace_mobile/src/features/auth/presentation/widgets/k_gradient_button.dart';
-// import 'package:community_marketplace_mobile/src/features/auth/presentation/widgets/k_rich_text.dart';
-// import 'package:flutter/material.dart.';
-// import 'package:provider/provider.dart';
+import 'package:aman_mobile/src/core/common/k_gradient_button.dart';
+import 'package:aman_mobile/src/core/common/k_rich_text.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_background.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
+import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:flutter/material.dart.';
+import 'package:get/get.dart';
 
-// enum OtpType { login, signUp }
+enum OtpType { signIn, signUp }
 
-// class VerifyOtpPage extends StatefulWidget {
-//   const VerifyOtpPage({
-//     super.key,
-//     required this.otpType,
-//     required this.phoneNumber,
-//   });
+class VerifyOtpPage extends StatefulWidget {
+  const VerifyOtpPage({super.key});
 
-//   final OtpType otpType;
-//   final String phoneNumber;
+  @override
+  State<VerifyOtpPage> createState() => _VerifyOtpPageState();
+}
 
-//   @override
-//   State<VerifyOtpPage> createState() => _VerifyOtpPageState();
-// }
+class _VerifyOtpPageState extends State<VerifyOtpPage> {
+  final arguments = Get.arguments;
+  late OtpType otpType = arguments['otpType'] as OtpType;
+  late String phone = arguments['phone'] as String;
 
-// class _VerifyOtpPageState extends State<VerifyOtpPage> {
-//   final otpCtlr = TextEditingController();
-//   String otp = '';
+  @override
+  Widget build(BuildContext context) {
+    return AuthBackground(
+      enablaBackBtn: true,
+      child: Scaffold(
+        backgroundColor: AppColors.transparent,
+        appBar: AppBar(toolbarHeight: 0),
+        body: SafeArea(
+          child: AuthLayoutBuilder(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AuthBgCard(
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      buildTitle(context, otpType),
+                      vSpace4,
+                      buildSubTitle(otpType),
+                      vSpace20,
+                      AuthTextField(),
+                      vSpace8,
+                      buildTimerWidget(context),
+                      vSpace20,
+                      buildVerifyBtn(context),
+                      vSpace16,
+                      buildResentBtn(context),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return AppBackground(
-//       enableImg: true,
-//       child: Scaffold(
-//         backgroundColor: AppColors.transparent,
-//         body: Column(
-//           mainAxisAlignment: MainAxisAlignment.center,
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             // Back Button
-//             const KBackButton(),
-//             // Card
-//             AuthBgCard(
-//               content: Column(
-//                 mainAxisSize: MainAxisSize.min,
-//                 children: [
-//                   buildTitle(context, widget.otpType),
-//                   vSpace4,
-//                   buildSubTitle(),
-//                   vSpace32,
-//                   AuthOtpField(
-//                     controller: otpCtlr,
-//                     onChanged: (val) {
-//                       otp = val;
-//                       setState(() {});
-//                     },
-//                   ),
-//                   vSpace40,
-//                   vSpace12,
-//                   buildVerifyBtn(context),
-//                   vSpace16,
-//                   buildResentBtn(context),
-//                   vSpace16,
-//                 ],
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
+  Align buildTimerWidget(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Text(
+        '00:59',
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.white),
+      ),
+    );
+  }
 
-//   Widget buildVerifyBtn(BuildContext context) {
-//     return Consumer<AuthController>(
-//       builder: (context, value, child) {
-//         return KGradientButton(
-//           text: 'Verify',
-//           isLoading: value.isLoading,
-//           onPressed: () {
-//             if (otp.length == 6) {
-//               UserEntity user = UserEntity(
-//                 otp: int.parse(otpCtlr.text),
-//                 phone: widget.phoneNumber,
-//               );
-//               value.verifyOtp(context, user, widget.otpType);
-//             }
-//           },
-//         );
-//       },
-//     );
-//   }
+  Widget buildVerifyBtn(BuildContext context) {
+    return KGradientButton(
+      text: 'Verify',
+      onPressed: () {},
+    );
+  }
 
-//   KRichText buildResentBtn(BuildContext context) {
-//     return KRichText(
-//       text2: 'Request new code',
-//       text2Opc: 0.8,
-//       onTap: () {},
-//     );
-//   }
+  Widget buildResentBtn(BuildContext context) {
+    return Center(
+      child: KRichText(
+        text2: 'Request new code',
+        text2Opc: 0.8,
+        onTap: () {},
+      ),
+    );
+  }
 
-//   KRichText buildSubTitle() {
-//     return const KRichText(
-//       textAlign: TextAlign.center,
-//       padding: EdgeInsets.symmetric(horizontal: 10),
-//       text1: 'Enter your 4-digit number sent your phone number +91*******09',
-//     );
-//   }
+  KRichText buildSubTitle(OtpType otpType) {
+    return KRichText(
+      text1: 'Enter your 6-digit OTP',
+      text2Opc: 0.8,
+      onTap: () => Get.back(),
+    );
+  }
 
-//   Text buildTitle(BuildContext context, OtpType otpType) {
-//     return Text(
-//       otpType == OtpType.login ? 'Login with OTP' : 'Verify your account',
-//       style: AppTextStyles.title(context),
-//     );
-//   }
-// }
+  Text buildTitle(BuildContext context, OtpType otpType) {
+    return Text(
+      otpType == OtpType.signIn ? 'Verify to Sign In!' : 'Verify to Sign Up!',
+      style: AppTextstyles.subTitleLg.copyWith(color: AppColors.white),
+    );
+  }
+}

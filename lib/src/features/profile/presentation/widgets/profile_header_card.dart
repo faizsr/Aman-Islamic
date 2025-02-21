@@ -70,7 +70,7 @@ class ProfileHeaderCard extends StatelessWidget {
                           .titleMedium
                           ?.copyWith(color: AppColors.white),
                       onTap: () {
-                        Get.toNamed(AppRouterConstants.signIn);
+                        Get.toNamed(AppRouterConstants.signInEmail);
                       },
                     ),
                     vSpace2,
