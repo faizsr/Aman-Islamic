@@ -24,7 +24,10 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
 
       if (response.statusCode == 200) {
         final data = response.data['features'][0];
+        log('Location API latitude: $latitude, longitude: $longitude');
+        log('Location Data From API: ${data['properties']['context']['region']}');
         final location = LocationModel.fromJson(data);
+        log('Dart Model: ${location.place} ${location.district}');
         location.latitude = latitude;
         location.longitude = longitude;
         return location;

@@ -72,7 +72,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
               borderRadius: BorderRadius.circular(6),
             ),
             child: SizedBox(
-              height: h * 0.26,
+              height: h * 0.27,
               child: isLoading
                   ? buildPageView(context)
                   : PageView.builder(
@@ -95,7 +95,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
 
   Padding buildPageView(BuildContext context, [DailyPrayer? day]) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 8, 0),
+      padding: const EdgeInsets.fromLTRB(12, 0, 4, 0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(
@@ -161,7 +161,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           time,
           style: Theme.of(context).textTheme.labelLarge,
         ),
-        hSpace8,
+        hSpace2,
         const KCheckBox(),
       ],
     );

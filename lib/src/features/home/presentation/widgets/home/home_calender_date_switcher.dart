@@ -56,17 +56,18 @@ class CalenderDateSwitcher extends StatelessWidget {
       onTap: !isToday ? () => prayerTimesCtlr.getTodaysCalenderIndex() : null,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-        padding: const EdgeInsets.fromLTRB(10, 2, 10, 2),
+        padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
         decoration: BoxDecoration(
           color: !isToday ? AppColors.darkGreen : AppColors.teal,
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(
           'Today',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: !isToday
                     ? AppColors.white.withValues(alpha: 0.8)
                     : AppColors.black,
+                fontFamily: lexendDeca,
               ),
         ),
       ),

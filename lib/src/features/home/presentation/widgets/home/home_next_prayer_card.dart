@@ -116,6 +116,14 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
         location.place.isNotEmpty &&
         location.district.isNotEmpty) {
       locationText = '${location.place}, ${location.district}';
+    } else if (location != null && location.place.isNotEmpty) {
+      locationText = location.place;
+    } else if (location != null && location.district.isNotEmpty) {
+      locationText = location.district;
+    } else if (location != null && location.region.isNotEmpty) {
+      locationText = location.region;
+    } else if (location != null && location.country.isNotEmpty) {
+      locationText = location.country;
     }
     return Container(
       padding: const EdgeInsets.all(2),
