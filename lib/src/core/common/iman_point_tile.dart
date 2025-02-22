@@ -51,7 +51,7 @@ class ImanPointCard extends StatelessWidget {
               style: Theme.of(context)
                   .textTheme
                   .labelLarge
-                  ?.copyWith(color: AppColors.white, fontFamily: lexendDeca),
+                  ?.copyWith(color: AppColors.white),
             ),
             if (showClickArrow) Iconify(AppIcons.arrowRightIos),
           ],
@@ -66,7 +66,7 @@ class ImanPointCard extends StatelessWidget {
         }
       },
       child: Container(
-        padding: EdgeInsets.fromLTRB(10, 4, 10, 4),
+        padding: EdgeInsets.fromLTRB(10, 6, 10, 6),
         decoration: BoxDecoration(
           color: AppColors.darkGreen,
           borderRadius: BorderRadius.circular(6),
@@ -82,8 +82,8 @@ class ImanPointCard extends StatelessWidget {
               'Earn',
               style: Theme.of(context)
                   .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColors.white, fontFamily: lexendDeca),
+                  .bodySmall
+                  ?.copyWith(color: AppColors.white),
             )
           ],
         ),

@@ -98,6 +98,7 @@ class AuthController extends GetxController {
           content: 'Account Created',
           type: SnackType.success,
         );
+        loggedInStatus(true);
       case ResponseTypeStatus.invalidOtp:
         showCustomSnackbar(
           content: 'Verification Failed',
@@ -135,11 +136,13 @@ class AuthController extends GetxController {
           await saveRefreshTokenUsecase.call(refreshToken);
           // saving login status
           await saveSignedInStatusUsecase.call(true);
+          loggedInStatus(true);
         } else {
           showCustomSnackbar(
             content: 'Account Created',
             type: SnackType.success,
           );
+          loggedInStatus(true);
         }
 
         Get.offAllNamed(AppRouterConstants.main);
@@ -161,7 +164,7 @@ class AuthController extends GetxController {
         String token = result.token;
         String refreshToken = result.refreshToken;
         log('Token: $token, RefreshToken: $refreshToken');
-
+        loggedInStatus(true);
         // saving token
         await saveAccessTokenUsecase.call(token);
         // saving refresh token
@@ -245,5 +248,13 @@ class AuthController extends GetxController {
     }
 
     isLoading(false);
+  }
+
+  Future<void> logout() async {
+    loggedInStatus(false);
+    await saveSignedInStatusUsecase.call(false);
+    await saveAccessTokenUsecase.call('');
+    await saveAccessTokenUsecase.call('');
+    log('Logout Successfull');
   }
 }

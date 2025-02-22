@@ -105,7 +105,9 @@ class _SignInPageState extends State<SignInPage> {
       text: 'Continue with Google',
       disableGradient: false,
       icon: AppIcons.google,
-      onPressed: () {},
+      onPressed: () {
+        authCtlr.googleSignIn();
+      },
     );
   }
 
