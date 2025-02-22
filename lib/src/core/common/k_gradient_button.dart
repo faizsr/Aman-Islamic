@@ -82,11 +82,12 @@ class KGradientButton extends StatelessWidget {
                   if (!isLoading) Text(text, style: style),
                   if (isLoading)
                     Platform.isAndroid
-                        ? Transform.scale(
-                            scale: 0.5,
+                        ? SizedBox(
+                            height: 16,
+                            width: 16,
                             child: CircularProgressIndicator(
                               color: AppColors.white,
-                              strokeWidth: 2,
+                              strokeWidth: 1,
                             ),
                           )
                         : CupertinoActivityIndicator(color: AppColors.white),

@@ -27,7 +27,7 @@ class UserModel {
     return UserModel(
       name: json['name'],
       email: json['email'],
-      phone: json['phone'],
+      phone: json['phone'] ?? '',
       profileUrl: json['photo'] ?? '',
     );
   }

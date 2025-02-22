@@ -44,4 +44,4 @@ final separator3 = Divider(
   height: 1,
 );
 
-bool isLoggedIn = false;
+// bool isLoggedIn = false;

@@ -3,37 +3,37 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   @override
-  Future<void> saveLoggedStatus(bool status) async {
+  Future<void> saveSignedInStatus(bool status) async {
     SharedPreferences sf = await SharedPreferences.getInstance();
     sf.setBool('IS_LOGGED', status);
   }
 
   @override
-  Future<bool> getLoggedStatus() async {
+  Future<bool> getSignedInStatus() async {
     SharedPreferences sf = await SharedPreferences.getInstance();
     return sf.getBool('IS_LOGGED') ?? false;
   }
 
   @override
-  Future<void> saveUserToken(String token) async {
+  Future<void> saveAccessToken(String token) async {
     SharedPreferences sf = await SharedPreferences.getInstance();
     sf.setString('USER_TOKEN', token);
   }
 
   @override
-  Future<String> getUserToken() async {
+  Future<String> getAccessToken() async {
     SharedPreferences sf = await SharedPreferences.getInstance();
     return sf.getString('USER_TOKEN') ?? '';
   }
 
   @override
-  Future<void> saveUserRefreshToken(String refreshToken) async {
+  Future<void> saveRefreshToken(String refreshToken) async {
     SharedPreferences sf = await SharedPreferences.getInstance();
     sf.setString('USER_REFRESH_TOKEN', refreshToken);
   }
 
   @override
-  Future<String> getUserRefreshToken() async {
+  Future<String> getRefreshToken() async {
     SharedPreferences sf = await SharedPreferences.getInstance();
     return sf.getString('USER_REFRESH_TOKEN') ?? '';
   }

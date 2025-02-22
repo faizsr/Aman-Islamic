@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_in_page.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_up_page.dart';
@@ -26,6 +27,11 @@ import 'package:get/get.dart';
 
 class AppRouterConfig {
   static final routes = [
+    GetPage(
+      name: AppRouterConstants.main,
+      page: () => BottomNavPage(),
+      transition: Transition.fade,
+    ),
     GetPage(
       name: AppRouterConstants.quranSurah,
       page: () => const QuranSurahPage(),

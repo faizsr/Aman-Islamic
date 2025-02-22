@@ -1,6 +1,6 @@
 import 'package:aman_mobile/src/core/di/dependency_injection.dart';
-import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
 import 'package:aman_mobile/src/core/router/app_router_config.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/services/background_services.dart';
 import 'package:aman_mobile/src/core/services/notification_services.dart';
 import 'package:aman_mobile/src/core/styles/app_theme.dart';
@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
       title: 'Aman App',
       theme: AppTheme.light,
       themeMode: ThemeMode.light,
-      home: BottomNavPage(),
+      initialRoute: AppRouterConstants.main,
       getPages: AppRouterConfig.routes,
     );
   }

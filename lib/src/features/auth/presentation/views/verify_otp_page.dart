@@ -3,6 +3,9 @@ import 'package:aman_mobile/src/core/common/k_rich_text.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/validators/input_validators.dart';
+import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_background.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
@@ -20,9 +23,19 @@ class VerifyOtpPage extends StatefulWidget {
 }
 
 class _VerifyOtpPageState extends State<VerifyOtpPage> {
+  final otpCtlr = TextEditingController();
+  final authCtlr = Get.find<AuthController>();
+  final formKey = GlobalKey<FormState>();
   final arguments = Get.arguments;
-  late OtpType otpType = arguments['otpType'] as OtpType;
-  late String phone = arguments['phone'] as String;
+  late OtpType otpType;
+  late UserModel user;
+
+  @override
+  void initState() {
+    otpType = arguments['otpType'] as OtpType;
+    user = arguments['user'] as UserModel;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,22 +51,28 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AuthBgCard(
-                  content: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      buildTitle(context, otpType),
-                      vSpace4,
-                      buildSubTitle(otpType),
-                      vSpace20,
-                      AuthTextField(),
-                      vSpace8,
-                      buildTimerWidget(context),
-                      vSpace20,
-                      buildVerifyBtn(context),
-                      vSpace16,
-                      buildResentBtn(context),
-                    ],
+                  content: Form(
+                    key: formKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        buildTitle(context, otpType),
+                        vSpace4,
+                        buildSubTitle(otpType),
+                        vSpace20,
+                        AuthTextField(
+                          controller: otpCtlr,
+                          validator: InputValidator.pin,
+                        ),
+                        vSpace8,
+                        buildTimerWidget(context),
+                        vSpace20,
+                        buildVerifyBtn(context),
+                        vSpace16,
+                        buildResentBtn(context),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -78,10 +97,24 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
   }
 
   Widget buildVerifyBtn(BuildContext context) {
-    return KGradientButton(
-      text: 'Verify',
-      onPressed: () {},
-    );
+    return Obx(() {
+      return KGradientButton(
+        text: 'Verify',
+        isLoading: authCtlr.isLoading.value,
+        onPressed: () {
+          if (formKey.currentState!.validate()) {
+            String type = '';
+            if (otpType == OtpType.signIn) {
+              type = 'login';
+            } else if (otpType == OtpType.signUp) {
+              type = 'register';
+            }
+            user.otp = otpCtlr.text;
+            authCtlr.verifyOtp(user, type);
+          }
+        },
+      );
+    });
   }
 
   Widget buildResentBtn(BuildContext context) {

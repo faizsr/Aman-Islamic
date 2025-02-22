@@ -1,8 +1,8 @@
 abstract class AuthLocalDataSource {
-  Future<void> saveLoggedStatus(bool status);
-  Future<bool> getLoggedStatus();
-  Future<void> saveUserToken(String token);
-  Future<String> getUserToken();
-  Future<void> saveUserRefreshToken(String refreshToken);
-  Future<String> getUserRefreshToken();
+  Future<void> saveSignedInStatus(bool status);
+  Future<bool> getSignedInStatus();
+  Future<void> saveAccessToken(String token);
+  Future<String> getAccessToken();
+  Future<void> saveRefreshToken(String refreshToken);
+  Future<String> getRefreshToken();
 }

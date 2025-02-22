@@ -5,8 +5,12 @@ import 'package:aman_mobile/src/features/auth/data/data_sources/remote/auth_remo
 import 'package:aman_mobile/src/features/auth/data/data_sources/remote/auth_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:aman_mobile/src/features/auth/domain/repositories/auth_repository.dart';
+import 'package:aman_mobile/src/features/auth/domain/usecases/get_signed_in_status_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/log_out_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/resend_otp_usecase.dart';
+import 'package:aman_mobile/src/features/auth/domain/usecases/save_access_token_usecase.dart';
+import 'package:aman_mobile/src/features/auth/domain/usecases/save_refresh_token_usecase.dart';
+import 'package:aman_mobile/src/features/auth/domain/usecases/save_signed_in_status_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/sign_in_with_email_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/sign_in_with_google_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/sign_in_with_phone_usecase.dart';
@@ -56,6 +60,18 @@ Future<void> initAuthInjections() async {
   sl.registerLazySingleton(
     () => LogOutUsecase(authRepository: sl()),
   );
+  sl.registerLazySingleton(
+    () => GetSignedInStatusUsecase(authRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SaveSignedInStatusUsecase(authRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SaveAccessTokenUsecase(authRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SaveRefreshTokenUsecase(authRepository: sl()),
+  );
 
   // Controller
   Get.put(AuthController(
@@ -65,6 +81,10 @@ Future<void> initAuthInjections() async {
     signInWithGoogleUsecase: sl(),
     signInWithPhoneUsecase: sl(),
     signUpUsecase: sl(),
-    verifyOtpPage: sl(),
+    verifyOtpUsecase: sl(),
+    getSignedInStatusUsecase: sl(),
+    saveSignedInStatusUsecase: sl(),
+    saveAccessTokenUsecase: sl(),
+    saveRefreshTokenUsecase: sl(),
   ));
 }

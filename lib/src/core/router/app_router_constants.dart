@@ -31,4 +31,6 @@ class AppRouterConstants {
   static const String fasting = '/fasting';
 
   static const String zakatCalculator = '/zakat-calculator';
+
+  static const String main = '/main';
 }

@@ -30,11 +30,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthResponseModel> signUp({required UserModel user}) async {
     final String url = '$baseUrl$register';
+    log('Sign Up URL: $url');
 
     try {
       final response = await dio.post(
         url,
-        options: Options(extra: user.toMap()),
+        data: user.toMap(),
       );
 
       // ----- register success (sending otp) -----
@@ -46,21 +47,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           token: body['token'],
         );
       }
-
+    } on DioException catch (e) {
       // ----- user already exist -----
-      if (response.statusCode == 409) {
-        final body = response.data;
-        log('(if) Body: $body ${response.statusCode}');
+      if (e.response?.statusCode == 409) {
+        final body = e.response?.data;
+        log('(if) Body: $body ${e.response?.statusCode}');
         return AuthResponseModel(message: ResponseTypeStatus.alreadyExist);
       }
 
       // ----- internal error -----
-      if (response.statusCode == 500) {
-        log('(if) Body: ${response.data} ${response.statusCode}');
+      if (e.response?.statusCode == 500) {
+        log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
         return AuthResponseModel(message: ResponseTypeStatus.error);
       }
 
-      log('(not) ${response.statusCode} ${response.data}');
+      log('(not) ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
       log('Error in Manual Sign Up: $e');
     }
@@ -70,11 +71,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthResponseModel> emailLogin({required UserModel user}) async {
     final String url = '$baseUrl$passwordLogin';
+    final body = {
+      'email': user.email,
+      'password': user.password,
+    };
+    log('URL: $url, Body: $body');
+
     try {
-      final response = await dio.post(
-        url,
-        options: Options(extra: user.toMap()),
-      );
+      final response = await dio.post(url, data: body);
 
       // ----- login success -----
       if (response.statusCode == 200) {
@@ -88,17 +92,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         );
       }
 
+      log('(not) ${response.statusCode} ${response.data}');
+    } on DioException catch (e) {
       // ----- user not exist -----
-      if (response.statusCode == 404) {
-        final body = response.data;
-        log('(if) Body: $body ${response.statusCode}');
+      if (e.response?.statusCode == 404) {
+        final body = e.response?.data;
+        log('(if) Body: $body ${e.response?.statusCode}');
         return AuthResponseModel(message: ResponseTypeStatus.notExist);
       }
 
       // ----- auto reset password for google login user at first time -----
-      if (response.statusCode == 403) {
-        final body = response.data;
-        log('(if) Body: $body ${response.statusCode}');
+      if (e.response?.statusCode == 403) {
+        final body = e.response?.data;
+        log('(if) Body: $body ${e.response?.statusCode}');
         return AuthResponseModel(
           message: ResponseTypeStatus.googleUserNotAuthorized,
           token: body['token'],
@@ -106,9 +112,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
 
       // ----- email or password didn't match || user not verified -----
-      if (response.statusCode == 401) {
-        final body = response.data;
-        log('(if) Body: $body ${response.statusCode}');
+      if (e.response?.statusCode == 401) {
+        final body = e.response?.data;
+        log('(if) Body: $body ${e.response?.statusCode}');
         if (body['message'] == 'User not verified! OTP send.') {
           return AuthResponseModel(
             message: ResponseTypeStatus.notVerified,
@@ -117,11 +123,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         }
         if (body['message'] == "Username or password didn't match! ") {
           return AuthResponseModel(
-              message: ResponseTypeStatus.emailPassNotMatch);
+            message: ResponseTypeStatus.emailPassNotMatch,
+          );
         }
       }
-
-      log('(not) ${response.statusCode} ${response.data}');
     } catch (e) {
       log('Error in email login: $e');
     }
@@ -131,13 +136,17 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthResponseModel> phoneLogin({required UserModel user}) async {
     final String url = '$baseUrl$phoneLogIn';
+    final body = {'phone': user.phone};
 
     try {
-      final response = await dio.post(url, data: {'phone': user.phone});
-      log('StatusCode: ${response.statusCode}');
+      final response = await dio.post(url, data: body);
       if (response.statusCode == 200) {
-        log('Successfully Logged In (phone): ${response.data}');
-        return AuthResponseModel(message: ResponseTypeStatus.success);
+        final body = response.data;
+        log('Successfully Logged In (phone): $body');
+        return AuthResponseModel(
+          message: ResponseTypeStatus.success,
+          token: body['token'],
+        );
       }
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
@@ -164,10 +173,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           profileUrl: user.photoUrl ?? '',
         );
         try {
-          final response = await dio.post(
-            url,
-            options: Options(extra: userModel.toMap()),
-          );
+          final response = await dio.post(url, data: userModel.toMap());
 
           // ----- If user already exist -----
           if (response.statusCode == 200) {
@@ -181,11 +187,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
               user: UserModel.fromJson(body['user']),
             );
           }
-
+        } on DioException catch (e) {
           // ----- registering new user -----
-          if (response.statusCode == 201) {
-            final body = response.data;
-            log('Body: $body ${response.statusCode}');
+          if (e.response?.statusCode == 201) {
+            final body = e.response?.data;
+            log('Body: $body ${e.response?.statusCode}');
             return AuthResponseModel(
               message: ResponseTypeStatus.accCreated,
               token: body['token'],
@@ -195,11 +201,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           }
 
           // ----- internal error -----
-          if (response.statusCode == 500) {
-            log('Body: ${response.data} ${response.statusCode}');
+          if (e.response?.statusCode == 500) {
+            log('Body: ${e.response?.data} ${e.response?.statusCode}');
             return AuthResponseModel(message: ResponseTypeStatus.error);
           }
-          log('${response.statusCode} ${response.data}');
+          log('${e.response?.statusCode} ${e.response?.data}');
         } catch (e) {
           log('Error in google login from backend: $e');
         }
@@ -212,20 +218,24 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<AuthResponseModel> verfiyOtp({required UserModel user}) async {
+  Future<AuthResponseModel> verfiyOtp(
+      {required UserModel user, required String type}) async {
     final String url = '$baseUrl$otpPath';
-    log('Email: ${user.otp}');
     final body = {
       'otp': user.otp,
       'password': user.password,
       'email': user.email,
+      'action': 'register',
     };
     final headers = {'Authorization': 'Bearer ${user.token}'};
+
+    log('URL: $url, Body: $body, Token: ${user.token}');
 
     try {
       final response = await dio.post(
         url,
-        options: Options(extra: body, headers: headers),
+        data: body,
+        options: Options(headers: headers),
       );
 
       // ----- verify success -----
@@ -234,12 +244,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         log('Body: ${response.data}');
         return AuthResponseModel(message: ResponseTypeStatus.success);
       }
+    } on DioException catch (e) {
       // ----- invalid otp -----
-      if (response.statusCode == 401) {
+      if (e.response?.statusCode == 401) {
         log('(if) invalid otp');
         return AuthResponseModel(message: ResponseTypeStatus.invalidOtp);
       }
-      log('(not) ${response.statusCode} ${response.data}');
+      log('(not) ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
       log('Error in verify: $e');
     }
@@ -255,7 +266,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       final response = await dio.patch(
         url,
-        options: Options(extra: body, headers: headers),
+        data: body,
+        options: Options(headers: headers),
       );
 
       // ----- resend success -----
@@ -267,8 +279,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           token: body['token'],
         );
       }
+    } on DioException catch (e) {
       // ----- user not found -----
-      if (response.statusCode == 404) {
+      if (e.response?.statusCode == 404) {
         return AuthResponseModel(message: ResponseTypeStatus.notExist);
       }
     } catch (e) {
@@ -285,7 +298,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       final response = await dio.post(
         url,
-        options: Options(extra: body),
+        data: body,
       );
 
       // ----- verify success -----
@@ -295,12 +308,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         log('Body: $body');
         return AuthResponseModel(message: ResponseTypeStatus.success);
       }
+    } on DioException catch (e) {
       // ----- invalid otp -----
-      if (response.statusCode == 404) {
-        log('(if) User Not Found ${response.data}');
+      if (e.response?.statusCode == 404) {
+        log('(if) User Not Found ${e.response?.data}');
         return AuthResponseModel(message: ResponseTypeStatus.notExist);
       }
-      log('(not) ${response.statusCode} ${response.data}');
+      log('(not) ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
       log('Error in verify: $e');
     }
@@ -315,8 +329,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       'newPassword': user.newPassword
     };
 
-    final token = await authLocalDataSource.getUserToken();
-    final refreshToken = await authLocalDataSource.getUserRefreshToken();
+    final token = await authLocalDataSource.getAccessToken();
+    final refreshToken = await authLocalDataSource.getRefreshToken();
     final headers = {
       'Authorization': 'Bearer $token',
       'refreshToken': 'Bearer $refreshToken',
@@ -325,7 +339,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       final response = await dio.patch(
         url,
-        options: Options(extra: body, headers: headers),
+        data: body,
+        options: Options(headers: headers),
       );
 
       // ----- change password success -----
@@ -333,12 +348,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         log('(if) Password changed successfully: ${response.statusCode} ${response.data}');
         return AuthResponseModel(message: ResponseTypeStatus.success);
       }
+    } on DioException catch (e) {
       // ----- incorrect old password -----
-      if (response.statusCode == 401) {
-        log('(if) Incorrect Old Password ${response.statusCode}');
+      if (e.response?.statusCode == 401) {
+        log('(if) Incorrect Old Password ${e.response?.statusCode}');
         return AuthResponseModel(message: ResponseTypeStatus.notAuthorized);
       }
-      log('(not) ${response.statusCode} ${response.data}');
+      log('(not) ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
       log('Error in verify: $e');
     }

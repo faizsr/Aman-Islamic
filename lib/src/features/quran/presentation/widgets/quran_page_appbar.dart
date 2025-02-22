@@ -2,7 +2,9 @@ import 'package:aman_mobile/src/core/common/iman_point_tile.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
   const QuranPageAppbar({super.key});
@@ -12,6 +14,8 @@ class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authCtlr = Get.find<AuthController>();
+
     return AppBar(
       backgroundColor: Colors.white,
       title: Text(
@@ -19,11 +23,14 @@ class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
         style: AppTextstyles.subTitleLg,
       ),
       actions: [
-        ImanPointCard(
-          value: 0,
-          isLoggedIn: isLoggedIn,
-          decoration: true,
-        ),
+        Obx(() {
+          bool isLoggedIn = authCtlr.loggedInStatus.value;
+          return ImanPointCard(
+            value: 0,
+            isLoggedIn: isLoggedIn,
+            decoration: true,
+          );
+        }),
         hSpace12,
         // IconButton(
         //   onPressed: () {},

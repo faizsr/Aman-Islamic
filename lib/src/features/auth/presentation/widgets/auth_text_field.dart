@@ -47,6 +47,7 @@ class AuthTextField extends StatelessWidget {
               .bodyMedium
               ?.copyWith(color: AppColors.white),
           decoration: InputDecoration(
+            errorStyle: Theme.of(context).textTheme.bodySmall,
             suffixIcon: enableSuffix
                 ? KTextButton(
                     padding: EdgeInsets.only(right: 12),

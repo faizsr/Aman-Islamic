@@ -48,12 +48,33 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<AuthResponseModel> verfiyOtp({required UserModel user}) async {
-    return await authRemoteDataSource.verfiyOtp(user: user);
+  Future<AuthResponseModel> verfiyOtp(
+      {required UserModel user, required String type}) async {
+    return await authRemoteDataSource.verfiyOtp(user: user, type: type);
   }
 
   @override
   Future<void> logOut() async {
     return await authRemoteDataSource.logOut();
+  }
+
+  @override
+  Future<void> saveSignedInStatus(bool status) async {
+    await authLocalDataSource.saveSignedInStatus(status);
+  }
+
+  @override
+  Future<void> saveRefreshToken(String refreshToken) async {
+    await authLocalDataSource.saveRefreshToken(refreshToken);
+  }
+
+  @override
+  Future<void> saveAccessToken(String token) async {
+    await authLocalDataSource.saveAccessToken(token);
+  }
+
+  @override
+  Future<bool> getSignedInStatus() async {
+    return await authLocalDataSource.getSignedInStatus();
   }
 }

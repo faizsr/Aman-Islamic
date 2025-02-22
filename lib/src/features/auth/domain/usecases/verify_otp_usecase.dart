@@ -6,7 +6,7 @@ class VerifyOtpUsecase {
 
   VerifyOtpUsecase({required this.authRepository});
 
-  Future<AuthResponseModel> call(UserModel user) async {
-    return await authRepository.verfiyOtp(user: user);
+  Future<AuthResponseModel> call(UserModel user, String type) async {
+    return await authRepository.verfiyOtp(user: user, type: type);
   }
 }

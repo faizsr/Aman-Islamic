@@ -3,7 +3,9 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
-import 'package:aman_mobile/src/features/auth/presentation/views/verify_otp_page.dart';
+import 'package:aman_mobile/src/core/utils/validators/input_validators.dart';
+import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_background.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
@@ -23,7 +25,11 @@ class SignInPage extends StatefulWidget {
 }
 
 class _SignInPageState extends State<SignInPage> {
+  final authCtlr = Get.find<AuthController>();
   final formKey = GlobalKey<FormState>();
+  final emailCtlr = TextEditingController();
+  final passwordCtlr = TextEditingController();
+  final phoneCtlr = TextEditingController();
   final arguments = Get.arguments;
   SignInType signIntype = SignInType.email;
   bool isPhone = false;
@@ -60,16 +66,21 @@ class _SignInPageState extends State<SignInPage> {
                     if (!isPhone) ...[
                       AuthTextField(
                         label: 'Email',
-                        onChanged: (value) {},
+                        controller: emailCtlr,
+                        validator: InputValidator.email,
                       ),
                       vSpace16,
                       AuthTextField(
                         label: 'Password',
-                        onChanged: (value) {},
+                        controller: passwordCtlr,
                       ),
                     ],
                     if (isPhone) ...[
-                      AuthTextField(label: 'Phone'),
+                      AuthTextField(
+                        label: 'Phone',
+                        controller: phoneCtlr,
+                        validator: InputValidator.phone,
+                      ),
                     ],
                     vSpace28,
                     buildBtn(context),
@@ -94,12 +105,13 @@ class _SignInPageState extends State<SignInPage> {
       text: 'Continue with Google',
       disableGradient: false,
       icon: AppIcons.google,
+      onPressed: () {},
     );
   }
 
   KGradientButton buildPhoneAuthBtn() {
     return KGradientButton(
-      text: isPhone ? 'Contineu with Email' : 'Continue with Phone',
+      text: isPhone ? 'Continue with Email' : 'Continue with Phone',
       disableGradient: false,
       icon: AppIcons.phone,
       onPressed: () {
@@ -116,17 +128,26 @@ class _SignInPageState extends State<SignInPage> {
   }
 
   Widget buildBtn(BuildContext context) {
-    return KGradientButton(
-      text: 'Sign In',
-      onPressed: () {
-        if (isPhone) {
-          Get.toNamed(
-            AppRouterConstants.verifyOtp,
-            arguments: {'otpType': OtpType.signIn},
-          );
-        }
-      },
-    );
+    return Obx(() {
+      return KGradientButton(
+        text: 'Sign In',
+        isLoading: authCtlr.isLoading.value,
+        onPressed: () {
+          if (formKey.currentState!.validate()) {
+            if (isPhone) {
+              final user = UserModel(phone: phoneCtlr.text);
+              authCtlr.phoneSignIn(user);
+            } else {
+              final user = UserModel(
+                email: emailCtlr.text,
+                password: passwordCtlr.text,
+              );
+              authCtlr.emailSignIn(user);
+            }
+          }
+        },
+      );
+    });
   }
 
   KRichText buildSubTitle(BuildContext context) {

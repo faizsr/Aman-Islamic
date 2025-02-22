@@ -1,8 +1,10 @@
-import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
-import 'package:aman_mobile/src/features/auth/presentation/views/verify_otp_page.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/core/utils/validators/input_validators.dart';
+import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_background.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
@@ -20,7 +22,11 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
+  final authCtlr = Get.find<AuthController>();
   final formKey = GlobalKey<FormState>();
+  final nameCltr = TextEditingController();
+  final emailCtlr = TextEditingController();
+  final passwordCtlr = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -46,20 +52,30 @@ class _SignUpPageState extends State<SignUpPage> {
                         vSpace4,
                         buildSubTitle(context),
                         vSpace32,
-                        AuthTextField(label: 'Name'),
+                        AuthTextField(
+                          label: 'Name',
+                          controller: nameCltr,
+                          validator: InputValidator.name,
+                        ),
                         vSpace16,
                         AuthTextField(
                           label: 'Email Address',
-                          onChanged: (value) {},
+                          controller: emailCtlr,
+                          validator: InputValidator.email,
                         ),
                         vSpace16,
                         vSpace12,
                         AuthTextField(
                           label: 'Password',
-                          onChanged: (value) {},
+                          controller: passwordCtlr,
+                          validator: InputValidator.password,
                         ),
                         vSpace28,
                         buildBtn(context),
+                        vSpace16,
+                        buildOrSeperator(context),
+                        vSpace16,
+                        buildGoogleSignInBtn(),
                       ],
                     ),
                   ),
@@ -73,13 +89,31 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   Widget buildBtn(BuildContext context) {
+    return Obx(() {
+      return KGradientButton(
+        text: 'Sign Up',
+        isLoading: authCtlr.isLoading.value,
+        onPressed: () {
+          if (formKey.currentState!.validate()) {
+            final user = UserModel(
+              name: nameCltr.text,
+              email: emailCtlr.text,
+              password: passwordCtlr.text,
+            );
+            authCtlr.signUp(user);
+          }
+        },
+      );
+    });
+  }
+
+  KGradientButton buildGoogleSignInBtn() {
     return KGradientButton(
-      text: 'Sign Up',
+      text: 'Continue with Google',
+      disableGradient: false,
+      icon: AppIcons.google,
       onPressed: () {
-        Get.toNamed(
-          AppRouterConstants.verifyOtp,
-          arguments: {'otpType': OtpType.signUp, 'phone': '7902427009'},
-        );
+        authCtlr.googleSignIn();
       },
     );
   }
@@ -97,6 +131,18 @@ class _SignUpPageState extends State<SignUpPage> {
     return Text(
       'Create an account',
       style: AppTextstyles.subTitleLg.copyWith(color: AppColors.white),
+    );
+  }
+
+  Center buildOrSeperator(BuildContext context) {
+    return Center(
+      child: Text(
+        'OR',
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
+      ),
     );
   }
 }
