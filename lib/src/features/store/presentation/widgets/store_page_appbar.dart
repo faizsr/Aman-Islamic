@@ -41,6 +41,17 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
           color: AppColors.black,
         ),
         hSpace4,
+        KIconButton(
+          icon: AppIcons.bag,
+          iconSize: 22,
+          color: AppColors.black,
+        ),
+        hSpace4,
+        KIconButton(
+          icon: AppIcons.orderTruck,
+          iconSize: 22,
+          color: AppColors.black,
+        ),
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(40),
@@ -65,6 +76,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
                     label: 'Filter',
                     labelSmall: true,
                     icon: AppIcons.filter,
+                    iconColor: AppColors.black,
                     borderColor: AppColors.lightGreen.withValues(alpha: 0.6),
                   ),
                 ],

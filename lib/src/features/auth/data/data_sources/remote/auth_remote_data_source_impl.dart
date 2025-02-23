@@ -79,6 +79,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
     try {
       final response = await dio.post(url, data: body);
+      log('Response: ${response.statusCode} ${response.data}');
 
       // ----- login success -----
       if (response.statusCode == 200) {

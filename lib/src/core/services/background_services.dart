@@ -53,7 +53,7 @@ void initWorkManager() {
   Workmanager().registerPeriodicTask(
     dailyPrayerTimeTask,
     dailyPrayerTimeTask,
-    frequency: const Duration(hours: 1, minutes: 20),
+    frequency: const Duration(minutes: 20),
     existingWorkPolicy: ExistingWorkPolicy.update,
     constraints: Constraints(networkType: NetworkType.connected),
   );

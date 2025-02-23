@@ -3,13 +3,17 @@ import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
     super.key,
+    required this.product,
   });
+
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +21,10 @@ class ProductCard extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        Get.toNamed(AppRouterConstants.product);
+        Get.toNamed(
+          AppRouterConstants.product,
+          arguments: {'productId': product.id},
+        );
       },
       child: SizedBox(
         width: (w / 2) - 24,
@@ -31,11 +38,19 @@ class ProductCard extends StatelessWidget {
                   color: AppColors.lightGreen.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image(
+                    image: NetworkImage(product.thumbnail),
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
             ),
             vSpace8,
             Text(
-              'Tasbeeh Chain',
+              product.name,
+              maxLines: 1,
               style: Theme.of(context).textTheme.labelLarge,
             ),
             vSpace8,
@@ -49,7 +64,7 @@ class ProductCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  'AED 10',
+                  'AED ${product.price}',
                   style: Theme.of(context)
                       .textTheme
                       .labelLarge

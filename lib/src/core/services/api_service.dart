@@ -11,10 +11,14 @@ class ApiService {
     final now = DateTime.now();
     final date = '${now.day}-${now.month}-${now.year}';
     final dio = Dio();
+    LocationModel? location;
 
     try {
-      var locationBox = Hive.lazyBox<LocationModel>('location');
-      var location = await locationBox.get('data');
+      final isBoxOpen = Hive.isBoxOpen('location');
+      if (isBoxOpen) {
+        var locationBox = Hive.lazyBox<LocationModel>('location');
+        location = await locationBox.get('data');
+      }
       final response = await dio.get(
         '${NetworkConstants.timingsBaseUrl}/$date',
         queryParameters: {
