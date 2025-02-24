@@ -19,6 +19,9 @@ import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/views/mosque_list_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/cart_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/checkout_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/order_success_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/product_detail_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/store_products_list_page.dart';
 import 'package:aman_mobile/src/features/zakat_calculator/presentation/bindings/zakat_bindings.dart';
@@ -135,6 +138,21 @@ class AppRouterConfig {
       page: () => const ZakatCalculatorPage(),
       transition: Transition.fade,
       binding: ZakatBindings(),
+    ),
+    GetPage(
+      name: AppRouterConstants.cart,
+      page: () => const CartPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.checkout,
+      page: () => const CheckoutPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.orderSuccess,
+      page: () => const OrderSuccessFailurePage(),
+      transition: Transition.fade,
     ),
   ];
 }

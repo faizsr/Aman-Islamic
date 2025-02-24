@@ -43,5 +43,3 @@ final separator3 = Divider(
   color: AppColors.darkGreen.withValues(alpha: 0.2),
   height: 1,
 );
-
-// bool isLoggedIn = false;

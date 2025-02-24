@@ -7,19 +7,27 @@ class AuthTextField extends StatelessWidget {
   const AuthTextField({
     super.key,
     this.label = '',
+    this.hintText,
     this.isPhone = false,
     this.enableSuffix = false,
     this.validator,
     this.controller,
     this.onChanged,
+    this.labelColor,
+    this.borderColor,
+    this.focusedBorderColor,
   });
 
   final String label;
+  final String? hintText;
   final bool isPhone;
   final bool enableSuffix;
   final String? Function(String?)? validator;
   final TextEditingController? controller;
   final void Function(String)? onChanged;
+  final Color? labelColor;
+  final Color? borderColor;
+  final Color? focusedBorderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +40,7 @@ class AuthTextField extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .bodySmall
-                ?.copyWith(color: AppColors.white),
+                ?.copyWith(color: labelColor ?? AppColors.white),
           ),
           vSpace8,
         ],
@@ -45,8 +53,13 @@ class AuthTextField extends StatelessWidget {
           style: Theme.of(context)
               .textTheme
               .bodyMedium
-              ?.copyWith(color: AppColors.white),
+              ?.copyWith(color: labelColor ?? AppColors.white),
           decoration: InputDecoration(
+            hintText: hintText,
+            hintStyle: Theme.of(context)
+                .textTheme
+                .bodyMedium
+                ?.copyWith(color: AppColors.lightGreen),
             errorStyle: Theme.of(context).textTheme.bodySmall,
             suffixIcon: enableSuffix
                 ? KTextButton(
@@ -56,35 +69,35 @@ class AuthTextField extends StatelessWidget {
                   )
                 : null,
             contentPadding: const EdgeInsets.all(10),
-            focusColor: AppColors.white,
+            focusColor: focusedBorderColor ?? AppColors.white,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide(
-                color: AppColors.white.withValues(alpha: 0.2),
+                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide(
-                color: AppColors.white.withValues(alpha: 0.2),
+                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide(
-                color: AppColors.white.withValues(alpha: 0.2),
+                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
               ),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide(
-                color: AppColors.white.withValues(alpha: 0.2),
+                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
               ),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
               borderSide: BorderSide(
-                color: AppColors.white.withValues(alpha: 0.2),
+                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
               ),
             ),
             prefixIcon: isPhone

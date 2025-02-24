@@ -2,29 +2,30 @@ import 'dart:developer';
 
 import 'package:aman_mobile/src/core/network/network_constants.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
-import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:dio/dio.dart';
-import 'package:hive_ce/hive.dart';
 
 class ApiService {
   static Future<DailyPrayer?> fetchTodaysPrayerTimes() async {
     final now = DateTime.now();
     final date = '${now.day}-${now.month}-${now.year}';
     final dio = Dio();
-    LocationModel? location;
+    // LocationModel? location;
 
     try {
-      final isBoxOpen = Hive.isBoxOpen('location');
-      if (isBoxOpen) {
-        var locationBox = Hive.lazyBox<LocationModel>('location');
-        location = await locationBox.get('data');
-      }
+      // final isBoxOpen = Hive.isBoxOpen('location');
+      // if (isBoxOpen) {
+      //   var locationBox = Hive.lazyBox<LocationModel>('location');
+      //   location = await locationBox.get('data');
+      // }
       final response = await dio.get(
         '${NetworkConstants.timingsBaseUrl}/$date',
         queryParameters: {
-          'country': location?.countryCode ?? 'IN',
-          'state': location?.region ?? 'Kerala',
-          'city': location?.place ?? 'Perinthalmanna',
+          // 'country': location?.countryCode ?? 'IN',
+          // 'state': location?.region ?? 'Kerala',
+          // 'city': location?.place ?? 'Perinthalmanna',
+          'country': 'IN',
+          'state': 'Kerala',
+          'city': 'Perinthalmanna',
           "method": 3,
           "shafaq": "general",
         },

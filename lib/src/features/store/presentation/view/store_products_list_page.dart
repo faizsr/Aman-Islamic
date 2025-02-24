@@ -1,9 +1,7 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/features/store/presentation/controllers/product_controller.dart';
-import 'package:aman_mobile/src/features/store/presentation/widgets/store_page_appbar.dart';
-import 'package:aman_mobile/src/features/store/presentation/widgets/store_product_card.dart';
+import 'package:aman_mobile/src/features/store/presentation/widgets/store/store_page_appbar.dart';
+import 'package:aman_mobile/src/features/store/presentation/widgets/store/store_product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,7 +17,7 @@ class _StoreProductsListPageState extends State<StoreProductsListPage> {
 
   @override
   void initState() {
-    productCtlr.fetchAllProducts();
+    Future.microtask(() => productCtlr.fetchAllProducts());
     super.initState();
   }
 
@@ -32,7 +30,6 @@ class _StoreProductsListPageState extends State<StoreProductsListPage> {
         body: Obx(() {
           final isLoading = productCtlr.isLoading.value;
           if (isLoading) {
-            log('Here');
             return KCircularLoading();
           }
           final products = productCtlr.products;

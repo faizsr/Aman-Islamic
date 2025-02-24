@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
@@ -10,8 +8,9 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/action_tile_widget.dart';
 import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
+import 'package:aman_mobile/src/features/store/presentation/controllers/cart_controller.dart';
 import 'package:aman_mobile/src/features/store/presentation/controllers/product_controller.dart';
-import 'package:aman_mobile/src/features/store/presentation/widgets/product_description_text.dart';
+import 'package:aman_mobile/src/features/store/presentation/widgets/store/product_description_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,6 +23,7 @@ class ProductDetailPage extends StatefulWidget {
 
 class _ProductDetailPageState extends State<ProductDetailPage> {
   final productCtlr = Get.find<ProductController>();
+  final cartCtlr = Get.find<CartController>();
   final arguments = Get.arguments;
 
   @override
@@ -48,7 +48,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
             return KCircularLoading();
           }
           final product = productCtlr.product.value;
-          log('Images Length: ${product.images.length}');
           return Stack(
             children: [
               ListView(
@@ -66,7 +65,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                         vSpace16,
                         // buildQuantityTile(context),
                         // vSpace12,
-                        buildActionBtns()
+                        buildActionBtns(product)
                       ],
                     ),
                   ),
@@ -122,7 +121,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     );
   }
 
-  Row buildActionBtns() {
+  Row buildActionBtns(ProductModel product) {
     return Row(
       children: [
         Expanded(
@@ -132,6 +131,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               label: 'Add to Cart',
               borderRadius: 10,
               bgColor: AppColors.green,
+              onPressed: () {
+                cartCtlr.addToCart(product.id);
+              },
             ),
           ),
         )

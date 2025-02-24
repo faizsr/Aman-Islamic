@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
@@ -16,6 +19,7 @@ class KTextButton extends StatelessWidget {
   final FontWeight? labelWeight;
   final void Function()? onPressed;
   final bool labelLarge;
+  final bool isLoading;
 
   const KTextButton({
     super.key,
@@ -31,6 +35,7 @@ class KTextButton extends StatelessWidget {
     this.labelWeight,
     this.onPressed,
     this.labelLarge = false,
+    this.isLoading = false,
   });
 
   @override
@@ -52,19 +57,31 @@ class KTextButton extends StatelessWidget {
           ? Iconify(icon, size: iconSize, color: iconColor)
           : null,
       onPressed: onPressed,
-      label: Text(
-        label,
-        style: labelLarge
-            ? Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontFamily: sfPro, color: iconColor ?? AppColors.white)
-            : labelSmall
-                ? Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontFamily: sfPro, color: iconColor ?? AppColors.white)
-                : Theme.of(context).textTheme.labelLarge?.copyWith(
-                    fontFamily: sfPro,
-                    color: iconColor ?? AppColors.white,
-                    fontWeight: labelWeight),
-      ),
+      label: isLoading
+          ? Platform.isAndroid
+              ? SizedBox(
+                  height: 20,
+                  width: 20,
+                  child: CircularProgressIndicator(
+                    color: AppColors.white,
+                    strokeWidth: 1,
+                  ),
+                )
+              : CupertinoActivityIndicator(color: AppColors.white)
+          : Text(
+              label,
+              style: labelLarge
+                  ? Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontFamily: sfPro, color: iconColor ?? AppColors.white)
+                  : labelSmall
+                      ? Theme.of(context).textTheme.bodySmall?.copyWith(
+                          fontFamily: sfPro,
+                          color: iconColor ?? AppColors.white)
+                      : Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontFamily: sfPro,
+                          color: iconColor ?? AppColors.white,
+                          fontWeight: labelWeight),
+            ),
     );
   }
 }

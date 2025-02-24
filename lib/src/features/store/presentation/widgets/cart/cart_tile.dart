@@ -1,0 +1,110 @@
+import 'package:aman_mobile/src/core/common/k_icon_button.dart';
+import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
+import 'package:aman_mobile/src/features/store/presentation/controllers/cart_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class CartTile extends StatelessWidget {
+  final CartModel product;
+
+  const CartTile({
+    super.key,
+    required this.product,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    double h = ResponsiveHelper.getHeight(context);
+    final w = ResponsiveHelper.getWidth(context);
+    return SizedBox(
+      height: 80,
+      child: GestureDetector(
+        onTap: () {},
+        child: Row(
+          children: [
+            buildProductImage(),
+            hSpace12,
+            cartProductDetails(h, w, context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget cartProductDetails(double h, double w, BuildContext context) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          vSpace4,
+          Text(
+            product.productName,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context)
+                .textTheme
+                .labelLarge
+                ?.copyWith(fontFamily: sfPro),
+          ),
+          vSpace20,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              buildQuantityTile(),
+              Text('AED ${product.totalPrice}', style: AppTextstyles.subTitlemd),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildQuantityTile() {
+    final cartCtlr = Get.find<CartController>();
+
+    return Row(
+      children: [
+        KIconButton(
+          icon: AppIcons.minus,
+          iconSize: 16,
+          onPressed: () => cartCtlr.updateQuantity(product, false),
+          padding: EdgeInsets.all(6),
+          bgColor: AppColors.black.withValues(alpha: 0.05),
+        ),
+        hSpace12,
+        Text('${product.quantity}'), // Use product.quantity directly
+        hSpace12,
+        KIconButton(
+          padding: EdgeInsets.all(6),
+          icon: AppIcons.plus,
+          iconSize: 16,
+          onPressed: () => cartCtlr.updateQuantity(product, true),
+          bgColor: AppColors.black.withValues(alpha: 0.05),
+        ),
+      ],
+    );
+  }
+
+  Widget buildProductImage() {
+    return Container(
+      height: 80,
+      width: 80,
+      decoration: BoxDecoration(
+        color: AppColors.lightGreen.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: Image.network(
+          product.productThumbnail,
+          fit: BoxFit.cover,
+        ),
+      ),
+    );
+  }
+}

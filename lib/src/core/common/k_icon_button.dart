@@ -9,6 +9,7 @@ class KIconButton extends StatelessWidget {
   final double iconSize;
   final Color? color;
   final Color? bgColor;
+  final EdgeInsets? padding;
 
   const KIconButton({
     super.key,
@@ -18,6 +19,7 @@ class KIconButton extends StatelessWidget {
     this.iconSize = 24,
     this.color,
     this.bgColor,
+    this.padding,
   });
 
   @override
@@ -36,6 +38,8 @@ class KIconButton extends StatelessWidget {
       ),
       child: IconButton(
         style: IconButton.styleFrom(
+          padding: padding,
+          minimumSize: padding != null ? Size(0, 0) : null,
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
         onPressed: onPressed,

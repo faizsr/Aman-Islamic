@@ -1,5 +1,6 @@
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -45,6 +46,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
           icon: AppIcons.bag,
           iconSize: 22,
           color: AppColors.black,
+          onPressed: () {
+            Get.toNamed(AppRouterConstants.cart);
+          },
         ),
         hSpace4,
         KIconButton(
@@ -52,6 +56,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
           iconSize: 22,
           color: AppColors.black,
         ),
+        hSpace4,
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(40),

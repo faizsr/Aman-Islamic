@@ -33,4 +33,10 @@ class AppRouterConstants {
   static const String zakatCalculator = '/zakat-calculator';
 
   static const String main = '/main';
+
+  static const String cart = '/cart';
+
+  static const String checkout = '/checkout';
+
+  static const String orderSuccess = '/order-success';
 }
