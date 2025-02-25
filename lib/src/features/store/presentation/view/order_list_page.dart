@@ -39,6 +39,7 @@ class _OrderListPageState extends State<OrderListPage> {
         return ListView.separated(
           itemCount: orderCtlr.orders.length,
           separatorBuilder: (context, index) => vSpace20,
+          padding: EdgeInsets.only(bottom: 16),
           itemBuilder: (context, index) {
             bool isSameDate = true;
             final order = orderCtlr.orders[index];

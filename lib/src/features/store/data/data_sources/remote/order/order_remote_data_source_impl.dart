@@ -89,7 +89,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
 
   @override
   Future<List<OrderModel>> fetchAllOrders() async {
-    final url = '$baseUrl$orders';
+    final url = '$baseUrl$orders?limit=20';
     final token = await authLocalDataSource.getAccessToken();
     final refreshToken = await authLocalDataSource.getRefreshToken();
     final headers = {

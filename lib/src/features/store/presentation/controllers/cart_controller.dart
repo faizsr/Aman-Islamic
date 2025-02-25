@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/store/data/models/address_model.dart';
 import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
@@ -45,14 +47,19 @@ class CartController extends GetxController {
   }
 
   Future<void> fetchAllCartItems() async {
+    removedItemIds.value = [];
     totalAmount(0);
     isLoading(true);
     final result = await fetchAllCartItemsUsecase.call();
     if (result.isNotEmpty) {
       cartItems.value = result;
+      log('Here if');
       for (var item in cartItems) {
+        log('Here for');
         totalAmount.value += item.totalPrice;
       }
+    } else {
+      cartItems.value = [];
     }
     isLoading(false);
   }
@@ -111,7 +118,10 @@ class CartController extends GetxController {
     }
     if (remove) {
       for (var id in removedItemIds) {
-        cartItems.removeWhere((e) => e.id == id);
+        cartItems.removeWhere((e) {
+          if (e.id == id) totalAmount.value -= e.totalPrice;
+          return e.id == id;
+        });
       }
       for (var id in removedItemIds) {
         await deleteCartItemUsecase.call(id);

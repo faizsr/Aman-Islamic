@@ -13,7 +13,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
   const StorePageAppbar({super.key});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 80);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 40);
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +62,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
         hSpace4,
       ],
       bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(40),
+        preferredSize: const Size.fromHeight(0),
         child: Column(
           spacing: 4,
           mainAxisSize: MainAxisSize.min,
@@ -71,48 +71,33 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 12, 0),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Categories',
+                    'Islamic Essentials',
                     style: Theme.of(context)
                         .textTheme
                         .labelLarge
                         ?.copyWith(fontFamily: sfPro),
                   ),
+                  Spacer(),
+                  KTextButton(
+                    label: 'Sort By',
+                    labelSmall: true,
+                    iconColor: AppColors.black,
+                    padding: EdgeInsets.fromLTRB(10, 6, 10, 6),
+                    borderColor: AppColors.green.withValues(alpha: 0.2),
+                  ),
+                  hSpace12,
                   KTextButton(
                     label: 'Filter',
-                    labelSmall: true,
                     icon: AppIcons.filter,
+                    labelSmall: true,
                     iconColor: AppColors.black,
-                    borderColor: AppColors.lightGreen.withValues(alpha: 0.6),
+                    padding: EdgeInsets.fromLTRB(10, 6, 10, 6),
+                    borderColor: AppColors.green.withValues(alpha: 0.2),
                   ),
                 ],
               ),
-            ),
-            TabBar(
-              padding: EdgeInsets.zero,
-              indicatorPadding: EdgeInsets.zero,
-              labelPadding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-              dividerHeight: 0,
-              isScrollable: true,
-              indicatorWeight: 1,
-              labelStyle: Theme.of(context).textTheme.bodyMedium,
-              unselectedLabelStyle: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColors.darkGreen.withValues(alpha: 0.6)),
-              indicatorColor: AppColors.darkGreen,
-              indicatorSize: TabBarIndicatorSize.label,
-              tabAlignment: TabAlignment.start,
-              tabs: const [
-                Tab(text: 'All'),
-                Tab(text: 'Prayer Accessories'),
-                Tab(text: 'Islamic Attire'),
-                Tab(text: 'Dhikr Counters,'),
-                Tab(text: 'Hajj & Ummrah'),
-                Tab(text: 'Quran'),
-              ],
             ),
           ],
         ),
