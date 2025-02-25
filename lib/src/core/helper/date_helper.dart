@@ -1,5 +1,6 @@
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 String convert24To12Format(String timeStr) {
@@ -75,4 +76,20 @@ DateTime convertToDateTime(String prayerTime,
   final dateTime = DateTime(
       year ?? now.year, month ?? now.month, day ?? now.day, hour, minute);
   return dateTime;
+}
+
+extension DateHelper on DateTime {
+  String formatDate() {
+    final formatter = DateFormat('dd-MMM-yyyy');
+    return formatter.format(this);
+  }
+
+  bool isSameDate(DateTime other) {
+    return year == other.year && month == other.month && day == other.day;
+  }
+
+  int getDifferenceInDaysWithNow() {
+    final now = DateTime.now();
+    return now.difference(this).inDays;
+  }
 }

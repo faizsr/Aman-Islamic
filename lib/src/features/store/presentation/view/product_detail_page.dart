@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -25,11 +26,13 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   final productCtlr = Get.find<ProductController>();
   final cartCtlr = Get.find<CartController>();
   final arguments = Get.arguments;
+  bool contains = false;
 
   @override
   void initState() {
     final productId = arguments['productId'];
     productCtlr.fetchProduct(productId);
+    cartCtlr.fetchAllCartItems();
     super.initState();
   }
 
@@ -121,24 +124,38 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     );
   }
 
-  Row buildActionBtns(ProductModel product) {
-    return Row(
-      children: [
-        Expanded(
-          child: SizedBox(
-            height: 50,
-            child: KTextButton(
-              label: 'Add to Cart',
-              borderRadius: 10,
-              bgColor: AppColors.green,
-              onPressed: () {
-                cartCtlr.addToCart(product.id);
-              },
+  Widget buildActionBtns(ProductModel product) {
+    return Obx(() {
+      if (cartCtlr.cartItems.isNotEmpty) {
+        for (var item in cartCtlr.cartItems) {
+          if (item.productId == product.id) contains = true;
+        }
+      }
+      return Row(
+        children: [
+          Expanded(
+            child: SizedBox(
+              height: 45,
+              child: KTextButton(
+                label: contains ? 'Go to Cart' : 'Add to Cart',
+                borderRadius: 10,
+                bgColor: AppColors.green,
+                isLoading: cartCtlr.isBtnLoading.value,
+                onPressed: () {
+                  if (contains) {
+                    Get.toNamed(AppRouterConstants.cart);
+                  } else {
+                    contains = true;
+                    setState(() {});
+                    cartCtlr.addToCart(product.id);
+                  }
+                },
+              ),
             ),
-          ),
-        )
-      ],
-    );
+          )
+        ],
+      );
+    });
   }
 
   Row buildQuantityTile(BuildContext context) {

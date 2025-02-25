@@ -4,9 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class KCheckBox extends StatefulWidget {
-  const KCheckBox({super.key, this.check = false});
+  const KCheckBox({
+    super.key,
+    this.check = false,
+    this.disableGesture = false,
+  });
 
   final bool check;
+  final bool disableGesture;
 
   @override
   State<KCheckBox> createState() => _KCheckBoxState();
@@ -24,10 +29,12 @@ class _KCheckBoxState extends State<KCheckBox> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        isCheck = !isCheck;
-        setState(() {});
-      },
+      onTap: !widget.disableGesture
+          ? () {
+              isCheck = !isCheck;
+              setState(() {});
+            }
+          : null,
       child: Container(
         color: AppColors.transparent,
         padding: EdgeInsets.all(8),

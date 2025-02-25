@@ -39,4 +39,6 @@ class AppRouterConstants {
   static const String checkout = '/checkout';
 
   static const String orderSuccess = '/order-success';
+  static const String orders = '/orders';
+  static const String orderDetail = '/order-detail';
 }

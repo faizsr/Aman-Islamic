@@ -6,4 +6,5 @@ abstract class CartRemoteDataSource {
   Future<List<CartModel>> fetchAllCartItems();
   Future<ResponseTypeStatus> updateQuantity(String productId, int count);
   Future<List<CartModel>> cartCheckout();
+  Future<ResponseTypeStatus> deleteItem(String productId);
 }

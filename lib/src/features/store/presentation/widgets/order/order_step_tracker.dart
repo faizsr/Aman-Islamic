@@ -1,0 +1,183 @@
+import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/store/data/models/order_model.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class OrderStepTracker extends StatelessWidget {
+  const OrderStepTracker({
+    super.key,
+    required this.relevantSteps,
+    required this.animationController,
+  });
+
+  final List<TrackingStepData> relevantSteps;
+  final AnimationController animationController;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: List.generate(
+          relevantSteps.length,
+          (index) {
+            bool isNextCompleted = index < relevantSteps.length - 1
+                ? relevantSteps[index + 1].isCompleted ?? false
+                : false;
+            return TrackingStep(
+              isNextCompleted: isNextCompleted,
+              disableBottomPadding: index == relevantSteps.length - 1,
+              trackingStep: relevantSteps[index],
+              drawNextLine: index != relevantSteps.length - 1,
+              animationController: animationController,
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class TrackingStep extends StatelessWidget {
+  final bool isNextCompleted;
+  final bool drawNextLine;
+  final bool disableBottomPadding;
+  final TrackingStepData trackingStep;
+  final AnimationController animationController;
+
+  const TrackingStep({
+    super.key,
+    required this.isNextCompleted,
+    required this.drawNextLine,
+    required this.trackingStep,
+    required this.animationController,
+    required this.disableBottomPadding,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    double h = ResponsiveHelper.getHeight(context);
+    double stepHeight = h / 8 > 100 ? h / 8 : 100;
+
+    return Container(
+      height: disableBottomPadding ? null : stepHeight,
+      padding: const EdgeInsets.all(5),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Column(
+            children: [
+              Icon(
+                CupertinoIcons.check_mark_circled_solid,
+                size: 20,
+                color: trackingStep.isCompleted!
+                    ? AppColors.darkGreen
+                    : AppColors.lightGreen.withValues(alpha: 0.2),
+              ),
+              vSpace8,
+              if (drawNextLine)
+                AnimatedBuilder(
+                  animation: animationController,
+                  builder: (context, child) {
+                    return Container(
+                      height: isNextCompleted
+                          ? (stepHeight - 50) * animationController.value
+                          : stepHeight - 50,
+                      width: 2,
+                      color: isNextCompleted
+                          ? AppColors.darkGreen
+                          : AppColors.lightGreen.withValues(alpha: 0.2),
+                      child: child,
+                    );
+                  },
+                ),
+              vSpace8,
+            ],
+          ),
+          hSpace16,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  trackingStep.title!,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                const SizedBox(height: 8.0),
+                Text(
+                  trackingStep.subtitle!,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class TrackingStepData {
+  final IconData? icon;
+  final String? subtitle;
+  final String? title;
+  final bool? isCompleted;
+
+  TrackingStepData({
+    this.icon,
+    this.title,
+    this.subtitle,
+    this.isCompleted,
+  });
+
+  static List<TrackingStepData> getSteps(OrderModel order) {
+    final steps = [
+      TrackingStepData(
+        icon: Icons.shopping_cart,
+        title: 'Order Placed',
+        subtitle: 'Your order has been placed successfully.',
+        isCompleted: order.orderStatus?.initiated.isStatus,
+      ),
+      TrackingStepData(
+        icon: Icons.local_shipping,
+        title: 'Shipped',
+        subtitle: 'Your order has been shipped.',
+        isCompleted: order.orderStatus?.shipped.isStatus,
+      ),
+      TrackingStepData(
+        icon: Icons.store,
+        title: 'Out for Delivery',
+        subtitle: 'Your order is out for delivery.',
+        isCompleted: order.orderStatus?.outForDelivery.isStatus,
+      ),
+      TrackingStepData(
+        icon: Icons.home,
+        title: 'Delivered',
+        subtitle: 'Your order has been delivered.',
+        isCompleted: order.orderStatus?.delivered.isStatus,
+      ),
+      if (order.orderStatus!.cancelled.isCancelled)
+        TrackingStepData(
+          icon: Icons.cancel,
+          title: 'Cancelled',
+          subtitle: 'Your order has been cancelled.',
+          isCompleted: order.orderStatus?.cancelled.isCancelled,
+        ),
+    ];
+
+    if (order.orderStatus!.cancelled.isCancelled) {
+      return steps.where((step) => step.isCompleted!).toList();
+    }
+
+    return steps;
+  }
+}

@@ -3,6 +3,7 @@ import 'package:aman_mobile/src/features/store/data/models/address_model.dart';
 import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/add_to_cart_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/cart_checkout_usecase.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/delete_cart_item_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_address_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_cart_items_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/update_quantity_usecase.dart';
@@ -14,6 +15,7 @@ class CartController extends GetxController {
   final UpdateQuantityUsecase updateQuantityUsecase;
   final FetchAllAddressUsecase fetchAllAddressUsecase;
   final CartCheckoutUsecase cartCheckoutUsecase;
+  final DeleteCartItemUsecase deleteCartItemUsecase;
 
   CartController({
     required this.addToCartUsecase,
@@ -21,6 +23,7 @@ class CartController extends GetxController {
     required this.updateQuantityUsecase,
     required this.fetchAllAddressUsecase,
     required this.cartCheckoutUsecase,
+    required this.deleteCartItemUsecase,
   });
 
   RxBool isBtnLoading = RxBool(false);
@@ -33,6 +36,8 @@ class CartController extends GetxController {
 
   RxString cartItemId = RxString('');
 
+  RxList<String> removedItemIds = <String>[].obs;
+
   Future<void> addToCart(String id) async {
     isBtnLoading(true);
     await addToCartUsecase.call(id);
@@ -40,12 +45,11 @@ class CartController extends GetxController {
   }
 
   Future<void> fetchAllCartItems() async {
-    cartItems.clear();
     totalAmount(0);
     isLoading(true);
     final result = await fetchAllCartItemsUsecase.call();
     if (result.isNotEmpty) {
-      cartItems(result);
+      cartItems.value = result;
       for (var item in cartItems) {
         totalAmount.value += item.totalPrice;
       }
@@ -95,5 +99,25 @@ class CartController extends GetxController {
       Get.toNamed(AppRouterConstants.checkout);
     }
     isBtnLoading(false);
+  }
+
+  void removeCartItems({String cartId = '', bool remove = false}) async {
+    if (cartId.isNotEmpty) {
+      if (removedItemIds.contains(cartId)) {
+        removedItemIds.remove(cartId);
+      } else {
+        removedItemIds.add(cartId);
+      }
+    }
+    if (remove) {
+      for (var id in removedItemIds) {
+        cartItems.removeWhere((e) => e.id == id);
+      }
+      for (var id in removedItemIds) {
+        await deleteCartItemUsecase.call(id);
+      }
+      removedItemIds.clear();
+      cartItems.refresh();
+    }
   }
 }

@@ -43,4 +43,9 @@ class ProductRepositoryImpl implements ProductRepository {
   Future<List<CartModel>> cartCheckout() async {
     return await cartRemoteDataSource.cartCheckout();
   }
+
+  @override
+  Future<ResponseTypeStatus> deleteItem(String productId) async {
+    return await cartRemoteDataSource.deleteItem(productId);
+  }
 }

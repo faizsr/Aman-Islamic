@@ -16,6 +16,8 @@ class AuthTextField extends StatelessWidget {
     this.labelColor,
     this.borderColor,
     this.focusedBorderColor,
+    this.maxLines,
+    this.padding
   });
 
   final String label;
@@ -28,93 +30,99 @@ class AuthTextField extends StatelessWidget {
   final Color? labelColor;
   final Color? borderColor;
   final Color? focusedBorderColor;
+  final int? maxLines;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (label.isNotEmpty) ...[
-          Text(
-            label,
+    return Container(
+      padding: padding,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (label.isNotEmpty) ...[
+            Text(
+              label,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: labelColor ?? AppColors.white),
+            ),
+            vSpace8,
+          ],
+          TextFormField(
+            cursorColor: AppColors.white.withValues(alpha: 0.5),
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            controller: controller,
+            onTapOutside: (event) =>
+                FocusManager.instance.primaryFocus?.unfocus(),
             style: Theme.of(context)
                 .textTheme
-                .bodySmall
-                ?.copyWith(color: labelColor ?? AppColors.white),
-          ),
-          vSpace8,
-        ],
-        TextFormField(
-          cursorColor: AppColors.white.withValues(alpha: 0.5),
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          controller: controller,
-          onTapOutside: (event) =>
-              FocusManager.instance.primaryFocus?.unfocus(),
-          style: Theme.of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(color: labelColor ?? AppColors.white),
-          decoration: InputDecoration(
-            hintText: hintText,
-            hintStyle: Theme.of(context)
-                .textTheme
                 .bodyMedium
-                ?.copyWith(color: AppColors.lightGreen),
-            errorStyle: Theme.of(context).textTheme.bodySmall,
-            suffixIcon: enableSuffix
-                ? KTextButton(
-                    padding: EdgeInsets.only(right: 12),
-                    label: 'Verify',
-                    labelSmall: true,
-                  )
-                : null,
-            contentPadding: const EdgeInsets.all(10),
-            focusColor: focusedBorderColor ?? AppColors.white,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6),
-              borderSide: BorderSide(
-                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+                ?.copyWith(color: labelColor ?? AppColors.white),
+            maxLines: maxLines,
+            decoration: InputDecoration(
+              hintText: hintText,
+              hintStyle: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: AppColors.lightGreen),
+              errorStyle: Theme.of(context).textTheme.bodySmall,
+              suffixIcon: enableSuffix
+                  ? KTextButton(
+                      padding: EdgeInsets.only(right: 12),
+                      label: 'Verify',
+                      labelSmall: true,
+                    )
+                  : null,
+              contentPadding: const EdgeInsets.all(10),
+              focusColor: focusedBorderColor ?? AppColors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+                ),
               ),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6),
-              borderSide: BorderSide(
-                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+                ),
               ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6),
-              borderSide: BorderSide(
-                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+                ),
               ),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6),
-              borderSide: BorderSide(
-                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+                ),
               ),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6),
-              borderSide: BorderSide(
-                color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(6),
+                borderSide: BorderSide(
+                  color: borderColor ?? AppColors.white.withValues(alpha: 0.2),
+                ),
               ),
+              prefixIcon: isPhone
+                  ? Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 15),
+                      child: Text(
+                        '+91',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    )
+                  : null,
+              prefixIconConstraints: const BoxConstraints(),
             ),
-            prefixIcon: isPhone
-                ? Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 15),
-                    child: Text(
-                      '+91',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  )
-                : null,
-            prefixIconConstraints: const BoxConstraints(),
+            validator: validator,
+            onChanged: onChanged,
           ),
-          validator: validator,
-          onChanged: onChanged,
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

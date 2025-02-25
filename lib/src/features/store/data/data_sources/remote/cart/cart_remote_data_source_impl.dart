@@ -158,4 +158,31 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     }
     return [];
   }
+
+  @override
+  Future<ResponseTypeStatus> deleteItem(String productId) async {
+    final url = '$baseUrl$cart/$productId';
+    final token = await authLocalDataSource.getAccessToken();
+    final refreshToken = await authLocalDataSource.getRefreshToken();
+
+    final headers = {
+      'Authorization': 'Bearer $token',
+      'refreshToken': 'Bearer $refreshToken'
+    };
+
+    try {
+      final response =
+          await dio.delete(url, options: Options(headers: headers));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        log('Item removed from cart successfully: ${response.statusCode}');
+        return ResponseTypeStatus.success;
+      }
+    } on DioException catch (e) {
+      log('Dio exception on removing from cart: ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('Exception on removing from cart: $e');
+    }
+    return ResponseTypeStatus.error;
+  }
 }

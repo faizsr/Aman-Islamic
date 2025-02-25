@@ -10,10 +10,14 @@ import 'package:aman_mobile/src/features/store/data/repositories/product_reposit
 import 'package:aman_mobile/src/features/store/domain/repositories/order_repository.dart';
 import 'package:aman_mobile/src/features/store/domain/repositories/product_repository.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/add_to_cart_usecase.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/cancel_order_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/cart_checkout_usecase.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/delete_cart_item_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_address_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_cart_items_usecase.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_orders_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_products_usecase.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/fetch_order_by_id_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_product_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/save_an_order_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/update_quantity_usecase.dart';
@@ -72,6 +76,18 @@ Future<void> initStoreInjections() async {
   sl.registerLazySingleton(
     () => CartCheckoutUsecase(productRepository: sl()),
   );
+  sl.registerLazySingleton(
+    () => FetchAllOrdersUsecase(orderRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => FetchOrderByIdUsecase(orderRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => CancelOrderUsecase(orderRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => DeleteCartItemUsecase(productRepository: sl()),
+  );
 
   // Controller
   Get.put(
@@ -87,9 +103,15 @@ Future<void> initStoreInjections() async {
       updateQuantityUsecase: sl(),
       fetchAllAddressUsecase: sl(),
       cartCheckoutUsecase: sl(),
+      deleteCartItemUsecase: sl(),
     ),
   );
   Get.put(
-    OrderController(saveAnOrderUsecase: sl()),
+    OrderController(
+      saveAnOrderUsecase: sl(),
+      fetchAllOrdersUsecase: sl(),
+      fetchOrderByIdUsecase: sl(),
+      cancelOrderUsecase: sl(),
+    ),
   );
 }

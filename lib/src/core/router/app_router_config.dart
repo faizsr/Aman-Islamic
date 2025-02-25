@@ -20,7 +20,9 @@ import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_
 import 'package:aman_mobile/src/features/masjid_locator/presentation/views/mosque_list_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/cart_page.dart';
-import 'package:aman_mobile/src/features/store/presentation/view/checkout_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/order_checkout_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/order_detail_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/order_list_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/order_success_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/product_detail_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/store_products_list_page.dart';
@@ -150,8 +152,18 @@ class AppRouterConfig {
       transition: Transition.fade,
     ),
     GetPage(
+      name: AppRouterConstants.orders,
+      page: () => const OrderListPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
       name: AppRouterConstants.orderSuccess,
       page: () => const OrderSuccessFailurePage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.orderDetail,
+      page: () => OrderDetailPage(),
       transition: Transition.fade,
     ),
   ];

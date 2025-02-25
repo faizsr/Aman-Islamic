@@ -5,6 +5,7 @@ import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/order/order_remote_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/models/address_model.dart';
+import 'package:aman_mobile/src/features/store/data/models/order_model.dart';
 import 'package:dio/dio.dart';
 
 class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
@@ -16,6 +17,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
   final baseUrl = NetworkConstants.baseUrl;
   final address = '/address';
   final order = '/order';
+  final orders = '/orders';
 
   @override
   Future<List<AddressModel>> fetchAllAddress() async {
@@ -83,5 +85,91 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       log('Exception on saving order: $e');
     }
     return ResponseTypeStatus.error;
+  }
+
+  @override
+  Future<List<OrderModel>> fetchAllOrders() async {
+    final url = '$baseUrl$orders';
+    final token = await authLocalDataSource.getAccessToken();
+    final refreshToken = await authLocalDataSource.getRefreshToken();
+    final headers = {
+      'Authorization': 'Bearer $token',
+      'refreshToken': 'Bearer $refreshToken'
+    };
+
+    try {
+      final response = await dio.get(url, options: Options(headers: headers));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = response.data['data'] as List;
+        final orders = data.map((e) => OrderModel.fromJson(e)).toList();
+        log('Orders Fetched Successfully: ${orders.length}');
+        return orders;
+      }
+    } on DioException catch (e) {
+      log('Dio exception on fetching all orders: ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('Exception on fetching all orders: $e');
+    }
+    return [];
+  }
+
+  @override
+  Future<OrderModel?> fetchOrderById(String orderId) async {
+    final url = '$baseUrl$order/$orderId';
+    final token = await authLocalDataSource.getAccessToken();
+    final refreshToken = await authLocalDataSource.getRefreshToken();
+    final headers = {
+      'Authorization': 'Bearer $token',
+      'refreshToken': 'Bearer $refreshToken'
+    };
+
+    try {
+      final response = await dio.get(url, options: Options(headers: headers));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = response.data['data'];
+        final order = OrderModel.fromJson(data);
+        return order;
+      }
+    } on DioException catch (e) {
+      log('Dio exception on getting order by id: ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('Exception on getting order by id: $e');
+    }
+    return null;
+  }
+
+  @override
+  Future<OrderModel?> cancelOrder(String orderId, String reason) async {
+    final url = '$baseUrl$order/$orderId';
+
+    final token = await authLocalDataSource.getAccessToken();
+    final refreshToken = await authLocalDataSource.getRefreshToken();
+    final headers = {
+      'Authorization': 'Bearer $token',
+      'refreshToken': 'Bearer $refreshToken',
+    };
+    final data = {'reason': reason};
+
+    try {
+      final response = await dio.delete(
+        url,
+        data: data,
+        options: Options(headers: headers),
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        log('Order Cancelled Successfully: ${response.statusCode}');
+        final data = response.data['data'];
+        final updatedOrder = OrderModel.fromJson(data);
+        return updatedOrder;
+      }
+    } on DioException catch (e) {
+      log('Dio exception in fetching order ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('Exception in fetching order $e');
+    }
+    return null;
   }
 }

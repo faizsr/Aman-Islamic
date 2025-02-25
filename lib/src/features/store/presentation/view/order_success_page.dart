@@ -1,5 +1,4 @@
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
-import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -11,7 +10,12 @@ class OrderSuccessFailurePage extends StatelessWidget {
   const OrderSuccessFailurePage({super.key});
 
   _navigateToStore() {
-    Future.microtask(() => Get.offAllNamed(AppRouterConstants.store));
+    Future.microtask(
+      () {
+        Get.back();
+        Get.back();
+      },
+    );
   }
 
   @override

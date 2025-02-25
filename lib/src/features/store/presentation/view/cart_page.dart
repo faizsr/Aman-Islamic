@@ -1,8 +1,10 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
+import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_in_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/controllers/cart_controller.dart';
@@ -47,6 +49,15 @@ class _CartPageState extends State<CartPage> {
             title: 'Your Cart',
             borderLight: true,
             bgColor: AppColors.white,
+            actions: cartCtlr.removedItemIds.isNotEmpty
+                ? [
+                    KIconButton(
+                      icon: AppIcons.remove,
+                      onPressed: () => cartCtlr.removeCartItems(remove: true),
+                    ),
+                    hSpace4
+                  ]
+                : [],
           ),
           body: Obx(() {
             if (cartCtlr.isLoading.value) {

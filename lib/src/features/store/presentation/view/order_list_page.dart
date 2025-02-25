@@ -1,0 +1,77 @@
+import 'package:aman_mobile/src/core/common/custom_appbar.dart';
+import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
+import 'package:aman_mobile/src/core/helper/date_helper.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/store/presentation/controllers/order_controller.dart';
+import 'package:aman_mobile/src/features/store/presentation/widgets/order/order_card.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class OrderListPage extends StatefulWidget {
+  const OrderListPage({super.key});
+
+  @override
+  State<OrderListPage> createState() => _OrderListPageState();
+}
+
+class _OrderListPageState extends State<OrderListPage> {
+  final orderCtlr = Get.find<OrderController>();
+
+  @override
+  void initState() {
+    orderCtlr.fetchAllOrders();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppbar(
+        title: 'Your Orders',
+        border: false,
+        bgColor: AppColors.white,
+      ),
+      body: Obx(() {
+        if (orderCtlr.isLoading.value) {
+          return KCircularLoading();
+        }
+        return ListView.separated(
+          itemCount: orderCtlr.orders.length,
+          separatorBuilder: (context, index) => vSpace20,
+          itemBuilder: (context, index) {
+            bool isSameDate = true;
+            final order = orderCtlr.orders[index];
+            final now = DateTime.now();
+            final DateTime date = order.createdAt ?? now;
+            if (index == 0) {
+              isSameDate = false;
+            } else {
+              final DateTime prevDate =
+                  orderCtlr.orders[index - 1].createdAt ?? now;
+              isSameDate = date.isSameDate(prevDate);
+            }
+            if (index == 0 || !(isSameDate)) {
+              return Column(
+                children: [
+                  Container(
+                    padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: AppColors.lightGreen.withValues(alpha: 0.1),
+                    ),
+                    child: Text(date.formatDate()),
+                  ),
+                  vSpace16,
+                  OrderCard(order: order),
+                ],
+              );
+            } else {
+              return OrderCard(order: order);
+            }
+          },
+        );
+      }),
+    );
+  }
+}

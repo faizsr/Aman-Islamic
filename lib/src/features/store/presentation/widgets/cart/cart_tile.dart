@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:aman_mobile/src/core/common/k_check_box.dart';
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
@@ -19,18 +22,31 @@ class CartTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cartCtlr = Get.find<CartController>();
     double h = ResponsiveHelper.getHeight(context);
-    final w = ResponsiveHelper.getWidth(context);
+    double w = ResponsiveHelper.getWidth(context);
+
     return SizedBox(
       height: 80,
       child: GestureDetector(
-        onTap: () {},
-        child: Row(
-          children: [
-            buildProductImage(),
-            hSpace12,
-            cartProductDetails(h, w, context),
-          ],
+        onTap: () {
+          if (cartCtlr.removedItemIds.isNotEmpty) {
+            cartCtlr.removeCartItems(cartId: product.id);
+          }
+        },
+        onLongPress: () {
+          log('Here: ${product.productId}');
+          cartCtlr.removeCartItems(cartId: product.id);
+        },
+        child: Container(
+          color: AppColors.transparent,
+          child: Row(
+            children: [
+              buildProductImage(),
+              hSpace12,
+              cartProductDetails(h, w, context),
+            ],
+          ),
         ),
       ),
     );
@@ -56,7 +72,10 @@ class CartTile extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               buildQuantityTile(),
-              Text('AED ${product.totalPrice}', style: AppTextstyles.subTitlemd),
+              Text(
+                'AED ${product.totalPrice}',
+                style: AppTextstyles.subTitlemd,
+              ),
             ],
           ),
         ],
@@ -91,20 +110,30 @@ class CartTile extends StatelessWidget {
   }
 
   Widget buildProductImage() {
-    return Container(
-      height: 80,
-      width: 80,
-      decoration: BoxDecoration(
-        color: AppColors.lightGreen.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(6),
-        child: Image.network(
-          product.productThumbnail,
-          fit: BoxFit.cover,
-        ),
-      ),
-    );
+    final cartCtlr = Get.find<CartController>();
+
+    return Obx(() {
+      return Stack(
+        children: [
+          Container(
+            height: 80,
+            width: 80,
+            decoration: BoxDecoration(
+              color: AppColors.lightGreen.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: Image.network(
+                product.productThumbnail,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          if (cartCtlr.removedItemIds.contains(product.id))
+            KCheckBox(check: true, disableGesture: true),
+        ],
+      );
+    });
   }
 }

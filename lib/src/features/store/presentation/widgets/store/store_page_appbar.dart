@@ -55,6 +55,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
           icon: AppIcons.orderTruck,
           iconSize: 22,
           color: AppColors.black,
+          onPressed: () {
+            Get.toNamed(AppRouterConstants.orders);
+          },
         ),
         hSpace4,
       ],
