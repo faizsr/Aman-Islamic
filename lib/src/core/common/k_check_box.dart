@@ -3,38 +3,22 @@ import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
-class KCheckBox extends StatefulWidget {
+class KCheckBox extends StatelessWidget {
   const KCheckBox({
     super.key,
     this.check = false,
     this.disableGesture = false,
+    this.onPress,
   });
 
   final bool check;
   final bool disableGesture;
-
-  @override
-  State<KCheckBox> createState() => _KCheckBoxState();
-}
-
-class _KCheckBoxState extends State<KCheckBox> {
-  bool isCheck = false;
-
-  @override
-  void initState() {
-    isCheck = widget.check;
-    super.initState();
-  }
+  final void Function()? onPress;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: !widget.disableGesture
-          ? () {
-              isCheck = !isCheck;
-              setState(() {});
-            }
-          : null,
+      onTap: !disableGesture ? onPress : null,
       child: Container(
         color: AppColors.transparent,
         padding: EdgeInsets.all(8),
@@ -46,7 +30,7 @@ class _KCheckBoxState extends State<KCheckBox> {
             color: AppColors.darkGreen,
             borderRadius: BorderRadius.circular(6),
           ),
-          child: isCheck
+          child: check
               ? Iconify(AppIcons.check, size: 16)
               : const SizedBox.shrink(),
         ),

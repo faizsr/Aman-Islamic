@@ -43,6 +43,36 @@ String convert24To12Format(String timeStr) {
   return '${newHour.toString().padLeft(2, '0')}:${newMinute.toString().padLeft(2, '0')} $period';
 }
 
+DateTime convert12To24DateTime(String timeStr, [DateTime? date]) {
+  // Use current date if no date is provided
+  final now = date ?? DateTime.now();
+
+  // Check if the time string is valid
+  if (timeStr.isEmpty) {
+    return now; // Return current time if input is empty
+  }
+
+  // Extract time and period (AM/PM)
+  List<String> parts = timeStr.split(' ');
+  String time = parts[0];
+  String period = parts[1].toUpperCase(); // Ensure AM/PM is uppercase
+
+  // Split hours and minutes
+  List<String> timeParts = time.split(':');
+  int hours = int.parse(timeParts[0]);
+  int minutes = int.parse(timeParts[1]);
+
+  // Convert to 24-hour format
+  if (period == 'PM' && hours < 12) {
+    hours += 12;
+  } else if (period == 'AM' && hours == 12) {
+    hours = 0;
+  }
+
+  // Create DateTime object with the provided or current date and converted time
+  return DateTime(now.year, now.month, now.day, hours, minutes);
+}
+
 int getNextPrayerIndex(List<String> prayerTimes) {
   final now = DateTime.now();
   final currentTime =

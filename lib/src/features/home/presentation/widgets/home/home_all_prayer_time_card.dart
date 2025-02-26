@@ -8,6 +8,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_calender_date_switcher.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ class HomeAllPrayerTimeCard extends StatefulWidget {
 
 class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   final prayerTimesCtlr = Get.find<PrayerTimesController>();
+  final rewardCtlr = Get.find<RewardController>();
   List<PrayerTestModel> prayerData = [];
 
   @override
@@ -79,7 +81,10 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
                       controller: prayerTimesCtlr.pageController.value,
                       itemCount: prayerTimesCtlr.daysList.length,
                       onPageChanged: (value) {
+                        debugPrint('-------- $value --------');
                         prayerTimesCtlr.changeDate(value);
+                        final day = prayerTimesCtlr.daysList[value];
+                        rewardCtlr.onDateChange(day);
                       },
                       itemBuilder: (context, index) {
                         final day = prayerTimesCtlr.daysList[index];
@@ -93,77 +98,103 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
     );
   }
 
-  Padding buildPageView(BuildContext context, [DailyPrayer? day]) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 0, 4, 0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(
-          5,
-          (index) {
-            String prayerTime = '';
-            if (day != null) {
-              prayerTime = getTime(day, index);
-            }
-            var prayer = prayerData[index];
-            return buildTimeTile(
-              context: context,
-              icon: prayer.icon,
-              name: prayer.name,
-              time: prayerTime,
-              isDone: prayer.isDone,
-              isSilent: prayer.isSilent,
-            );
-          },
-        ),
-      ),
-    );
-  }
+  Widget buildPageView(BuildContext context, [DailyPrayer? day]) {
+    return Obx(() {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: List.generate(
+            5,
+            (index) {
+              String prayerTime = '';
+              int nextPrayerIndex = 0;
+              if (day != null) {
+                final result = getTime(day, index);
+                prayerTime = result[0];
+                nextPrayerIndex = result[1];
+              }
+              var prayer = prayerData[index];
+              var calender = rewardCtlr.currentCalender.value;
+              var prayerChecklists = [
+                calender.fajr,
+                calender.dhuhr,
+                calender.asr,
+                calender.maghrib,
+                calender.isha
+              ];
 
-  String getTime(DailyPrayer day, int index) {
-    final timings = day.timings;
-    final prayerTimes = [
-      timings?.fajr,
-      timings?.dhuhr,
-      timings?.asr,
-      timings?.maghrib,
-      timings?.isha
-    ];
-    final prayerTime = convert24To12Format(prayerTimes[index] ?? '');
-    return prayerTime;
+              return buildTimeTile(
+                day: day,
+                context: context,
+                icon: prayer.icon,
+                name: prayer.name,
+                time: prayerTime,
+                isSilent: prayer.isSilent,
+                isDone: prayerChecklists[index],
+                isNext: index == nextPrayerIndex,
+              );
+            },
+          ),
+        ),
+      );
+    });
   }
 
   Widget buildTimeTile({
     required BuildContext context,
-    required String name,
+    required PrayerNamesEnum name,
     required String icon,
     bool isSilent = false,
     required String time,
+    DailyPrayer? day,
     bool isDone = false,
+    bool isNext = false,
   }) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 20,
-          height: 20,
-          child: Iconify(icon),
-        ),
-        hSpace12,
-        Text(
-          name,
-          style: Theme.of(context)
-              .textTheme
-              .bodyMedium
-              ?.copyWith(color: AppColors.white),
-        ),
-        const Spacer(),
-        Text(
-          time,
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
-        hSpace2,
-        const KCheckBox(),
-      ],
+    return Container(
+      padding: EdgeInsets.fromLTRB(8, 4, 0, 4),
+      decoration: day != null
+          ? BoxDecoration(
+              color: isNext ? AppColors.lightGreen : null,
+              border: isNext
+                  ? Border.all(color: AppColors.black.withValues(alpha: 0.1))
+                  : null,
+              borderRadius: BorderRadius.circular(8),
+            )
+          : null,
+      child: Row(
+        children: [
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: Iconify(icon),
+          ),
+          hSpace12,
+          Text(
+            name.name.capitalize!,
+            style: Theme.of(context)
+                .textTheme
+                .bodyMedium
+                ?.copyWith(color: AppColors.white),
+          ),
+          const Spacer(),
+          Text(
+            time,
+            style: Theme.of(context).textTheme.labelLarge,
+          ),
+          hSpace2,
+          KCheckBox(
+            check: isDone,
+            onPress: () {
+              if (day != null) {
+                rewardCtlr.markPrayer(name, day, time);
+              } else {
+                debugPrint('Day is null');
+              }
+            },
+          ),
+        ],
+      ),
     );
   }
 
@@ -188,5 +219,19 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
         ),
       ),
     );
+  }
+
+  List getTime(DailyPrayer day, int index) {
+    final timings = day.timings;
+    final prayerTimes = [
+      timings?.fajr ?? '',
+      timings?.dhuhr ?? '',
+      timings?.asr ?? '',
+      timings?.maghrib ?? '',
+      timings?.isha ?? ''
+    ];
+    final nextPrayerIndex = getNextPrayerIndex(prayerTimes);
+    final prayerTime = convert24To12Format(prayerTimes[index]);
+    return [prayerTime, nextPrayerIndex];
   }
 }

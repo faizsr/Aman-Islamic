@@ -15,22 +15,30 @@ import 'package:aman_mobile/src/features/home/data/data_sources/remote/location/
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/location/location_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/qibla/qibla_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/qibla/qibla_remote_data_source_impl.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source.dart';
+import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/duas_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/location_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/names_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/qibla_repository_impl.dart';
+import 'package:aman_mobile/src/features/home/data/repositories/reward_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/duas_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/location_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/names_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/qibla_repository.dart';
+import 'package:aman_mobile/src/features/home/domain/repositories/reward_repository.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_99_names_of_allah_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_duas_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/get_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_qibla_direction_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/get_reward_history_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -48,6 +56,9 @@ Future<void> initHomeInjections() async {
   );
   sl.registerLazySingleton<QiblaRemoteDataSource>(
     () => QiblaRemoteDataSourceImpl(),
+  );
+  sl.registerLazySingleton<RewardRemoteDataSource>(
+    () => RewardRemoteDataSourceImpl(authLocalDataSource: sl()),
   );
 
   // Local Data Source
@@ -80,6 +91,9 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton<QiblaRepository>(
     () => QiblaRepositoryImpl(qiblaRemoteDataSource: sl()),
   );
+  sl.registerLazySingleton<RewardRepository>(
+    () => RewardRepositoryImpl(rewardRemoteDataSource: sl()),
+  );
 
   // Usecase
   sl.registerLazySingleton(
@@ -100,9 +114,25 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton(
     () => GetQiblaDirectionUsecase(qiblaRepository: sl()),
   );
+  sl.registerLazySingleton(
+    () => AddToCalenderUsecase(rewardRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetCalendarUsecase(rewardRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetRewardHistoryUsecase(rewardRepository: sl()),
+  );
 
   // Controller
   Get.put(HomeController(getLocationUsecase: sl(), saveLocationUsecase: sl()));
   Get.put(CalenderController(fetchCalenderByYearUsecase: sl()));
   Get.put(PrayerTimesController(fetchCalenderByYearUsecase: sl()));
+  Get.put(
+    RewardController(
+      addToCalenderUsecase: sl(),
+      getCalendarUsecase: sl(),
+      getRewardHistoryUsecase: sl(),
+    ),
+  );
 }

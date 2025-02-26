@@ -9,8 +9,8 @@ import 'package:get_it/get_it.dart';
 final sl = GetIt.instance;
 
 Future<void> initInjections() async {
-  await initHomeInjections();
   await initAuthInjections();
+  await initHomeInjections();
   await initQuranInjections();
   await initHadithInjections();
   await initMasjidLocatorInjections();

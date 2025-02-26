@@ -1,9 +1,10 @@
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 
 class PrayerTestModel {
   final String icon;
-  final String name;
+  final PrayerNamesEnum name;
   final String time;
   final bool isDone;
   final bool isSilent;
@@ -30,42 +31,42 @@ class ImanTestPointModel {
 List<PrayerTestModel> prayerDummyData = [
   PrayerTestModel(
     icon: AppIcons.fajr,
-    name: 'Fajr',
+    name: PrayerNamesEnum.fajr,
     time: '5:32 AM',
     isDone: true,
     isSilent: false,
   ),
   PrayerTestModel(
     icon: AppIcons.sunrise,
-    name: 'Sunrise',
+    name: PrayerNamesEnum.sunrise,
     time: '6:47 AM',
     isDone: true,
     isSilent: true,
   ),
   PrayerTestModel(
     icon: AppIcons.dhuhr,
-    name: 'Dhuhr',
+    name: PrayerNamesEnum.dhuhr,
     time: '12:23 PM',
     isDone: false,
     isSilent: false,
   ),
   PrayerTestModel(
     icon: AppIcons.asr,
-    name: 'Asr',
+    name: PrayerNamesEnum.asr,
     time: '4:24 PM',
     isDone: false,
     isSilent: true,
   ),
   PrayerTestModel(
     icon: AppIcons.maghrib,
-    name: 'Maghrib',
+    name: PrayerNamesEnum.maghrib,
     time: '6:12 PM',
     isDone: false,
     isSilent: false,
   ),
   PrayerTestModel(
     icon: AppIcons.isha,
-    name: 'Isha',
+    name: PrayerNamesEnum.isha,
     time: '7:16 PM',
     isDone: false,
     isSilent: false,

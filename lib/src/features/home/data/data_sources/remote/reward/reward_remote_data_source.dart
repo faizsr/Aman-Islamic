@@ -1,0 +1,8 @@
+import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
+import 'package:aman_mobile/src/features/home/data/models/reward_model.dart';
+
+abstract class RewardRemoteDataSource {
+  Future<RewardCalendarModel?> addToCalender(Map<String, dynamic> requestData);
+  Future<List<RewardCalendarModel>> getCalender(DateTime startDate);
+  Future<RewardModel?> getRewardHistory(int year, int month);
+}
