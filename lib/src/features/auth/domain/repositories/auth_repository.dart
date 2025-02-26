@@ -15,4 +15,6 @@ abstract class AuthRepository {
   Future<void> saveRefreshToken(String refreshToken);
   Future<void> saveAccessToken(String token);
   Future<bool> getSignedInStatus();
+
+  Future<UserModel?> fetchCurrentUser();
 }

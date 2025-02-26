@@ -4,6 +4,7 @@ import 'package:aman_mobile/src/core/common/custom_snackbar.dart';
 import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
+import 'package:aman_mobile/src/features/auth/domain/usecases/fetch_current_user_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/get_signed_in_status_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/log_out_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/resend_otp_usecase.dart';
@@ -30,6 +31,7 @@ class AuthController extends GetxController {
   final SaveSignedInStatusUsecase saveSignedInStatusUsecase;
   final SaveAccessTokenUsecase saveAccessTokenUsecase;
   final SaveRefreshTokenUsecase saveRefreshTokenUsecase;
+  final FetchCurrentUserUsecase fetchCurrentUserUsecase;
 
   AuthController({
     required this.signInWithEmailUsecase,
@@ -43,10 +45,12 @@ class AuthController extends GetxController {
     required this.saveSignedInStatusUsecase,
     required this.saveAccessTokenUsecase,
     required this.saveRefreshTokenUsecase,
+    required this.fetchCurrentUserUsecase,
   });
 
   RxBool isLoading = RxBool(false);
   RxBool loggedInStatus = RxBool(false);
+  Rx<UserModel> user = UserModel().obs;
 
   @override
   void onInit() async {
@@ -56,6 +60,9 @@ class AuthController extends GetxController {
 
   Future<void> getLoggedInStatus() async {
     loggedInStatus.value = await getSignedInStatusUsecase.call();
+    if (loggedInStatus.isTrue) {
+      fetchCurrentUser();
+    }
   }
 
   Future<void> signUp(UserModel user) async {
@@ -99,6 +106,7 @@ class AuthController extends GetxController {
           type: SnackType.success,
         );
         loggedInStatus(true);
+        fetchCurrentUser();
       case ResponseTypeStatus.invalidOtp:
         showCustomSnackbar(
           content: 'Verification Failed',
@@ -137,6 +145,7 @@ class AuthController extends GetxController {
           // saving login status
           await saveSignedInStatusUsecase.call(true);
           loggedInStatus(true);
+          fetchCurrentUser();
         } else {
           showCustomSnackbar(
             content: 'Account Created',
@@ -177,6 +186,7 @@ class AuthController extends GetxController {
           content: 'Signed In Successfully',
           type: SnackType.success,
         );
+        fetchCurrentUser();
 
       case ResponseTypeStatus.notVerified:
         user.token = result.token;
@@ -234,6 +244,7 @@ class AuthController extends GetxController {
           content: 'Signed In Successfully',
           type: SnackType.success,
         );
+        fetchCurrentUser();
       case ResponseTypeStatus.notExist:
         showCustomSnackbar(
           content: 'User not found',
@@ -256,5 +267,10 @@ class AuthController extends GetxController {
     await saveAccessTokenUsecase.call('');
     await saveAccessTokenUsecase.call('');
     log('Logout Successfull');
+  }
+
+  Future<void> fetchCurrentUser() async {
+    final result = await fetchCurrentUserUsecase.call();
+    if (result != null) user.value = result;
   }
 }

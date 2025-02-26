@@ -1,13 +1,16 @@
+import 'package:aman_mobile/src/core/common/k_popup_menu_button.dart';
 import 'package:aman_mobile/src/core/common/k_rich_text.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
+import 'package:intl/intl.dart';
 
 class ProfileHeaderCard extends StatelessWidget {
   const ProfileHeaderCard({
@@ -46,6 +49,9 @@ class ProfileHeaderCard extends StatelessWidget {
           ),
           Obx(() {
             bool isLoggedIn = authCtlr.loggedInStatus.value;
+            UserModel user = authCtlr.user.value;
+            var joinedDate = DateFormat('dd MMM yyyy')
+                .format(user.createdAt ?? DateTime.now());
             return Padding(
               padding: const EdgeInsets.all(12),
               child: Row(
@@ -56,14 +62,13 @@ class ProfileHeaderCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       shape: BoxShape.circle,
-                      image: isLoggedIn
-                          ? DecorationImage(
-                              image: AssetImage(AppAssets.profile),
-                            )
-                          : null,
+                      // image: isLoggedIn
+                      //     ? DecorationImage(
+                      //         image: AssetImage(AppAssets.profile),
+                      //       )
+                      //     : null,
                     ),
-                    child:
-                        !isLoggedIn ? Iconify(AppIcons.userPlaceholder) : null,
+                    child: Iconify(AppIcons.userPlaceholder),
                   ),
                   hSpace12,
                   Column(
@@ -71,7 +76,7 @@ class ProfileHeaderCard extends StatelessWidget {
                     children: [
                       KRichText(
                         text1: 'Salaam, ',
-                        text2: isLoggedIn ? 'Malik' : 'tap to Log in',
+                        text2: isLoggedIn ? user.name : 'tap to Log in',
                         disableUnderline: true,
                         textStyle: Theme.of(context)
                             .textTheme
@@ -84,7 +89,7 @@ class ProfileHeaderCard extends StatelessWidget {
                       vSpace2,
                       Text(
                         isLoggedIn
-                            ? 'Member since 12 Nov 2024'
+                            ? 'Member since $joinedDate'
                             : 'Register for a personalised experience',
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
                             fontFamily: sfPro,
@@ -97,13 +102,22 @@ class ProfileHeaderCard extends StatelessWidget {
               ),
             );
           }),
-          Align(
-            alignment: Alignment.topRight,
-            child: IconButton(
-              onPressed: () {},
-              icon: Iconify(AppIcons.more2),
-            ),
-          )
+          Obx(() {
+            if (authCtlr.loggedInStatus.isTrue) {
+              return Align(
+                alignment: Alignment.topRight,
+                child: KPopupMenuButton(
+                  choices: ['Logout'],
+                  onSelected: (value) {
+                    if (value == 'Logout') {
+                      authCtlr.logout();
+                    }
+                  },
+                ),
+              );
+            }
+            return SizedBox.shrink();
+          })
         ],
       ),
     );

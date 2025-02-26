@@ -22,6 +22,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final otpPath = '/otp';
   final forgetPass = '/forgot-password';
   final resetPass = '/reset-password';
+  final user = '/user';
 
   final GoogleSignIn googleSignIn = GoogleSignIn();
 
@@ -365,5 +366,31 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> logOut() async {
     await googleSignIn.signOut();
+  }
+
+  @override
+  Future<UserModel?> fetchCurrentUser() async {
+    final url = '$baseUrl$user';
+    final token = await authLocalDataSource.getAccessToken();
+    final refreshToken = await authLocalDataSource.getRefreshToken();
+    final headers = {
+      'Authorization': 'Bearer $token',
+      'refreshToken': 'Bearer $refreshToken',
+    };
+
+    try {
+      final response = await dio.get(url, options: Options(headers: headers));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = response.data['data'];
+        final user = UserModel.fromJson(data);
+        return user;
+      }
+    } on DioException catch (e) {
+      log('Dio exception on fetching current user data: ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('Exception on fetching current user data: $e');
+    }
+    return null;
   }
 }

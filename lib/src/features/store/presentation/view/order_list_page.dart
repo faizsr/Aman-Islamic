@@ -26,53 +26,54 @@ class _OrderListPageState extends State<OrderListPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppbar(
-        title: 'Your Orders',
-        border: false,
-        bgColor: AppColors.white,
-      ),
-      body: Obx(() {
-        if (orderCtlr.isLoading.value) {
-          return KCircularLoading();
-        }
-        return ListView.separated(
-          itemCount: orderCtlr.orders.length,
-          separatorBuilder: (context, index) => vSpace20,
-          padding: EdgeInsets.only(bottom: 16),
-          itemBuilder: (context, index) {
-            bool isSameDate = true;
-            final order = orderCtlr.orders[index];
-            final now = DateTime.now();
-            final DateTime date = order.createdAt ?? now;
-            if (index == 0) {
-              isSameDate = false;
-            } else {
-              final DateTime prevDate =
-                  orderCtlr.orders[index - 1].createdAt ?? now;
-              isSameDate = date.isSameDate(prevDate);
-            }
-            if (index == 0 || !(isSameDate)) {
-              return Column(
-                children: [
-                  Container(
-                    padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: AppColors.lightGreen.withValues(alpha: 0.1),
-                    ),
-                    child: Text(date.formatDate()),
-                  ),
-                  vSpace16,
-                  OrderCard(order: order),
-                ],
-              );
-            } else {
-              return OrderCard(order: order);
-            }
-          },
-        );
-      }),
-    );
+    return Obx(() {
+      final isLoading = orderCtlr.isLoading.value;
+      return Scaffold(
+        appBar: CustomAppbar(
+          title: 'Your Orders',
+          borderLight: true,
+          bgColor: AppColors.white,
+          border: isLoading ? true : false,
+        ),
+        body: isLoading
+            ? KCircularLoading()
+            : ListView.separated(
+                itemCount: orderCtlr.orders.length,
+                separatorBuilder: (context, index) => vSpace20,
+                padding: EdgeInsets.only(bottom: 16),
+                itemBuilder: (context, index) {
+                  bool isSameDate = true;
+                  final order = orderCtlr.orders[index];
+                  final now = DateTime.now();
+                  final DateTime date = order.createdAt ?? now;
+                  if (index == 0) {
+                    isSameDate = false;
+                  } else {
+                    final DateTime prevDate =
+                        orderCtlr.orders[index - 1].createdAt ?? now;
+                    isSameDate = date.isSameDate(prevDate);
+                  }
+                  if (index == 0 || !(isSameDate)) {
+                    return Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: AppColors.lightGreen.withValues(alpha: 0.1),
+                          ),
+                          child: Text(date.formatDate()),
+                        ),
+                        vSpace16,
+                        OrderCard(order: order),
+                      ],
+                    );
+                  } else {
+                    return OrderCard(order: order);
+                  }
+                },
+              ),
+      );
+    });
   }
 }

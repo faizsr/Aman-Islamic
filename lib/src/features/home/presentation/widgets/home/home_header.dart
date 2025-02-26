@@ -111,11 +111,11 @@ class HomeHeader extends StatelessWidget {
                 margin: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  image: isLoggedIn
-                      ? DecorationImage(image: AssetImage(AppAssets.profile))
-                      : null,
+                  // image: isLoggedIn
+                  //     ? DecorationImage(image: AssetImage(AppAssets.profile))
+                  //     : null,
                 ),
-                child: !isLoggedIn ? Iconify(AppIcons.userPlaceholder) : null,
+                child: Iconify(AppIcons.userPlaceholder),
               ),
             ),
           ],

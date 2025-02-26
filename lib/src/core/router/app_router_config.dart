@@ -18,6 +18,9 @@ import 'package:aman_mobile/src/features/home/presentation/views/names_of_allah_
 import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/views/mosque_list_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/daily_checklist_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/cart_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/order_checkout_page.dart';
@@ -164,6 +167,21 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.orderDetail,
       page: () => OrderDetailPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.editProfile,
+      page: () => EditProfilePage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.dailyChecklist,
+      page: () => DailyChecklistPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.rewardHistory,
+      page: () => RewardHistoryPage(),
       transition: Transition.fade,
     ),
   ];

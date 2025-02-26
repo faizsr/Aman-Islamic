@@ -65,11 +65,13 @@ class ProfileActionCard extends StatelessWidget {
           ActionTileWidget(
             title: 'Daily Checklist',
             leading: AppIcons.bookmark,
+            onTap: () => Get.toNamed(AppRouterConstants.dailyChecklist),
           ),
           separator4,
           ActionTileWidget(
             title: 'Charity Donation',
             leading: AppIcons.recieveMoney,
+            onTap: () => Get.toNamed(AppRouterConstants.donation),
           ),
           separator4,
           ActionTileWidget(

@@ -14,47 +14,59 @@ class ImanPointCard extends StatelessWidget {
     this.isLoggedIn = false,
     this.decoration = false,
     this.showClickArrow = false,
+    this.radius = 6,
+    this.border = false,
   });
 
   final double value;
   final bool isLoggedIn;
   final bool decoration;
   final bool showClickArrow;
+  final double radius;
+  final bool border;
 
   @override
   Widget build(BuildContext context) {
     if (isLoggedIn) {
-      return Container(
-        padding: decoration ? const EdgeInsets.fromLTRB(10, 4, 10, 4) : null,
-        decoration: decoration
-            ? BoxDecoration(
-                borderRadius: BorderRadius.circular(6),
-                gradient: LinearGradient(
-                  colors: [
-                    AppColors.black,
-                    AppColors.green,
-                  ],
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                ),
-              )
-            : null,
-        child: Row(
-          children: [
-            Image.asset(
-              AppAssets.pointCoin,
-              width: 16,
-            ),
-            hSpace8,
-            Text(
-              '$value',
-              style: Theme.of(context)
-                  .textTheme
-                  .labelLarge
-                  ?.copyWith(color: AppColors.white),
-            ),
-            if (showClickArrow) Iconify(AppIcons.arrowRightIos),
-          ],
+      return GestureDetector(
+        onTap: () {
+          Get.toNamed(AppRouterConstants.rewardHistory);
+        },
+        child: Container(
+          padding: decoration ? const EdgeInsets.fromLTRB(10, 4, 10, 4) : null,
+          decoration: decoration
+              ? BoxDecoration(
+                  borderRadius: BorderRadius.circular(radius),
+                  gradient: LinearGradient(
+                    colors: [
+                      AppColors.black,
+                      AppColors.green,
+                    ],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                  border: Border.all(
+                    color: AppColors.white.withValues(alpha: 0.4),
+                  ),
+                )
+              : BoxDecoration(color: AppColors.transparent),
+          child: Row(
+            children: [
+              Image.asset(
+                AppAssets.pointCoin,
+                width: 16,
+              ),
+              hSpace8,
+              Text(
+                '${value.round()}',
+                style: Theme.of(context)
+                    .textTheme
+                    .labelLarge
+                    ?.copyWith(color: AppColors.white),
+              ),
+              if (showClickArrow) Iconify(AppIcons.arrowRightIos),
+            ],
+          ),
         ),
       );
     }

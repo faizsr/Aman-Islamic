@@ -41,4 +41,9 @@ class AppRouterConstants {
   static const String orderSuccess = '/order-success';
   static const String orders = '/orders';
   static const String orderDetail = '/order-detail';
+
+  static const String editProfile = '/edit-profile';
+
+  static const String dailyChecklist = '/daily-checklist';
+  static const String rewardHistory = '/reward-history';
 }

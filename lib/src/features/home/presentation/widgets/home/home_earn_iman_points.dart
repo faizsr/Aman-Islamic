@@ -1,10 +1,12 @@
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
+import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:flutter/material.dart';
 
@@ -106,6 +108,9 @@ class HomeEarnImanPoints extends StatelessWidget {
                     labelSmall: true,
                     bgColor: AppColors.lightGreen,
                     borderRadius: 4,
+                    onPressed: () {
+                      Get.toNamed(AppRouterConstants.dailyChecklist);
+                    },
                   ),
                 )
               ],

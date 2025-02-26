@@ -59,6 +59,8 @@ class AppAssets {
   static String sunanAnNasai = 'assets/images/hadiths/sunan-an-nasai.jpg';
   static String sunanIbnEMajah = 'assets/images/hadiths/sunan-ibn-e-majah.jpg';
 
+  static String dailyChecklist = 'assets/images/daily-checklist.png';
+
   // Order Success
   static String orderSuccess = 'assets/lottie/order_success.json';
 

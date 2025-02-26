@@ -1,0 +1,76 @@
+import 'package:aman_mobile/src/core/common/k_check_box.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:flutter/material.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
+
+class ChecklistCard extends StatelessWidget {
+  const ChecklistCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.points,
+    required this.isCheck,
+  });
+
+  final String icon;
+  final String title;
+  final double points;
+  final bool isCheck;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: AppColors.green.withValues(alpha: 0.1),
+      ),
+      child: Row(
+        children: [
+          Container(
+            height: 40,
+            width: 40,
+            padding: EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: AppColors.green.withValues(alpha: 0.2),
+              ),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Iconify(
+              icon,
+              color: AppColors.green,
+            ),
+          ),
+          hSpace12,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title),
+              vSpace4,
+              Row(
+                children: [
+                  SizedBox(
+                    width: 14,
+                    height: 14,
+                    child: Image.asset(AppAssets.pointCoin),
+                  ),
+                  hSpace4,
+                  Text(
+                    '+$points Iman Points',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.black.withValues(alpha: 0.8)),
+                  ),
+                ],
+              )
+            ],
+          ),
+          Spacer(),
+          KCheckBox(),
+        ],
+      ),
+    );
+  }
+}

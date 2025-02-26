@@ -5,6 +5,7 @@ import 'package:aman_mobile/src/features/auth/data/data_sources/remote/auth_remo
 import 'package:aman_mobile/src/features/auth/data/data_sources/remote/auth_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:aman_mobile/src/features/auth/domain/repositories/auth_repository.dart';
+import 'package:aman_mobile/src/features/auth/domain/usecases/fetch_current_user_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/get_signed_in_status_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/log_out_usecase.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/resend_otp_usecase.dart';
@@ -72,6 +73,9 @@ Future<void> initAuthInjections() async {
   sl.registerLazySingleton(
     () => SaveRefreshTokenUsecase(authRepository: sl()),
   );
+  sl.registerLazySingleton(
+    () => FetchCurrentUserUsecase(authRepository: sl()),
+  );
 
   // Controller
   Get.put(AuthController(
@@ -86,5 +90,6 @@ Future<void> initAuthInjections() async {
     saveSignedInStatusUsecase: sl(),
     saveAccessTokenUsecase: sl(),
     saveRefreshTokenUsecase: sl(),
+    fetchCurrentUserUsecase: sl(),
   ));
 }

@@ -11,4 +11,6 @@ abstract class AuthRemoteDataSource {
   Future<AuthResponseModel> forgetPassword({required UserModel user});
   Future<AuthResponseModel> resetPassword({required UserModel user});
   Future<void> logOut();
+
+  Future<UserModel?> fetchCurrentUser();
 }
