@@ -11,6 +11,7 @@ import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_l
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/bindings/qibla_bindings.dart';
+import 'package:aman_mobile/src/features/home/presentation/bindings/tasbih_bindings.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/donation_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_view_page.dart';
@@ -65,6 +66,7 @@ class AppRouterConfig {
       name: AppRouterConstants.tasbih,
       page: () => const TasbihCounterPage(),
       transition: Transition.fade,
+      binding: TasbihBindings(),
     ),
     GetPage(
       name: AppRouterConstants.calender,

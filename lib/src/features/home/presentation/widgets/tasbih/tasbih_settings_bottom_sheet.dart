@@ -33,7 +33,7 @@ class _TasbihSettingBottomSheetState extends State<TasbihSettingBottomSheet> {
             runSpacing: 12,
             children: [
               buildCountValueCard(context: context, value: '33'),
-              buildCountValueCard(context: context, value: '99'),
+              buildCountValueCard(context: context, value: '100'),
               buildCountValueCard(context: context, value: '150'),
               buildCountValueCard(context: context, value: 'custom'),
             ],

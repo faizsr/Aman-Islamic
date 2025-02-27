@@ -17,7 +17,7 @@ class TasbihCounterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tasbihCtlr = Get.put(TasbihController());
+    final tasbihCtlr = Get.find<TasbihController>();
     double h = ResponsiveHelper.getHeight(context);
 
     return Scaffold(
