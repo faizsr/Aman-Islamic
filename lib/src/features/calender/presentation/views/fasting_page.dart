@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
@@ -11,8 +9,8 @@ import 'package:aman_mobile/src/features/calender/data/models/calender_day_model
 import 'package:aman_mobile/src/features/calender/presentation/controllers/calender_controller.dart';
 import 'package:aman_mobile/src/features/calender/presentation/widgets/calender_date_widget.dart';
 import 'package:aman_mobile/src/features/calender/presentation/widgets/calender_widget.dart';
-import 'package:aman_mobile/src/features/fasting/presentation/controllers/fasting_controller.dart';
-import 'package:aman_mobile/src/features/fasting/presentation/widgets/fasting_time_tile.dart';
+import 'package:aman_mobile/src/features/calender/presentation/controllers/fasting_controller.dart';
+import 'package:aman_mobile/src/features/calender/presentation/widgets/fasting_time_tile.dart';
 import 'package:aman_mobile/src/features/home/data/models/timings_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -29,19 +27,17 @@ class FastingPage extends StatelessWidget {
     return Scaffold(
       appBar: buildAppbar(),
       body: Obx(() {
+        if (calenderCtlr.isLoading.value) {
+          return const KCircularLoading();
+        }
         final day = calenderCtlr.currentDay.value;
         final timings = calenderCtlr.currentDay.value.timings;
         int year = int.parse(day.date!.gregorian.year);
         int month = day.date!.gregorian.month['number'];
         int dayDay = int.parse(day.date!.gregorian.day);
         final dateTime = convertToDateTime('09:44 AM', year, month, dayDay);
-
         bool isAfter = dateTime.isAfter(now);
-        log('Is After: $isAfter');
 
-        if (calenderCtlr.isLoading.value) {
-          return const KCircularLoading();
-        }
         return Padding(
           padding: const EdgeInsets.all(12.0),
           child: Column(
@@ -68,7 +64,8 @@ class FastingPage extends StatelessWidget {
 
   SizedBox buildCheckInBtn(double w, DailyPrayer day) {
     final fastingCtlr = Get.find<FastingController>();
-    bool isChecked = fastingCtlr.checkInDays.contains(day);
+    final dateTime = convertToDateTimeFromDayModel(day);
+    bool isChecked = fastingCtlr.checkInDays.contains(dateTime);
     return SizedBox(
       width: w,
       height: 48,

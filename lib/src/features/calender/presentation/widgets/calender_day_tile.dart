@@ -1,7 +1,9 @@
+import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/calender/presentation/controllers/calender_controller.dart';
-import 'package:aman_mobile/src/features/fasting/presentation/controllers/fasting_controller.dart';
+import 'package:aman_mobile/src/features/calender/presentation/controllers/fasting_controller.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -25,13 +27,19 @@ class CalenderDayTile extends StatefulWidget {
 
 class _CalenderDayTileState extends State<CalenderDayTile> {
   final calenderCtlr = Get.find<CalenderController>();
+  final rewardCtlr = Get.find<RewardController>();
+  late DateTime currentDate;
 
   FastingController? fastingCtlr;
 
   @override
   void initState() {
+    currentDate = convertToDateTimeFromDayModel(widget.day);
     if (widget.isFasting) {
       fastingCtlr = Get.find<FastingController>();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        fastingCtlr!.fetchInitialCheckInDays(currentDate);
+      });
     }
     super.initState();
   }
@@ -76,7 +84,7 @@ class _CalenderDayTileState extends State<CalenderDayTile> {
               right: 4,
               child: Obx(() {
                 return Visibility(
-                  visible: fastingCtlr!.checkInDays.contains(widget.day),
+                  visible: fastingCtlr!.checkInDays.contains(currentDate),
                   child: Container(
                     height: 10,
                     width: 10,

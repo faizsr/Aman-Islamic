@@ -60,8 +60,6 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
       'refreshToken': 'Bearer $refreshToken',
     };
 
-    log('Query: $query');
-
     try {
       final response = await dio.get(
         url,

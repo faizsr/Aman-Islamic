@@ -83,7 +83,6 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                     if (day != null) {
                       return buildDayTile(
                         day: day,
-                        context: context,
                         isToday: formattedNow == day.date?.gregorian.date,
                         isSelected: selectedDate == day.date?.gregorian.date,
                       );
@@ -102,7 +101,6 @@ class _CalenderWidgetState extends State<CalenderWidget> {
   Widget buildDayTile({
     required bool isToday,
     required bool isSelected,
-    required BuildContext context,
     required DailyPrayer day,
   }) {
     return CalenderDayTile(

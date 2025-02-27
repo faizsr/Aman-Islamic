@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -105,6 +106,16 @@ DateTime convertToDateTime(String prayerTime,
   final minute = int.parse(list[1]);
   final dateTime = DateTime(
       year ?? now.year, month ?? now.month, day ?? now.day, hour, minute);
+  return dateTime;
+}
+
+DateTime convertToDateTimeFromDayModel(DailyPrayer calendar) {
+  final day = int.parse(calendar.date!.gregorian.day);
+  final month = calendar.date!.gregorian.month['number'];
+  final year = int.parse(calendar.date!.gregorian.year);
+
+  final dateTime = DateTime.utc(year, month, day);
+
   return dateTime;
 }
 
