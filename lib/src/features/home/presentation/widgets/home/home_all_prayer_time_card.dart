@@ -1,3 +1,4 @@
+import 'dart:isolate';
 import 'dart:math';
 
 import 'package:aman_mobile/src/core/common/k_check_box.dart';
@@ -15,6 +16,31 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
+// Message class to communicate between the main isolate and background isolate
+class PageChangeMessage {
+  final int pageIndex;
+  final SendPort responsePort;
+
+  PageChangeMessage(this.pageIndex, this.responsePort);
+}
+
+// Result class to send back to the main isolate
+class PageChangeResult {
+  final int pageIndex;
+  final bool success;
+
+  PageChangeResult(this.pageIndex, this.success);
+}
+
+// Static function to run in the isolate
+void _handlePageChangeIsolate(PageChangeMessage message) {
+  // Processing in the isolate
+  // Note: You can't directly access controllers here,
+  // so we'll just send back the index to handle in the main isolate
+  final result = PageChangeResult(message.pageIndex, true);
+  message.responsePort.send(result);
+}
+
 class HomeAllPrayerTimeCard extends StatefulWidget {
   const HomeAllPrayerTimeCard({
     super.key,
@@ -28,12 +54,92 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   final prayerTimesCtlr = Get.find<PrayerTimesController>();
   final rewardCtlr = Get.find<RewardController>();
   List<PrayerTestModel> prayerData = [];
-
+  
+  // Isolate-related fields
+  Isolate? _isolate;
+  ReceivePort? _receivePort;
+  SendPort? _sendPort;
+  
   @override
   void initState() {
     prayerData.addAll(prayerDummyData);
     prayerData.removeAt(1);
+    _initIsolate();
     super.initState();
+  }
+  
+  Future<void> _initIsolate() async {
+    _receivePort = ReceivePort();
+    
+    // Listen for responses from the isolate
+    _receivePort!.listen((message) {
+      if (message is SendPort) {
+        // Store the send port to communicate with the isolate
+        _sendPort = message;
+      } else if (message is PageChangeResult) {
+        // Handle the result from the isolate
+        _processPageChangeResult(message);
+      }
+    });
+    
+    // Create the isolate
+    _isolate = await Isolate.spawn(
+      (SendPort sendPort) {
+        // Set up receive port inside the isolate
+        final isolateReceivePort = ReceivePort();
+        
+        // Send the send port back to the main isolate
+        sendPort.send(isolateReceivePort.sendPort);
+        
+        // Listen for messages from the main isolate
+        isolateReceivePort.listen((message) {
+          if (message is PageChangeMessage) {
+            _handlePageChangeIsolate(message);
+          }
+        });
+      },
+      _receivePort!.sendPort,
+    );
+  }
+  
+  void _handlePageChange(int pageIndex) {
+    if (_sendPort != null) {
+      // Create a temporary receive port for this specific request
+      final responsePort = ReceivePort();
+      
+      // Send the page index to the isolate
+      _sendPort!.send(PageChangeMessage(pageIndex, responsePort.sendPort));
+      
+      // Listen for the response, then close the port
+      responsePort.listen((message) {
+        if (message is PageChangeResult) {
+          _processPageChangeResult(message);
+        }
+        responsePort.close();
+      });
+    } else {
+      // Fallback if isolate is not ready yet
+      _processPageChangeDirectly(pageIndex);
+    }
+  }
+  
+  void _processPageChangeResult(PageChangeResult result) {
+    // Process the result from the isolate in the main thread
+    _processPageChangeDirectly(result.pageIndex);
+  }
+  
+  void _processPageChangeDirectly(int value) {
+    prayerTimesCtlr.changeDate(value);
+    final day = prayerTimesCtlr.daysList[value];
+    rewardCtlr.onDateChange(day);
+  }
+
+  @override
+  void dispose() {
+    // Clean up the isolate
+    _isolate?.kill(priority: Isolate.immediate);
+    _receivePort?.close();
+    super.dispose();
   }
 
   @override
@@ -80,12 +186,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
                   : PageView.builder(
                       controller: prayerTimesCtlr.pageController.value,
                       itemCount: prayerTimesCtlr.daysList.length,
-                      onPageChanged: (value) {
-                        debugPrint('-------- $value --------');
-                        prayerTimesCtlr.changeDate(value);
-                        final day = prayerTimesCtlr.daysList[value];
-                        rewardCtlr.onDateChange(day);
-                      },
+                      onPageChanged: _handlePageChange, // Using our new isolate handler
                       itemBuilder: (context, index) {
                         final day = prayerTimesCtlr.daysList[index];
                         return buildPageView(context, day);

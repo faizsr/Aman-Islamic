@@ -5,6 +5,7 @@ import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -42,6 +43,23 @@ class HomeController extends GetxController {
   void onClose() {
     _positionStreamSubscription?.cancel();
     super.onClose();
+  }
+
+  void callApi() async {
+    final dio = Dio();
+    final url =
+        'https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json';
+
+    try {
+      final response = await dio.get(url);
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        log('Response Data: ${response.statusCode} ${response.data}');
+      }
+    } on DioException catch (e) {
+      log('Dio exception on getting data: ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('exception on getting data: $e');
+    }
   }
 
   Future<void> getCurrentTimezone() async {
