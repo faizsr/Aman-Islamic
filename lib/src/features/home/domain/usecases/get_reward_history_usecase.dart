@@ -1,4 +1,4 @@
-import 'package:aman_mobile/src/features/home/data/models/reward_model.dart';
+import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/reward_repository.dart';
 
 class GetRewardHistoryUsecase {

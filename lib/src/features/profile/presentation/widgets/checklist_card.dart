@@ -2,7 +2,9 @@ import 'package:aman_mobile/src/core/common/k_check_box.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class ChecklistCard extends StatelessWidget {
@@ -12,15 +14,19 @@ class ChecklistCard extends StatelessWidget {
     required this.title,
     required this.points,
     required this.isCheck,
+    required this.action,
   });
 
   final String icon;
   final String title;
-  final double points;
+  final num points;
   final bool isCheck;
+  final String action;
 
   @override
   Widget build(BuildContext context) {
+    final userCtlr = Get.find<UserController>();
+
     return Container(
       padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -68,7 +74,14 @@ class ChecklistCard extends StatelessWidget {
             ],
           ),
           Spacer(),
-          KCheckBox(),
+          Obx(() {
+            bool isCheck = false;
+            final todaysReward = userCtlr.reward.value.rewardsForToday;
+            for (var reward in todaysReward) {
+              if (reward.action == action) isCheck = true;
+            }
+            return KCheckBox(check: isCheck);
+          }),
         ],
       ),
     );

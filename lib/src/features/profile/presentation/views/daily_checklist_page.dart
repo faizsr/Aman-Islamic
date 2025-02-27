@@ -1,12 +1,27 @@
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/checklist_card.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/daily_checklist_appbar.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class DailyChecklistPage extends StatelessWidget {
+class DailyChecklistPage extends StatefulWidget {
   const DailyChecklistPage({super.key});
+
+  @override
+  State<DailyChecklistPage> createState() => _DailyChecklistPageState();
+}
+
+class _DailyChecklistPageState extends State<DailyChecklistPage> {
+  final userCtlr = Get.find<UserController>();
+
+  @override
+  void initState() {
+    userCtlr.fetchRewards();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,21 +31,23 @@ class DailyChecklistPage extends StatelessWidget {
       body: Column(
         children: [
           DailyChecklistAppbar(h: h),
-          ListView.separated(
-            shrinkWrap: true,
-            itemCount: checkLists.length,
-            physics: const NeverScrollableScrollPhysics(),
-            separatorBuilder: (context, index) => vSpace16,
-            padding: EdgeInsets.all(16),
-            itemBuilder: (context, index) {
-              final checklist = checkLists[index];
-              return ChecklistCard(
-                icon: checklist.icon,
-                title: checklist.title,
-                points: checklist.points,
-                isCheck: checklist.isChecked,
-              );
-            },
+          Expanded(
+            child: ListView.separated(
+              shrinkWrap: true,
+              itemCount: checkLists.length,
+              separatorBuilder: (context, index) => vSpace16,
+              padding: EdgeInsets.all(16),
+              itemBuilder: (context, index) {
+                final checklist = checkLists[index];
+                return ChecklistCard(
+                  icon: checklist.icon,
+                  title: checklist.title,
+                  points: checklist.points,
+                  isCheck: checklist.isChecked,
+                  action: checklist.action,
+                );
+              },
+            ),
           )
         ],
       ),
@@ -41,14 +58,16 @@ class DailyChecklistPage extends StatelessWidget {
 class ChecklistModel {
   final String icon;
   final String title;
-  final double points;
+  final num points;
   final bool isChecked;
+  final String action;
 
   ChecklistModel({
     required this.icon,
     required this.title,
     required this.points,
     required this.isChecked,
+    required this.action,
   });
 }
 
@@ -58,35 +77,43 @@ final checkLists = [
     title: 'Performing Salah 5 times a day',
     points: 5,
     isChecked: false,
+    action: 'prayer',
   ),
   ChecklistModel(
-    icon: AppIcons.tasbih,
-    title: 'Complete 100 Dikhr per session',
-    points: 0.5,
-    isChecked: false,
-  ),
+      icon: AppIcons.fasting,
+      title: 'Fasting for a day',
+      points: 3,
+      isChecked: false,
+      action: 'fasting'),
   ChecklistModel(
-    icon: AppIcons.sunnah,
-    title: 'Performing Sunnah',
-    points: 1,
-    isChecked: false,
-  ),
+      icon: AppIcons.tasbih,
+      title: 'Complete 100 Dikhr per session',
+      points: 0.5,
+      isChecked: false,
+      action: 'tasbih'),
   ChecklistModel(
-    icon: AppIcons.quranFilled,
-    title: 'Reciting Quran for 30 minutes a day',
-    points: 1,
-    isChecked: false,
-  ),
+      icon: AppIcons.sunnah,
+      title: 'Performing Sunnah',
+      points: 1,
+      isChecked: false,
+      action: 'sunnah'),
   ChecklistModel(
-    icon: AppIcons.books,
-    title: 'Reading Hadiths',
-    points: 1,
-    isChecked: false,
-  ),
+      icon: AppIcons.quranFilled,
+      title: 'Reciting Quran for 30 minutes a day',
+      points: 1,
+      isChecked: false,
+      action: 'quran'),
+  ChecklistModel(
+      icon: AppIcons.books,
+      title: 'Reading Hadiths',
+      points: 1,
+      isChecked: false,
+      action: 'hadith'),
   ChecklistModel(
     icon: AppIcons.mecca,
     title: 'Performing Hajj or Ummah',
-    points: 1,
+    points: 10,
     isChecked: false,
+    action: 'hajj',
   ),
 ];

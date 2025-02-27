@@ -1,6 +1,6 @@
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
-import 'package:aman_mobile/src/features/home/data/models/reward_model.dart';
+import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/reward_repository.dart';
 
 class RewardRepositoryImpl implements RewardRepository {

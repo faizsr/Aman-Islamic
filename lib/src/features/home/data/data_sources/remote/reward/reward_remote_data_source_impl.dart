@@ -4,7 +4,7 @@ import 'package:aman_mobile/src/core/network/network_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
-import 'package:aman_mobile/src/features/home/data/models/reward_model.dart';
+import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
 import 'package:dio/dio.dart';
 
 class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {

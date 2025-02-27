@@ -1,5 +1,5 @@
 import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
-import 'package:aman_mobile/src/features/home/data/models/reward_model.dart';
+import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
 
 abstract class RewardRepository {
   Future<RewardCalendarModel?> addToCalender(Map<String, dynamic> requestData);
