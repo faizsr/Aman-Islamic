@@ -24,9 +24,9 @@ import 'package:aman_mobile/src/features/profile/presentation/views/daily_checkl
 import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
-import 'package:aman_mobile/src/features/store/bindings/cart_bindings.dart';
-import 'package:aman_mobile/src/features/store/bindings/order_bindings.dart';
-import 'package:aman_mobile/src/features/store/bindings/product_bindings.dart';
+import 'package:aman_mobile/src/features/store/presentation/bindings/cart_bindings.dart';
+import 'package:aman_mobile/src/features/store/presentation/bindings/order_bindings.dart';
+import 'package:aman_mobile/src/features/store/presentation/bindings/product_bindings.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/cart_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/order_checkout_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/order_detail_page.dart';
@@ -163,6 +163,7 @@ class AppRouterConfig {
       name: AppRouterConstants.checkout,
       page: () => const CheckoutPage(),
       transition: Transition.fade,
+      binding: OrderBindings(),
     ),
     GetPage(
       name: AppRouterConstants.orders,

@@ -14,6 +14,8 @@ class NetworkConstants {
   static String mapboxApiKey =
       'pk.eyJ1IjoiMzY5ZGVncmVldWFlIiwiYSI6ImNtNmtkbHJ5czBheGMyaW9sc2FiajB2c3kifQ.Gap9GZIuX2IvLRlW1VWsRA';
 
-  static String baseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms/user/e-com';
-  static String socketBaseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms';
+  // static String baseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms/user/e-com';
+  static String baseUrl = 'https://65w3wqfq-3000.inc1.devtunnels.ms/user/e-com';
+  // static String socketBaseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms';
+  static String socketBaseUrl = 'https://65w3wqfq-3000.inc1.devtunnels.ms';
 }

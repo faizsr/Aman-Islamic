@@ -25,7 +25,7 @@ import 'package:aman_mobile/src/features/store/domain/usecases/update_quantity_u
 Future<void> initStoreInjections() async {
   // Remote Data Source
   sl.registerLazySingleton<ProductRemoteDataSource>(
-    () => ProductRemoteDataSourceImpl(),
+    () => ProductRemoteDataSourceImpl(authLocalDataSource: sl()),
   );
   sl.registerLazySingleton<CartRemoteDataSource>(
     () => CartRemoteDataSourceImpl(authLocalDataSource: sl()),

@@ -52,7 +52,7 @@ Future<void> initHomeInjections() async {
 
   // Remote Data Source
   sl.registerLazySingleton<CalenderDataSource>(
-    () => CalenderDataSourceImpl(),
+    () => CalenderDataSourceImpl(authLocalDataSource: sl()),
   );
   sl.registerLazySingleton<LocationRemoteDataSource>(
     () => LocationRemoteDataSourceImpl(),

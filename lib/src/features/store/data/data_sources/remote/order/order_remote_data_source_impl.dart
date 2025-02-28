@@ -39,6 +39,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       if (response.statusCode == 200) {
         final data = response.data['data'] as List;
         final addressList = data.map((e) => AddressModel.fromJson(e)).toList();
+        _saveToken(response);
         log('Address Length: ${addressList.length}');
         return addressList;
       }
@@ -77,6 +78,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'];
         log('Order saved successfully: $data');
+        _saveToken(response);
         return ResponseTypeStatus.success;
       }
     } on DioException catch (e) {
@@ -103,6 +105,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'] as List;
         final orders = data.map((e) => OrderModel.fromJson(e)).toList();
+        _saveToken(response);
         log('Orders Fetched Successfully: ${orders.length}');
         return orders;
       }
@@ -130,6 +133,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'];
         final order = OrderModel.fromJson(data);
+        _saveToken(response);
         return order;
       }
     } on DioException catch (e) {
@@ -163,6 +167,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
         log('Order Cancelled Successfully: ${response.statusCode}');
         final data = response.data['data'];
         final updatedOrder = OrderModel.fromJson(data);
+        _saveToken(response);
         return updatedOrder;
       }
     } on DioException catch (e) {
@@ -171,5 +176,14 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       log('Exception in fetching order $e');
     }
     return null;
+  }
+
+  Future<void> _saveToken(Response response) async {
+    final accessToken = response.data['accessToken'];
+    final refreshToken = response.data['refreshToken'];
+    if (accessToken != null && refreshToken != null) {
+      await authLocalDataSource.saveAccessToken(accessToken);
+      await authLocalDataSource.saveRefreshToken(refreshToken);
+    }
   }
 }

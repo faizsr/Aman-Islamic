@@ -384,6 +384,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'];
         final user = UserModel.fromJson(data);
+        final accessToken = response.data['accessToken'];
+        final refreshToken = response.data['refreshToken'];
+        if (accessToken != null && refreshToken != null) {
+          await authLocalDataSource.saveAccessToken(accessToken);
+          await authLocalDataSource.saveRefreshToken(refreshToken);
+        }
         return user;
       }
     } on DioException catch (e) {

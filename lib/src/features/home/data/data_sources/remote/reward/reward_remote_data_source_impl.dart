@@ -41,6 +41,12 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
         final data = response.data['data'];
         log('Calender Added Successfully $data');
         final responseCalender = RewardCalendarModel.fromJson(data);
+        final accessToken = response.data['accessToken'];
+        final refreshToken = response.data['refreshToken'];
+        if (accessToken != null && refreshToken != null) {
+          await authLocalDataSource.saveAccessToken(accessToken);
+          await authLocalDataSource.saveRefreshToken(refreshToken);
+        }
         return responseCalender;
       }
     } on DioException catch (e) {
@@ -72,6 +78,12 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
         final data = response.data['data'] as List;
         final calendars =
             data.map((e) => RewardCalendarModel.fromJson(e)).toList();
+        final accessToken = response.data['accessToken'];
+        final refreshToken = response.data['refreshToken'];
+        if (accessToken != null && refreshToken != null) {
+          await authLocalDataSource.saveAccessToken(accessToken);
+          await authLocalDataSource.saveRefreshToken(refreshToken);
+        }
         return calendars;
       }
     } on DioException catch (e) {
@@ -103,6 +115,12 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
         log('Fetched reward history; ${response.statusCode}');
         final data = response.data['data'];
         final reward = RewardModel.fromJson(data);
+        final accessToken = response.data['accessToken'];
+        final refreshToken = response.data['refreshToken'];
+        if (accessToken != null && refreshToken != null) {
+          await authLocalDataSource.saveAccessToken(accessToken);
+          await authLocalDataSource.saveRefreshToken(refreshToken);
+        }
         return reward;
       }
     } on DioException catch (e) {
@@ -115,7 +133,8 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
 
   @override
   Future<void> connectRewardSocket() async {
-    await socketClient.connect();
+    final accessToken = await authLocalDataSource.getAccessToken();
+    await socketClient.connect(accessToken);
   }
 
   @override

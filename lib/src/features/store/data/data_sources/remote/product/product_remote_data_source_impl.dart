@@ -1,11 +1,16 @@
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/product/product_remote_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:dio/dio.dart';
 
 class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
+  final AuthLocalDataSource authLocalDataSource;
+
+  ProductRemoteDataSourceImpl({required this.authLocalDataSource});
+
   final dio = Dio();
   final baseUrl = NetworkConstants.baseUrl;
   final products = '/products';
@@ -21,6 +26,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
         final data = response.data['data'] as List;
         final products = data.map((e) => ProductModel.fromJson(e)).toList();
         log('Products Length on api: ${data.length}');
+        _saveToken(response);
         return products;
       }
     } on DioException catch (e) {
@@ -41,6 +47,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       if (response.statusCode == 200) {
         final data = response.data['data'];
         final product = ProductModel.fromJson(data);
+        _saveToken(response);
         return product;
       }
     } on DioException catch (e) {
@@ -49,5 +56,14 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       log('Error in product fetching: $e');
     }
     return null;
+  }
+
+  Future<void> _saveToken(Response response) async {
+    final accessToken = response.data['accessToken'];
+    final refreshToken = response.data['refreshToken'];
+    if (accessToken != null && refreshToken != null) {
+      await authLocalDataSource.saveAccessToken(accessToken);
+      await authLocalDataSource.saveRefreshToken(refreshToken);
+    }
   }
 }

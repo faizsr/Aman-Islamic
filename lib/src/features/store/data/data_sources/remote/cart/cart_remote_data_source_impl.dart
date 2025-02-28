@@ -39,6 +39,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
       if (response.statusCode == 200) {
         log('Success: ${response.data}');
+        _saveToken(response);
         return ResponseTypeStatus.success;
       }
     } on DioException catch (e) {
@@ -81,6 +82,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
           cartItems = productList.map((product) {
             return CartModel.fromJson(product);
           }).toList();
+          _saveToken(response);
           log('Fetch cart success ${response.statusCode} ${cartItems.length}');
           return cartItems;
         }
@@ -115,6 +117,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
       if (response.statusCode == 200) {
         log('Success: ${response.data}');
+        _saveToken(response);
         return ResponseTypeStatus.success;
       }
       log('(else) ${response.statusCode} ${response.data}');
@@ -145,6 +148,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
           item.totalAmountOnCheckout = grandTotal;
           return item;
         }).toList();
+        _saveToken(response);
         return products;
       }
     } on DioException catch (e) {
@@ -176,6 +180,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         log('Item removed from cart successfully: ${response.statusCode}');
+        _saveToken(response);
         return ResponseTypeStatus.success;
       }
     } on DioException catch (e) {
@@ -184,5 +189,14 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
       log('Exception on removing from cart: $e');
     }
     return ResponseTypeStatus.error;
+  }
+
+  Future<void> _saveToken(Response response) async {
+    final accessToken = response.data['accessToken'];
+    final refreshToken = response.data['refreshToken'];
+    if (accessToken != null && refreshToken != null) {
+      await authLocalDataSource.saveAccessToken(accessToken);
+      await authLocalDataSource.saveRefreshToken(refreshToken);
+    }
   }
 }

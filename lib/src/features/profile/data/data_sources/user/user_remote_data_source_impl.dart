@@ -30,6 +30,12 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'];
         final reward = RewardModel.fromJson(data);
+        final accessToken = response.data['accessToken'];
+        final refreshToken = response.data['refreshToken'];
+        if (accessToken != null && refreshToken != null) {
+          await authLocalDataSource.saveAccessToken(accessToken);
+          await authLocalDataSource.saveRefreshToken(refreshToken);
+        }
         return reward;
       }
     } on DioException catch (e) {

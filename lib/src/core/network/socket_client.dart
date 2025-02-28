@@ -13,13 +13,24 @@ class SocketClient {
   final _pointsUpdateController = StreamController.broadcast();
   Stream get pointsUpdateStream => _pointsUpdateController.stream;
 
-  Future<void> connect() async {
-    log('Connecting... socket $_baseUrl');
+  Future<void> connect(String accessToken) async {
+    log('Connecting... socket $_baseUrl $accessToken');
     try {
-      _socket = io.io(_baseUrl, <String, dynamic>{
-        'transports': ['websocket'],
-        'autoConnect': true
-      });
+      //  <String, dynamic>{
+      //   'transports': ['websocket'],
+      //   'autoConnect': true,
+      //   'auth': accessToken,
+      // }
+      _socket = io.io(
+          _baseUrl,
+          io.OptionBuilder()
+              .setTransports(['websocket'])
+              .disableAutoConnect()
+              .setExtraHeaders({'auth': accessToken})
+              // .setAuth({'auth': accessToken})
+              .build());
+
+      _socket!.connect();
 
       _socket!.onConnect((_) {
         log('Socket connected');
@@ -51,6 +62,7 @@ class SocketClient {
   }
 
   void dispose() {
+    log('Dispose Working');
     disconnect();
     _pointsUpdateController.close();
   }
