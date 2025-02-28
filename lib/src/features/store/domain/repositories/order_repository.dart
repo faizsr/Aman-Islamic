@@ -9,4 +9,5 @@ abstract class OrderRepository {
   Future<List<OrderModel>> fetchAllOrders();
   Future<OrderModel?> fetchOrderById(String id);
   Future<OrderModel?> cancelOrder(String orderId, String reason);
+  Future<AddressModel?> addAddress(AddressModel address);
 }

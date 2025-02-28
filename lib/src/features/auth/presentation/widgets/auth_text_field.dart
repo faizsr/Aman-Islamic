@@ -17,7 +17,9 @@ class AuthTextField extends StatelessWidget {
     this.borderColor,
     this.focusedBorderColor,
     this.maxLines,
-    this.padding
+    this.padding,
+    this.cursorColor,
+    this.keyboardType,
   });
 
   final String label;
@@ -32,6 +34,8 @@ class AuthTextField extends StatelessWidget {
   final Color? focusedBorderColor;
   final int? maxLines;
   final EdgeInsets? padding;
+  final Color? cursorColor;
+  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +55,8 @@ class AuthTextField extends StatelessWidget {
             vSpace8,
           ],
           TextFormField(
-            cursorColor: AppColors.white.withValues(alpha: 0.5),
+            keyboardType: keyboardType,
+            cursorColor: cursorColor ?? AppColors.white.withValues(alpha: 0.5),
             autovalidateMode: AutovalidateMode.onUserInteraction,
             controller: controller,
             onTapOutside: (event) =>

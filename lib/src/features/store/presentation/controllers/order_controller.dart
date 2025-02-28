@@ -1,6 +1,8 @@
 import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
+import 'package:aman_mobile/src/features/store/data/models/address_model.dart';
 import 'package:aman_mobile/src/features/store/data/models/order_model.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/add_address_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/cancel_order_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_orders_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_order_by_id_usecase.dart';
@@ -13,12 +15,14 @@ class OrderController extends GetxController {
   final FetchAllOrdersUsecase fetchAllOrdersUsecase;
   final FetchOrderByIdUsecase fetchOrderByIdUsecase;
   final CancelOrderUsecase cancelOrderUsecase;
+  final AddAddressUsecase addAddressUsecase;
 
   OrderController({
     required this.saveAnOrderUsecase,
     required this.fetchAllOrdersUsecase,
     required this.fetchOrderByIdUsecase,
     required this.cancelOrderUsecase,
+    required this.addAddressUsecase,
   });
 
   final cancelReasonCtlr = TextEditingController();
@@ -30,6 +34,26 @@ class OrderController extends GetxController {
 
   RxList<OrderModel> orders = <OrderModel>[].obs;
   Rx<OrderModel>? order = OrderModel().obs;
+
+  final nameCtlr = TextEditingController();
+  final addressCtlr = TextEditingController();
+  final pincodeCtlr = TextEditingController();
+  final phoneCtlr = TextEditingController();
+  RxString name = RxString('');
+  RxString address = RxString('');
+  RxString pincode = RxString('');
+  RxString phone = RxString('');
+
+  Rx<AddressModel> newAddress = AddressModel().obs;
+
+  @override
+  void onInit() {
+    nameCtlr.addListener(() => name.value = nameCtlr.text);
+    addressCtlr.addListener(() => address.value = addressCtlr.text);
+    pincodeCtlr.addListener(() => pincode.value = pincodeCtlr.text);
+    phoneCtlr.addListener(() => phone.value = phoneCtlr.text);
+    super.onInit();
+  }
 
   void saveAnOrder(String addressId, String paymentMethod) async {
     isBtnLoading(true);
@@ -68,5 +92,13 @@ class OrderController extends GetxController {
     }
     Get.back();
     isBtnLoading(false);
+  }
+
+  Future<AddressModel> addAddress(AddressModel address) async {
+    isBtnLoading(true);
+    final result = await addAddressUsecase.call(address);
+    if (result != null) newAddress.value = result;
+    isBtnLoading(false);
+    return newAddress.value;
   }
 }

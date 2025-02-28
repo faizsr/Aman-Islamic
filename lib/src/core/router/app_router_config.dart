@@ -20,6 +20,7 @@ import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/bindings/masjid_locator_bindings.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/views/mosque_list_page.dart';
+import 'package:aman_mobile/src/features/prayer/presentation/views/introduction_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/daily_checklist_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
@@ -208,6 +209,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.rewardHistory,
       page: () => RewardHistoryPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.introduction,
+      page: () => IntroductionPage(),
       transition: Transition.fade,
     ),
   ];

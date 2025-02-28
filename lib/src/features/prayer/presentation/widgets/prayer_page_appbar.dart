@@ -48,8 +48,7 @@ class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
             tabAlignment: TabAlignment.start,
             tabs: const [
               Tab(text: 'Salah'),
-              Tab(text: 'Hajj'),
-              Tab(text: 'Ummrah'),
+              Tab(text: 'Hajj & Umrah'),
             ],
           ),
         ),

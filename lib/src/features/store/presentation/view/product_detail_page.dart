@@ -7,6 +7,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/action_tile_widget.dart';
 import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:aman_mobile/src/features/store/presentation/controllers/cart_controller.dart';
@@ -25,6 +26,7 @@ class ProductDetailPage extends StatefulWidget {
 class _ProductDetailPageState extends State<ProductDetailPage> {
   final productCtlr = Get.find<ProductController>();
   final cartCtlr = Get.find<CartController>();
+  final authCtlr = Get.find<AuthController>();
   final arguments = Get.arguments;
   bool contains = false;
 
@@ -141,6 +143,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 bgColor: AppColors.green,
                 isLoading: cartCtlr.isBtnLoading.value,
                 onPressed: () {
+                  if (!authCtlr.loggedInStatus.value) {
+                    Get.toNamed(AppRouterConstants.signInEmail);
+                  }
                   if (contains) {
                     Get.toNamed(AppRouterConstants.cart);
                   } else {

@@ -34,4 +34,9 @@ class OrderRepositoryImpl implements OrderRepository {
   Future<OrderModel?> cancelOrder(String orderId, String reason) async {
     return await orderRemoteDataSource.cancelOrder(orderId, reason);
   }
+
+  @override
+  Future<AddressModel?> addAddress(AddressModel address) async {
+    return await orderRemoteDataSource.addAddress(address);
+  }
 }

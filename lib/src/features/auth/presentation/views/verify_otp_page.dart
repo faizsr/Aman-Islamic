@@ -10,6 +10,7 @@ import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_backgrou
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_bg_card.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_builder.dart';
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_text_field.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:flutter/material.dart.';
 import 'package:get/get.dart';
 
@@ -25,6 +26,7 @@ class VerifyOtpPage extends StatefulWidget {
 class _VerifyOtpPageState extends State<VerifyOtpPage> {
   final otpCtlr = TextEditingController();
   final authCtlr = Get.find<AuthController>();
+  final rewardCtlr = Get.find<RewardController>();
   final formKey = GlobalKey<FormState>();
   final arguments = Get.arguments;
   late OtpType otpType;
@@ -64,6 +66,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                         AuthTextField(
                           controller: otpCtlr,
                           validator: InputValidator.pin,
+                          keyboardType: TextInputType.number,
                         ),
                         vSpace8,
                         buildTimerWidget(context),
@@ -101,7 +104,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
       return KGradientButton(
         text: 'Verify',
         isLoading: authCtlr.isLoading.value,
-        onPressed: () {
+        onPressed: () async {
           if (formKey.currentState!.validate()) {
             String type = '';
             if (otpType == OtpType.signIn) {
@@ -110,7 +113,13 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
               type = 'register';
             }
             user.otp = otpCtlr.text;
-            authCtlr.verifyOtp(user, type);
+            await authCtlr.verifyOtp(user, type);
+            if (authCtlr.loggedInStatus.value) {
+              authCtlr.fetchCurrentUser();
+              rewardCtlr.connectSocket();
+              rewardCtlr.getTotalRewards();
+              rewardCtlr.fetchRewardCalendar();
+            }
           }
         },
       );

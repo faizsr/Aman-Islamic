@@ -9,6 +9,7 @@ import 'package:aman_mobile/src/features/store/data/repositories/order_repositor
 import 'package:aman_mobile/src/features/store/data/repositories/product_repository_impl.dart';
 import 'package:aman_mobile/src/features/store/domain/repositories/order_repository.dart';
 import 'package:aman_mobile/src/features/store/domain/repositories/product_repository.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/add_address_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/add_to_cart_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/cancel_order_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/cart_checkout_usecase.dart';
@@ -87,5 +88,8 @@ Future<void> initStoreInjections() async {
   );
   sl.registerLazySingleton(
     () => FetchAllCategoriesUsecase(productRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => AddAddressUsecase(orderRepository: sl()),
   );
 }

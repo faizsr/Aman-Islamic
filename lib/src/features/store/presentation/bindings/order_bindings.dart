@@ -11,6 +11,7 @@ class OrderBindings extends Bindings {
         fetchAllOrdersUsecase: sl(),
         fetchOrderByIdUsecase: sl(),
         cancelOrderUsecase: sl(),
+        addAddressUsecase: sl(),
       ),
     );
   }

@@ -62,6 +62,7 @@ class AuthController extends GetxController {
   Future<void> getLoggedInStatus() async {
     loggedInStatus.value = await getSignedInStatusUsecase.call();
     if (loggedInStatus.isTrue) {
+      log('message: $loggedInStatus');
       fetchCurrentUser();
     }
   }
@@ -107,6 +108,16 @@ class AuthController extends GetxController {
           type: SnackType.success,
         );
         loggedInStatus(true);
+        String token = result.token;
+        String refreshToken = result.refreshToken;
+        log('Token: $token, RefreshToken: $refreshToken');
+        loggedInStatus(true);
+        // saving token
+        await saveAccessTokenUsecase.call(token);
+        // saving refresh token
+        await saveRefreshTokenUsecase.call(refreshToken);
+        // saving login status
+        await saveSignedInStatusUsecase.call(true);
         fetchCurrentUser();
       case ResponseTypeStatus.invalidOtp:
         showCustomSnackbar(
@@ -158,7 +169,7 @@ class AuthController extends GetxController {
         Get.offAllNamed(AppRouterConstants.main);
       default:
     }
- 
+
     isGoogleBtnLoading(false);
   }
 

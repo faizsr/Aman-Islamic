@@ -1,10 +1,14 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/store/data/models/address_model.dart';
 import 'package:aman_mobile/src/features/store/presentation/controllers/cart_controller.dart';
+import 'package:aman_mobile/src/features/store/presentation/controllers/order_controller.dart';
 import 'package:aman_mobile/src/features/store/presentation/widgets/checkout/checkout_address_card.dart';
 import 'package:aman_mobile/src/features/store/presentation/widgets/checkout/checkout_product_tile.dart';
 import 'package:aman_mobile/src/features/store/presentation/widgets/checkout/confirm_order_bottomsheet.dart';
@@ -21,6 +25,7 @@ class CheckoutPage extends StatefulWidget {
 
 class _CheckoutPageState extends State<CheckoutPage> {
   final cartCtlr = Get.find<CartController>();
+  final orderCtlr = Get.find<OrderController>();
 
   @override
   void initState() {
@@ -41,20 +46,17 @@ class _CheckoutPageState extends State<CheckoutPage> {
         if (cartCtlr.isLoading2.value) {
           return KCircularLoading();
         }
-        return Padding(
+        return ListView(
           padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              buildProductList(context),
-              vSpace12,
-              separator3,
-              vSpace24,
-              CheckoutAddressCard(),
-              vSpace24,
-              PaymentMethodCard(),
-            ],
-          ),
+          children: [
+            buildProductList(context),
+            vSpace12,
+            separator3,
+            vSpace24,
+            CheckoutAddressCard(),
+            vSpace24,
+            PaymentMethodCard(),
+          ],
         );
       }),
       floatingActionButton: buildBtn(),
@@ -107,24 +109,58 @@ class _CheckoutPageState extends State<CheckoutPage> {
   Widget buildBtn() {
     return Obx(() {
       final isAddressEmpty = cartCtlr.addresses.isEmpty;
+      final isNew = orderCtlr.name.isNotEmpty &&
+          orderCtlr.address.isNotEmpty &&
+          orderCtlr.pincode.isNotEmpty &&
+          orderCtlr.phone.isNotEmpty;
+      final address = AddressModel(
+        name: orderCtlr.name.value,
+        address: orderCtlr.address.value,
+        pin: orderCtlr.pincode.value,
+        phone: orderCtlr.phone.value,
+      );
+
       return Container(
         padding: EdgeInsets.all(16),
         width: double.infinity,
         height: 80,
         child: KTextButton(
-          bgColor: isAddressEmpty ? AppColors.teal : AppColors.green,
+          bgColor: isNew
+              ? AppColors.green
+              : isAddressEmpty
+                  ? AppColors.teal
+                  : AppColors.green,
           label: 'Confirm Order',
-          onPressed: isAddressEmpty ? null : onConfirmPressed,
+          isLoading: orderCtlr.isBtnLoading.value,
+          onPressed: isNew
+              ? () => onConfirmPressed(isNew, address)
+              : isAddressEmpty
+                  ? null
+                  : () => onConfirmPressed(isNew),
         ),
       );
     });
   }
 
-  void onConfirmPressed() {
-    Get.bottomSheet(ConfirmOrderBottomsheet(
-      address: cartCtlr.addresses.first,
-      paymentMethod: 'Cash on Delivery',
-      totalAmount: '${cartCtlr.checkoutItems[0].totalAmountOnCheckout}',
-    ));
+  void onConfirmPressed(bool isNew, [AddressModel? address]) async {
+    AddressModel? newAddress;
+    if (isNew && address != null) {
+      log('Address: ${address.toMap()}');
+      newAddress = await orderCtlr.addAddress(address);
+    }
+    if (cartCtlr.addresses.isNotEmpty) {
+      log('Here');
+      Get.bottomSheet(ConfirmOrderBottomsheet(
+        address: cartCtlr.addresses.first,
+        paymentMethod: 'Cash on Delivery',
+        totalAmount: '${cartCtlr.checkoutItems[0].totalAmountOnCheckout}',
+      ));
+    } else {
+      Get.bottomSheet(ConfirmOrderBottomsheet(
+        address: newAddress!,
+        paymentMethod: 'Cash on Delivery',
+        totalAmount: '${cartCtlr.checkoutItems[0].totalAmountOnCheckout}',
+      ));
+    }
   }
 }

@@ -186,4 +186,42 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       await authLocalDataSource.saveRefreshToken(refreshToken);
     }
   }
+
+  @override
+  Future<AddressModel?> addAddress(AddressModel addressModel) async {
+    final url = '$baseUrl$address';
+    final token = await authLocalDataSource.getAccessToken();
+    final refreshToken = await authLocalDataSource.getRefreshToken();
+    final headers = {
+      'Authorization': 'Bearer $token',
+      'refreshToken': 'Bearer $refreshToken',
+    };
+
+    final body = {
+      "name": addressModel.name,
+      "address": addressModel.address,
+      "pin": addressModel.pin,
+      "phone": addressModel.phone
+    };
+
+    log('Body: $url $body');
+
+    try {
+      final response =
+          await dio.post(url, data: body, options: Options(headers: headers));
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = response.data['data'];
+        log('Address added: $data');
+        final address = AddressModel.fromJson(data);
+        _saveToken(response);
+        return address;
+      }
+    } on DioException catch (e) {
+      log('Dio exception on adding address: ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('Exception on adding address: $e');
+    }
+    return null;
+  }
 }

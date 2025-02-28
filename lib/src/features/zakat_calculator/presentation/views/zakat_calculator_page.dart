@@ -20,31 +20,70 @@ class ZakatCalculatorPage extends StatelessWidget {
         bgColor: AppColors.white,
       ),
       body: Column(
-        spacing: 4,
         children: [
-          ZakatAssetInputTile(
-            title: 'Cash in hand',
-            controller: zakatCtlr.cashCtlr,
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                spacing: 4,
+                children: [
+                  ZakatAssetInputTile(
+                    title: 'Cash in hand',
+                    controller: zakatCtlr.cashCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Cash in bank',
+                    controller: zakatCtlr.bankCltr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Gold',
+                    controller: zakatCtlr.goldCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Silver',
+                    controller: zakatCtlr.silverCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Crypto Asset',
+                    controller: zakatCtlr.cryptoCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Stock Asset',
+                    controller: zakatCtlr.stockCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Treasure',
+                    controller: zakatCtlr.treasureCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Agricultural Asset',
+                    controller: zakatCtlr.agricultureCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Live Stock Asset',
+                    controller: zakatCtlr.liveStockCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Total Liability',
+                    controller: zakatCtlr.liabilityCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Current Gold Market Price',
+                    controller: zakatCtlr.goldMarketPriceCtlr,
+                  ),
+                  ZakatAssetInputTile(
+                    title: 'Current Silver Market Price',
+                    controller: zakatCtlr.silverMarketPriceCtlr,
+                  ),
+                  // vSpace40,
+                  // vSpace40,
+                  // vSpace40,
+                ],
+              ),
+            ),
           ),
-          ZakatAssetInputTile(
-            title: 'Gold',
-            controller: zakatCtlr.goldCtlr,
-          ),
-          ZakatAssetInputTile(
-            title: 'Silver',
-            controller: zakatCtlr.silverCtlr,
-          ),
-          ZakatAssetInputTile(
-            title: 'Investments',
-            controller: zakatCtlr.investmentsCtlr,
-          ),
-          ZakatAssetInputTile(
-            title: 'Business',
-            controller: zakatCtlr.businessCtlr,
-          ),
+          ZakatTotalDisplayCard(),
         ],
       ),
-      bottomSheet: ZakatTotalDisplayCard(),
     );
   }
 }

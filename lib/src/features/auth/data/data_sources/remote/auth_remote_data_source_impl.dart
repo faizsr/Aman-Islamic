@@ -244,7 +244,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if (response.statusCode == 200) {
         log('(if) verifcation sucess');
         log('Body: ${response.data}');
-        return AuthResponseModel(message: ResponseTypeStatus.success);
+        return AuthResponseModel(
+          message: ResponseTypeStatus.success,
+          token: response.data['token'],
+          refreshToken: response.data['refreshToken'],
+        );
       }
     } on DioException catch (e) {
       // ----- invalid otp -----

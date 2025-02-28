@@ -48,4 +48,6 @@ class AppRouterConstants {
 
   static const String dailyChecklist = '/daily-checklist';
   static const String rewardHistory = '/reward-history';
+
+  static const String introduction = '/introduction';
 }

@@ -22,8 +22,9 @@ class PaymentMethodCard extends StatelessWidget {
         vSpace8,
         KRadioListTile(
           title: 'Cash on Delivery',
-          groupValue: true,
-          value: true,
+          groupValue: 'cod',
+          value: 'cod',
+          border: true,
         ),
       ],
     );

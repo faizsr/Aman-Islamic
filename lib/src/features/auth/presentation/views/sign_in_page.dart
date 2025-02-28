@@ -111,6 +111,12 @@ class _SignInPageState extends State<SignInPage> {
         isLoading: authCtlr.isGoogleBtnLoading.value,
         onPressed: () {
           authCtlr.googleSignIn();
+          if (authCtlr.loggedInStatus.value) {
+            authCtlr.fetchCurrentUser();
+            rewardCtlr.connectSocket();
+            rewardCtlr.getTotalRewards();
+            rewardCtlr.fetchRewardCalendar();
+          }
         },
       );
     });
@@ -151,6 +157,7 @@ class _SignInPageState extends State<SignInPage> {
               );
               await authCtlr.emailSignIn(user);
               if (authCtlr.loggedInStatus.value) {
+                authCtlr.fetchCurrentUser();
                 rewardCtlr.connectSocket();
                 rewardCtlr.getTotalRewards();
                 rewardCtlr.fetchRewardCalendar();

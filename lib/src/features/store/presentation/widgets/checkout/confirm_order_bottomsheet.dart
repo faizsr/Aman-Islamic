@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
@@ -131,8 +133,14 @@ class ConfirmOrderBottomsheet extends StatelessWidget {
                       bgColor: AppColors.green,
                       isLoading: orderCtlr.isBtnLoading.value,
                       onPressed: () {
-                        final address = cartCtlr.addresses[0];
-                        orderCtlr.saveAnOrder(address.id ?? '', 'cod');
+                        AddressModel? addressModel;
+                        if (cartCtlr.addresses.isEmpty) {
+                          addressModel = address;
+                        } else {
+                          addressModel = cartCtlr.addresses[0];
+                        }
+                        log('Address Id: ${addressModel.id}');
+                        orderCtlr.saveAnOrder(addressModel.id ?? '', 'cod');
                       },
                     );
                   }),

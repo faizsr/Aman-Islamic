@@ -4,7 +4,6 @@ import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_all
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_earn_iman_points.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_feature_list_card.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_header.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_news_section.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_next_prayer_card.dart';
 import 'package:flutter/material.dart';
 
@@ -37,8 +36,8 @@ class HomePage extends StatelessWidget {
             ),
             HomeEarnImanPoints(),
             vSpace24,
-            HomeNewsSection(),
-            vSpace20,
+            // HomeNewsSection(),
+            // vSpace20,
           ],
         ),
       ),
