@@ -21,6 +21,7 @@ class PrayerTimesController extends GetxController {
   RxInt totalDays = 0.obs;
 
   Rx<PageController> pageController = PageController().obs;
+  RxInt initialPage = RxInt(0);
 
   RxString nextPrayerName = RxString('');
   RxString nextPrayerTime = RxString('');
@@ -78,6 +79,7 @@ class PrayerTimesController extends GetxController {
         break;
       }
     }
+    initialPage.value = currentDayIndex.value;
     if (pageController.value.hasClients) {
       log('Inside');
       pageController.value.jumpToPage(currentDayIndex.value);
@@ -91,6 +93,7 @@ class PrayerTimesController extends GetxController {
     index == _todaysIndex ? isToday(true) : isToday(false);
     if (index >= 0 && index < daysList.length) {
       currentDayIndex.value = index;
+      initialPage.value = currentDayIndex.value;
       if (pageController.value.hasClients) {
         pageController.value.jumpToPage(index);
       }

@@ -18,11 +18,15 @@ import 'package:aman_mobile/src/features/home/presentation/views/dua_view_page.d
 import 'package:aman_mobile/src/features/home/presentation/views/names_of_allah_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
+import 'package:aman_mobile/src/features/masjid_locator/presentation/bindings/masjid_locator_bindings.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/views/mosque_list_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/daily_checklist_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
+import 'package:aman_mobile/src/features/store/bindings/cart_bindings.dart';
+import 'package:aman_mobile/src/features/store/bindings/order_bindings.dart';
+import 'package:aman_mobile/src/features/store/bindings/product_bindings.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/cart_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/order_checkout_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/order_detail_page.dart';
@@ -50,11 +54,13 @@ class AppRouterConfig {
       name: AppRouterConstants.store,
       page: () => const StoreProductsListPage(),
       transition: Transition.fade,
+      binding: ProductBindings(),
     ),
     GetPage(
       name: AppRouterConstants.product,
       page: () => const ProductDetailPage(),
       transition: Transition.fade,
+      binding: CartBindings(),
     ),
     GetPage(
       name: AppRouterConstants.qibla,
@@ -112,12 +118,12 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.signInEmail,
       page: () => const SignInPage(),
-      transition: Transition.rightToLeft,
+      transition: Transition.fade,
     ),
     GetPage(
       name: AppRouterConstants.signInPhone,
       page: () => const SignInPage(),
-      transition: Transition.rightToLeft,
+      transition: Transition.fade,
     ),
     GetPage(
       name: AppRouterConstants.signUp,
@@ -133,6 +139,7 @@ class AppRouterConfig {
       name: AppRouterConstants.masjidLocator,
       page: () => const MosquesListPage(),
       transition: Transition.fade,
+      binding: MasjidLocatorBindings(),
     ),
     GetPage(
       name: AppRouterConstants.fasting,
@@ -150,6 +157,7 @@ class AppRouterConfig {
       name: AppRouterConstants.cart,
       page: () => const CartPage(),
       transition: Transition.fade,
+      binding: CartBindings(),
     ),
     GetPage(
       name: AppRouterConstants.checkout,
@@ -160,6 +168,7 @@ class AppRouterConfig {
       name: AppRouterConstants.orders,
       page: () => const OrderListPage(),
       transition: Transition.fade,
+      binding: OrderBindings(),
     ),
     GetPage(
       name: AppRouterConstants.orderSuccess,

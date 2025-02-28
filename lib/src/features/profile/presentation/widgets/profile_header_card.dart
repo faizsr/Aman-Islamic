@@ -7,6 +7,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
@@ -20,6 +21,7 @@ class ProfileHeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authCtlr = Get.find<AuthController>();
+    final rewardCtlr = Get.find<RewardController>(); 
 
     return Container(
       decoration: BoxDecoration(
@@ -111,6 +113,8 @@ class ProfileHeaderCard extends StatelessWidget {
                   onSelected: (value) {
                     if (value == 'Logout') {
                       authCtlr.logout();
+                      rewardCtlr.disconnectSocket();
+                      rewardCtlr.disposeValues();
                     }
                   },
                 ),

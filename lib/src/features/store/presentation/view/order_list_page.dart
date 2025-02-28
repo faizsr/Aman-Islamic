@@ -3,6 +3,8 @@ import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:aman_mobile/src/features/auth/presentation/views/sign_in_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/controllers/order_controller.dart';
 import 'package:aman_mobile/src/features/store/presentation/widgets/order/order_card.dart';
 import 'package:flutter/material.dart';
@@ -16,17 +18,23 @@ class OrderListPage extends StatefulWidget {
 }
 
 class _OrderListPageState extends State<OrderListPage> {
+  final authCtlr = Get.find<AuthController>();
   final orderCtlr = Get.find<OrderController>();
 
   @override
   void initState() {
-    orderCtlr.fetchAllOrders();
+    if (authCtlr.loggedInStatus.value) {
+      orderCtlr.fetchAllOrders();
+    }
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      if (!authCtlr.loggedInStatus.value) {
+        return const SignInPage();
+      }
       final isLoading = orderCtlr.isLoading.value;
       return Scaffold(
         appBar: CustomAppbar(

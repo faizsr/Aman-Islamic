@@ -12,6 +12,7 @@ import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_layout_b
 import 'package:aman_mobile/src/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:aman_mobile/src/core/common/k_gradient_button.dart';
 import 'package:aman_mobile/src/core/common/k_rich_text.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -26,6 +27,7 @@ class SignInPage extends StatefulWidget {
 
 class _SignInPageState extends State<SignInPage> {
   final authCtlr = Get.find<AuthController>();
+  final rewardCtlr = Get.find<RewardController>();
   final formKey = GlobalKey<FormState>();
   final emailCtlr = TextEditingController();
   final passwordCtlr = TextEditingController();
@@ -88,8 +90,8 @@ class _SignInPageState extends State<SignInPage> {
                     buildOrSeperator(context),
                     vSpace16,
                     buildGoogleSignInBtn(),
-                    vSpace16,
-                    buildPhoneAuthBtn(),
+                    // vSpace16,
+                    // buildPhoneAuthBtn(),
                   ],
                 ),
               ),
@@ -100,15 +102,18 @@ class _SignInPageState extends State<SignInPage> {
     );
   }
 
-  KGradientButton buildGoogleSignInBtn() {
-    return KGradientButton(
-      text: 'Continue with Google',
-      disableGradient: false,
-      icon: AppIcons.google,
-      onPressed: () {
-        authCtlr.googleSignIn();
-      },
-    );
+  Widget buildGoogleSignInBtn() {
+    return Obx(() {
+      return KGradientButton(
+        text: 'Continue with Google',
+        disableGradient: false,
+        icon: AppIcons.google,
+        isLoading: authCtlr.isGoogleBtnLoading.value,
+        onPressed: () {
+          authCtlr.googleSignIn();
+        },
+      );
+    });
   }
 
   KGradientButton buildPhoneAuthBtn() {
@@ -134,7 +139,7 @@ class _SignInPageState extends State<SignInPage> {
       return KGradientButton(
         text: 'Sign In',
         isLoading: authCtlr.isLoading.value,
-        onPressed: () {
+        onPressed: () async {
           if (formKey.currentState!.validate()) {
             if (isPhone) {
               final user = UserModel(phone: phoneCtlr.text);
@@ -144,7 +149,12 @@ class _SignInPageState extends State<SignInPage> {
                 email: emailCtlr.text,
                 password: passwordCtlr.text,
               );
-              authCtlr.emailSignIn(user);
+              await authCtlr.emailSignIn(user);
+              if (authCtlr.loggedInStatus.value) {
+                rewardCtlr.connectSocket();
+                rewardCtlr.getTotalRewards();
+                rewardCtlr.fetchRewardCalendar();
+              }
             }
           }
         },

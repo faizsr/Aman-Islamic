@@ -18,7 +18,6 @@ final class ExpandablePageView extends StatefulWidget {
 
 final class _ExpandablePageViewState extends State<ExpandablePageView>
     with TickerProviderStateMixin {
-  final now = DateTime.now();
   late List _reportedChildrenHeights;
   late PageController _pageController;
   int _currentPage = 0;

@@ -50,6 +50,8 @@ class OrderCard extends StatelessWidget {
                 children: [
                   Text(
                     order.userOrderId,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   vSpace2,

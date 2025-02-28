@@ -26,7 +26,9 @@ class _CartPageState extends State<CartPage> {
 
   @override
   void initState() {
-    cartCtlr.fetchAllCartItems();
+    if (authCtlr.loggedInStatus.value) {
+      cartCtlr.fetchAllCartItems();
+    }
     super.initState();
   }
 
@@ -37,7 +39,6 @@ class _CartPageState extends State<CartPage> {
 
     return Obx(
       () {
-        // If not logged In
         if (!authCtlr.loggedInStatus.value) {
           return const SignInPage();
         }

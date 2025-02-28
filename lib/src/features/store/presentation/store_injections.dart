@@ -21,10 +21,6 @@ import 'package:aman_mobile/src/features/store/domain/usecases/fetch_order_by_id
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_product_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/save_an_order_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/update_quantity_usecase.dart';
-import 'package:aman_mobile/src/features/store/presentation/controllers/cart_controller.dart';
-import 'package:aman_mobile/src/features/store/presentation/controllers/order_controller.dart';
-import 'package:aman_mobile/src/features/store/presentation/controllers/product_controller.dart';
-import 'package:get/get.dart';
 
 Future<void> initStoreInjections() async {
   // Remote Data Source
@@ -87,31 +83,5 @@ Future<void> initStoreInjections() async {
   );
   sl.registerLazySingleton(
     () => DeleteCartItemUsecase(productRepository: sl()),
-  );
-
-  // Controller
-  Get.put(
-    ProductController(
-      fetchAllProductsUsecase: sl(),
-      fetchProductUsecase: sl(),
-    ),
-  );
-  Get.put(
-    CartController(
-      addToCartUsecase: sl(),
-      fetchAllCartItemsUsecase: sl(),
-      updateQuantityUsecase: sl(),
-      fetchAllAddressUsecase: sl(),
-      cartCheckoutUsecase: sl(),
-      deleteCartItemUsecase: sl(),
-    ),
-  );
-  Get.put(
-    OrderController(
-      saveAnOrderUsecase: sl(),
-      fetchAllOrdersUsecase: sl(),
-      fetchOrderByIdUsecase: sl(),
-      cancelOrderUsecase: sl(),
-    ),
   );
 }

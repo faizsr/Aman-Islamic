@@ -5,8 +5,6 @@ import 'package:aman_mobile/src/features/masjid_locator/data/repositories/mosque
 import 'package:aman_mobile/src/features/masjid_locator/domain/repositories/mosque_repository.dart';
 import 'package:aman_mobile/src/features/masjid_locator/domain/usecases/fetch_all_mosques_usecase.dart';
 import 'package:aman_mobile/src/features/masjid_locator/domain/usecases/fetch_road_distance_usecase.dart';
-import 'package:aman_mobile/src/features/masjid_locator/presentation/controllers/masjid_locator_controller.dart';
-import 'package:get/get.dart';
 
 Future<void> initMasjidLocatorInjections() async {
   // Remote Data Source
@@ -25,13 +23,5 @@ Future<void> initMasjidLocatorInjections() async {
   );
   sl.registerLazySingleton(
     () => FetchRoadDistanceUsecase(mosqueRepository: sl()),
-  );
-
-  // Controller
-  Get.put(
-    MasjidLocatorController(
-      fetchAllMosquesUsecase: sl(),
-      fetchRoadDistanceUsecase: sl(),
-    ),
   );
 }

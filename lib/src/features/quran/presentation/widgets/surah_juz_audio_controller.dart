@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
@@ -44,10 +46,10 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
               Container(
                 width: 65,
                 alignment: Alignment.center,
-                child: Text(
-                  '1.0x',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                // child: Text(
+                //   '1.0x',
+                //   style: Theme.of(context).textTheme.titleMedium,
+                // ),
               ),
               const Spacer(),
               Column(
@@ -56,9 +58,16 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                   Row(
                     children: [
                       KIconButton(
-                        onPressed: () {},
                         icon: AppIcons.backward,
                         color: Colors.black,
+                        onPressed: () {
+                          log('Current Position: $currentPosition');
+                          if (currentPosition == -1) {
+                            audioCtlr.playAudio(currentAyahText, currentAyah,
+                                currentPosition, true);
+                          }
+                          audioCtlr.playPreviousAudio();
+                        },
                       ),
                       hSpace12,
                       KIconButton(
@@ -67,15 +76,23 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                         icon: icon,
                         color: AppColors.white,
                         onPressed: () {
+                          log('Current Position: $currentPosition');
                           audioCtlr.playAudio(currentAyahText, currentAyah,
                               currentPosition, true);
                         },
                       ),
                       hSpace12,
                       KIconButton(
-                        onPressed: () {},
                         icon: AppIcons.forward,
                         color: Colors.black,
+                        onPressed: () {
+                          log('Current Position: $currentPosition');
+                          if (currentPosition == -1) {
+                            audioCtlr.playAudio(currentAyahText, currentAyah,
+                                currentPosition, true);
+                          }
+                          audioCtlr.playNextAudio();
+                        },
                       ),
                     ],
                   ),

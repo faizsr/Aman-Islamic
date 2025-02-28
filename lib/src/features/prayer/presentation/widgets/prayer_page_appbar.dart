@@ -1,8 +1,6 @@
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
 
 class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
   final double height;
@@ -23,12 +21,12 @@ class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
         'Prayer',
         style: AppTextstyles.subTitleLg,
       ),
-      actions: [
-        IconButton(
-          onPressed: () {},
-          icon: Iconify(AppIcons.notification, size: 22),
-        ),
-      ],
+      // actions: [
+      //   IconButton(
+      //     onPressed: () {},
+      //     icon: Iconify(AppIcons.notification, size: 22),
+      //   ),
+      // ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(40),
         child: Align(

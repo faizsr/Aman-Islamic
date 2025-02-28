@@ -176,7 +176,7 @@ class QuranController extends GetxController {
     final difference = endTime.difference(startTime);
     final seconds = difference.inSeconds;
 
-    if (seconds >= 20) {
+    if (seconds >= 5) {
       final requestData = {
         'quran': true,
         'startDate': '$startUtc',

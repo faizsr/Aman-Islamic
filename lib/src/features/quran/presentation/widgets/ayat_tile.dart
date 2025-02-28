@@ -77,10 +77,10 @@ class AyatTile extends StatelessWidget {
                       audioCtrl.playAudio(arText, audio, ayahNo - 1);
                     },
                   ),
-                  const Spacer(),
-                  KIconButton(icon: AppIcons.addFavorite),
-                  KIconButton(icon: AppIcons.repeat),
-                  KIconButton(icon: AppIcons.more2),
+                  // const Spacer(),
+                  // KIconButton(icon: AppIcons.addFavorite),
+                  // KIconButton(icon: AppIcons.repeat),
+                  // KIconButton(icon: AppIcons.more2),
                 ],
               ),
             )

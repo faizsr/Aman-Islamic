@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
 import 'package:aman_mobile/src/features/quran/presentation/widgets/juz_list_view.dart';
@@ -11,7 +10,6 @@ import 'package:aman_mobile/src/features/quran/presentation/widgets/surah_juz_au
 import 'package:aman_mobile/src/features/quran/presentation/widgets/surah_list_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
 
 class QuranSurahPage extends StatefulWidget {
   const QuranSurahPage({super.key});
@@ -126,12 +124,12 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
       bgColor: AppColors.white,
       centerTitle: isJuz,
       borderLight: true,
-      actions: [
-        IconButton(
-          onPressed: () {},
-          icon: Iconify(AppIcons.settings, size: 20, color: AppColors.black),
-        ),
-      ],
+      // actions: [
+      //   IconButton(
+      //     onPressed: () {},
+      //     icon: Iconify(AppIcons.settings, size: 20, color: AppColors.black),
+      //   ),
+      // ],
     );
   }
 }

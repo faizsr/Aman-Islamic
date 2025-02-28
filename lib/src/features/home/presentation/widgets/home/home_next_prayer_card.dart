@@ -45,11 +45,11 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
                     children: [
                       buildLocationTile(context),
                       const Spacer(),
-                      Iconify(
-                        AppIcons.settings,
-                        color: AppColors.lightGreen,
-                        size: 20,
-                      ),
+                      // Iconify(
+                      //   AppIcons.settings,
+                      //   color: AppColors.lightGreen,
+                      //   size: 20,
+                      // ),
                     ],
                   ),
                   vSpace20,

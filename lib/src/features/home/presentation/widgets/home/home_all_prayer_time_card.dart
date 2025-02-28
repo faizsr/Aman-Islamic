@@ -12,11 +12,10 @@ import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_ti
 import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_calender_date_switcher.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
 
-// Message class to communicate between the main isolate and background isolate
 class PageChangeMessage {
   final int pageIndex;
   final SendPort responsePort;
@@ -24,7 +23,6 @@ class PageChangeMessage {
   PageChangeMessage(this.pageIndex, this.responsePort);
 }
 
-// Result class to send back to the main isolate
 class PageChangeResult {
   final int pageIndex;
   final bool success;
@@ -32,11 +30,7 @@ class PageChangeResult {
   PageChangeResult(this.pageIndex, this.success);
 }
 
-// Static function to run in the isolate
 void _handlePageChangeIsolate(PageChangeMessage message) {
-  // Processing in the isolate
-  // Note: You can't directly access controllers here,
-  // so we'll just send back the index to handle in the main isolate
   final result = PageChangeResult(message.pageIndex, true);
   message.responsePort.send(result);
 }
@@ -54,12 +48,11 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   final prayerTimesCtlr = Get.find<PrayerTimesController>();
   final rewardCtlr = Get.find<RewardController>();
   List<PrayerTestModel> prayerData = [];
-  
-  // Isolate-related fields
+
   Isolate? _isolate;
   ReceivePort? _receivePort;
   SendPort? _sendPort;
-  
+
   @override
   void initState() {
     prayerData.addAll(prayerDummyData);
@@ -67,31 +60,22 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
     _initIsolate();
     super.initState();
   }
-  
+
   Future<void> _initIsolate() async {
     _receivePort = ReceivePort();
-    
-    // Listen for responses from the isolate
+
     _receivePort!.listen((message) {
       if (message is SendPort) {
-        // Store the send port to communicate with the isolate
         _sendPort = message;
       } else if (message is PageChangeResult) {
-        // Handle the result from the isolate
         _processPageChangeResult(message);
       }
     });
-    
-    // Create the isolate
+
     _isolate = await Isolate.spawn(
       (SendPort sendPort) {
-        // Set up receive port inside the isolate
         final isolateReceivePort = ReceivePort();
-        
-        // Send the send port back to the main isolate
         sendPort.send(isolateReceivePort.sendPort);
-        
-        // Listen for messages from the main isolate
         isolateReceivePort.listen((message) {
           if (message is PageChangeMessage) {
             _handlePageChangeIsolate(message);
@@ -101,16 +85,11 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       _receivePort!.sendPort,
     );
   }
-  
+
   void _handlePageChange(int pageIndex) {
     if (_sendPort != null) {
-      // Create a temporary receive port for this specific request
       final responsePort = ReceivePort();
-      
-      // Send the page index to the isolate
       _sendPort!.send(PageChangeMessage(pageIndex, responsePort.sendPort));
-      
-      // Listen for the response, then close the port
       responsePort.listen((message) {
         if (message is PageChangeResult) {
           _processPageChangeResult(message);
@@ -118,16 +97,14 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
         responsePort.close();
       });
     } else {
-      // Fallback if isolate is not ready yet
       _processPageChangeDirectly(pageIndex);
     }
   }
-  
+
   void _processPageChangeResult(PageChangeResult result) {
-    // Process the result from the isolate in the main thread
     _processPageChangeDirectly(result.pageIndex);
   }
-  
+
   void _processPageChangeDirectly(int value) {
     prayerTimesCtlr.changeDate(value);
     final day = prayerTimesCtlr.daysList[value];
@@ -136,7 +113,6 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
 
   @override
   void dispose() {
-    // Clean up the isolate
     _isolate?.kill(priority: Isolate.immediate);
     _receivePort?.close();
     super.dispose();
@@ -180,13 +156,14 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
               borderRadius: BorderRadius.circular(6),
             ),
             child: SizedBox(
-              height: h * 0.27,
+              // height: h * 0.27,
+              height: 248,
               child: isLoading
                   ? buildPageView(context)
                   : PageView.builder(
                       controller: prayerTimesCtlr.pageController.value,
                       itemCount: prayerTimesCtlr.daysList.length,
-                      onPageChanged: _handlePageChange, // Using our new isolate handler
+                      onPageChanged: _handlePageChange,
                       itemBuilder: (context, index) {
                         final day = prayerTimesCtlr.daysList[index];
                         return buildPageView(context, day);
@@ -202,9 +179,9 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   Widget buildPageView(BuildContext context, [DailyPrayer? day]) {
     return Obx(() {
       return Padding(
-        padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+        padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(
             5,
             (index) {
@@ -253,7 +230,8 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
     bool isNext = false,
   }) {
     return Container(
-      padding: EdgeInsets.fromLTRB(8, 4, 0, 4),
+      height: 45,
+      padding: EdgeInsets.fromLTRB(8, 0, 0, 0),
       decoration: day != null
           ? BoxDecoration(
               color: isNext ? AppColors.lightGreen : null,

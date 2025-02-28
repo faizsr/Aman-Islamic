@@ -49,6 +49,7 @@ class AuthController extends GetxController {
   });
 
   RxBool isLoading = RxBool(false);
+  RxBool isGoogleBtnLoading = RxBool(false);
   RxBool loggedInStatus = RxBool(false);
   Rx<UserModel> user = UserModel().obs;
 
@@ -124,7 +125,7 @@ class AuthController extends GetxController {
   }
 
   Future<void> googleSignIn() async {
-    // _isGoogleBtnLoading(true);
+    isGoogleBtnLoading(true);
     AuthResponseModel result = await signInWithGoogleUsecase.call();
 
     switch (result.message) {
@@ -157,10 +158,8 @@ class AuthController extends GetxController {
         Get.offAllNamed(AppRouterConstants.main);
       default:
     }
-
-    // // updating login status
-    // _isLoggedIn.value = await AuthLocalServices.getLoggedStatus();
-    // _isGoogleBtnLoading(false);
+ 
+    isGoogleBtnLoading(false);
   }
 
   Future<void> emailSignIn(UserModel user) async {

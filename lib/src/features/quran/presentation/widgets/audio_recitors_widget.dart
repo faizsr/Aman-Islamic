@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
@@ -55,7 +56,7 @@ class AudioRecitorsWidget extends StatelessWidget {
           child: Row(
             spacing: 16,
             children: List.generate(
-              6,
+              1,
               (index) => buildRecitorCard(context),
             ),
           ),
@@ -76,6 +77,13 @@ class AudioRecitorsWidget extends StatelessWidget {
             color: AppColors.green.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(
+              AppAssets.adbulRahmanAlSudais,
+              fit: BoxFit.cover,
+            ),
+          ),
         ),
         vSpace8,
         Container(
@@ -88,7 +96,7 @@ class AudioRecitorsWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Abul Basit Abdus Samad',
+                'Abdul Rahman Al-Sudais',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(),

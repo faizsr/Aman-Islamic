@@ -123,6 +123,44 @@ class AudioController extends GetxController {
     }
   }
 
+  // New method: Play next audio
+  Future<void> playNextAudio() async {
+    try {
+      if (!player.hasNext) {
+        log('No next audio available');
+        return;
+      }
+
+      await player.seekToNext();
+      if (!player.playing) {
+        await player.play();
+      }
+
+      log('Playing next audio');
+    } catch (e) {
+      log('Error playing next audio: $e');
+    }
+  }
+
+  // New method: Play previous audio
+  Future<void> playPreviousAudio() async {
+    try {
+      if (!player.hasPrevious) {
+        log('No previous audio available');
+        return;
+      }
+
+      await player.seekToPrevious();
+      if (!player.playing) {
+        await player.play();
+      }
+
+      log('Playing previous audio');
+    } catch (e) {
+      log('Error playing previous audio: $e');
+    }
+  }
+
   Future<void> stopAudio() async {
     await player.stop();
     await player.dispose();

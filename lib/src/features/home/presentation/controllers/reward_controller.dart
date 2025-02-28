@@ -189,4 +189,9 @@ class RewardController extends GetxController {
     }
     log('Total Points Initial: $totalPoints');
   }
+
+  void disposeValues() {
+    rewardCalendar.clear();
+    currentCalender.value = RewardCalendarModel();
+  }
 }
