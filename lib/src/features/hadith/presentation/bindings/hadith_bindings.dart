@@ -10,6 +10,7 @@ class HadithBindings extends Bindings {
         fetchAllHadithBooksUsecase: sl(),
         fetchAllHadithChaptersUsecase: sl(),
         fetchAllHadithsUsecase: sl(),
+        addToCalenderUsecase: sl(),
       ),
     );
   }

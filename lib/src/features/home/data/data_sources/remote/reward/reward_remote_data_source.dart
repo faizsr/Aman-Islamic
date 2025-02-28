@@ -5,4 +5,8 @@ abstract class RewardRemoteDataSource {
   Future<RewardCalendarModel?> addToCalender(Map<String, dynamic> requestData);
   Future<List<RewardCalendarModel>> getCalender(DateTime startDate);
   Future<RewardModel?> getRewardHistory(int year, int month);
+  Future<void> connectRewardSocket();
+  Future<void> disconnectRewardSocket();
+  Stream get totalPointsStream;
+  bool get isSocketConnected;
 }

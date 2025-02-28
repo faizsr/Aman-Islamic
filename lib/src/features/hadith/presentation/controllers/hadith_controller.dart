@@ -7,17 +7,20 @@ import 'package:aman_mobile/src/features/hadith/data/models/hadith_model.dart';
 import 'package:aman_mobile/src/features/hadith/domain/usecases/fetch_all_hadith_books_usecase.dart';
 import 'package:aman_mobile/src/features/hadith/domain/usecases/fetch_all_hadith_chapters_usecase.dart';
 import 'package:aman_mobile/src/features/hadith/domain/usecases/fetch_all_hadiths_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
 import 'package:get/get.dart';
 
 class HadithController extends GetxController {
   final FetchAllHadithBooksUsecase fetchAllHadithBooksUsecase;
   final FetchAllHadithChaptersUsecase fetchAllHadithChaptersUsecase;
   final FetchAllHadithsUsecase fetchAllHadithsUsecase;
+  final AddToCalenderUsecase addToCalenderUsecase;
 
   HadithController({
     required this.fetchAllHadithBooksUsecase,
     required this.fetchAllHadithChaptersUsecase,
     required this.fetchAllHadithsUsecase,
+    required this.addToCalenderUsecase,
   });
 
   RxList<HadithBookModel> books = <HadithBookModel>[].obs;
@@ -72,5 +75,15 @@ class HadithController extends GetxController {
     log('Hadiths: ${result.length}');
     if (result.isNotEmpty) hadiths.value = result;
     isLoading3(false);
+  }
+
+  void addToCalender() async {
+    final now = DateTime.now();
+    final utc = DateTime.utc(now.year, now.month, now.day);
+    final requestData = {
+      'hadith': true,
+      'createdAt': '$utc',
+    };
+    await addToCalenderUsecase.call(requestData);
   }
 }

@@ -3,6 +3,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
@@ -27,6 +28,8 @@ class ImanPointCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rewardCtlr = Get.find<RewardController>();
+
     if (isLoggedIn) {
       return GestureDetector(
         onTap: () {
@@ -57,13 +60,15 @@ class ImanPointCard extends StatelessWidget {
                 width: 16,
               ),
               hSpace8,
-              Text(
-                '${value.round()}',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: AppColors.white),
-              ),
+              Obx(() {
+                return Text(
+                  '${rewardCtlr.totalPoints.value}',
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelLarge
+                      ?.copyWith(color: AppColors.white),
+                );
+              }),
               if (showClickArrow) Iconify(AppIcons.arrowRightIos),
             ],
           ),

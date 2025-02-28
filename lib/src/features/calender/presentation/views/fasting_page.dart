@@ -35,7 +35,7 @@ class FastingPage extends StatelessWidget {
         int year = int.parse(day.date!.gregorian.year);
         int month = day.date!.gregorian.month['number'];
         int dayDay = int.parse(day.date!.gregorian.day);
-        final dateTime = convertToDateTime('09:44 AM', year, month, dayDay);
+        final dateTime = convertToDateTime('00:00 AM', year, month, dayDay);
         bool isAfter = dateTime.isAfter(now);
 
         return Padding(

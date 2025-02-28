@@ -1,11 +1,17 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
+import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
+import 'package:aman_mobile/src/features/auth/domain/usecases/fetch_current_user_usecase.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/connect_reward_socket_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/disconnect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_reward_history_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/listen_reward_stream_usecase.dart';
 import 'package:get/get.dart';
 
 enum PrayerNamesEnum { fajr, sunrise, dhuhr, asr, maghrib, isha }
@@ -14,20 +20,38 @@ class RewardController extends GetxController {
   final AddToCalenderUsecase addToCalenderUsecase;
   final GetCalendarUsecase getCalendarUsecase;
   final GetRewardHistoryUsecase getRewardHistoryUsecase;
+  final ConnectRewardSocketUsecase connectRewardSocketUsecase;
+  final DisconnectRewardSocketUsecase disconnectRewardSocketUsecase;
+  final ListenRewardStreamUsecase listenRewardStreamUsecase;
+  final FetchCurrentUserUsecase fetchCurrentUserUsecase;
 
   RewardController({
     required this.addToCalenderUsecase,
     required this.getCalendarUsecase,
     required this.getRewardHistoryUsecase,
+    required this.connectRewardSocketUsecase,
+    required this.disconnectRewardSocketUsecase,
+    required this.listenRewardStreamUsecase,
+    required this.fetchCurrentUserUsecase,
   });
 
   RxList<RewardCalendarModel> rewardCalendar = <RewardCalendarModel>[].obs;
   Rx<RewardCalendarModel> currentCalender = RewardCalendarModel().obs;
+  Rx<UserModel> user = UserModel().obs;
+  RxNum totalPoints = RxNum(0);
 
   @override
-  void onInit() {
+  void onInit() async {
     fetchRewardCalendar();
+    await fetchCurrentUser();
+    await getTotalRewards();
+    connectSocket();
     super.onInit();
+  }
+
+  Future<void> fetchCurrentUser() async {
+    final result = await fetchCurrentUserUsecase.call();
+    if (result != null) user.value = result;
   }
 
   void markPrayer(
@@ -101,8 +125,9 @@ class RewardController extends GetxController {
 
     log('Prayer Data: $requestData');
 
-    final result = await addToCalenderUsecase.call(requestData);
-    if (result != null) {}
+    if (requestData.containsKey('prayer')) {
+      await addToCalenderUsecase.call(requestData);
+    }
   }
 
   void fetchRewardCalendar() async {
@@ -134,5 +159,34 @@ class RewardController extends GetxController {
         currentCalender.value = calendar;
       }
     }
+  }
+
+  void connectSocket() async {
+    await connectRewardSocketUsecase.call();
+    listenToRewardStream();
+  }
+
+  void disconnectSocket() async {
+    await disconnectRewardSocketUsecase.call();
+  }
+
+  void listenToRewardStream() {
+    listenRewardStreamUsecase.call().listen((data) {
+      if (data != null) {
+        if (data['userId'] == user.value.id) {
+          totalPoints.value = data['rewards'];
+        }
+      }
+      log('total points: $totalPoints');
+    });
+  }
+
+  Future<void> getTotalRewards() async {
+    final now = DateTime.now();
+    final result = await getRewardHistoryUsecase.call(now.year, now.month);
+    if (result != null) {
+      totalPoints.value = result.totalPointsAllTime;
+    }
+    log('Total Points Initial: $totalPoints');
   }
 }

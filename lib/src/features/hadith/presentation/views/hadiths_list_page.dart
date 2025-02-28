@@ -16,11 +16,18 @@ class HadithsListPage extends StatefulWidget {
 }
 
 class _HadithsListPageState extends State<HadithsListPage> {
+  final scrollController = ScrollController();
   final hadithCtlr = Get.find<HadithController>();
   final chapter = Get.arguments as HadithChapterModel;
 
   @override
   void initState() {
+    scrollController.addListener(() {
+      if (scrollController.offset >=
+          scrollController.position.maxScrollExtent) {
+        hadithCtlr.addToCalender();
+      }
+    });
     hadithCtlr.fetchAllHadiths(chapter.bookSlug, chapter.chapterNo);
     super.initState();
   }
@@ -39,6 +46,7 @@ class _HadithsListPageState extends State<HadithsListPage> {
           return const KCircularLoading();
         }
         return ListView.separated(
+          controller: scrollController,
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
           itemCount: hadithCtlr.hadiths.length,
           separatorBuilder: (context, index) => vSpace16,

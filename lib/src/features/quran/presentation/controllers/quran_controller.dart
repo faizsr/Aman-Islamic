@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
 import 'package:aman_mobile/src/features/quran/data/data_sources/local/database_helper.dart';
 import 'package:aman_mobile/src/features/quran/data/models/juz_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
@@ -14,6 +17,7 @@ class QuranController extends GetxController {
   final FetchWholeQuranUsecase fetchWholeQuranUsecase;
   final FetchTranslatedQuranUsecase fetchTranslatedQuranUsecase;
   final FetchAudioQuran fetchAudioQuran;
+  final AddToCalenderUsecase addToCalenderUsecase;
 
   QuranController({
     required this.fetchAllJuzUsecase,
@@ -21,6 +25,7 @@ class QuranController extends GetxController {
     required this.fetchWholeQuranUsecase,
     required this.fetchTranslatedQuranUsecase,
     required this.fetchAudioQuran,
+    required this.addToCalenderUsecase,
   });
 
   @override
@@ -159,5 +164,27 @@ class QuranController extends GetxController {
       if (shouldInclude) surahCopy.ayahs.add(ayah);
     }
     return surahCopy;
+  }
+
+  void saveDuration(DateTime startTime, DateTime endTime) async {
+    final now = DateTime.now();
+    final createdAt = DateTime.utc(now.year, now.month, now.day, 0, 0, 0, 0, 0);
+    final startUtc = DateTime.utc(startTime.year, startTime.month,
+        startTime.day, startTime.hour, startTime.minute, startTime.second);
+    final endUtc = DateTime.utc(endTime.year, endTime.month, endTime.day,
+        endTime.hour, endTime.minute, endTime.second);
+    final difference = endTime.difference(startTime);
+    final seconds = difference.inSeconds;
+
+    if (seconds >= 20) {
+      final requestData = {
+        'quran': true,
+        'startDate': '$startUtc',
+        'endDate': '$endUtc',
+        'createdAt': '$createdAt',
+      };
+      log('Request Data: $requestData');
+      await addToCalenderUsecase.call(requestData);
+    }
   }
 }

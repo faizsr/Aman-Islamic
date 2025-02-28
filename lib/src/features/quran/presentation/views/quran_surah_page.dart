@@ -27,10 +27,12 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
 
   static const int _pageSize = 10;
   int _currentLastIndex = _pageSize;
+  late DateTime startTime;
 
   @override
   void initState() {
     super.initState();
+    startTime = DateTime.now();
     _scrollController.addListener(_onScroll);
     // AutoScroll based on audio playing
     // audioCtlr.currentPositionStream.value.listen(
@@ -40,6 +42,8 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
 
   @override
   void dispose() {
+    final endTime = DateTime.now();
+    quranCtlr.saveDuration(startTime, endTime);
     _scrollController.dispose();
     audioCtlr.stopAudio();
     super.dispose();

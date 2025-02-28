@@ -57,6 +57,7 @@ Future<void> initQuranInjections() async {
       fetchWholeQuranUsecase: sl(),
       fetchTranslatedQuranUsecase: sl(),
       fetchAudioQuran: sl(),
+      addToCalenderUsecase: sl(),
     ),
   );
   Get.put(

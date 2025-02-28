@@ -10,7 +10,7 @@ class RewardRepositoryImpl implements RewardRepository {
 
   @override
   Future<RewardCalendarModel?> addToCalender(
-      Map<String,dynamic> requestData) async {
+      Map<String, dynamic> requestData) async {
     return await rewardRemoteDataSource.addToCalender(requestData);
   }
 
@@ -23,4 +23,20 @@ class RewardRepositoryImpl implements RewardRepository {
   Future<RewardModel?> getRewardHistory(int year, int month) async {
     return await rewardRemoteDataSource.getRewardHistory(year, month);
   }
+
+  @override
+  Future<void> connectRewardSocket() async {
+    return await rewardRemoteDataSource.connectRewardSocket();
+  }
+
+  @override
+  Future<void> disconnectRewardSocket() async {
+    return await rewardRemoteDataSource.disconnectRewardSocket();
+  }
+
+  @override
+  bool get isSocketConnected => rewardRemoteDataSource.isSocketConnected;
+
+  @override
+  Stream get totalPointsStream => rewardRemoteDataSource.totalPointsStream;
 }

@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/socket_client.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
@@ -8,6 +9,7 @@ import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
 import 'package:dio/dio.dart';
 
 class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
+  final SocketClient socketClient = SocketClient();
   final AuthLocalDataSource authLocalDataSource;
 
   RewardRemoteDataSourceImpl({required this.authLocalDataSource});
@@ -110,4 +112,20 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
     }
     return null;
   }
+
+  @override
+  Future<void> connectRewardSocket() async {
+    await socketClient.connect();
+  }
+
+  @override
+  Future<void> disconnectRewardSocket() async {
+    await socketClient.disconnect();
+  }
+
+  @override
+  Stream get totalPointsStream => socketClient.pointsUpdateStream;
+
+  @override
+  bool get isSocketConnected => socketClient.isConnected;
 }

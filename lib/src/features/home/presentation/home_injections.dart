@@ -29,12 +29,15 @@ import 'package:aman_mobile/src/features/home/domain/repositories/names_reposito
 import 'package:aman_mobile/src/features/home/domain/repositories/qibla_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/reward_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/connect_reward_socket_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/disconnect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_99_names_of_allah_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_duas_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_qibla_direction_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_reward_history_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/listen_reward_stream_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
@@ -123,16 +126,27 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton(
     () => GetRewardHistoryUsecase(rewardRepository: sl()),
   );
+  sl.registerLazySingleton(
+    () => ConnectRewardSocketUsecase(rewardRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => DisconnectRewardSocketUsecase(rewardRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => ListenRewardStreamUsecase(rewardRepository: sl()),
+  );
 
   // Controller
   Get.put(HomeController(getLocationUsecase: sl(), saveLocationUsecase: sl()));
   Get.put(CalenderController(fetchCalenderByYearUsecase: sl()));
   Get.put(PrayerTimesController(fetchCalenderByYearUsecase: sl()));
-  Get.put(
-    RewardController(
-      addToCalenderUsecase: sl(),
-      getCalendarUsecase: sl(),
-      getRewardHistoryUsecase: sl(),
-    ),
-  );
+  Get.put(RewardController(
+    addToCalenderUsecase: sl(),
+    getCalendarUsecase: sl(),
+    getRewardHistoryUsecase: sl(),
+    connectRewardSocketUsecase: sl(),
+    disconnectRewardSocketUsecase: sl(),
+    listenRewardStreamUsecase: sl(),
+    fetchCurrentUserUsecase: sl(),
+  ));
 }
