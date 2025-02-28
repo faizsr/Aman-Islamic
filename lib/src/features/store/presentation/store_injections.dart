@@ -15,6 +15,7 @@ import 'package:aman_mobile/src/features/store/domain/usecases/cart_checkout_use
 import 'package:aman_mobile/src/features/store/domain/usecases/delete_cart_item_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_address_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_cart_items_usecase.dart';
+import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_categories_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_orders_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_all_products_usecase.dart';
 import 'package:aman_mobile/src/features/store/domain/usecases/fetch_order_by_id_usecase.dart';
@@ -83,5 +84,8 @@ Future<void> initStoreInjections() async {
   );
   sl.registerLazySingleton(
     () => DeleteCartItemUsecase(productRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => FetchAllCategoriesUsecase(productRepository: sl()),
   );
 }

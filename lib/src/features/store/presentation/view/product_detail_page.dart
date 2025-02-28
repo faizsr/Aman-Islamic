@@ -47,50 +47,49 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         context: context,
         removeTop: true,
         child: Obx(() {
-          if (productCtlr.isSingleLoading.value) {
-            return KCircularLoading();
-          }
           final product = productCtlr.product.value;
           return Stack(
             children: [
-              ListView(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        buildProductImage(w, h, product),
-                        vSpace12,
-                        buildNameAndPrice(product, context),
-                        vSpace16,
-                        ProductDescriptionText(product: product),
-                        vSpace16,
-                        // buildQuantityTile(context),
-                        // vSpace12,
-                        buildActionBtns(product)
-                      ],
+              if (productCtlr.isSingleLoading.value) KCircularLoading(),
+              if (!productCtlr.isSingleLoading.value)
+                ListView(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          buildProductImage(w, h, product),
+                          vSpace12,
+                          buildNameAndPrice(product, context),
+                          vSpace16,
+                          ProductDescriptionText(product: product),
+                          vSpace16,
+                          // buildQuantityTile(context),
+                          // vSpace12,
+                          buildActionBtns(product)
+                        ],
+                      ),
                     ),
-                  ),
-                  ActionTileWidget(
-                    title: 'Return Policy',
-                    titleClr: AppColors.black.withValues(alpha: 0.6),
-                    tBorder: true,
-                    titleBold: true,
-                    hPadding: 16,
-                    trailingText: 'No Returns',
-                  ),
-                  ActionTileWidget(
-                    title: 'Est. delivery',
-                    titleClr: AppColors.black.withValues(alpha: 0.6),
-                    titleBold: true,
-                    tBorder: true,
-                    hPadding: 16,
-                    trailingText: 'Min. 7 working days',
-                  ),
-                  vSpace20,
-                ],
-              ),
+                    ActionTileWidget(
+                      title: 'Return Policy',
+                      titleClr: AppColors.black.withValues(alpha: 0.6),
+                      tBorder: true,
+                      titleBold: true,
+                      hPadding: 16,
+                      trailingText: 'No Returns',
+                    ),
+                    ActionTileWidget(
+                      title: 'Est. delivery',
+                      titleClr: AppColors.black.withValues(alpha: 0.6),
+                      titleBold: true,
+                      tBorder: true,
+                      hPadding: 16,
+                      trailingText: 'Min. 7 working days',
+                    ),
+                    vSpace20,
+                  ],
+                ),
               Positioned(
                 top: 30,
                 left: 30,

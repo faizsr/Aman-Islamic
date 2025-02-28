@@ -31,6 +31,9 @@ class _StoreProductsListPageState extends State<StoreProductsListPage> {
           return KCircularLoading();
         }
         final products = productCtlr.products;
+        if (products.isEmpty) {
+          return Center(child: Text('No products found'));
+        }
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),

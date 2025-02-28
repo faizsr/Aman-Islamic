@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:aman_mobile/src/core/network/network_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/product/product_remote_data_source.dart';
+import 'package:aman_mobile/src/features/store/data/models/category_model.dart';
 import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:dio/dio.dart';
 
@@ -15,13 +16,27 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   final baseUrl = NetworkConstants.baseUrl;
   final products = '/products';
   final product = '/product';
+  final categories = '/categories';
 
   @override
-  Future<List<ProductModel>> fetchAllProducts() async {
+  Future<List<ProductModel>> fetchAllProducts(
+      Map<String, dynamic> queries) async {
     final url = '$baseUrl$products';
+    Map<String, dynamic> query = {};
+
+    if (queries.containsKey('search')) {
+      query.addAll(queries);
+    } else if (queries.containsKey('categoryId')) {
+      query.addAll(queries);
+    } else if (queries.containsKey('subcategoryId')) {
+      query.addAll(queries);
+    } else if (queries.containsKey('sortField')) {
+      query.addAll(queries);
+    }
+    log('Search query: $query');
 
     try {
-      final response = await dio.get(url);
+      final response = await dio.get(url, queryParameters: query);
       if (response.statusCode == 200) {
         final data = response.data['data'] as List;
         final products = data.map((e) => ProductModel.fromJson(e)).toList();
@@ -65,5 +80,28 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       await authLocalDataSource.saveAccessToken(accessToken);
       await authLocalDataSource.saveRefreshToken(refreshToken);
     }
+  }
+
+  @override
+  Future<List<CategoryModel>> fetchAllCategories() async {
+    final url = '${NetworkConstants.baseUrl}$categories';
+
+    try {
+      final response = await dio.get(url);
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = response.data['data'] as List;
+        final categories = data
+            .map(
+              (e) => CategoryModel.fromJson(e),
+            )
+            .toList();
+        return categories;
+      }
+    } on DioException catch (e) {
+      log('Dio exception on getting categories: ${e.response?.statusCode} ${e.response?.data}');
+    } catch (e) {
+      log('Exception on getting categories: $e');
+    }
+    return [];
   }
 }

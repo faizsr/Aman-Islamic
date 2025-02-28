@@ -5,6 +5,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/store/presentation/widgets/store/sortby_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
@@ -40,6 +41,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
           icon: AppIcons.search,
           iconSize: 22,
           color: AppColors.black,
+          onPressed: () {
+            Get.toNamed(AppRouterConstants.productSearch);
+          },
         ),
         hSpace4,
         KIconButton(
@@ -86,6 +90,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
                     iconColor: AppColors.black,
                     padding: EdgeInsets.fromLTRB(10, 6, 10, 6),
                     borderColor: AppColors.green.withValues(alpha: 0.2),
+                    onPressed: () {
+                      Get.bottomSheet(SortbyBottomSheet());
+                    },
                   ),
                   hSpace12,
                   KTextButton(
@@ -95,6 +102,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
                     iconColor: AppColors.black,
                     padding: EdgeInsets.fromLTRB(10, 6, 10, 6),
                     borderColor: AppColors.green.withValues(alpha: 0.2),
+                    onPressed: () {
+                      Get.toNamed(AppRouterConstants.productFilter);
+                    },
                   ),
                 ],
               ),

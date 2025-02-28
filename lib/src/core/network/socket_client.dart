@@ -16,11 +16,6 @@ class SocketClient {
   Future<void> connect(String accessToken) async {
     log('Connecting... socket $_baseUrl $accessToken');
     try {
-      //  <String, dynamic>{
-      //   'transports': ['websocket'],
-      //   'autoConnect': true,
-      //   'auth': accessToken,
-      // }
       _socket = io.io(
           _baseUrl,
           io.OptionBuilder()
@@ -30,6 +25,9 @@ class SocketClient {
               // .setAuth({'auth': accessToken})
               .build());
 
+      if (_socket!.connected) {
+        _socket!.disconnect();
+      }
       _socket!.connect();
 
       _socket!.onConnect((_) {

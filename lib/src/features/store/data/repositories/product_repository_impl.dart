@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/cart/cart_remote_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/product/product_remote_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
+import 'package:aman_mobile/src/features/store/data/models/category_model.dart';
 import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:aman_mobile/src/features/store/domain/repositories/product_repository.dart';
 
@@ -15,8 +16,9 @@ class ProductRepositoryImpl implements ProductRepository {
   });
 
   @override
-  Future<List<ProductModel>> fetchAllProducts() async {
-    return await productRemoteDataSource.fetchAllProducts();
+  Future<List<ProductModel>> fetchAllProducts(
+      Map<String, dynamic> queries) async {
+    return await productRemoteDataSource.fetchAllProducts(queries);
   }
 
   @override
@@ -47,5 +49,10 @@ class ProductRepositoryImpl implements ProductRepository {
   @override
   Future<ResponseTypeStatus> deleteItem(String productId) async {
     return await cartRemoteDataSource.deleteItem(productId);
+  }
+
+  @override
+  Future<List<CategoryModel>> fetchAllCategories() async {
+    return await productRemoteDataSource.fetchAllCategories();
   }
 }

@@ -9,11 +9,15 @@ class KCheckBox extends StatelessWidget {
     this.check = false,
     this.disableGesture = false,
     this.onPress,
+    this.bgColor,
+    this.iconColor,
   });
 
   final bool check;
   final bool disableGesture;
   final void Function()? onPress;
+  final Color? iconColor;
+  final Color? bgColor;
 
   @override
   Widget build(BuildContext context) {
@@ -27,11 +31,11 @@ class KCheckBox extends StatelessWidget {
           width: 18,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.darkGreen,
+            color: bgColor ?? AppColors.darkGreen,
             borderRadius: BorderRadius.circular(6),
           ),
           child: check
-              ? Iconify(AppIcons.check, size: 16)
+              ? Iconify(AppIcons.check, size: 16, color: iconColor)
               : const SizedBox.shrink(),
         ),
       ),

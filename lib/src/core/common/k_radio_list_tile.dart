@@ -9,21 +9,25 @@ class KRadioListTile extends StatelessWidget {
     this.subTitle = '',
     required this.value,
     required this.groupValue,
+    this.border = false,
+    this.onChanged,
   });
 
   final String title;
   final String subTitle;
   final dynamic value;
   final dynamic groupValue;
+  final bool border;
+  final void Function(String?)? onChanged;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.green.withValues(alpha: 0.2),
-        ),
+        border: border
+            ? Border.all(color: AppColors.green.withValues(alpha: 0.2))
+            : null,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Theme(
@@ -31,7 +35,7 @@ class KRadioListTile extends StatelessWidget {
           splashColor: AppColors.transparent,
           highlightColor: AppColors.transparent,
         ),
-        child: RadioListTile(
+        child: RadioListTile<String>(
           activeColor: AppColors.green,
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
@@ -53,7 +57,7 @@ class KRadioListTile extends StatelessWidget {
               : null,
           value: value,
           groupValue: groupValue,
-          onChanged: (value) {},
+          onChanged: onChanged,
           splashRadius: 0,
           visualDensity: const VisualDensity(
             horizontal: VisualDensity.minimumDensity,

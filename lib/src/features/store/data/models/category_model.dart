@@ -4,6 +4,7 @@ class CategoryModel {
   final String description;
   final String image;
   final bool isActive;
+  final List<SubcategoryModel> subcategories;
 
   CategoryModel({
     required this.id,
@@ -11,6 +12,7 @@ class CategoryModel {
     required this.description,
     required this.image,
     required this.isActive,
+    this.subcategories = const [],
   });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,11 @@ class CategoryModel {
       description: json['description'] ?? '',
       image: json['image'] ?? '',
       isActive: json['isActive'] ?? false,
+      subcategories: json['subcategories'] != null
+          ? (json['subcategories'] as List)
+              .map((e) => SubcategoryModel.fromJson(e))
+              .toList()
+          : [],
     );
   }
 
@@ -29,6 +36,7 @@ class CategoryModel {
         'description': description,
         'image': image,
         'isActive': isActive,
+        'subcategories': subcategories.map((e) => e.toJson()),
       };
 }
 

@@ -9,6 +9,7 @@ class ProductBindings extends Bindings {
       ProductController(
         fetchAllProductsUsecase: sl(),
         fetchProductUsecase: sl(),
+        fetchAllCategoriesUsecase: sl(),
       ),
     );
   }

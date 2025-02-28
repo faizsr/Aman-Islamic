@@ -110,7 +110,7 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
   }
 
   Container buildLocationTile(BuildContext context) {
-    String locationText = '';
+    String locationText = 'UAE';
     final location = homeCtlr.location.value;
     if (location != null &&
         location.place.isNotEmpty &&

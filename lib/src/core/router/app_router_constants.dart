@@ -3,6 +3,8 @@ class AppRouterConstants {
 
   static const String store = '/store';
   static const String product = '/product';
+  static const String productSearch = '/product-search';
+  static const String productFilter = '/product-filter';
 
   static const String qibla = '/qibla';
 

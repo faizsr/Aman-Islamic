@@ -7,6 +7,7 @@ import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
@@ -47,6 +48,7 @@ class HomeAllPrayerTimeCard extends StatefulWidget {
 class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   final prayerTimesCtlr = Get.find<PrayerTimesController>();
   final rewardCtlr = Get.find<RewardController>();
+  final authCtlr = Get.find<AuthController>();
   List<PrayerTestModel> prayerData = [];
 
   Isolate? _isolate;
@@ -264,13 +266,15 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           hSpace2,
           KCheckBox(
             check: isDone,
-            onPress: () {
-              if (day != null) {
-                rewardCtlr.markPrayer(name, day, time);
-              } else {
-                debugPrint('Day is null');
-              }
-            },
+            onPress: authCtlr.loggedInStatus.value
+                ? () {
+                    if (day != null) {
+                      rewardCtlr.markPrayer(name, day, time);
+                    } else {
+                      debugPrint('Day is null');
+                    }
+                  }
+                : null,
           ),
         ],
       ),

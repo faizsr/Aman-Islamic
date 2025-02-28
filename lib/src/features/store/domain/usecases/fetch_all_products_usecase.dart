@@ -6,7 +6,7 @@ class FetchAllProductsUsecase {
 
   FetchAllProductsUsecase({required this.productRepository});
 
-  Future<List<ProductModel>> call() async {
-    return await productRepository.fetchAllProducts();
+  Future<List<ProductModel>> call(Map<String, dynamic> queries) async {
+    return await productRepository.fetchAllProducts(queries);
   }
 }

@@ -33,6 +33,8 @@ import 'package:aman_mobile/src/features/store/presentation/view/order_detail_pa
 import 'package:aman_mobile/src/features/store/presentation/view/order_list_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/order_success_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/product_detail_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/product_filter_page.dart';
+import 'package:aman_mobile/src/features/store/presentation/view/product_search_list_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/store_products_list_page.dart';
 import 'package:aman_mobile/src/features/zakat_calculator/presentation/bindings/zakat_bindings.dart';
 import 'package:aman_mobile/src/features/zakat_calculator/presentation/views/zakat_calculator_page.dart';
@@ -59,6 +61,18 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.product,
       page: () => const ProductDetailPage(),
+      transition: Transition.fade,
+      binding: CartBindings(),
+    ),
+    GetPage(
+      name: AppRouterConstants.productSearch,
+      page: () => const ProductSearchListPage(),
+      transition: Transition.fade,
+      binding: CartBindings(),
+    ),
+    GetPage(
+      name: AppRouterConstants.productFilter,
+      page: () => const ProductFilterPage(),
       transition: Transition.fade,
       binding: CartBindings(),
     ),
