@@ -80,6 +80,10 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<UserModel?> fetchCurrentUser() async {
-    return await authRemoteDataSource.fetchCurrentUser();
+    final isLoggedIn = await authLocalDataSource.getSignedInStatus();
+    if (isLoggedIn) {
+      return await authRemoteDataSource.fetchCurrentUser();
+    }
+    return null;
   }
 }

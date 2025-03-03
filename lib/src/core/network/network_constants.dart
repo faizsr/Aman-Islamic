@@ -20,4 +20,7 @@ class NetworkConstants {
   // static String socketBaseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms';
   // static String socketBaseUrl = 'https://65w3wqfq-3000.inc1.devtunnels.ms';
   static String socketBaseUrl = 'https://server.amanislamic.com';
+
+  static String googleAuthClientId =
+      "98558887507-q47th3hgcucvcbu7tb9b49arhta985la.apps.googleusercontent.com";
 }

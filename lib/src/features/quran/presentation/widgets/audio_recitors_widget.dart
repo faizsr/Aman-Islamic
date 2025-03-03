@@ -6,6 +6,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 class AudioRecitorsWidget extends StatelessWidget {
@@ -15,6 +16,20 @@ class AudioRecitorsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final recitorImgList = [
+      AppAssets.adbulRahmanAlSudais,
+      AppAssets.abdullahBasfar,
+      AppAssets.abuBakrAshShaatri,
+      AppAssets.alafasy,
+      AppAssets.muhammadJibreel,
+    ];
+    final recitorNameList = [
+      'Adbul Rahman Al Sudais',
+      'Adbullah Basfar',
+      'Abu Bakr Ash Shaatri',
+      'Alafasy',
+      'Muhammad Jibreel',
+    ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,8 +71,13 @@ class AudioRecitorsWidget extends StatelessWidget {
           child: Row(
             spacing: 16,
             children: List.generate(
-              1,
-              (index) => buildRecitorCard(context),
+              5,
+              (index) => buildRecitorCard(
+                context,
+                recitorImgList[index],
+                recitorNameList[index],
+                index,
+              ),
             ),
           ),
         )
@@ -65,55 +85,70 @@ class AudioRecitorsWidget extends StatelessWidget {
     );
   }
 
-  Column buildRecitorCard(BuildContext context) {
+  Widget buildRecitorCard(
+    BuildContext context,
+    String img,
+    String name,
+    int index,
+  ) {
     double w = ResponsiveHelper.getWidth(context);
 
-    return Column(
-      children: [
-        Container(
-          height: 140,
-          width: w / 3,
-          decoration: BoxDecoration(
-            color: AppColors.green.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.asset(
-              AppAssets.adbulRahmanAlSudais,
-              fit: BoxFit.cover,
+    return GestureDetector(
+      onTap: () {
+        if (index != 0) {
+          Fluttertoast.showToast(
+            msg: 'Switching recitors feature coming soon!!',
+            backgroundColor: AppColors.darkGreen.withValues(alpha: 0.8),
+          );
+        }
+      },
+      child: Column(
+        children: [
+          Container(
+            height: 140,
+            width: w / 3,
+            decoration: BoxDecoration(
+              color: AppColors.green.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset(
+                img,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
-        ),
-        vSpace8,
-        Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+          vSpace8,
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            width: w / 3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(),
+                ),
+                vSpace4,
+                Text(
+                  'Arabic',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.black.withValues(alpha: 0.6),
+                      ),
+                ),
+              ],
+            ),
           ),
-          width: w / 3,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Abdul Rahman Al-Sudais',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(),
-              ),
-              vSpace4,
-              Text(
-                'Arabic',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.black.withValues(alpha: 0.6),
-                    ),
-              ),
-            ],
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

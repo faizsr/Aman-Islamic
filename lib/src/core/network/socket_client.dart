@@ -14,7 +14,6 @@ class SocketClient {
   Stream get pointsUpdateStream => _pointsUpdateController.stream;
 
   Future<void> connect(String accessToken) async {
-    log('Connecting... socket $_baseUrl $accessToken');
     try {
       _socket = io.io(
           _baseUrl,
@@ -22,7 +21,6 @@ class SocketClient {
               .setTransports(['websocket'])
               .disableAutoConnect()
               .setExtraHeaders({'auth': accessToken})
-              // .setAuth({'auth': accessToken})
               .build());
 
       if (_socket!.connected) {

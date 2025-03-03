@@ -134,7 +134,6 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
   @override
   Future<void> connectRewardSocket() async {
     final accessToken = await authLocalDataSource.getAccessToken();
-    log('Fetched token: $accessToken');
     await socketClient.connect(accessToken);
   }
 

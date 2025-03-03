@@ -1,5 +1,6 @@
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -24,6 +25,43 @@ String convert24To12Format(String timeStr) {
   String timezone = homeCtlr.currentTimezone.value.isNotEmpty
       ? homeCtlr.currentTimezone.value
       : 'Asia/Kolkata';
+
+  DateTime istTime = tz.TZDateTime.from(utcTime, tz.getLocation(timezone));
+
+  int newHour = istTime.hour;
+  int newMinute = istTime.minute;
+
+  // Determine
+  String period = newHour >= 12 ? 'PM' : 'AM';
+
+  // Convert hours to 12-hour format
+  if (newHour > 12) {
+    newHour -= 12;
+  } else if (newHour == 0) {
+    newHour = 12;
+  }
+
+  // Format the time with padded zeros
+  return '${newHour.toString().padLeft(2, '0')}:${newMinute.toString().padLeft(2, '0')} $period';
+}
+
+Future<String> convert24To12Format2(String timeStr) async {
+  // Extract the time part before (IST)
+  String time = timeStr.split(' ')[0];
+
+  // Split hours and minutes
+  List<String> parts = time.split(':');
+  int hours = int.parse(parts[0]);
+  int minutes = int.parse(parts[1]);
+  final now = DateTime.now();
+  final utcTime =
+      DateTime(now.year, now.month, now.day, hours, minutes).toUtc();
+
+  // log('UTC Time: $utcTime');
+
+  // String timezone = await FlutterTimezone.getLocalTimezone();
+  // log('Timezone: $timezone');
+  String timezone = await FlutterTimezone.getLocalTimezone();
 
   DateTime istTime = tz.TZDateTime.from(utcTime, tz.getLocation(timezone));
 

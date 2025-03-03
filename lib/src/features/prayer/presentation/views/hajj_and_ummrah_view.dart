@@ -18,6 +18,7 @@ class HajjAndUmmrahView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(16),
       child: ListView(
+        physics: const BouncingScrollPhysics(),
         children: [
           YoutubeVideoCard(
             title: 'Makkah Live',

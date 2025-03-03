@@ -72,9 +72,7 @@ class RewardController extends GetxController {
 
     final tempTime = DateTime(year, month, day, hour, minute);
 
-    if (now.isBefore(tempTime)) {
-      return;
-    }
+    if (now.isBefore(tempTime)) return;
 
     Map<String, dynamic> requestData = {};
     switch (name) {
@@ -152,7 +150,7 @@ class RewardController extends GetxController {
     final month = selectedDay.date!.gregorian.month['number'];
     final year = int.parse(selectedDay.date!.gregorian.year);
     final currentDate = DateTime.utc(year, month, day);
-    currentCalender.value = RewardCalendarModel();
+    // currentCalender.value = RewardCalendarModel();
 
     for (var calendar in rewardCalendar) {
       if (calendar.createdAt == currentDate) {

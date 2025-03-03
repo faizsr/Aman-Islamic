@@ -95,7 +95,10 @@ Future<void> initHomeInjections() async {
     () => QiblaRepositoryImpl(qiblaRemoteDataSource: sl()),
   );
   sl.registerLazySingleton<RewardRepository>(
-    () => RewardRepositoryImpl(rewardRemoteDataSource: sl()),
+    () => RewardRepositoryImpl(
+      rewardRemoteDataSource: sl(),
+      authLocalDataSource: sl(),
+    ),
   );
 
   // Usecase
@@ -137,9 +140,16 @@ Future<void> initHomeInjections() async {
   );
 
   // Controller
-  Get.put(HomeController(getLocationUsecase: sl(), saveLocationUsecase: sl()));
-  Get.put(CalenderController(fetchCalenderByYearUsecase: sl()));
-  Get.put(PrayerTimesController(fetchCalenderByYearUsecase: sl()));
+  Get.put(HomeController(
+    getLocationUsecase: sl(),
+    saveLocationUsecase: sl(),
+  ));
+  Get.put(CalenderController(
+    fetchCalenderByYearUsecase: sl(),
+  ));
+  Get.put(PrayerTimesController(
+    fetchCalenderByYearUsecase: sl(),
+  ));
   Get.put(RewardController(
     addToCalenderUsecase: sl(),
     getCalendarUsecase: sl(),

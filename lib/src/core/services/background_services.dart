@@ -25,7 +25,7 @@ void callbackDispatcher() {
           log('$key $time');
 
           final dateTime = convertToDateTime(time);
-          final convertedTime = convert24To12Format(time);
+          final convertedTime = await convert24To12Format2(time);
 
           notificationService.scheduleNotification(
             id: notificationId++,
@@ -54,7 +54,10 @@ void initWorkManager() {
     dailyPrayerTimeTask,
     dailyPrayerTimeTask,
     frequency: const Duration(minutes: 20),
-    existingWorkPolicy: ExistingWorkPolicy.update,
-    constraints: Constraints(networkType: NetworkType.connected),
+    existingWorkPolicy: ExistingWorkPolicy.replace,
+    constraints: Constraints(
+      networkType: NetworkType.connected,
+      requiresBatteryNotLow: false,
+    ),
   );
 }

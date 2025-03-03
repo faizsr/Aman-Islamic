@@ -81,12 +81,10 @@ class PrayerTimesController extends GetxController {
     }
     initialPage.value = currentDayIndex.value;
     if (pageController.value.hasClients) {
-      log('Inside');
       pageController.value.jumpToPage(currentDayIndex.value);
     } else {
       pageController.value = PageController(initialPage: currentDayIndex.value);
     }
-    log('Today Date Position: $currentDayIndex');
   }
 
   void changeDate(int index) {
@@ -95,7 +93,11 @@ class PrayerTimesController extends GetxController {
       currentDayIndex.value = index;
       initialPage.value = currentDayIndex.value;
       if (pageController.value.hasClients) {
-        pageController.value.jumpToPage(index);
+        pageController.value.animateToPage(
+          index,
+          curve: Curves.ease,
+          duration: Duration(milliseconds: 400),
+        );
       }
       currentDay.value = daysList[index];
     }

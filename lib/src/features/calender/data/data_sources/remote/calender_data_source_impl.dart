@@ -37,7 +37,6 @@ class CalenderDataSourceImpl implements CalenderDataSource {
       );
 
       if (response.statusCode == 200) {
-        log('Api calling');
         calenderModel = CalenderModel.fromJson(response.data['data']);
         final accessToken = response.data['accessToken'];
         final refreshToken = response.data['refreshToken'];

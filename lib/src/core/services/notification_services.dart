@@ -61,11 +61,10 @@ class NotificationServices {
     required String body,
     required DateTime time,
   }) async {
+    final timezone = await FlutterTimezone.getLocalTimezone();
     tz.initializeTimeZones();
-    tz.setLocalLocation(tz.getLocation('UTC'));
-    // final now = DateTime.now();
-    // final testTime =
-    //     DateTime(now.year, now.month, now.day, now.hour, now.minute + 1);
+    tz.setLocalLocation(tz.getLocation(timezone));
+    log('Local: ${tz.local}');
     tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, tz.local);
     log('Id: $id Scheduled Time: $scheduledTime (TZ) $time (DateTime)');
 

@@ -67,6 +67,10 @@ class AppAssets {
   // Quran Recitors
   static String adbulRahmanAlSudais =
       'assets/images/abdul-rahman-al-sudais.jpg';
+  static String abdullahBasfar = 'assets/images/abdullah-basfar.jpg';
+  static String abuBakrAshShaatri = 'assets/images/abu-bakr-ash-shaatri.jpeg';
+  static String alafasy = 'assets/images/alafasy.jpg';
+  static String muhammadJibreel = 'assets/images/muhammad-jibreel.jpg';
 
   // Bismillah Text Svg
   static String bismillah =

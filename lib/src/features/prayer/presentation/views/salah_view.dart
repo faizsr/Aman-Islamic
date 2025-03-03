@@ -12,6 +12,7 @@ class SalahView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(16),
+      physics: const BouncingScrollPhysics(),
       children: const [
         vSpace20,
         StepByStepCard(),

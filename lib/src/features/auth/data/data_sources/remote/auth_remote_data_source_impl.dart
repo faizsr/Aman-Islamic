@@ -24,9 +24,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final resetPass = '/reset-password';
   final user = '/user';
 
-  final GoogleSignIn googleSignIn = GoogleSignIn();
-
   final dio = Dio();
+
+  final GoogleSignIn googleSignIn = GoogleSignIn();
 
   @override
   Future<AuthResponseModel> signUp({required UserModel user}) async {
@@ -162,10 +162,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<AuthResponseModel> googleLogin() async {
+    log('Google sign in: ${googleSignIn.clientId}');
     final String url = '$baseUrl$googleLoginPath';
 
     try {
       final user = await googleSignIn.signIn();
+      log('User: $user');
       if (user != null) {
         log('Google Sign In Successfull $user ${await googleSignIn.isSignedIn()}');
 

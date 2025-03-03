@@ -1,7 +1,9 @@
 import 'package:aman_mobile/src/core/common/k_check_box.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -26,6 +28,7 @@ class ChecklistCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final userCtlr = Get.find<UserController>();
+    final authCtlr = Get.find<AuthController>();
 
     return Container(
       padding: EdgeInsets.all(12),
@@ -80,7 +83,14 @@ class ChecklistCard extends StatelessWidget {
             for (var reward in todaysReward) {
               if (reward.action == action) isCheck = true;
             }
-            return KCheckBox(check: isCheck);
+            return KCheckBox(
+              check: isCheck,
+              onPress: () {
+                if (!authCtlr.loggedInStatus.value) {
+                  Get.toNamed(AppRouterConstants.signInEmail);
+                }
+              },
+            );
           }),
         ],
       ),

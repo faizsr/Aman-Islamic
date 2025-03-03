@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
 import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
@@ -5,8 +6,12 @@ import 'package:aman_mobile/src/features/home/domain/repositories/reward_reposit
 
 class RewardRepositoryImpl implements RewardRepository {
   final RewardRemoteDataSource rewardRemoteDataSource;
+  final AuthLocalDataSource authLocalDataSource;
 
-  RewardRepositoryImpl({required this.rewardRemoteDataSource});
+  RewardRepositoryImpl({
+    required this.rewardRemoteDataSource,
+    required this.authLocalDataSource,
+  });
 
   @override
   Future<RewardCalendarModel?> addToCalender(
@@ -16,17 +21,28 @@ class RewardRepositoryImpl implements RewardRepository {
 
   @override
   Future<List<RewardCalendarModel>> getCalender(DateTime startDate) async {
-    return await rewardRemoteDataSource.getCalender(startDate);
+    final isLoggedIn = await authLocalDataSource.getSignedInStatus();
+    if (isLoggedIn) {
+      return await rewardRemoteDataSource.getCalender(startDate);
+    }
+    return [];
   }
 
   @override
   Future<RewardModel?> getRewardHistory(int year, int month) async {
-    return await rewardRemoteDataSource.getRewardHistory(year, month);
+    final isLoggedIn = await authLocalDataSource.getSignedInStatus();
+    if (isLoggedIn) {
+      return await rewardRemoteDataSource.getRewardHistory(year, month);
+    }
+    return null;
   }
 
   @override
   Future<void> connectRewardSocket() async {
-    return await rewardRemoteDataSource.connectRewardSocket();
+    final isLoggedIn = await authLocalDataSource.getSignedInStatus();
+    if (isLoggedIn) {
+      return await rewardRemoteDataSource.connectRewardSocket();
+    }
   }
 
   @override

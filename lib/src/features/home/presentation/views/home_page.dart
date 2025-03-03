@@ -16,6 +16,7 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.white),
       body: SafeArea(
         child: ListView(
+          physics: const BouncingScrollPhysics(),
           children: const [
             Padding(
               padding: EdgeInsets.fromLTRB(14, 14, 14, 0),
