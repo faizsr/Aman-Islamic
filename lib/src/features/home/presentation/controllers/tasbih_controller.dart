@@ -32,6 +32,7 @@ class TasbihController extends GetxController {
   }
 
   void increment() async {
+    log('Count: $count, Limit: ${limit.value}');
     if (count.value == int.tryParse(limit.value)) {
       round++;
       count.value = 0;

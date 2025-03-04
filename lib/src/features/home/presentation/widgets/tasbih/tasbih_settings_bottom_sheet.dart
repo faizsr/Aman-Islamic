@@ -22,24 +22,29 @@ class _TasbihSettingBottomSheetState extends State<TasbihSettingBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        buildTopBar(context),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-          child: Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              buildCountValueCard(context: context, value: '33'),
-              buildCountValueCard(context: context, value: '100'),
-              buildCountValueCard(context: context, value: '150'),
-              buildCountValueCard(context: context, value: 'custom'),
-            ],
-          ),
-        )
-      ],
+    return SingleChildScrollView(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          buildTopBar(context),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                buildCountValueCard(context: context, value: '33'),
+                buildCountValueCard(context: context, value: '100'),
+                buildCountValueCard(context: context, value: '150'),
+                buildCountValueCard(context: context, value: 'custom'),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 

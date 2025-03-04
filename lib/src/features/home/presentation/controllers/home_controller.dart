@@ -10,6 +10,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
 
 class HomeController extends GetxController {
   final PermissionService permissionService = PermissionService();
@@ -63,6 +64,7 @@ class HomeController extends GetxController {
   }
 
   Future<void> getCurrentTimezone() async {
+    tz.initializeTimeZones();
     currentTimezone.value = await FlutterTimezone.getLocalTimezone();
     log('Local Time Zone: $currentTimezone');
   }

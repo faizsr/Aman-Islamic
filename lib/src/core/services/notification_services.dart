@@ -30,10 +30,10 @@ class NotificationServices {
     }
 
     // Intializing Flutter Timezone
-    final timezone = await FlutterTimezone.getLocalTimezone();
     tz.initializeTimeZones();
+    final timezone = await FlutterTimezone.getLocalTimezone();
+    log('Local Noti Init: ${tz.local}');
     tz.setLocalLocation(tz.getLocation(timezone));
-    log('Local: ${tz.local}');
 
     // Android Notification Settings
     const initializationSettingsAndroid =
@@ -61,10 +61,10 @@ class NotificationServices {
     required String body,
     required DateTime time,
   }) async {
-    final timezone = await FlutterTimezone.getLocalTimezone();
     tz.initializeTimeZones();
-    tz.setLocalLocation(tz.getLocation(timezone));
+    final timezone = await FlutterTimezone.getLocalTimezone();
     log('Local: ${tz.local}');
+    tz.setLocalLocation(tz.getLocation(timezone));
     tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, tz.local);
     log('Id: $id Scheduled Time: $scheduledTime (TZ) $time (DateTime)');
 
@@ -95,7 +95,7 @@ class NotificationServices {
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
-        sound: RawResourceAndroidNotificationSound('adhan_call_to_prayer'),
+        sound: RawResourceAndroidNotificationSound('@raw/adhan_call_to_prayer'),
         actions: [
           AndroidNotificationAction('pray_now', 'Pray Now'),
         ],

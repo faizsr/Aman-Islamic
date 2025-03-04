@@ -109,8 +109,8 @@ class _SignInPageState extends State<SignInPage> {
         disableGradient: false,
         icon: AppIcons.google,
         isLoading: authCtlr.isGoogleBtnLoading.value,
-        onPressed: () {
-          authCtlr.googleSignIn();
+        onPressed: () async {
+          await authCtlr.googleSignIn();
           if (authCtlr.loggedInStatus.value) {
             authCtlr.fetchCurrentUser();
             rewardCtlr.connectSocket();

@@ -4,11 +4,11 @@ import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/services/api_service.dart';
 import 'package:aman_mobile/src/core/services/notification_services.dart';
 import 'package:aman_mobile/src/core/utils/constants/service_constants.dart';
-import 'package:flutter/foundation.dart';
 import 'package:workmanager/workmanager.dart';
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {
+  log('Calling callback dispatcher');
   final notificationService = NotificationServices();
   Workmanager().executeTask(
     (taskName, inputData) async {
@@ -45,19 +45,23 @@ void callbackDispatcher() {
 }
 
 void initWorkManager() {
+  log('Initializing background service');
   // Initializing work manager
-  Workmanager().initialize(callbackDispatcher, isInDebugMode: kDebugMode);
+  Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
 
   // Registering daily prayer time api calling and scheduling notification task
   String dailyPrayerTimeTask = ServiceConstants.dailyPrayerTimeTask;
   Workmanager().registerPeriodicTask(
     dailyPrayerTimeTask,
     dailyPrayerTimeTask,
-    frequency: const Duration(minutes: 20),
+    frequency: const Duration(minutes: 15),
     existingWorkPolicy: ExistingWorkPolicy.replace,
     constraints: Constraints(
       networkType: NetworkType.connected,
       requiresBatteryNotLow: false,
+      requiresCharging: false,
+      requiresDeviceIdle: false,
+      requiresStorageNotLow: false,
     ),
   );
 }

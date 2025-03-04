@@ -31,9 +31,9 @@ class TasbihCounterPage extends StatelessWidget {
                 buildAppbar(context, tasbihCtlr),
                 const TasbihLampWidget(),
                 vSpace40,
-                const Spacer(),
+                // const Spacer(),
                 const TasbihCounterWidget(),
-                const Spacer(),
+                // const Spacer(),
               ],
             ),
           ),
@@ -55,6 +55,7 @@ class TasbihCounterPage extends StatelessWidget {
             onPressed: () {
               showModalBottomSheet(
                 context: context,
+                isScrollControlled: true,
                 shape: const RoundedRectangleBorder(),
                 backgroundColor: AppColors.white,
                 builder: (context) => const TasbihSettingBottomSheet(),

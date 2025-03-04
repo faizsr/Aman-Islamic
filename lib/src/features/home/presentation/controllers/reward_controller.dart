@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/fetch_current_user_usecase.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
@@ -12,6 +13,7 @@ import 'package:aman_mobile/src/features/home/domain/usecases/disconnect_reward_
 import 'package:aman_mobile/src/features/home/domain/usecases/get_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_reward_history_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/listen_reward_stream_usecase.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 enum PrayerNamesEnum { fajr, sunrise, dhuhr, asr, maghrib, isha }
@@ -72,7 +74,14 @@ class RewardController extends GetxController {
 
     final tempTime = DateTime(year, month, day, hour, minute);
 
-    if (now.isBefore(tempTime)) return;
+    if (now.isBefore(tempTime)) {
+      Fluttertoast.showToast(
+        msg:
+            'Unable to record because \n${name.name.capitalize} has not started.',
+        backgroundColor: AppColors.darkGreen.withValues(alpha: 0.8),
+      );
+      return;
+    }
 
     Map<String, dynamic> requestData = {};
     switch (name) {
@@ -150,7 +159,7 @@ class RewardController extends GetxController {
     final month = selectedDay.date!.gregorian.month['number'];
     final year = int.parse(selectedDay.date!.gregorian.year);
     final currentDate = DateTime.utc(year, month, day);
-    // currentCalender.value = RewardCalendarModel();
+    currentCalender.value = RewardCalendarModel();
 
     for (var calendar in rewardCalendar) {
       if (calendar.createdAt == currentDate) {
