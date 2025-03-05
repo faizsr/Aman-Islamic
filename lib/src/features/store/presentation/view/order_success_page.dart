@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/store/presentation/controllers/cart_controller.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,8 +11,11 @@ class OrderSuccessFailurePage extends StatelessWidget {
   const OrderSuccessFailurePage({super.key});
 
   _navigateToStore() {
+    final cartCtlr = Get.find<CartController>();
+
     Future.microtask(
       () {
+        cartCtlr.clearCart();
         Get.back();
         Get.back();
       },

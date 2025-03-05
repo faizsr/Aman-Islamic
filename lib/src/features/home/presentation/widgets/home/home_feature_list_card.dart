@@ -228,6 +228,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             vSpace2,
             Text(
               title,
+              maxLines: 1,
               style: Theme.of(context)
                   .textTheme
                   .labelMedium

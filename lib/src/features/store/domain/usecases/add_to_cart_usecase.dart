@@ -1,4 +1,4 @@
-import 'package:aman_mobile/src/core/network/network_response_constants.dart';
+import 'package:aman_mobile/src/features/store/data/data_sources/remote/cart/cart_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/store/domain/repositories/product_repository.dart';
 
 class AddToCartUsecase {
@@ -6,7 +6,7 @@ class AddToCartUsecase {
 
   AddToCartUsecase({required this.productRepository});
 
-  Future<ResponseTypeStatus> call(String productId) async {
+  Future<CartResponseModel> call(String productId) async {
     return await productRepository.addtoCart(productId);
   }
 }

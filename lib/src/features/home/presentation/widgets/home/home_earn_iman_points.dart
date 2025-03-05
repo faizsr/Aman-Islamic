@@ -94,6 +94,8 @@ class HomeEarnImanPoints extends StatelessWidget {
                 vSpace12,
                 Text(
                   imanPointModel.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme

@@ -1,5 +1,6 @@
 import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/cart/cart_remote_data_source.dart';
+import 'package:aman_mobile/src/features/store/data/data_sources/remote/cart/cart_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/product/product_remote_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
 import 'package:aman_mobile/src/features/store/data/models/category_model.dart';
@@ -27,7 +28,7 @@ class ProductRepositoryImpl implements ProductRepository {
   }
 
   @override
-  Future<ResponseTypeStatus> addtoCart(String productId) async {
+  Future<CartResponseModel> addtoCart(String productId) async {
     return await cartRemoteDataSource.addtoCart(productId);
   }
 

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/store/data/models/address_model.dart';
 import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
@@ -32,6 +33,7 @@ class CartController extends GetxController {
   RxBool isLoading = RxBool(true);
   RxBool isLoading2 = RxBool(true);
   RxList<CartModel> cartItems = <CartModel>[].obs;
+  RxList<String> cartItemIds = <String>[].obs;
   RxList<CartModel> checkoutItems = <CartModel>[].obs;
   RxList<AddressModel> addresses = <AddressModel>[].obs;
   RxNum totalAmount = RxNum(0);
@@ -42,7 +44,10 @@ class CartController extends GetxController {
 
   Future<void> addToCart(String id) async {
     isBtnLoading(true);
-    await addToCartUsecase.call(id);
+    final result = await addToCartUsecase.call(id);
+    if (result.data != null && result.response == ResponseTypeStatus.success) {
+      cartItemIds.add(result.data as String);
+    }
     isBtnLoading(false);
   }
 
@@ -53,13 +58,15 @@ class CartController extends GetxController {
     final result = await fetchAllCartItemsUsecase.call();
     if (result.isNotEmpty) {
       cartItems.value = result;
-      log('Here if');
       for (var item in cartItems) {
-        log('Here for');
+        if (!cartItemIds.contains(item.productId)) {
+          cartItemIds.add(item.productId);
+        }
         totalAmount.value += item.totalPrice;
       }
     } else {
       cartItems.value = [];
+      cartItemIds.value = [];
     }
     isLoading(false);
   }
@@ -117,9 +124,13 @@ class CartController extends GetxController {
       }
     }
     if (remove) {
+      log('Before Removing: $cartItemIds $cartId');
       for (var id in removedItemIds) {
         cartItems.removeWhere((e) {
-          if (e.id == id) totalAmount.value -= e.totalPrice;
+          if (e.id == id) {
+            cartItemIds.remove(e.productId);
+            totalAmount.value -= e.totalPrice;
+          }
           return e.id == id;
         });
       }
@@ -127,7 +138,14 @@ class CartController extends GetxController {
         await deleteCartItemUsecase.call(id);
       }
       removedItemIds.clear();
+      cartItemIds.refresh();
+      log('After Removing: $cartItemIds');
       cartItems.refresh();
     }
+  }
+
+  void clearCart() {
+    cartItemIds.clear();
+    cartItems.clear();
   }
 }

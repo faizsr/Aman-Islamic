@@ -75,23 +75,23 @@ List<PrayerTestModel> prayerDummyData = [
 List<ImanTestPointModel> imanPointDummyData = [
   ImanTestPointModel(
     icon: AppIcons.prayerFilled2,
-    title: 'Peforming prayers on time',
+    title: 'Peforming \nprayers on time',
   ),
   ImanTestPointModel(
     icon: AppIcons.quranFilled2,
-    title: 'Reading the Quran',
+    title: 'Reading the \nQuran',
   ),
   ImanTestPointModel(
     icon: AppIcons.tasbih,
-    title: 'Using the Tasbih counters',
+    title: 'Using the \nTasbih counters',
   ),
   ImanTestPointModel(
     icon: AppIcons.allah,
-    title: 'Reciting the 99 names of Allah',
+    title: 'Reciting the 99 \nnames of Allah',
   ),
   ImanTestPointModel(
     icon: AppIcons.profileFilled2,
-    title: 'Sharing app with others',
+    title: 'Sharing app \nwith others',
   ),
 ];
 

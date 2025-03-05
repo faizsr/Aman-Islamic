@@ -1,7 +1,6 @@
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:flutter/material.dart';
@@ -51,18 +50,19 @@ class ProductCard extends StatelessWidget {
             Text(
               product.name,
               maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelLarge,
             ),
             vSpace8,
             Row(
               children: [
-                Image.asset(AppAssets.pointCoin, width: 16),
-                hSpace4,
-                Text(
-                  'Discount 10%',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const Spacer(),
+                // Image.asset(AppAssets.pointCoin, width: 16),
+                // hSpace4,
+                // Text(
+                //   'Discount 10%',
+                //   style: Theme.of(context).textTheme.bodySmall,
+                // ),
+                // const Spacer(),
                 Text(
                   'AED ${product.price}',
                   style: Theme.of(context)

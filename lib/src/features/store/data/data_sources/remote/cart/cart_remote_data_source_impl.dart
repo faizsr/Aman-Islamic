@@ -18,7 +18,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
   final checkout = '/cart-checkout';
 
   @override
-  Future<ResponseTypeStatus> addtoCart(String productId) async {
+  Future<CartResponseModel> addtoCart(String productId) async {
     final url = '$baseUrl$cart';
     final body = {'productId': productId};
 
@@ -40,18 +40,23 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
       if (response.statusCode == 200) {
         log('Success: ${response.data}');
         _saveToken(response);
-        return ResponseTypeStatus.success;
+        final data = response.data['data'];
+        final id = data['productId'];
+        return CartResponseModel(
+          data: id,
+          response: ResponseTypeStatus.success,
+        );
       }
     } on DioException catch (e) {
       if (e.response?.statusCode == 401) {
         log('Error: ${e.response?.data}');
-        return ResponseTypeStatus.notAuthorized;
+        return CartResponseModel(response: ResponseTypeStatus.notAuthorized);
       }
       log('(else): ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
       log('Error in adding product to cart: $e');
     }
-    return ResponseTypeStatus.error;
+    return CartResponseModel(response: ResponseTypeStatus.error);
   }
 
   @override
@@ -199,4 +204,14 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
       await authLocalDataSource.saveRefreshToken(refreshToken);
     }
   }
+}
+
+class CartResponseModel {
+  final dynamic data;
+  final ResponseTypeStatus response;
+
+  CartResponseModel({
+    this.data,
+    required this.response,
+  });
 }
