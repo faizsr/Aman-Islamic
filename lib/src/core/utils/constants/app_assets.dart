@@ -5,7 +5,6 @@ class AppAssets {
   static String mosque = 'assets/images/mosque.png';
   static String mosque2 = 'assets/images/mosque_2.png';
   static String pointCoin = 'assets/images/point_coin.png';
-  static String profile = 'assets/images/profile.png';
 
   // Feature Vectors
   static String zakat = 'assets/vectors/zakat.png';
@@ -21,12 +20,6 @@ class AppAssets {
   static String donation = 'assets/vectors/donation.png';
   static String calender = 'assets/vectors/calender.png';
   static String nintyNinenNames = 'assets/vectors/99-names.png';
-
-  // Ummah Images
-  static String ummah1 = 'assets/images/ummah_img_1.png';
-  static String ummah2 = 'assets/images/ummah_img_2.png';
-  static String ummah3 = 'assets/images/ummah_img_3.png';
-  static String ummah4 = 'assets/images/ummah_img_4.png';
 
   // Salah Images
   static String salah1 = 'assets/images/salah_img_1.png';

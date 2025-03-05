@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/services/background_services.dart';
 import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
@@ -46,23 +46,6 @@ class HomeController extends GetxController {
     super.onClose();
   }
 
-  void callApi() async {
-    final dio = Dio();
-    final url =
-        'https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json';
-
-    try {
-      final response = await dio.get(url);
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        log('Response Data: ${response.statusCode} ${response.data}');
-      }
-    } on DioException catch (e) {
-      log('Dio exception on getting data: ${e.response?.statusCode} ${e.response?.data}');
-    } catch (e) {
-      log('exception on getting data: $e');
-    }
-  }
-
   Future<void> getCurrentTimezone() async {
     tz.initializeTimeZones();
     currentTimezone.value = await FlutterTimezone.getLocalTimezone();
@@ -86,7 +69,7 @@ class HomeController extends GetxController {
   }
 
   Future<void> _startLocationMonitoring() async {
-    final isGranted = await checkPermission();
+    final isGranted = await checkLocationPermission();
     if (!isGranted) return;
 
     final LocationSettings locationSettings = LocationSettings(
@@ -121,9 +104,10 @@ class HomeController extends GetxController {
 
   Future<void> requestPermissions() async {
     await permissionService.requestAllPermissions();
+    await checkNotiPermission();
   }
 
-  Future<bool> checkPermission() async {
+  Future<bool> checkLocationPermission() async {
     var permission = Permission.location;
     var result = await permissionService.checkPermissionStatus(permission);
     if (result == PermissionStatus.denied) {
@@ -138,8 +122,17 @@ class HomeController extends GetxController {
     return false;
   }
 
+  Future<void> checkNotiPermission() async {
+    var permission = Permission.notification;
+    var result = await permissionService.checkPermissionStatus(permission);
+    if (result == PermissionStatus.granted) {
+      log('Notification Permission Granted');
+      await schedulePrayerNotifications();
+    }
+  }
+
   Future<void> getCurrentLocation() async {
-    final isGranted = await checkPermission();
+    final isGranted = await checkLocationPermission();
     if (isGranted) {
       Position position = await Geolocator.getCurrentPosition(
         locationSettings: LocationSettings(

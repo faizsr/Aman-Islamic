@@ -166,6 +166,7 @@ class RewardController extends GetxController {
         currentCalender.value = calendar;
       }
     }
+    log('Current Calendar After Refreshing: ${currentCalender.value.toJson()}');
   }
 
   void connectSocket() async {

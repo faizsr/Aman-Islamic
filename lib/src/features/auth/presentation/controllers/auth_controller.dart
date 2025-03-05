@@ -273,6 +273,7 @@ class AuthController extends GetxController {
 
   Future<void> logout() async {
     loggedInStatus(false);
+    await logOutUsecase.call();
     await saveSignedInStatusUsecase.call(false);
     await saveAccessTokenUsecase.call('');
     await saveAccessTokenUsecase.call('');

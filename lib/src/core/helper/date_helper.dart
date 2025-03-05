@@ -1,5 +1,7 @@
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -56,13 +58,14 @@ Future<String> convert24To12Format2(String timeStr) async {
   final utcTime =
       DateTime(now.year, now.month, now.day, hours, minutes).toUtc();
 
-  // tz.initializeTimeZones();
-  // String timezone = await FlutterTimezone.getLocalTimezone();
+  tz.initializeTimeZones();
+  final timezone = await FlutterTimezone.getLocalTimezone();
+  tz.setLocalLocation(tz.getLocation(timezone));
 
-  // DateTime istTime = tz.TZDateTime.from(utcTime, tz.getLocation(timezone));
+  DateTime istTime = tz.TZDateTime.from(utcTime, tz.local);
 
-  int newHour = utcTime.hour;
-  int newMinute = utcTime.minute;
+  int newHour = istTime.hour;
+  int newMinute = istTime.minute;
 
   // Determine
   String period = newHour >= 12 ? 'PM' : 'AM';

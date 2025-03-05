@@ -12,7 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter(); // Initialize Hive DB
   await initInjections(); // Initialize Dependencies
-  await NotificationServices().init(); // Initialize Notification
+  await NotiServices().init(); // Initialize Notification
   initWorkManager(); // Initialize Background Worker
   runApp(const MyApp());
 }

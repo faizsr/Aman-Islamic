@@ -1,4 +1,3 @@
-import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 
@@ -96,9 +95,4 @@ List<ImanTestPointModel> imanPointDummyData = [
   ),
 ];
 
-List<String> ummahImageList = [
-  AppAssets.ummah1,
-  AppAssets.ummah2,
-  AppAssets.ummah3,
-  AppAssets.ummah4,
-];
+List<String> ummahImageList = ['', '', '', ''];

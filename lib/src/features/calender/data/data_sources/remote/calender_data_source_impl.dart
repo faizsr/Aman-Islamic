@@ -32,7 +32,6 @@ class CalenderDataSourceImpl implements CalenderDataSource {
           'longitude': location?.longitude ?? '76.2673',
           'method': 3,
           'shafaq': 'general',
-          'calendarMethod': 'UAQ',
         },
       );
 

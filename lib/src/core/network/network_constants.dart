@@ -1,7 +1,6 @@
 class NetworkConstants {
-  // static String calenderBaseUrl = 'https://api.aladhan.com/v1/calendarByCity';
   static String calenderBaseUrl = 'https://api.aladhan.com/v1/calendar';
-  static String timingsBaseUrl = 'https://api.aladhan.com/v1/timingsByCity';
+  static String timingsBaseUrl = 'https://api.aladhan.com/v1/timings';
   static String quranBaseUrl = 'http://api.alquran.cloud/v1';
   static String qiblaBaseUrl = 'https://api.aladhan.com/v1/qibla';
   static String hadithBaseUrl = 'https://hadithapi.com/api';
@@ -20,7 +19,4 @@ class NetworkConstants {
   // static String socketBaseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms';
   // static String socketBaseUrl = 'https://65w3wqfq-3000.inc1.devtunnels.ms';
   static String socketBaseUrl = 'https://server.amanislamic.com';
-
-  static String googleAuthClientId =
-      "98558887507-q47th3hgcucvcbu7tb9b49arhta985la.apps.googleusercontent.com";
 }

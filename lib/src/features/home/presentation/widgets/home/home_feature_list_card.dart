@@ -84,6 +84,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
       child: Row(
         spacing: 8,
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           buildFeatureTile(
             title: 'Masjid',
@@ -97,17 +98,14 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             image: AppAssets.donation,
             onTap: () => Get.toNamed(AppRouterConstants.donation),
           ),
-          // buildFeatureTile(
-          //   title: 'News',
-          //   context: context,
-          //   image: AppAssets.news,
-          // ),
           buildFeatureTile(
             title: '99 Names',
             context: context,
             image: AppAssets.nintyNinenNames,
             onTap: () => Get.toNamed(AppRouterConstants.names),
           ),
+          Spacer(),
+          Spacer(),
         ],
       ),
     );
@@ -206,8 +204,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
     required String title,
     void Function()? onTap,
   }) {
-    return SizedBox(
-      width: 70,
+    return Expanded(
       child: GestureDetector(
         onTap: onTap,
         child: Column(

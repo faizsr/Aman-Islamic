@@ -7,15 +7,12 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
-class NotificationServices {
-  static final NotificationServices _instance =
-      NotificationServices._interval();
+class NotiServices {
+  static final NotiServices _instance = NotiServices._interval();
 
-  factory NotificationServices() {
-    return _instance;
-  }
+  factory NotiServices() => _instance;
 
-  NotificationServices._interval();
+  NotiServices._interval();
 
   final _notificationPlugin = FlutterLocalNotificationsPlugin();
   final permissionService = PermissionService();
@@ -32,7 +29,6 @@ class NotificationServices {
     // Intializing Flutter Timezone
     tz.initializeTimeZones();
     final timezone = await FlutterTimezone.getLocalTimezone();
-    log('Local Noti Init: ${tz.local}');
     tz.setLocalLocation(tz.getLocation(timezone));
 
     // Android Notification Settings
@@ -55,21 +51,19 @@ class NotificationServices {
     await _notificationPlugin.initialize(initializationSettings);
   }
 
-  Future<void> scheduleNotification({
+  Future<void> scheduleNoti({
     required int id,
     required String title,
     required String body,
     required DateTime time,
   }) async {
+    var timezone = await FlutterTimezone.getLocalTimezone();
     tz.initializeTimeZones();
-    final timezone = await FlutterTimezone.getLocalTimezone();
-    log('Local: ${tz.local}');
     tz.setLocalLocation(tz.getLocation(timezone));
     tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, tz.local);
-    log('Id: $id Scheduled Time: $scheduledTime (TZ) $time (DateTime)');
 
     try {
-      final notificationDetails = _notificationDetails();
+      final notificationDetails = _notiDetails();
       await _notificationPlugin.zonedSchedule(
         id,
         title,
@@ -81,12 +75,13 @@ class NotificationServices {
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
       );
+      log('Notification Scheduled Successfully $scheduledTime');
     } catch (e) {
-      log('Error in scheduling notification: $e');
+      log('Error in scheduling notificationssss: $e');
     }
   }
 
-  NotificationDetails _notificationDetails() {
+  NotificationDetails _notiDetails() {
     return const NotificationDetails(
       android: AndroidNotificationDetails(
         'prayer_time_noti',
@@ -95,11 +90,12 @@ class NotificationServices {
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
-        sound: RawResourceAndroidNotificationSound('@raw/adhan_call_to_prayer'),
+        sound: RawResourceAndroidNotificationSound('adhan_call_to_prayer'),
         actions: [
           AndroidNotificationAction('pray_now', 'Pray Now'),
         ],
         enableVibration: true,
+        audioAttributesUsage: AudioAttributesUsage.alarm,
       ),
     );
   }
