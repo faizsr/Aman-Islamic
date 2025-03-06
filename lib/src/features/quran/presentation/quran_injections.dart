@@ -1,4 +1,5 @@
 import 'package:aman_mobile/src/core/di/dependency_injection.dart';
+import 'package:aman_mobile/src/features/quran/data/data_sources/local/quran_db_helper.dart';
 import 'package:aman_mobile/src/features/quran/data/data_sources/local/quran_local_data_source.dart';
 import 'package:aman_mobile/src/features/quran/data/data_sources/local/quran_local_data_source_impl.dart';
 import 'package:aman_mobile/src/features/quran/data/data_sources/remote/quran_remote_data_source.dart';
@@ -15,13 +16,17 @@ import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_co
 import 'package:get/get.dart';
 
 Future<void> initQuranInjections() async {
+  // Registering quran local db
+  sl.registerLazySingleton<QuranDbHelper>(() => QuranDbHelper());
+  await sl<QuranDbHelper>().initDatabase();
+
   // Remote Data Source
   sl.registerLazySingleton<QuranRemoteDataSource>(
     () => QuranRemoteDataSourceImpl(),
   );
   // Local Data Source
   sl.registerLazySingleton<QuranLocalDataSource>(
-    () => QuranLocalDataSourceImpl(),
+    () => QuranLocalDataSourceImpl(quranDbHelper: sl()),
   );
 
   // Repository

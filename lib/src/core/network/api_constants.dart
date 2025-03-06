@@ -1,4 +1,4 @@
-class NetworkConstants {
+class ApiConstants {
   static String calenderBaseUrl = 'https://api.aladhan.com/v1/calendar';
   static String timingsBaseUrl = 'https://api.aladhan.com/v1/timings';
   static String quranBaseUrl = 'http://api.alquran.cloud/v1';
@@ -19,4 +19,8 @@ class NetworkConstants {
   // static String socketBaseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms';
   // static String socketBaseUrl = 'https://65w3wqfq-3000.inc1.devtunnels.ms';
   static String socketBaseUrl = 'https://server.amanislamic.com';
+
+  static String quranAr = 'quran-simple';
+  static String quranEn = 'en.ahmedali';
+  static String quranArAbdurRahmaanSudais = 'ar.abdurrahmaansudais';
 }

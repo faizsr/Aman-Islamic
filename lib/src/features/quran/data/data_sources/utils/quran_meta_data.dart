@@ -1,3 +1,5 @@
+const bismillahAr = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+
 class QuranData {
   static final surahList = {
     "count": 114,

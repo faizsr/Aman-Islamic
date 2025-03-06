@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/hadith/data/models/hadith_chapter_model.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/controllers/hadith_controller.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/widgets/hadiths_tile.dart';
@@ -18,6 +19,7 @@ class HadithsListPage extends StatefulWidget {
 class _HadithsListPageState extends State<HadithsListPage> {
   final scrollController = ScrollController();
   final hadithCtlr = Get.find<HadithController>();
+  final authCtlr = Get.find<AuthController>();
   final chapter = Get.arguments as HadithChapterModel;
 
   @override
@@ -25,7 +27,8 @@ class _HadithsListPageState extends State<HadithsListPage> {
     scrollController.addListener(() {
       if (scrollController.offset >=
           scrollController.position.maxScrollExtent) {
-        hadithCtlr.addToCalender();
+        // checking logged in status
+        if (authCtlr.loggedInStatus.value) hadithCtlr.addToCalender();
       }
     });
     hadithCtlr.fetchAllHadiths(chapter.bookSlug, chapter.chapterNo);

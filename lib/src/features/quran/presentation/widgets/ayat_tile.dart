@@ -4,7 +4,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
-import 'package:aman_mobile/src/features/quran/data/data_sources/utils/quran_ar_text_data.dart';
+import 'package:aman_mobile/src/features/quran/data/data_sources/utils/quran_meta_data.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -92,8 +92,8 @@ class AyatTile extends StatelessWidget {
 
   RichText buildArText() {
     String? newText;
-    if (surahNo != 1 && ayahNo == 1 && arText.contains(bismillahText)) {
-      newText = arText.replaceAll(bismillahText, '');
+    if (surahNo != 1 && ayahNo == 1 && arText.contains(bismillahAr)) {
+      newText = arText.replaceAll(bismillahAr, '');
     }
     return RichText(
       textDirection: TextDirection.rtl,

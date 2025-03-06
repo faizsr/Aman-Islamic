@@ -4,6 +4,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -48,16 +49,21 @@ class DailyChecklistAppbar extends StatelessWidget {
   }
 
   Align buildCenterTitle(BuildContext context) {
+    final userCtlr = Get.find<UserController>();
+
     return Align(
       alignment: Alignment.center,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            '27 Iman Points Earned Today!',
-            style: AppTextstyles.subTitlemd
-                .copyWith(color: AppColors.white, fontWeight: FontWeight.w500),
-          ),
+          Obx(() {
+            var totalPoints = userCtlr.reward.value.totalPointsForToday;
+            return Text(
+              '$totalPoints Iman Points Earned Today!',
+              style: AppTextstyles.subTitlemd.copyWith(
+                  color: AppColors.white, fontWeight: FontWeight.w500),
+            );
+          }),
           Text(
             'Complete Your Daily Deeds',
             style: Theme.of(context)

@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/calender/data/data_sources/remote/calender_data_source.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
@@ -23,7 +23,7 @@ class CalenderDataSourceImpl implements CalenderDataSource {
       var locationBox = Hive.lazyBox<LocationModel>('location');
       var location = await locationBox.get('data');
       final response = await dio.get(
-        '${NetworkConstants.calenderBaseUrl}/$year',
+        '${ApiConstants.calenderBaseUrl}/$year',
         queryParameters: {
           // 'country': location?.countryCode ?? 'IN',
           // 'state': location?.region ?? 'Kerala',

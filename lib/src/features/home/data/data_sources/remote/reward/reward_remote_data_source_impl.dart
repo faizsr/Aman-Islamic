@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/core/network/socket_client.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source.dart';
@@ -15,7 +15,7 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
   RewardRemoteDataSourceImpl({required this.authLocalDataSource});
 
   final dio = Dio();
-  final baseUrl = NetworkConstants.baseUrl;
+  final baseUrl = ApiConstants.baseUrl;
   final calendar = '/calendar';
   final rewards = '/rewards';
 

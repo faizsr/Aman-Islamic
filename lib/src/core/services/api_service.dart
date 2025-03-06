@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:dio/dio.dart';
@@ -11,7 +11,7 @@ class ApiService {
     final dio = Dio();
     final now = DateTime.now();
     final date = '${now.day}-${now.month}-${now.year}';
-    final url = '${NetworkConstants.timingsBaseUrl}/$date';
+    final url = '${ApiConstants.timingsBaseUrl}/$date';
     LocationModel? location;
 
     try {

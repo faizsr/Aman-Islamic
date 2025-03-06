@@ -20,24 +20,62 @@ class QuranRepositoryImpl implements QuranRepository {
   }
 
   @override
-  Future<List<SurahModel>> fetchWholeQuran() async {
-    final surahs = await quranLocalDataSource.fetchWholeQuran();
+  Future<List<SurahModel>> fetchWholeQuran({
+    required String type,
+    required String lang,
+    String recitor = '',
+  }) async {
+    // Getting data from local
+    final surahs = await quranLocalDataSource.fetchWholeQuran(type, lang);
+    // Checking if its empty and calling api and saving
     if (surahs.isEmpty) {
-      return quranRemoteDataSource.fetchWholeQuran();
+      final quran = await quranRemoteDataSource.fetchWholeQuran(recitor);
+      quranLocalDataSource.saveWholeQuran(type, lang, quran);
+      log('Fetched Arabic Quran From API: ${quran.length}');
+      return quran;
+    } else {
+      log('Fetched Arabic Quran From Local: ${surahs.length}');
     }
-    log('Surah List From Repository: ${surahs.length}');
     return surahs;
   }
 
   @override
-  Future<List<SurahModel>> fetchTranslatedQuran(String lang) async {
-    final surahs = await quranLocalDataSource.fetchTranslatedQuran(lang);
+  Future<List<SurahModel>> fetchTranslatedQuran({
+    required String type,
+    required String lang,
+    String recitor = '',
+  }) async {
+    // Getting data from local
+    final surahs = await quranLocalDataSource.fetchWholeQuran(type, lang);
+    // Checking if its empty and calling api and saving
+    if (surahs.isEmpty) {
+      final quran = await quranRemoteDataSource.fetchWholeQuran(recitor);
+      quranLocalDataSource.saveWholeQuran(type, lang, quran);
+      log('Fetched Translated Quran From API: ${quran.length}');
+      return quran;
+    } else {
+      log('Fetched Translated Quran From Local: ${surahs.length}');
+    }
     return surahs;
   }
 
   @override
-  Future<List<SurahModel>> fetchAudioQuran() async {
-    final surahs = await quranLocalDataSource.fetchAudioQuran();
+  Future<List<SurahModel>> fetchAudioQuran({
+    required String type,
+    required String lang,
+    String recitor = '',
+  }) async {
+    // Getting data from local
+    final surahs = await quranLocalDataSource.fetchWholeQuran(type, lang);
+    // Checking if its empty and calling api and saving
+    if (surahs.isEmpty) {
+      final quran = await quranRemoteDataSource.fetchWholeQuran(recitor);
+      quranLocalDataSource.saveWholeQuran(type, lang, quran);
+      log('Fetched Audio Quran From API: ${quran.length}');
+      return quran;
+    } else {
+      log('Fetched Audio Quran From Local: ${surahs.length}');
+    }
     return surahs;
   }
 }

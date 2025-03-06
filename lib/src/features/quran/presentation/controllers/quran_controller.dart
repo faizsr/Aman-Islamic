@@ -1,7 +1,7 @@
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
-import 'package:aman_mobile/src/features/quran/data/data_sources/local/database_helper.dart';
 import 'package:aman_mobile/src/features/quran/data/models/juz_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_all_juz_usecase.dart';
@@ -30,7 +30,6 @@ class QuranController extends GetxController {
 
   @override
   void onInit() async {
-    await DatabaseHelper().initDatabase();
     fetchAllSurahAndJuz();
     await fetchWholeQuran();
     super.onInit();
@@ -56,10 +55,26 @@ class QuranController extends GetxController {
     surahs.value = fetchAllSurahUsecase.call();
   }
 
+  RxBool isLoading = RxBool(false);
+
   Future<void> fetchWholeQuran() async {
-    quran.value = await fetchWholeQuranUsecase.call();
-    translatedQuran.value = await fetchTranslatedQuranUsecase.call();
-    audioQuran.value = await fetchAudioQuran.call();
+    isLoading(true);
+    quran.value = await fetchWholeQuranUsecase.call(
+      type: 'text',
+      lang: 'ar',
+      recitor: ApiConstants.quranAr,
+    );
+    translatedQuran.value = await fetchTranslatedQuranUsecase.call(
+      type: 'text',
+      lang: 'en',
+      recitor: ApiConstants.quranEn,
+    );
+    audioQuran.value = await fetchAudioQuran.call(
+      type: 'audio',
+      lang: 'ar',
+      recitor: ApiConstants.quranArAbdurRahmaanSudais,
+    );
+    isLoading(false);
   }
 
   void fetchSurahByNumber(int number) async {

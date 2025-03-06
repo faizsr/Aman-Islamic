@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/features/masjid_locator/data/data_sources/remote/mosques_remote_data_source.dart';
 import 'package:aman_mobile/src/features/masjid_locator/data/models/mosque_model.dart';
 import 'package:dio/dio.dart';
@@ -14,7 +14,7 @@ class MosquesRemoteDataSourceImpl implements MosquesRemoteDataSource {
     double latitude,
   ) async {
     final url =
-        '${NetworkConstants.mapboxBaseUrl}/search/searchbox/v1/category/mosque';
+        '${ApiConstants.mapboxBaseUrl}/search/searchbox/v1/category/mosque';
 
     try {
       final response = await dio.get(
@@ -22,7 +22,7 @@ class MosquesRemoteDataSourceImpl implements MosquesRemoteDataSource {
         queryParameters: {
           'limit': 25,
           'proximity': '$longitude,$latitude',
-          'access_token': NetworkConstants.mapboxApiKey,
+          'access_token': ApiConstants.mapboxApiKey,
         },
       );
 
@@ -41,13 +41,13 @@ class MosquesRemoteDataSourceImpl implements MosquesRemoteDataSource {
   Future<String> fetchRoadDistance(
       double lat1, double lon1, double lat2, double lon2) async {
     final url =
-        '${NetworkConstants.mapboxBaseUrl}/directions/v5/mapbox/driving-traffic/$lon1,$lat1;$lon2,$lat2';
+        '${ApiConstants.mapboxBaseUrl}/directions/v5/mapbox/driving-traffic/$lon1,$lat1;$lon2,$lat2';
 
     try {
       final response = await dio.get(
         url,
         queryParameters: {
-          'access_token': NetworkConstants.mapboxApiKey,
+          'access_token': ApiConstants.mapboxApiKey,
         },
       );
 

@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/cart/cart_remote_data_source.dart';
@@ -13,7 +13,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
   CartRemoteDataSourceImpl({required this.authLocalDataSource});
 
   final dio = Dio();
-  final baseUrl = NetworkConstants.baseUrl;
+  final baseUrl = ApiConstants.baseUrl;
   final cart = '/cart';
   final checkout = '/cart-checkout';
 

@@ -1,5 +1,5 @@
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 
 abstract class QuranRemoteDataSource {
-  Future<List<SurahModel>> fetchWholeQuran();
+  Future<List<SurahModel>> fetchWholeQuran(String name);
 }

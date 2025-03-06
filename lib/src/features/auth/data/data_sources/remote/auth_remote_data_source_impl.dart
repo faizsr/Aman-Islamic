@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/core/network/network_response_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
@@ -14,7 +14,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   AuthRemoteDataSourceImpl({required this.authLocalDataSource});
 
-  final baseUrl = NetworkConstants.baseUrl;
+  final baseUrl = ApiConstants.baseUrl;
   final register = '/register';
   final passwordLogin = '/password-login';
   final phoneLogIn = '/phone-login';

@@ -6,7 +6,15 @@ class FetchTranslatedQuranUsecase {
 
   FetchTranslatedQuranUsecase({required this.quranRepository});
 
-  Future<List<SurahModel>> call() async {
-    return await quranRepository.fetchTranslatedQuran('en');
+  Future<List<SurahModel>> call({
+    required String type,
+    required String lang,
+    String recitor = '',
+  }) async {
+    return await quranRepository.fetchTranslatedQuran(
+      type: type,
+      lang: lang,
+      recitor: recitor,
+    );
   }
 }

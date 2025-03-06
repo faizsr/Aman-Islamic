@@ -28,10 +28,10 @@ void initWorkManager() {
 
   // Registering daily prayer time api calling and scheduling notification task
   String dailyPrayerTimeTask = ServiceConstants.dailyPrayerTimeTask;
-  Workmanager().registerPeriodicTask(
+  Workmanager().registerOneOffTask(
     dailyPrayerTimeTask,
     dailyPrayerTimeTask,
-    frequency: const Duration(minutes: 15),
+    // frequency: const Duration(minutes: 15),
     existingWorkPolicy: ExistingWorkPolicy.replace,
     inputData: {'Response': 'Success'},
     constraints: Constraints(

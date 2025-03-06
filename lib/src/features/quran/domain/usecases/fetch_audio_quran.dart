@@ -6,7 +6,15 @@ class FetchAudioQuran {
 
   FetchAudioQuran({required this.quranRepository});
 
-  Future<List<SurahModel>> call() async {
-    return await quranRepository.fetchAudioQuran();
+  Future<List<SurahModel>> call({
+    required String type,
+    required String lang,
+    String recitor = '',
+  }) async {
+    return await quranRepository.fetchAudioQuran(
+      type: type,
+      lang: lang,
+      recitor: recitor,
+    );
   }
 }

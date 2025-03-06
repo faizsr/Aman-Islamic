@@ -2,12 +2,12 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class SocketClient {
   io.Socket? _socket;
-  final String _baseUrl = NetworkConstants.socketBaseUrl;
+  final String _baseUrl = ApiConstants.socketBaseUrl;
 
   // Stream specifically for totalPointUpdate events
   final _pointsUpdateController = StreamController.broadcast();
