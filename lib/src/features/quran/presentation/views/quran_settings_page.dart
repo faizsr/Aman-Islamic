@@ -85,43 +85,53 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
           String country = data['country']![index];
           String lang = data['code']![index];
           String recitor = data['recitor']![index];
-          List<String> savedLangs = quranCtlr.quranLangList;
-          return buildLangTile(savedLangs, lang, recitor, flag, country);
+          double fontSize = data['fontSize']![index];
+          String textDir = data['textDirection']![index];
+          return buildLangTile(lang, recitor, flag, country, fontSize, textDir);
         },
       ),
     );
   }
 
-  Obx buildLangTile(List<String> savedLangs, String lang, String recitor,
-      String flag, String country) {
+  Obx buildLangTile(
+    String lang,
+    String recitor,
+    String flag,
+    String country,
+    double fontsize,
+    String textDir,
+  ) {
     return Obx(() {
+      List<String> savedLangs = quranCtlr.quranLangList;
       String selectedLang = quranCtlr.selectedLang.value;
       return GestureDetector(
-        onTap: () {
-          if (savedLangs.contains(lang)) {
-            quranCtlr.selectTranslation(lang, recitor);
-          }
-        },
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(4, 6, 0, 6),
-          child: Row(
-            spacing: 12,
-            children: [
-              Text(flag, style: TextStyle(fontSize: 24)),
-              Text(country),
-              Spacer(),
-              if (!savedLangs.contains(lang))
-                KIconButton(
-                  icon: AppIcons.download,
-                  isLoading: quranCtlr.downloadingLang.value == lang,
-                  onPressed: () {
-                    quranCtlr.downloadTranslation(lang, recitor);
-                  },
-                ),
-              if (selectedLang == lang) KIconButton(icon: AppIcons.check),
-              if (savedLangs.contains(lang) && selectedLang != lang)
-                KIconButton(icon: ''),
-            ],
+        onTap: savedLangs.contains(lang)
+            ? () =>
+                quranCtlr.selectTranslation(lang, recitor, fontsize, textDir)
+            : null,
+        child: Container(
+          color: AppColors.transparent,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(4, 6, 0, 6),
+            child: Row(
+              spacing: 12,
+              children: [
+                Text(flag, style: TextStyle(fontSize: 24)),
+                Text(country),
+                Spacer(),
+                if (!savedLangs.contains(lang))
+                  KIconButton(
+                    icon: AppIcons.download,
+                    isLoading: quranCtlr.downloadingLang.contains(lang),
+                    onPressed: () {
+                      quranCtlr.downloadTranslation(lang, recitor);
+                    },
+                  ),
+                if (selectedLang == lang) KIconButton(icon: AppIcons.check),
+                if (savedLangs.contains(lang) && selectedLang != lang)
+                  KIconButton(icon: ''),
+              ],
+            ),
           ),
         ),
       );

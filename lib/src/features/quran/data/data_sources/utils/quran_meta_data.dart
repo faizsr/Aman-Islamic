@@ -1,17 +1,19 @@
 const bismillahAr = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
 
 class QuranData {
-  static final settingsData = {
+  static Map<String, dynamic> settingsData = {
     'flag': ['🇺🇸', '🇵🇰', '🇪🇸', '🇫🇷', '🇮🇳', '🇩🇪'],
     'code': ['en', 'ur', 'es', 'fr', 'hi', 'de'],
     'country': ['English', 'Urdu', 'Spanish', 'French', 'Hindi', 'German'],
+    'fontSize': [16.0, 22.0, 16.0, 16.0, 18.0, 16.0],
+    'textDirection': ['ltr', 'rtl', 'ltr', 'ltr', 'ltr', 'ltr'],
     'recitor': [
       'en.ahmedali',
       'ur.ahmedali',
       'es.cortes',
       'fr.hamidullah',
       'hi.hindi',
-      'de.aburida'
+      'de.aburida',
     ],
   };
 

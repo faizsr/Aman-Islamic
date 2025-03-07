@@ -59,6 +59,8 @@ class QuranController extends GetxController {
 
   RxBool isTranslatedLayout = RxBool(true);
   RxString selectedLang = RxString('en');
+  RxDouble selectedLangFontSize = RxDouble(16);
+  RxString selectedLangTextDir = RxString('ltr');
   RxString selectedTextRecitor = RxString('en.ahmedali');
 
   RxInt currentSurahNo = RxInt(1);
@@ -70,7 +72,7 @@ class QuranController extends GetxController {
   }
 
   RxBool isLoading = RxBool(false);
-  RxString downloadingLang = RxString('');
+  RxList<String> downloadingLang = <String>[].obs;
 
   Future<void> fetchWholeQuran() async {
     isLoading(true);
@@ -93,20 +95,28 @@ class QuranController extends GetxController {
   }
 
   Future<void> downloadTranslation(String lang, String recitor) async {
-    downloadingLang(lang);
+    downloadingLang.add(lang);
     final result = await fetchWholeQuranUsecase.call(
         type: 'text', lang: lang, recitor: recitor);
     if (result.isNotEmpty) quranLangList.add(lang);
-    downloadingLang('');
+    downloadingLang.remove(lang);
   }
 
-  Future<void> selectTranslation(String lang, String recitor) async {
+  Future<void> selectTranslation(
+      String lang, String recitor, double fontsize, String textDir) async {
     translatedQuran.value = await fetchWholeQuranUsecase.call(
         type: 'text', lang: lang, recitor: recitor);
     selectedLang.value = lang;
+    selectedLangFontSize.value = fontsize;
+    selectedLangTextDir.value = textDir;
     if (!isJuz.value) fetchSurahByNumber(currentSurahNo.value);
     if (isJuz.value) fetchJuzByNumber(currentJuzNo.value);
-    saveSettings(lang: lang, textRecitor: recitor);
+    saveSettings(
+      lang: lang,
+      textRecitor: recitor,
+      fontSize: fontsize,
+      textDir: textDir,
+    );
   }
 
   void fetchSurahByNumber(int number) async {
@@ -246,6 +256,8 @@ class QuranController extends GetxController {
     bool? translation,
     String? lang,
     String? textRecitor,
+    double? fontSize,
+    String? textDir,
     String? audioRecitor,
   }) async {
     await saveQuranSettingsUsecase.call(
@@ -253,6 +265,8 @@ class QuranController extends GetxController {
       lang ?? selectedLang.value,
       textRecitor ?? selectedTextRecitor.value,
       audioRecitor ?? '',
+      fontSize ?? selectedLangFontSize.value,
+      textDir ?? selectedLangTextDir.value,
     );
     fetchSettings();
   }
@@ -261,8 +275,10 @@ class QuranController extends GetxController {
     final result = await fetchQuranSettingsUsecase.call();
     if (result != null) {
       isTranslatedLayout.value = result['translation'];
-      selectedLang.value = result['lang'];
       selectedTextRecitor.value = result['textRecitor'];
+      selectedLang.value = result['lang'];
+      selectedLangFontSize.value = result['fontSize'];
+      selectedLangTextDir.value = result['textDirection'];
     }
     log('Translation: $isTranslatedLayout, Language: $selectedLang, Text Recitor: $selectedTextRecitor');
   }

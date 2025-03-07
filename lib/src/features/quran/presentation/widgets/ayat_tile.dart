@@ -56,14 +56,25 @@ class AyatTile extends StatelessWidget {
                   ),
                   if (!isTranslatedLayout) vSpace8,
                   if (isTranslatedLayout) ...[
-                    vSpace16,
+                    vSpace12,
+                    buildSubTitle(context),
+                    vSpace8,
                     Align(
                       alignment: Alignment.centerLeft,
                       child: SizedBox(
-                        width: w / 1.2,
-                        child: Text(
-                          translatedText,
-                          style: Theme.of(context).textTheme.bodyLarge,
+                        width: w / 1.4,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            translatedText,
+                            textDirection:
+                                quranCtlr.selectedLangTextDir.value == 'rtl'
+                                    ? TextDirection.rtl
+                                    : TextDirection.ltr,
+                            style: TextStyle(
+                              fontSize: quranCtlr.selectedLangFontSize.value,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -83,10 +94,9 @@ class AyatTile extends StatelessWidget {
                       audioCtlr.playAudio(arText, audio, ayahNo - 1);
                     },
                   ),
-                  // const Spacer(),
+                  const Spacer(),
                   // KIconButton(icon: AppIcons.addFavorite),
                   // KIconButton(icon: AppIcons.repeat),
-                  // KIconButton(icon: AppIcons.more2),
                 ],
               ),
             )
@@ -94,6 +104,19 @@ class AyatTile extends StatelessWidget {
         ),
       );
     });
+  }
+
+  Align buildSubTitle(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        'TRANSLATED',
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.lightGreen),
+      ),
+    );
   }
 
   RichText buildArText() {

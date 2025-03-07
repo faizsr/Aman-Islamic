@@ -55,12 +55,16 @@ class QuranRepositoryImpl implements QuranRepository {
     required bool translation,
     required String textRecitor,
     required String audioRecitor,
+    required double fontSize,
+    required String textDir,
   }) async {
     await quranLocalDataSource.saveSettings(
       lang: lang,
       translation: translation,
       textRecitor: textRecitor,
       audioRecitor: audioRecitor,
+      fontSize: fontSize,
+      textDir: textDir,
     );
   }
 }

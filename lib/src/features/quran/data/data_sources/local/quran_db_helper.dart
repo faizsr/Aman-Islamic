@@ -81,6 +81,8 @@ class QuranDbHelper {
     required String lang,
     required String textRecitor,
     required String audioRecitor,
+    required double fontSize,
+    required String textDir,
   }) async {
     try {
       final setting = {
@@ -88,6 +90,8 @@ class QuranDbHelper {
         'translation': translation,
         'textRecitor': textRecitor,
         'audioRecitor': audioRecitor,
+        'fontSize': fontSize,
+        'textDirection': textDir,
       };
       await _quranSettings.put(_quranSettingsKey, setting);
     } catch (e) {

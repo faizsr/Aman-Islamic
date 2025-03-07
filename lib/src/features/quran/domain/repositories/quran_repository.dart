@@ -13,6 +13,8 @@ abstract class QuranRepository {
     required bool translation,
     required String textRecitor,
     required String audioRecitor,
+    required double fontSize,
+    required String textDir,
   });
   Future<dynamic> getSavedSettings();
 }
