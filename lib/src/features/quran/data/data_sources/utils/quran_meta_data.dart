@@ -1,6 +1,20 @@
 const bismillahAr = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
 
 class QuranData {
+  static final settingsData = {
+    'flag': ['🇺🇸', '🇵🇰', '🇪🇸', '🇫🇷', '🇮🇳', '🇩🇪'],
+    'code': ['en', 'ur', 'es', 'fr', 'hi', 'de'],
+    'country': ['English', 'Urdu', 'Spanish', 'French', 'Hindi', 'German'],
+    'recitor': [
+      'en.ahmedali',
+      'ur.ahmedali',
+      'es.cortes',
+      'fr.hamidullah',
+      'hi.hindi',
+      'de.aburida'
+    ],
+  };
+
   static final surahList = {
     "count": 114,
     "references": [

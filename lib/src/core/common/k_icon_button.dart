@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ class KIconButton extends StatelessWidget {
   final Color? color;
   final Color? bgColor;
   final EdgeInsets? padding;
+  final bool isLoading;
 
   const KIconButton({
     super.key,
@@ -20,6 +22,7 @@ class KIconButton extends StatelessWidget {
     this.color,
     this.bgColor,
     this.padding,
+    this.isLoading = false,
   });
 
   @override
@@ -43,12 +46,20 @@ class KIconButton extends StatelessWidget {
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
         onPressed: onPressed,
-        icon: Iconify(
-          icon,
-          size: iconSize,
-          color:
-              color ?? (gradient ? AppColors.lightGreen : AppColors.darkGreen),
-        ),
+        icon: isLoading
+            ? SizedBox(
+                width: iconSize - 4,
+                height: iconSize - 4,
+                child: KCircularLoading(),
+              )
+            : icon.isEmpty
+                ? SizedBox(height: iconSize, width: iconSize)
+                : Iconify(
+                    icon,
+                    size: iconSize,
+                    color: color ??
+                        (gradient ? AppColors.lightGreen : AppColors.darkGreen),
+                  ),
       ),
     );
   }

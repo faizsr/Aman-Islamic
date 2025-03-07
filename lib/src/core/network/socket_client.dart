@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/network/api_constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class SocketClient {
@@ -13,7 +14,9 @@ class SocketClient {
   final _pointsUpdateController = StreamController.broadcast();
   Stream get pointsUpdateStream => _pointsUpdateController.stream;
 
-  Future<void> connect(String accessToken) async {
+  Future<void> connect() async {
+    SharedPreferences sf = await SharedPreferences.getInstance();
+    final accessToken = sf.getString('USER_TOKEN') ?? '';
     try {
       _socket = io.io(
           _baseUrl,

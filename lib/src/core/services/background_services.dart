@@ -1,48 +1,43 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/services/api_service.dart';
 import 'package:aman_mobile/src/core/services/notification_services.dart';
-import 'package:aman_mobile/src/core/utils/constants/service_constants.dart';
-import 'package:flutter/foundation.dart';
-import 'package:workmanager/workmanager.dart';
 
-@pragma('vm:entry-point')
-void callbackDispatcher() {
-  Workmanager().executeTask(
-    (taskName, inputData) async {
-      try {
-        schedulePrayerNotifications();
-        return Future.value(true);
-      } catch (e) {
-        log('Error in work manager: $e');
-        return Future.value(false);
-      }
-    },
-  );
-}
+// @pragma('vm:entry-point')
+// void callbackDispatcher() {
+//   Workmanager().executeTask(
+//     (taskName, inputData) async {
+//       try {
+//         schedulePrayerNotifications();
+//         return Future.value(true);
+//       } catch (e) {
+//         log('Error in work manager: $e');
+//         return Future.value(false);
+//       }
+//     },
+//   );
+// }
 
-void initWorkManager() {
-  // Initializing work manager
-  Workmanager().initialize(callbackDispatcher, isInDebugMode: kDebugMode);
+// void initWorkManager() {
+//   // Initializing work manager
+//   Workmanager().initialize(callbackDispatcher, isInDebugMode: kDebugMode);
 
-  // Registering daily prayer time api calling and scheduling notification task
-  String dailyPrayerTimeTask = ServiceConstants.dailyPrayerTimeTask;
-  Workmanager().registerOneOffTask(
-    dailyPrayerTimeTask,
-    dailyPrayerTimeTask,
-    // frequency: const Duration(minutes: 15),
-    existingWorkPolicy: ExistingWorkPolicy.replace,
-    inputData: {'Response': 'Success'},
-    constraints: Constraints(
-      networkType: NetworkType.connected,
-      requiresBatteryNotLow: false,
-      requiresCharging: false,
-      requiresDeviceIdle: false,
-      requiresStorageNotLow: false,
-    ),
-  );
-}
+//   // Registering daily prayer time api calling and scheduling notification task
+//   String dailyPrayerTimeTask = ServiceConstants.dailyPrayerTimeTask;
+//   Workmanager().registerOneOffTask(
+//     dailyPrayerTimeTask,
+//     dailyPrayerTimeTask,
+//     // frequency: const Duration(minutes: 15),
+//     existingWorkPolicy: ExistingWorkPolicy.replace,
+//     inputData: {'Response': 'Success'},
+//     constraints: Constraints(
+//       networkType: NetworkType.connected,
+//       requiresBatteryNotLow: false,
+//       requiresCharging: false,
+//       requiresDeviceIdle: false,
+//       requiresStorageNotLow: false,
+//     ),
+//   );
+// }
 
 Future<void> schedulePrayerNotifications() async {
   final notiService = NotiServices();

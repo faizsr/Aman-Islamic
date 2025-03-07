@@ -24,6 +24,7 @@ import 'package:aman_mobile/src/features/prayer/presentation/views/introduction_
 import 'package:aman_mobile/src/features/profile/presentation/views/daily_checklist_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
+import 'package:aman_mobile/src/features/quran/presentation/views/quran_settings_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/cart_bindings.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/order_bindings.dart';
@@ -51,6 +52,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.quranSurah,
       page: () => const QuranSurahPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.quranSettings,
+      page: () => const QuranSettingsPage(),
       transition: Transition.fade,
     ),
     GetPage(

@@ -48,19 +48,33 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
   }
 
   @override
-  Future<List<SurahModel>> fetchTranslatedQuran(
-      String type, String lang) async {
-    return await quranDbHelper.getWholeQuran(type: type, lang: lang);
-  }
-
-  @override
-  Future<List<SurahModel>> fetchAudioQuran(String type, String lang) async {
-    return await quranDbHelper.getWholeQuran(type: type, lang: lang);
-  }
-
-  @override
   Future<void> saveWholeQuran(
       String type, String lang, List<SurahModel> quran) async {
     await quranDbHelper.saveWholeQuran(type: type, lang: lang, quran: quran);
+  }
+
+  @override
+  Future<List<String>> getSavedLangs() async {
+    return await quranDbHelper.getSavedLangs();
+  }
+
+  @override
+  Future<dynamic> getSavedSettings() async {
+    return await quranDbHelper.getSavedSettings();
+  }
+
+  @override
+  Future<void> saveSettings({
+    required String lang,
+    required bool translation,
+    required String textRecitor,
+    required String audioRecitor,
+  }) async {
+    await quranDbHelper.saveSettings(
+      lang: lang,
+      translation: translation,
+      textRecitor: textRecitor,
+      audioRecitor: audioRecitor,
+    );
   }
 }

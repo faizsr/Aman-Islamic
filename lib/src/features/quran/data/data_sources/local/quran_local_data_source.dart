@@ -4,6 +4,12 @@ abstract class QuranLocalDataSource {
   List<dynamic> fetchAllSurahAndJuz();
   Future<void> saveWholeQuran(String type, String lang, List<SurahModel> quran);
   Future<List<SurahModel>> fetchWholeQuran(String type, String lang);
-  Future<List<SurahModel>> fetchTranslatedQuran(String type, String lang);
-  Future<List<SurahModel>> fetchAudioQuran(String type, String lang);
+  Future<List<String>> getSavedLangs();
+  Future<void> saveSettings({
+    required String lang,
+    required bool translation,
+    required String textRecitor,
+    required String audioRecitor,
+  });
+  Future<dynamic> getSavedSettings();
 }
