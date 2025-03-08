@@ -21,7 +21,7 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
 
   @override
   void initState() {
-    quranCtlr.fetchSavedLangs();
+    quranCtlr.fetchSavedRecitors();
     super.initState();
   }
 
@@ -102,12 +102,11 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
     String textDir,
   ) {
     return Obx(() {
-      List<String> savedLangs = quranCtlr.quranLangList;
-      String selectedLang = quranCtlr.selectedLang.value;
+      List<String> savedRecitors = quranCtlr.quranRecitorList;
+      String selectedRecitor = quranCtlr.selectedTextRecitor.value;
       return GestureDetector(
-        onTap: savedLangs.contains(lang)
-            ? () =>
-                quranCtlr.selectTranslation(lang, recitor, fontsize, textDir)
+        onTap: savedRecitors.contains(recitor)
+            ? () => quranCtlr.selectTranslation(recitor, fontsize, textDir)
             : null,
         child: Container(
           color: AppColors.transparent,
@@ -119,16 +118,18 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
                 Text(flag, style: TextStyle(fontSize: 24)),
                 Text(country),
                 Spacer(),
-                if (!savedLangs.contains(lang))
+                if (!savedRecitors.contains(recitor))
                   KIconButton(
                     icon: AppIcons.download,
-                    isLoading: quranCtlr.downloadingLang.contains(lang),
+                    isLoading: quranCtlr.downloadingRecitor.contains(recitor),
                     onPressed: () {
-                      quranCtlr.downloadTranslation(lang, recitor);
+                      quranCtlr.downloadTranslation(recitor);
                     },
                   ),
-                if (selectedLang == lang) KIconButton(icon: AppIcons.check),
-                if (savedLangs.contains(lang) && selectedLang != lang)
+                if (selectedRecitor == recitor)
+                  KIconButton(icon: AppIcons.check),
+                if (savedRecitors.contains(recitor) &&
+                    selectedRecitor != recitor)
                   KIconButton(icon: ''),
               ],
             ),

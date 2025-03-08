@@ -9,7 +9,7 @@ import 'package:aman_mobile/src/features/quran/domain/repositories/quran_reposit
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_all_juz_usecase.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_all_surah_usecase.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_quran_settings_usecase.dart';
-import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_saved_langs_usecase.dart';
+import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_saved_recitors_usecase.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_whole_quran_usecase.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/save_quran_settings_usecase.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';

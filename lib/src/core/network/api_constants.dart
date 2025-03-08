@@ -19,8 +19,4 @@ class ApiConstants {
   // static String socketBaseUrl = 'https://3l9m38td-3000.inc1.devtunnels.ms';
   // static String socketBaseUrl = 'https://65w3wqfq-3000.inc1.devtunnels.ms';
   static String socketBaseUrl = 'https://server.amanislamic.com';
-
-  static String quranAr = 'quran-simple';
-  static String quranEn = 'en.ahmedali';
-  static String quranArAbdurRahmaanSudais = 'ar.abdurrahmaansudais';
 }

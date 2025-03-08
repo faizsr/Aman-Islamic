@@ -1,3 +1,5 @@
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
+
 const bismillahAr = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
 
 class QuranData {
@@ -15,6 +17,27 @@ class QuranData {
       'hi.hindi',
       'de.aburida',
     ],
+    'audioRecitorNames': [
+      'Adbul Rahman Al Sudais',
+      'Adbullah Basfar',
+      'Abu Bakr Ash Shaatri',
+      'Alafasy',
+      'Muhammad Jibreel',
+    ],
+    'audioRecitorIdentifiers': [
+      'ar.abdurrahmaansudais',
+      'ar.abdullahbasfar',
+      'ar.shaatree',
+      'ar.alafasy',
+      'ar.muhammadjibreel',
+    ],
+    'audioRecitorImages': [
+      AppAssets.adbulRahmanAlSudais,
+      AppAssets.abdullahBasfar,
+      AppAssets.abuBakrAshShaatri,
+      AppAssets.alafasy,
+      AppAssets.muhammadJibreel,
+    ]
   };
 
   static final surahList = {

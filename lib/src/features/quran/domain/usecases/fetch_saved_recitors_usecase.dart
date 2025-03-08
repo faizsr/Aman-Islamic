@@ -6,6 +6,6 @@ class FetchSavedLangsUsecase {
   FetchSavedLangsUsecase({required this.quranRepository});
 
   Future<List<String>> call() async {
-    return await quranRepository.getSavedLangs();
+    return await quranRepository.getSavedRecitors();
   }
 }

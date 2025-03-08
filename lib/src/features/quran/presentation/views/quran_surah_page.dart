@@ -47,7 +47,7 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
       quranCtlr.saveDuration(startTime, endTime);
     }
     _scrollController.dispose();
-    audioCtlr.stopAudio();
+    audioCtlr.disposePlayer();
     super.dispose();
   }
 

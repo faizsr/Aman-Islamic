@@ -5,10 +5,9 @@ class SaveQuranSettingsUsecase {
 
   SaveQuranSettingsUsecase({required this.quranRepository});
 
-  Future<void> call(bool translation, String lang, String textRecitor,
+  Future<void> call(bool translation, String textRecitor,
       String audioRecitor, double fontSize, String textDir) async {
     quranRepository.saveSettings(
-      lang: lang,
       textDir: textDir,
       fontSize: fontSize,
       translation: translation,

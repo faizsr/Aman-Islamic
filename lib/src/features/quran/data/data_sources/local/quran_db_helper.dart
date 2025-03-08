@@ -5,17 +5,17 @@ import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 import 'package:hive_ce/hive.dart';
 
 class QuranDbHelper {
-  late final Box<List<String>> _quranLangs;
+  late final Box<List<String>> _quranRecitors;
   late final Box _quranSettings;
 
-  final String _quranLangKey = 'quran-langs';
+  final String _quranRecitorsKey = 'quran-recitors';
   final String _quranSettingsKey = 'quran-settings';
 
   Future<void> initDatabase() async {
     try {
       Hive.registerAdapter(SurahModelAdapter());
       Hive.registerAdapter(AyahModelAdapter());
-      _quranLangs = await Hive.openBox(_quranLangKey);
+      _quranRecitors = await Hive.openBox(_quranRecitorsKey);
       _quranSettings = await Hive.openBox(_quranSettingsKey);
     } catch (e) {
       log('Error in registering adaptors');
@@ -24,51 +24,53 @@ class QuranDbHelper {
 
   Future<void> saveWholeQuran({
     required String type,
-    required String lang,
+    required String recitor,
     required List<SurahModel> quran,
   }) async {
-    final key = 'type_$type-lang_$lang';
+    final key = 'type_$type-recitor_$recitor';
+    log('Key: $key');
+
     try {
       Box quranBox = await Hive.openBox(key);
       await quranBox.put(key, quran);
       // Saving downloaded lang keys to db
-      if (_quranLangs.isOpen) {
-        final data = _quranLangs.get(_quranLangKey) ?? [];
+      if (_quranRecitors.isOpen) {
+        final data = _quranRecitors.get(_quranRecitorsKey) ?? [];
         if (data.isNotEmpty) {
-          log('Here not empty');
-          data.add(lang);
-          await _quranLangs.put(_quranLangKey, data);
+          data.add(recitor);
+          await _quranRecitors.put(_quranRecitorsKey, data);
         } else {
-          log('Here empty');
-          await _quranLangs.put(_quranLangKey, [lang]);
+          await _quranRecitors.put(_quranRecitorsKey, [recitor]);
         }
       }
     } catch (e) {
-      log('Error in saving quran type $type of lang $lang to db: $e');
+      log('Error in saving quran type $type of recitor $recitor to db: $e');
     }
   }
 
   Future<List<SurahModel>> getWholeQuran({
     required String type,
-    required String lang,
+    required String recitor,
   }) async {
     try {
-      final key = 'type_$type-lang_$lang';
+      final key = 'type_$type-recitor_$recitor';
+      log('Key: $key');
+
       Box quranBox = await Hive.openBox(key);
       if (quranBox.isOpen && quranBox.isNotEmpty) {
         final data = quranBox.get(key);
         if (data is List) return data.cast<SurahModel>();
       }
     } catch (e) {
-      log('Error in retrieving quran type $type of lang $lang from db: $e');
+      log('Error in retrieving quran type $type of recitor $recitor from db: $e');
     }
     return [];
   }
 
-  Future<List<String>> getSavedLangs() async {
+  Future<List<String>> getSavedRecitors() async {
     try {
-      if (_quranLangs.isOpen && _quranLangs.isNotEmpty) {
-        return _quranLangs.get(_quranLangKey) ?? [];
+      if (_quranRecitors.isOpen && _quranRecitors.isNotEmpty) {
+        return _quranRecitors.get(_quranRecitorsKey) ?? [];
       }
     } catch (e) {
       log('Error in retrieving downloaded lang keys');
@@ -78,7 +80,6 @@ class QuranDbHelper {
 
   Future<void> saveSettings({
     required bool translation,
-    required String lang,
     required String textRecitor,
     required String audioRecitor,
     required double fontSize,
@@ -86,7 +87,6 @@ class QuranDbHelper {
   }) async {
     try {
       final setting = {
-        'lang': lang,
         'translation': translation,
         'textRecitor': textRecitor,
         'audioRecitor': audioRecitor,

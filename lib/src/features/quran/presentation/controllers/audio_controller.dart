@@ -66,6 +66,7 @@ class AudioController extends GetxController {
     }
     isLoading(false);
     log('PlayList Completed');
+    log('Playlist 1: $_playList');
   }
 
   // To update looping the audio of the playlist
@@ -112,6 +113,7 @@ class AudioController extends GetxController {
 
   Future<void> playFromPosition(int position, String ayahAudio) async {
     log('Position: $position ${_playList.length} ${playList.length}');
+    log('Playlist from position function: $_playList');
     try {
       // Seek to specific position in playlist (0-based index)
       int index = _playList.indexWhere((element) => element == ayahAudio);
@@ -162,6 +164,11 @@ class AudioController extends GetxController {
   }
 
   Future<void> stopAudio() async {
+    await player.stop();
+    currentPosition.value = -1;
+  }
+
+  Future<void> disposePlayer() async {
     await player.stop();
     await player.dispose();
     currentPosition.value = -1;

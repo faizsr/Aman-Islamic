@@ -8,13 +8,8 @@ class FetchWholeQuranUsecase {
 
   Future<List<SurahModel>> call({
     required String type,
-    required String lang,
-    String recitor = '',
+    required String recitor,
   }) async {
-    return quranRepository.fetchWholeQuran(
-      type: type,
-      lang: lang,
-      recitor: recitor,
-    );
+    return quranRepository.fetchWholeQuran(type: type, recitor: recitor);
   }
 }

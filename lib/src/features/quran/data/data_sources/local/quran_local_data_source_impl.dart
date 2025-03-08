@@ -43,19 +43,20 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
   }
 
   @override
-  Future<List<SurahModel>> fetchWholeQuran(String type, String lang) async {
-    return await quranDbHelper.getWholeQuran(type: type, lang: lang);
+  Future<List<SurahModel>> fetchWholeQuran(String type, String recitor) async {
+    return await quranDbHelper.getWholeQuran(type: type, recitor: recitor);
   }
 
   @override
   Future<void> saveWholeQuran(
-      String type, String lang, List<SurahModel> quran) async {
-    await quranDbHelper.saveWholeQuran(type: type, lang: lang, quran: quran);
+      String type, String recitor, List<SurahModel> quran) async {
+    await quranDbHelper.saveWholeQuran(
+        type: type, recitor: recitor, quran: quran);
   }
 
   @override
-  Future<List<String>> getSavedLangs() async {
-    return await quranDbHelper.getSavedLangs();
+  Future<List<String>> getSavedRecitors() async {
+    return await quranDbHelper.getSavedRecitors();
   }
 
   @override
@@ -65,7 +66,6 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
 
   @override
   Future<void> saveSettings({
-    required String lang,
     required bool translation,
     required String textRecitor,
     required String audioRecitor,
@@ -73,7 +73,6 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
     required String textDir,
   }) async {
     await quranDbHelper.saveSettings(
-      lang: lang,
       translation: translation,
       textRecitor: textRecitor,
       audioRecitor: audioRecitor,
