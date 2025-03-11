@@ -6,6 +6,6 @@ import 'package:get/get_instance/get_instance.dart';
 class TasbihBindings extends Bindings {
   @override
   void dependencies() {
-    Get.put(TasbihController(addToCalenderUsecase: sl()));
+    Get.put(TasbihController(addToCalendarUsecase: sl()));
   }
 }

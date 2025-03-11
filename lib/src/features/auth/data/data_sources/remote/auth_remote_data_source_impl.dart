@@ -31,7 +31,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthResponseModel> signUp({required UserModel user}) async {
     final String url = '$baseUrl$register';
-    log('Sign Up URL: $url');
 
     try {
       final response = await dio.post(
@@ -76,7 +75,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       'email': user.email,
       'password': user.password,
     };
-    log('URL: $url, Body: $body');
 
     try {
       final response = await dio.post(url, data: body);
@@ -232,8 +230,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       'action': 'register',
     };
     final headers = {'Authorization': 'Bearer ${user.token}'};
-
-    log('URL: $url, Body: $body, Token: ${user.token}');
 
     try {
       final response = await dio.post(

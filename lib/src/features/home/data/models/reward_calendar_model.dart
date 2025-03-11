@@ -15,7 +15,7 @@ class RewardCalendarModel {
   final num quranTime;
   final DateTime? startDate;
   final DateTime? endDate;
-  final DateTime? createdAt;
+  DateTime? createdAt;
 
   RewardCalendarModel({
     this.prayer = '',
@@ -52,9 +52,7 @@ class RewardCalendarModel {
       maghrib: json['maghrib'] ?? false,
       isha: json['isha'] ?? false,
       quranTime: json['quranTime'] ?? 0,
-      createdAt: DateTime.parse(
-        json['createdAt'] ?? DateTime.now().toIso8601String(),
-      ),
+      createdAt: DateTime.tryParse(json['createdAt']),
     );
   }
 

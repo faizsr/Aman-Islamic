@@ -120,10 +120,10 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           buildFeatureTile(
-            title: 'Calender',
+            title: 'Calendar',
             context: context,
-            image: AppAssets.calender,
-            onTap: () => Get.toNamed(AppRouterConstants.calender),
+            image: AppAssets.calendar,
+            onTap: () => Get.toNamed(AppRouterConstants.calendar),
           ),
           buildFeatureTile(
             title: 'Zakat',

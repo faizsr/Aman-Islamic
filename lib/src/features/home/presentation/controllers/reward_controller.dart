@@ -3,11 +3,10 @@ import 'dart:developer';
 
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
-import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/fetch_current_user_usecase.dart';
-import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/home/data/models/reward_calendar_model.dart';
-import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/connect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/disconnect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_calendar_usecase.dart';
@@ -19,7 +18,7 @@ import 'package:get/get.dart';
 enum PrayerNamesEnum { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
 class RewardController extends GetxController {
-  final AddToCalenderUsecase addToCalenderUsecase;
+  final AddToCalendarUsecase addToCalendarUsecase;
   final GetCalendarUsecase getCalendarUsecase;
   final GetRewardHistoryUsecase getRewardHistoryUsecase;
   final ConnectRewardSocketUsecase connectRewardSocketUsecase;
@@ -28,7 +27,7 @@ class RewardController extends GetxController {
   final FetchCurrentUserUsecase fetchCurrentUserUsecase;
 
   RewardController({
-    required this.addToCalenderUsecase,
+    required this.addToCalendarUsecase,
     required this.getCalendarUsecase,
     required this.getRewardHistoryUsecase,
     required this.connectRewardSocketUsecase,
@@ -38,135 +37,124 @@ class RewardController extends GetxController {
   });
 
   RxList<RewardCalendarModel> rewardCalendar = <RewardCalendarModel>[].obs;
-  Rx<RewardCalendarModel> currentCalender = RewardCalendarModel().obs;
-  Rx<UserModel> user = UserModel().obs;
+  Rx<RewardCalendarModel> currentCalendar = RewardCalendarModel().obs;
   RxNum totalPoints = RxNum(0);
+  RxInt currentIndex = RxInt(0);
 
   @override
   void onInit() async {
+    log('On Init Working on logout also');
     fetchRewardCalendar();
-    await fetchCurrentUser();
     await getTotalRewards();
     connectSocket();
     super.onInit();
-  }
-
-  Future<void> fetchCurrentUser() async {
-    final result = await fetchCurrentUserUsecase.call();
-    if (result != null) user.value = result;
-  }
-
-  void markPrayer(
-    PrayerNamesEnum name,
-    DailyPrayer calender,
-    String prayerTime,
-  ) async {
-    final now = DateTime.now();
-    final day = int.parse(calender.date!.gregorian.day);
-    final month = calender.date?.gregorian.month['number'];
-    final year = int.parse(calender.date!.gregorian.year);
-    final dateTime = DateTime.utc(year, month, day);
-    final createdAt = dateTime.toIso8601String();
-    final prayerDateTime = convert12To24DateTime(prayerTime);
-
-    final hour = prayerDateTime.hour;
-    final minute = prayerDateTime.minute;
-
-    final tempTime = DateTime(year, month, day, hour, minute);
-
-    if (now.isBefore(tempTime)) {
-      Fluttertoast.showToast(
-        msg:
-            'Unable to record because \n${name.name.capitalize} has not started.',
-        backgroundColor: AppColors.darkGreen.withValues(alpha: 0.8),
-      );
-      return;
-    }
-
-    Map<String, dynamic> requestData = {};
-    switch (name) {
-      case PrayerNamesEnum.fajr:
-        requestData = {'prayer': name.name};
-        final isTrue = currentCalender.value.fajr;
-        if (isTrue) {
-          currentCalender.value.fajr = false;
-        } else {
-          currentCalender.value.fajr = true;
-        }
-      case PrayerNamesEnum.dhuhr:
-        requestData = {'prayer': name.name};
-        final isTrue = currentCalender.value.dhuhr;
-        if (isTrue) {
-          currentCalender.value.dhuhr = false;
-        } else {
-          currentCalender.value.dhuhr = true;
-        }
-      case PrayerNamesEnum.asr:
-        requestData = {'prayer': name.name};
-        final isTrue = currentCalender.value.asr;
-        if (isTrue) {
-          currentCalender.value.asr = false;
-        } else {
-          currentCalender.value.asr = true;
-        }
-      case PrayerNamesEnum.maghrib:
-        requestData = {'prayer': name.name};
-        final isTrue = currentCalender.value.maghrib;
-        if (isTrue) {
-          currentCalender.value.maghrib = false;
-        } else {
-          currentCalender.value.maghrib = true;
-        }
-      case PrayerNamesEnum.isha:
-        requestData = {'prayer': name.name};
-        final isTrue = currentCalender.value.isha;
-        if (isTrue) {
-          currentCalender.value.isha = false;
-        } else {
-          currentCalender.value.isha = true;
-        }
-      default:
-    }
-    currentCalender.refresh();
-    requestData['createdAt'] = createdAt;
-
-    log('Prayer Data: $requestData');
-
-    if (requestData.containsKey('prayer')) {
-      await addToCalenderUsecase.call(requestData);
-    }
   }
 
   void fetchRewardCalendar() async {
     final now = DateTime.now();
     final startDate = DateTime.utc(now.year - 2, 1, 1);
     final todaysDate = DateTime.utc(now.year, now.month, now.day);
+    log('Today UTC Date: $todaysDate');
 
     final result = await getCalendarUsecase.call(startDate);
-    if (result.isNotEmpty) {
-      rewardCalendar.value = result;
-      for (var calender in rewardCalendar) {
-        if (calender.createdAt == todaysDate) {
-          currentCalender.value = calender;
-        }
-      }
-    }
-    log('Result Length: ${result.length}');
-  }
-
-  void onDateChange(DailyPrayer selectedDay) async {
-    final day = int.parse(selectedDay.date!.gregorian.day);
-    final month = selectedDay.date!.gregorian.month['number'];
-    final year = int.parse(selectedDay.date!.gregorian.year);
-    final currentDate = DateTime.utc(year, month, day);
-    currentCalender.value = RewardCalendarModel();
+    if (result.isNotEmpty) rewardCalendar.value = result;
 
     for (var calendar in rewardCalendar) {
-      if (calendar.createdAt == currentDate) {
-        currentCalender.value = calendar;
+      if (calendar.createdAt == todaysDate) {
+        currentCalendar.value = calendar;
       }
     }
-    log('Current Calendar After Refreshing: ${currentCalender.value.toJson()}');
+  }
+
+  void onDateChange(DailyPrayer day) async {
+    final year = int.tryParse(day.date!.gregorian.year) ?? 2025;
+    final month = day.date?.gregorian.month['number'];
+    final dayNo = int.tryParse(day.date!.gregorian.day) ?? 1;
+    final currentDate = DateTime.utc(year, month, dayNo);
+
+    bool foundCalendar = false;
+    for (var calendar in rewardCalendar) {
+      if (calendar.createdAt == currentDate) {
+        currentCalendar.value = calendar;
+        foundCalendar = true;
+        break;
+      }
+    }
+
+    // If no matching calendar found, create a new one with the correct date
+    if (!foundCalendar) {
+      var newCalendar = RewardCalendarModel();
+      newCalendar.createdAt = currentDate;
+      currentCalendar.value = newCalendar;
+    }
+  }
+
+  void recordPrayer(
+    PrayerNamesEnum name,
+    DailyPrayer calendar,
+    String prayerTime,
+  ) async {
+    final now = DateTime.now();
+    final day = int.parse(calendar.date!.gregorian.day);
+    final month = calendar.date?.gregorian.month['number'];
+    final year = int.parse(calendar.date!.gregorian.year);
+    final createdAt = DateTime.utc(year, month, day);
+    final prayerDateTime = convert12To24DateTime(prayerTime);
+    final hour = prayerDateTime.hour;
+    final minute = prayerDateTime.minute;
+    final tempTime = DateTime(year, month, day, hour, minute);
+    Map<String, dynamic> requestData = {};
+    requestData = {'prayer': name.name};
+
+    if (now.isBefore(tempTime)) {
+      final prayer = name.name.capitalize;
+      Fluttertoast.showToast(
+        msg: 'Unable to record because \n$prayer has not started.',
+        backgroundColor: AppColors.darkGreen.withValues(alpha: 0.8),
+      );
+      return;
+    }
+
+    // Set the createdAt for currentCalendar if it's not set
+    if (currentCalendar.value.createdAt == null) {
+      currentCalendar.value.createdAt = createdAt;
+    }
+
+    // Update the prayer field in currentCalendar
+    switch (name) {
+      case PrayerNamesEnum.fajr:
+        currentCalendar.value.fajr = !currentCalendar.value.fajr;
+      case PrayerNamesEnum.dhuhr:
+        currentCalendar.value.dhuhr = !currentCalendar.value.dhuhr;
+      case PrayerNamesEnum.asr:
+        currentCalendar.value.asr = !currentCalendar.value.asr;
+      case PrayerNamesEnum.maghrib:
+        currentCalendar.value.maghrib = !currentCalendar.value.maghrib;
+      case PrayerNamesEnum.isha:
+        currentCalendar.value.isha = !currentCalendar.value.isha;
+      default:
+    }
+    currentCalendar.refresh();
+
+    // Check if the calendar entry exists in rewardCalendar
+    bool foundExisting = false;
+    for (var i = 0; i < rewardCalendar.length; i++) {
+      if (rewardCalendar[i].createdAt == createdAt) {
+        rewardCalendar[i] = currentCalendar.value;
+        foundExisting = true;
+        break;
+      }
+    }
+
+    // If no matching entry exists, add a new one
+    if (!foundExisting) rewardCalendar.add(currentCalendar.value);
+    rewardCalendar.refresh();
+
+    // Send request to server
+    requestData['createdAt'] = createdAt.toString();
+    if (requestData.containsKey('prayer')) {
+      await addToCalendarUsecase.call(requestData);
+    }
   }
 
   void connectSocket() async {
@@ -181,9 +169,7 @@ class RewardController extends GetxController {
   void listenToRewardStream() {
     listenRewardStreamUsecase.call().listen((data) {
       if (data != null) {
-        if (data['userId'] == user.value.id) {
-          totalPoints.value = data['rewards'];
-        }
+        totalPoints.value = data['rewards'];
       }
       log('total points: $totalPoints');
     });
@@ -200,6 +186,6 @@ class RewardController extends GetxController {
 
   void disposeValues() {
     rewardCalendar.clear();
-    currentCalender.value = RewardCalendarModel();
+    currentCalendar.value = RewardCalendarModel();
   }
 }

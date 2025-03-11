@@ -42,7 +42,7 @@ import 'package:aman_mobile/src/core/services/notification_services.dart';
 Future<void> schedulePrayerNotifications() async {
   final notiService = NotiServices();
   final dailyPrayer = await ApiService.fetchTodaysPrayerTimes();
-  final timings = dailyPrayer!.timings!.toJson();
+  final timings = dailyPrayer?.timings?.toJson() ?? {};
   // Removing sunrise from timings
   timings.remove('Sunrise');
   // Unique notification id

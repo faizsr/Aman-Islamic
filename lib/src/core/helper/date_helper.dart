@@ -1,4 +1,4 @@
-import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;

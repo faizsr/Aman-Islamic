@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/quran/data/models/juz_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_all_juz_usecase.dart';
@@ -15,7 +15,7 @@ class QuranController extends GetxController {
   final FetchAllJuzUsecase fetchAllJuzUsecase;
   final FetchAllSurahUsecase fetchAllSurahUsecase;
   final FetchWholeQuranUsecase fetchWholeQuranUsecase;
-  final AddToCalenderUsecase addToCalenderUsecase;
+  final AddToCalendarUsecase addToCalendarUsecase;
   final FetchSavedLangsUsecase fetchSavedLangsUsecase;
   final FetchQuranSettingsUsecase fetchQuranSettingsUsecase;
   final SaveQuranSettingsUsecase saveQuranSettingsUsecase;
@@ -24,7 +24,7 @@ class QuranController extends GetxController {
     required this.fetchAllJuzUsecase,
     required this.fetchAllSurahUsecase,
     required this.fetchWholeQuranUsecase,
-    required this.addToCalenderUsecase,
+    required this.addToCalendarUsecase,
     required this.fetchSavedLangsUsecase,
     required this.fetchQuranSettingsUsecase,
     required this.saveQuranSettingsUsecase,
@@ -253,7 +253,7 @@ class QuranController extends GetxController {
         'createdAt': '$createdAt',
       };
       log('Request Data: $requestData');
-      await addToCalenderUsecase.call(requestData);
+      await addToCalendarUsecase.call(requestData);
     }
   }
 

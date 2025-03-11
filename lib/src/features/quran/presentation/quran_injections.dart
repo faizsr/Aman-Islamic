@@ -64,7 +64,7 @@ Future<void> initQuranInjections() async {
       fetchAllJuzUsecase: sl(),
       fetchAllSurahUsecase: sl(),
       fetchWholeQuranUsecase: sl(),
-      addToCalenderUsecase: sl(),
+      addToCalendarUsecase: sl(),
       fetchSavedLangsUsecase: sl(),
       fetchQuranSettingsUsecase: sl(),
       saveQuranSettingsUsecase: sl(),

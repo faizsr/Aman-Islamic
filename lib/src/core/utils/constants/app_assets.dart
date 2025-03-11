@@ -18,7 +18,7 @@ class AppAssets {
   static String fasting = 'assets/vectors/fasting.png';
   static String duas = 'assets/vectors/duas.png';
   static String donation = 'assets/vectors/donation.png';
-  static String calender = 'assets/vectors/calender.png';
+  static String calendar = 'assets/vectors/calendar.png';
   static String nintyNinenNames = 'assets/vectors/99-names.png';
 
   // Salah Images
@@ -59,11 +59,12 @@ class AppAssets {
 
   // Quran Recitors
   static String adbulRahmanAlSudais =
-      'assets/images/abdul-rahman-al-sudais.jpg';
-  static String abdullahBasfar = 'assets/images/abdullah-basfar.jpg';
-  static String abuBakrAshShaatri = 'assets/images/abu-bakr-ash-shaatri.jpeg';
-  static String alafasy = 'assets/images/alafasy.jpg';
-  static String muhammadJibreel = 'assets/images/muhammad-jibreel.jpg';
+      'assets/images/recitors/abdul-rahman-al-sudais.jpg';
+  static String abdullahBasfar = 'assets/images/recitors/abdullah-basfar.jpg';
+  static String abuBakrAshShaatri =
+      'assets/images/recitors/abu-bakr-ash-shaatri.jpeg';
+  static String alafasy = 'assets/images/recitors/alafasy.jpg';
+  static String muhammadJibreel = 'assets/images/recitors/muhammad-jibreel.jpg';
 
   // Bismillah Text Svg
   static String bismillah =

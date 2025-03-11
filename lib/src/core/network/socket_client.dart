@@ -17,12 +17,15 @@ class SocketClient {
   Future<void> connect() async {
     SharedPreferences sf = await SharedPreferences.getInstance();
     final accessToken = sf.getString('USER_TOKEN') ?? '';
+    log('AccessToken: $accessToken');
     try {
       _socket = io.io(
           _baseUrl,
           io.OptionBuilder()
               .setTransports(['websocket'])
-              .enableAutoConnect()
+              .disableAutoConnect()
+              .disableReconnection()
+              // .enableAutoConnect()
               .setExtraHeaders({'auth': accessToken})
               .build());
 
@@ -41,6 +44,7 @@ class SocketClient {
 
       // Listen specifically for totalPointUpdate event
       _socket!.on('totalPointUpdate', (data) {
+        log('Data: $data');
         _pointsUpdateController.add(data);
       });
 
@@ -54,7 +58,7 @@ class SocketClient {
 
   Future<void> disconnect() async {
     if (_socket != null) {
-      _socket!.off('totalPointUpdate');
+      // _socket!.off('totalPointUpdate');
       _socket!.disconnect();
       _socket = null;
     }

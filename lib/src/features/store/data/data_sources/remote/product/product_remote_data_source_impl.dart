@@ -55,8 +55,6 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   @override
   Future<ProductModel?> fetchProductById(String productId) async {
     final url = '$baseUrl$product/$productId';
-    log('URL: $url');
-
     try {
       final response = await dio.get(url);
       if (response.statusCode == 200) {

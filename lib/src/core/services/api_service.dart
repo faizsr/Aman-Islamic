@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/network/api_constants.dart';
-import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:dio/dio.dart';
 import 'package:hive_ce/hive.dart';

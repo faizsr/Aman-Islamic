@@ -20,7 +20,7 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
   final rewards = '/rewards';
 
   @override
-  Future<RewardCalendarModel?> addToCalender(
+  Future<RewardCalendarModel?> addToCalendar(
       Map<String, dynamic> requestData) async {
     final url = '$baseUrl$calendar';
     final token = await authLocalDataSource.getAccessToken();
@@ -39,26 +39,26 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'];
-        log('Calender Added Successfully $data');
-        final responseCalender = RewardCalendarModel.fromJson(data);
+        log('Calendar Added Successfully $data');
+        final responseCalendar = RewardCalendarModel.fromJson(data);
         final accessToken = response.data['accessToken'];
         final refreshToken = response.data['refreshToken'];
         if (accessToken != null && refreshToken != null) {
           await authLocalDataSource.saveAccessToken(accessToken);
           await authLocalDataSource.saveRefreshToken(refreshToken);
         }
-        return responseCalender;
+        return responseCalendar;
       }
     } on DioException catch (e) {
-      log('Dio exception on adding to calender: ${e.response?.statusCode} ${e.response?.data}');
+      log('Dio exception on adding to calendar: $e ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
-      log('Exception on adding to calender: $e');
+      log('Exception on adding to calendar: $e');
     }
     return null;
   }
 
   @override
-  Future<List<RewardCalendarModel>> getCalender(DateTime startDate) async {
+  Future<List<RewardCalendarModel>> getCalendar(DateTime startDate) async {
     final url = '$baseUrl$calendar';
     final query = {'startDate': startDate.toIso8601String()};
     final token = await authLocalDataSource.getAccessToken();

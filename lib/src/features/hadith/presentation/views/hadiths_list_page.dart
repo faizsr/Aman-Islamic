@@ -28,7 +28,7 @@ class _HadithsListPageState extends State<HadithsListPage> {
       if (scrollController.offset >=
           scrollController.position.maxScrollExtent) {
         // checking logged in status
-        if (authCtlr.loggedInStatus.value) hadithCtlr.addToCalender();
+        if (authCtlr.loggedInStatus.value) hadithCtlr.addToCalendar();
       }
     });
     hadithCtlr.fetchAllHadiths(chapter.bookSlug, chapter.chapterNo);

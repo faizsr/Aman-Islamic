@@ -61,10 +61,7 @@ class AuthController extends GetxController {
 
   Future<void> getLoggedInStatus() async {
     loggedInStatus.value = await getSignedInStatusUsecase.call();
-    if (loggedInStatus.isTrue) {
-      log('message: $loggedInStatus');
-      fetchCurrentUser();
-    }
+    if (loggedInStatus.isTrue) fetchCurrentUser();
   }
 
   Future<void> signUp(UserModel user) async {

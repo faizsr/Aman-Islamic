@@ -103,7 +103,6 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
   Future<ResponseTypeStatus> updateQuantity(String productId, int count) async {
     final url = '$baseUrl$cart/$productId';
     final body = {'count': count};
-    log('URL: $url');
 
     final token = await authLocalDataSource.getAccessToken();
     final refreshToken = await authLocalDataSource.getRefreshToken();

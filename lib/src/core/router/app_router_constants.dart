@@ -11,7 +11,7 @@ class AppRouterConstants {
 
   static const String tasbih = '/tashih';
 
-  static const String calender = '/calender';
+  static const String calendar = '/calendar';
 
   static const String hadithBooks = '/hadith-books';
   static const String hadithChapters = '/hadith-chapters';
