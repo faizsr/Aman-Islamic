@@ -164,6 +164,9 @@ class AppIcons {
   static String tickCircleFilled =
       '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15"><path fill="white" fill-rule="evenodd" d="M0 7.5a7.5 7.5 0 1 1 15 0a7.5 7.5 0 0 1-15 0m7.072 3.21l4.318-5.398l-.78-.624l-3.682 4.601L4.32 7.116l-.64.768z" clip-rule="evenodd"/></svg>';
 
+  static String tick =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 14l3.5 3.5L19 6.5" color="currentColor"/></svg>';
+
   static String error =
       '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none"><path fill="url(#fluentColorErrorCircle160)" d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"/><path fill="url(#fluentColorErrorCircle161)" d="M8 10a.75.75 0 1 0 0 1.5a.75.75 0 0 0 0-1.5m0-5.5a.5.5 0 0 0-.492.41L7.5 5v3.5l.008.09a.5.5 0 0 0 .984 0L8.5 8.5V5l-.008-.09A.5.5 0 0 0 8 4.5"/><defs><linearGradient id="fluentColorErrorCircle160" x1="3.875" x2="11.75" y1=".125" y2="15.125" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcd0f"/><stop offset="1" stop-color="#fe8401"/></linearGradient><linearGradient id="fluentColorErrorCircle161" x1="6" x2="9.213" y1="4.5" y2="11.844" gradientUnits="userSpaceOnUse"><stop stop-color="#4a4a4a"/><stop offset="1" stop-color="#212121"/></linearGradient></defs></g></svg>';
 
@@ -193,4 +196,7 @@ class AppIcons {
 
   static String fasting =
       '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M2.5 24C2.5 12.126 12.126 2.5 24 2.5S45.5 12.126 45.5 24h0c0 8.539-5.053 16.269-12.878 19.673c-.272-3.532-.581-6.436-.581-11.559V18.522c0-1.563-.787-2.695-2.023-1.738c-3.017 2.337-5 11.479-2.494 14.262c.81.9 1.713 1.358 2.366 2.09l-1.003 11.775c-1.598.4-3.24.59-4.887.59c-.864 0-1.728-.053-2.585-.172l-.764-12.88c1.573-.141 4.117-.607 3.824-4.665l-.74-10.25c-.111-1.55-1.743-1.37-1.68.012l.42 9.35c.047 1.061-1.68 1.07-1.72-.045l-.328-9.03c-.031-.862-.435-1.412-.978-1.412s-.947.55-.979 1.412l-.328 9.03c-.04 1.115-1.766 1.106-1.719.046l.42-9.351c.062-1.382-1.57-1.562-1.681-.012l-.74 10.25c-.292 4.058 2.251 4.524 3.824 4.665l-.72 12.039A21.47 21.47 0 0 1 2.5 24" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M11.843 36.222a17.25 17.25 0 0 1-5.09-12.233c0-9.525 7.722-17.247 17.247-17.247s17.246 7.722 17.246 17.247h0c0 4.592-1.831 8.995-5.089 12.232M8.35 24h1.188m28.924 0h1.188M12.934 12.934l.84.84m20.452 20.452l.84.84m0-22.132l-.84.84M13.774 34.226l-.84.84M24 8.35v1.188" stroke-width="2"/></svg>';
+
+  static String download =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>';
 }

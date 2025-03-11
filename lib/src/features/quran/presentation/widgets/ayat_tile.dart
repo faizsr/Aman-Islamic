@@ -4,8 +4,9 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
-import 'package:aman_mobile/src/features/quran/data/data_sources/utils/quran_ar_text_data.dart';
+import 'package:aman_mobile/src/features/quran/data/data_sources/utils/quran_meta_data.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';
+import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -29,14 +30,16 @@ class AyatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final audioCtrl = Get.find<AudioController>();
+    final audioCtlr = Get.find<AudioController>();
+    final quranCtlr = Get.find<QuranController>();
     double w = ResponsiveHelper.getWidth(context);
 
     return Obx(() {
-      bool isPlaying1 = audioCtrl.currentAyah.value == audioArText;
-      bool isPlaying2 = audioCtrl.isPlaying.value;
+      bool isPlaying1 = audioCtlr.currentAyah.value == audioArText;
+      bool isPlaying2 = audioCtlr.isPlaying.value;
       Color color = isPlaying1 && isPlaying2 ? AppColors.teal : AppColors.white;
       String icon = isPlaying1 && isPlaying2 ? AppIcons.pause : AppIcons.play;
+      bool isTranslatedLayout = quranCtlr.isTranslatedLayout.value;
 
       return AnimatedContainer(
         duration: const Duration(milliseconds: 400),
@@ -51,17 +54,31 @@ class AyatTile extends StatelessWidget {
                     alignment: Alignment.centerRight,
                     child: buildArText(),
                   ),
-                  vSpace16,
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: SizedBox(
-                      width: w / 1.2,
-                      child: Text(
-                        translatedText,
-                        style: Theme.of(context).textTheme.bodyLarge,
+                  if (!isTranslatedLayout) vSpace8,
+                  if (isTranslatedLayout) ...[
+                    vSpace12,
+                    buildSubTitle(context),
+                    vSpace8,
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: SizedBox(
+                        width: w / 1.4,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            translatedText,
+                            textDirection:
+                                quranCtlr.selectedLangTextDir.value == 'rtl'
+                                    ? TextDirection.rtl
+                                    : TextDirection.ltr,
+                            style: TextStyle(
+                              fontSize: quranCtlr.selectedLangFontSize.value,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ]
                 ],
               ),
             ),
@@ -74,13 +91,12 @@ class AyatTile extends StatelessWidget {
                     color: AppColors.black,
                     iconSize: 22,
                     onPressed: () {
-                      audioCtrl.playAudio(arText, audio, ayahNo - 1);
+                      audioCtlr.playAudio(arText, audio, ayahNo - 1);
                     },
                   ),
-                  // const Spacer(),
+                  const Spacer(),
                   // KIconButton(icon: AppIcons.addFavorite),
                   // KIconButton(icon: AppIcons.repeat),
-                  // KIconButton(icon: AppIcons.more2),
                 ],
               ),
             )
@@ -90,10 +106,23 @@ class AyatTile extends StatelessWidget {
     });
   }
 
+  Align buildSubTitle(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        'TRANSLATED',
+        style: Theme.of(context)
+            .textTheme
+            .bodySmall
+            ?.copyWith(color: AppColors.lightGreen),
+      ),
+    );
+  }
+
   RichText buildArText() {
     String? newText;
-    if (surahNo != 1 && ayahNo == 1 && arText.contains(bismillahText)) {
-      newText = arText.replaceAll(bismillahText, '');
+    if (surahNo != 1 && ayahNo == 1 && arText.contains(bismillahAr)) {
+      newText = arText.replaceAll(bismillahAr, '');
     }
     return RichText(
       textDirection: TextDirection.rtl,

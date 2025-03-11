@@ -6,7 +6,10 @@ class FetchWholeQuranUsecase {
 
   FetchWholeQuranUsecase({required this.quranRepository});
 
-  Future<List<SurahModel>> call() async {
-    return quranRepository.fetchWholeQuran();
+  Future<List<SurahModel>> call({
+    required String type,
+    required String recitor,
+  }) async {
+    return quranRepository.fetchWholeQuran(type: type, recitor: recitor);
   }
 }

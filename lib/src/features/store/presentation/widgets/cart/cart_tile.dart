@@ -58,14 +58,16 @@ class CartTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           vSpace4,
-          Text(
-            product.productName,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
-                ?.copyWith(fontFamily: sfPro),
+          Expanded(
+            child: Text(
+              product.productName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.copyWith(fontFamily: sfPro),
+            ),
           ),
           vSpace20,
           Row(

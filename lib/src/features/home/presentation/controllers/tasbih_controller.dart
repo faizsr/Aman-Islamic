@@ -1,15 +1,15 @@
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
-import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calendar_usecase.dart';
 import 'package:get/get.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
 import 'package:just_audio/just_audio.dart';
 
 class TasbihController extends GetxController {
-  final AddToCalenderUsecase addToCalenderUsecase;
+  final AddToCalendarUsecase addToCalendarUsecase;
 
-  TasbihController({required this.addToCalenderUsecase});
+  TasbihController({required this.addToCalendarUsecase});
 
   AudioPlayer player = AudioPlayer();
 
@@ -40,7 +40,7 @@ class TasbihController extends GetxController {
         final now = DateTime.now();
         final date = DateTime.utc(now.year, now.month, now.day);
         final requestData = {'tasbih': true, 'createdAt': '$date'};
-        await addToCalenderUsecase.call(requestData);
+        await addToCalendarUsecase.call(requestData);
       }
       // Round reached haptic
       Haptics.vibrate(HapticsType.light);

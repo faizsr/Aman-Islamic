@@ -35,16 +35,19 @@ class _RewardHistoryPageState extends State<RewardHistoryPage> {
         bgColor: AppColors.white,
       ),
       body: Obx(() {
+        var rewardsForMonth = userCtlr.reward.value.rewardsForMonth;
+        var rewardsForToday = userCtlr.reward.value.rewardsForToday;
         if (userCtlr.isLoading.value) {
           return KCircularLoading();
+        }
+        if (rewardsForMonth.isEmpty && rewardsForToday.isEmpty) {
+          return Center(child: Text('No history found'));
         }
         return ListView(
           shrinkWrap: true,
           children: [
-            if (userCtlr.reward.value.rewardsForMonth.isNotEmpty)
-              buildListview(userCtlr.reward.value.rewardsForMonth),
-            if (userCtlr.reward.value.rewardsForToday.isNotEmpty)
-              buildListview(userCtlr.reward.value.rewardsForToday),
+            if (rewardsForMonth.isNotEmpty) buildListview(rewardsForMonth),
+            if (rewardsForToday.isNotEmpty) buildListview(rewardsForToday),
           ],
         );
       }),

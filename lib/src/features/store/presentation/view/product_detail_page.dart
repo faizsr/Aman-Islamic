@@ -111,12 +111,18 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
   Row buildNameAndPrice(ProductModel product, BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          product.name,
-          style: Theme.of(context).textTheme.titleMedium,
+        Expanded(
+          child: Text(
+            product.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
         ),
+        hSpace12,
         Text(
           'AED ${product.price}',
           style: AppTextstyles.subTitleLg,
@@ -127,10 +133,12 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
   Widget buildActionBtns(ProductModel product) {
     return Obx(() {
-      if (cartCtlr.cartItems.isNotEmpty) {
-        for (var item in cartCtlr.cartItems) {
-          if (item.productId == product.id) contains = true;
+      if (cartCtlr.cartItemIds.isNotEmpty) {
+        for (var id in cartCtlr.cartItemIds) {
+          if (id == product.id) contains = true;
         }
+      } else {
+        contains = false;
       }
       return Row(
         children: [

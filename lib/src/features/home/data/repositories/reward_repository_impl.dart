@@ -14,16 +14,16 @@ class RewardRepositoryImpl implements RewardRepository {
   });
 
   @override
-  Future<RewardCalendarModel?> addToCalender(
+  Future<RewardCalendarModel?> addToCalendar(
       Map<String, dynamic> requestData) async {
-    return await rewardRemoteDataSource.addToCalender(requestData);
+    return await rewardRemoteDataSource.addToCalendar(requestData);
   }
 
   @override
-  Future<List<RewardCalendarModel>> getCalender(DateTime startDate) async {
+  Future<List<RewardCalendarModel>> getCalendar(DateTime startDate) async {
     final isLoggedIn = await authLocalDataSource.getSignedInStatus();
     if (isLoggedIn) {
-      return await rewardRemoteDataSource.getCalender(startDate);
+      return await rewardRemoteDataSource.getCalendar(startDate);
     }
     return [];
   }

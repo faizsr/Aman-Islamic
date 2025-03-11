@@ -7,6 +7,6 @@ class GetCalendarUsecase {
   GetCalendarUsecase({required this.rewardRepository});
 
   Future<List<RewardCalendarModel>> call(DateTime startDate) async {
-    return await rewardRepository.getCalender(startDate);
+    return await rewardRepository.getCalendar(startDate);
   }
 }

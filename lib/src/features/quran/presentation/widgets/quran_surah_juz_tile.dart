@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
@@ -39,21 +37,18 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
 
     return GestureDetector(
       onTap: () async {
-        log('Time 1: ${DateTime.now()}');
         if (widget.juz != null) {
           quranCtlr.fetchJuzByNumber(widget.count - 1);
-          audioCtlr.createPlayList(
-            audioJuzSurahs: quranCtlr.audioJuzSurahs,
-          );
+            audioCtlr.createPlayList(
+              audioJuzSurahs: quranCtlr.audioJuzSurahs,
+            );
         } else {
           quranCtlr.fetchSurahByNumber(widget.count);
           audioCtlr.createPlayList(
             audioSurah: quranCtlr.audioSurah.value,
           );
         }
-        log('Completed');
         Get.toNamed(AppRouterConstants.quranSurah);
-        log('Time 2: ${DateTime.now()}');
       },
       child: Container(
         padding: const EdgeInsets.fromLTRB(0, 14, 2, 14),

@@ -1,10 +1,10 @@
 import 'package:aman_mobile/src/core/di/dependency_injection.dart';
-import 'package:aman_mobile/src/features/calender/data/data_sources/remote/calender_data_source.dart';
-import 'package:aman_mobile/src/features/calender/data/data_sources/remote/calender_data_source_impl.dart';
-import 'package:aman_mobile/src/features/calender/data/repositories/calender_repository_imp.dart';
-import 'package:aman_mobile/src/features/calender/domain/repositories/calender_repository.dart';
-import 'package:aman_mobile/src/features/calender/domain/usecases/fetch_calender_by_year_usecase.dart';
-import 'package:aman_mobile/src/features/calender/presentation/controllers/calender_controller.dart';
+import 'package:aman_mobile/src/features/calendar/data/data_sources/remote/calendar_remote_data_source.dart';
+import 'package:aman_mobile/src/features/calendar/data/data_sources/remote/calendar_remote_data_source_impl.dart';
+import 'package:aman_mobile/src/features/calendar/data/repositories/calendar_repository_impl.dart';
+import 'package:aman_mobile/src/features/calendar/domain/repositories/calendar_repository.dart';
+import 'package:aman_mobile/src/features/calendar/domain/usecases/fetch_calendar_by_year_usecase.dart';
+import 'package:aman_mobile/src/features/calendar/presentation/controllers/calendar_controller.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/local/99_names/names_local_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/local/99_names/names_local_data_source_impl.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/local/duas/duas_local_data_source.dart';
@@ -28,7 +28,7 @@ import 'package:aman_mobile/src/features/home/domain/repositories/location_repos
 import 'package:aman_mobile/src/features/home/domain/repositories/names_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/qibla_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/reward_repository.dart';
-import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calender_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/connect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/disconnect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_99_names_of_allah_usecase.dart';
@@ -51,8 +51,8 @@ Future<void> initHomeInjections() async {
   await Hive.openLazyBox<LocationModel>('location');
 
   // Remote Data Source
-  sl.registerLazySingleton<CalenderDataSource>(
-    () => CalenderDataSourceImpl(authLocalDataSource: sl()),
+  sl.registerLazySingleton<CalendarRemoteDataSource>(
+    () => CalendarRemoteDataSourceImpl(authLocalDataSource: sl()),
   );
   sl.registerLazySingleton<LocationRemoteDataSource>(
     () => LocationRemoteDataSourceImpl(),
@@ -76,8 +76,8 @@ Future<void> initHomeInjections() async {
   );
 
   // Repository
-  sl.registerLazySingleton<CalenderRepository>(
-    () => CalenderRepositoryImp(calenderDataSource: sl()),
+  sl.registerLazySingleton<CalendarRepository>(
+    () => CalendarRepositoryImpl(calendarRemoteDataSource: sl()),
   );
   sl.registerLazySingleton<DuasRepository>(
     () => DuasRepositoryImpl(duasLocalDataSource: sl()),
@@ -103,7 +103,7 @@ Future<void> initHomeInjections() async {
 
   // Usecase
   sl.registerLazySingleton(
-    () => FetchCalenderByYearUsecase(calenderRepository: sl()),
+    () => FetchCalendarByYearUsecase(calendarRepository: sl()),
   );
   sl.registerLazySingleton(
     () => FetchAllDuasUsecase(duasRepository: sl()),
@@ -121,7 +121,7 @@ Future<void> initHomeInjections() async {
     () => GetQiblaDirectionUsecase(qiblaRepository: sl()),
   );
   sl.registerLazySingleton(
-    () => AddToCalenderUsecase(rewardRepository: sl()),
+    () => AddToCalendarUsecase(rewardRepository: sl()),
   );
   sl.registerLazySingleton(
     () => GetCalendarUsecase(rewardRepository: sl()),
@@ -144,14 +144,14 @@ Future<void> initHomeInjections() async {
     getLocationUsecase: sl(),
     saveLocationUsecase: sl(),
   ));
-  Get.put(CalenderController(
-    fetchCalenderByYearUsecase: sl(),
+  Get.put(CalendarController(
+    fetchCalendarByYearUsecase: sl(),
   ));
   Get.put(PrayerTimesController(
-    fetchCalenderByYearUsecase: sl(),
+    fetchCalendarByYearUsecase: sl(),
   ));
   Get.put(RewardController(
-    addToCalenderUsecase: sl(),
+    addToCalendarUsecase: sl(),
     getCalendarUsecase: sl(),
     getRewardHistoryUsecase: sl(),
     connectRewardSocketUsecase: sl(),
