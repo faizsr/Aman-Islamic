@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -137,13 +139,29 @@ int getNextPrayerIndex(List<String> prayerTimes) {
 DateTime convertToDateTime(String prayerTime,
     [int? year, int? month, int? day]) {
   final now = DateTime.now();
-  final time = prayerTime.toString().split(' ')[0];
+
+  // Extract the time part before the timezone indicator
+  final time = prayerTime.split(' ')[0];
   final list = time.split(':');
   final hour = int.parse(list[0]);
   final minute = int.parse(list[1]);
-  final dateTime = DateTime(
+
+  // Create a UTC DateTime
+  final utcDateTime = DateTime.utc(
       year ?? now.year, month ?? now.month, day ?? now.day, hour, minute);
-  return dateTime;
+
+  // Convert to local time
+  tz.initializeTimeZones();
+  try {
+    final localTimezone = tz.local;
+    final localDateTime = tz.TZDateTime.from(utcDateTime, localTimezone);
+    return localDateTime;
+  } catch (e) {
+    log('Error converting to local time: $e');
+    // Fallback to device's local time interpretation if timezone conversion fails
+    return DateTime(
+        year ?? now.year, month ?? now.month, day ?? now.day, hour, minute);
+  }
 }
 
 DateTime convertToDateTimeFromDayModel(DailyPrayer calendar) {

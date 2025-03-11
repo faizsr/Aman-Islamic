@@ -15,7 +15,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
-import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
+import 'package:aman_mobile/src/features/home/data/models/home_models.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_calendar_date_switcher.dart';
 import 'package:intl/intl.dart';
 

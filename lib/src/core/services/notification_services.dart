@@ -75,7 +75,7 @@ class NotiServices {
         uiLocalNotificationDateInterpretation:
             UILocalNotificationDateInterpretation.absoluteTime,
       );
-      log('Notification Scheduled Successfully $scheduledTime');
+      log('Notification Scheduled Successfully Id: $id, $scheduledTime');
     } catch (e) {
       log('Error in scheduling notificationssss: $e');
     }
