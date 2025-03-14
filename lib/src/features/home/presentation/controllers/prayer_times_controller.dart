@@ -50,7 +50,7 @@ class PrayerTimesController extends GetxController {
 
   void fetchCurrentYearPrayerTimes() async {
     isLoading(true);
-    final result = await fetchCalendarByYearUsecase.call();
+    final result = await fetchCalendarByYearUsecase.call('2025');
     if (result != null) {
       for (var i = 1; i <= 12; i++) {
         final monthPrayerList = result.monthlyPrayers['$i'];

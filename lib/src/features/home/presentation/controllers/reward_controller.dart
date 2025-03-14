@@ -43,7 +43,6 @@ class RewardController extends GetxController {
 
   @override
   void onInit() async {
-    log('On Init Working on logout also');
     fetchRewardCalendar();
     await getTotalRewards();
     connectSocket();

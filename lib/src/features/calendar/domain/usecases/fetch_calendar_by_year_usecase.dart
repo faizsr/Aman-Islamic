@@ -8,7 +8,7 @@ class FetchCalendarByYearUsecase {
     required this.calendarRepository,
   });
 
-  Future<CalendarModel?> call() async {
-    return await calendarRepository.fetchByYear();
+  Future<CalendarModel?> call(String year) async {
+    return await calendarRepository.fetchByYear(year);
   }
 }

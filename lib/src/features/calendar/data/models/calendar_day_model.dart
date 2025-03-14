@@ -1,7 +1,12 @@
 import 'package:aman_mobile/src/features/calendar/data/models/date_model.dart';
-import 'package:aman_mobile/src/features/home/data/models/timings_model.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/timings_model.dart';
+import 'package:hive_ce_flutter/adapters.dart';
 
+part 'calendar_day_model.g.dart';
+
+@HiveType(typeId: 4)
 class CalendarModel {
+  @HiveField(0)
   final Map<String, List<DailyPrayer>> monthlyPrayers;
 
   CalendarModel({this.monthlyPrayers = const {}});
@@ -24,9 +29,13 @@ class CalendarModel {
   }
 }
 
+@HiveType(typeId: 5)
 class DailyPrayer {
+  @HiveField(0)
   final Timings? timings;
+  @HiveField(1)
   final Date? date;
+  @HiveField(2)
   final Meta? meta;
 
   DailyPrayer({
@@ -52,14 +61,23 @@ class DailyPrayer {
   }
 }
 
+@HiveType(typeId: 6)
 class Meta {
+  @HiveField(0)
   final double latitude;
+  @HiveField(1)
   final double longitude;
+  @HiveField(2)
   final String timezone;
+  @HiveField(3)
   final Map<String, dynamic> method;
+  @HiveField(4)
   final String latitudeAdjustmentMethod;
+  @HiveField(5)
   final String midnightMode;
+  @HiveField(6)
   final String school;
+  @HiveField(7)
   final Map<String, int> offset;
 
   Meta({

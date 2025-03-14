@@ -71,11 +71,10 @@ class NotiServices {
         scheduledTime,
         notificationDetails,
         androidScheduleMode: AndroidScheduleMode.alarmClock,
-        matchDateTimeComponents: DateTimeComponents.time,
+        matchDateTimeComponents: DateTimeComponents.dateAndTime,
         uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
+            UILocalNotificationDateInterpretation.wallClockTime,
       );
-      log('Notification Scheduled Successfully Id: $id, $scheduledTime');
     } catch (e) {
       log('Error in scheduling notificationssss: $e');
     }
@@ -98,5 +97,16 @@ class NotiServices {
         audioAttributesUsage: AudioAttributesUsage.alarm,
       ),
     );
+  }
+
+  Future<void> cancelAllNoti() async {
+    await getPendingNoti();
+    await _notificationPlugin.cancelAll();
+    await getPendingNoti();
+  }
+
+  Future<void> getPendingNoti() async {
+    final list = await _notificationPlugin.pendingNotificationRequests();
+    log('Pending Noti Length: ${list.length}');
   }
 }

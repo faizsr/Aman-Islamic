@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -35,7 +33,6 @@ class CalendarPrayerTimes extends StatelessWidget {
               timings?.maghrib,
               timings?.isha
             ];
-            log('Prayer times: $prayerTimes');
 
             final nextPrayerIndex =
                 getNextPrayerIndex(prayerTimes.map((t) => t ?? '').toList());
@@ -89,7 +86,6 @@ class CalendarPrayerTimes extends StatelessWidget {
     required String time,
     required bool isNextPrayer,
   }) {
-    log('Time: $time');
     final convertedTime = convert24To12Format(time);
 
     return Container(

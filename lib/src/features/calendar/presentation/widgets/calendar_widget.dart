@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
@@ -48,51 +46,54 @@ class _CalendarWidgetState extends State<CalendarWidget> {
         ExpandablePageView(
           initialPage: now.month - 1,
           onPageChanged: (value) {
-            log('Initial: $value');
             final calendar = calendarCtlr.calendar.value;
             final day = calendar.monthlyPrayers['${value + 1}']?[0];
             calendarCtlr.selectDate(day, false, true);
           },
-          children: List.generate(12, (index) {
-            return Obx(() {
-              final monthlyCalendar =
-                  calendarCtlr.calendar.value.monthlyPrayers;
-              final extendedCalendar = calendarCtlr
-                  .getExtentedCalendar(monthlyCalendar['${index + 1}'] ?? []);
-              final selectedDate =
-                  calendarCtlr.currentDay.value.date?.gregorian.date;
+          children: List.generate(
+            calendarCtlr.calendar.value.monthlyPrayers.length,
+            (index) {
+              return Obx(() {
+                final monthlyCalendar =
+                    calendarCtlr.calendar.value.monthlyPrayers;
+                final extendedCalendar = calendarCtlr
+                    .getExtentedCalendar(monthlyCalendar['${index + 1}'] ?? []);
+                final selectedDate =
+                    calendarCtlr.currentDay.value.date?.gregorian.date;
 
-              return MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                removeBottom: true,
-                child: GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 7,
-                    childAspectRatio: 1 / 1,
-                    mainAxisSpacing: 4,
-                    crossAxisSpacing: 4,
+                return MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  removeBottom: true,
+                  child: GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 7,
+                      childAspectRatio: 1 / 1,
+                      mainAxisSpacing: 4,
+                      crossAxisSpacing: 4,
+                    ),
+                    itemCount: extendedCalendar.length,
+                    itemBuilder: (context, index) {
+                      final day = extendedCalendar[index];
+                      final now = DateTime.now();
+                      final formattedNow = DateFormat('dd-MM-yyyy').format(now);
+                      if (day != null) {
+                        return buildDayTile(
+                          day: day,
+                          isToday: formattedNow == day.date?.gregorian.date,
+                          isSelected: selectedDate == day.date?.gregorian.date,
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
                   ),
-                  itemCount: extendedCalendar.length,
-                  itemBuilder: (context, index) {
-                    final day = extendedCalendar[index];
-                    final now = DateTime.now();
-                    final formattedNow = DateFormat('dd-MM-yyyy').format(now);
-                    if (day != null) {
-                      return buildDayTile(
-                        day: day,
-                        isToday: formattedNow == day.date?.gregorian.date,
-                        isSelected: selectedDate == day.date?.gregorian.date,
-                      );
-                    }
-                    return const SizedBox.shrink();
-                  },
-                ),
-              );
-            });
-          }),
+                );
+              });
+            },
+          ),
         ),
       ],
     );

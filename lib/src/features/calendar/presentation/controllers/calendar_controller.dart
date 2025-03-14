@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/calendar/domain/usecases/fetch_calendar_by_year_usecase.dart';
 import 'package:get/get.dart';
@@ -30,9 +28,8 @@ class CalendarController extends GetxController {
 
   Future<void> fetchByYear() async {
     isLoading(true);
-    final result = await fetchCalendarByYearUsecase.call();
+    final result = await fetchCalendarByYearUsecase.call('2025');
     if (result != null) calendar.value = result;
-    log('Calander Length: ${calendar.value.monthlyPrayers['1']?.length}');
     selectDate(null, true);
     isLoading(false);
   }
@@ -78,8 +75,11 @@ class CalendarController extends GetxController {
     }
   }
 
-  void selectDate(
-      [DailyPrayer? day, bool onInitial = false, bool onPageChange = false]) {
+  void selectDate([
+    DailyPrayer? day,
+    bool onInitial = false,
+    bool onPageChange = false,
+  ]) {
     final now = DateTime.now();
     final formattedNow = DateFormat('dd-MM-yyyy').format(now);
 
@@ -108,6 +108,7 @@ class CalendarController extends GetxController {
         (e) => e.date?.gregorian.date == formattedNow,
       );
     }
+    monthData.value = currentDay.value;
   }
 
   void init() {

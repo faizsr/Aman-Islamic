@@ -11,7 +11,7 @@ import 'package:aman_mobile/src/features/calendar/presentation/widgets/calendar_
 import 'package:aman_mobile/src/features/calendar/presentation/widgets/calendar_widget.dart';
 import 'package:aman_mobile/src/features/calendar/presentation/controllers/fasting_controller.dart';
 import 'package:aman_mobile/src/features/calendar/presentation/widgets/fasting_time_tile.dart';
-import 'package:aman_mobile/src/features/home/data/models/timings_model.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/timings_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

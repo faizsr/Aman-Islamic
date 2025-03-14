@@ -45,6 +45,7 @@ import 'package:timezone/timezone.dart' as tz;
 Future<void> schedulePrayerNotifications() async {
   final notiService = NotiServices();
   final calendar = await ApiService.fetchTimingsForTwoWeeks();
+  await notiService.cancelAllNoti();
   int id = 1;
 
   if (calendar.isNotEmpty) {
@@ -95,4 +96,5 @@ Future<void> schedulePrayerNotifications() async {
       }
     }
   }
+  await notiService.getPendingNoti();
 }

@@ -1,4 +1,7 @@
 import 'package:aman_mobile/src/core/di/dependency_injection.dart';
+import 'package:aman_mobile/src/features/calendar/data/data_sources/local/calendar_db_helper.dart';
+import 'package:aman_mobile/src/features/calendar/data/data_sources/local/calendar_local_data_source.dart';
+import 'package:aman_mobile/src/features/calendar/data/data_sources/local/calendar_local_data_source_impl.dart';
 import 'package:aman_mobile/src/features/calendar/data/data_sources/remote/calendar_remote_data_source.dart';
 import 'package:aman_mobile/src/features/calendar/data/data_sources/remote/calendar_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/calendar/data/repositories/calendar_repository_impl.dart';
@@ -46,9 +49,27 @@ import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 
 Future<void> initHomeInjections() async {
+  // Registering calendar local db
+  sl.registerLazySingleton<CalendarDbHelper>(() => CalendarDbHelper());
+  await sl<CalendarDbHelper>().initDatabase();
+
   // Opening hive lazybox
   Hive.registerAdapter(LocationModelAdapter());
   await Hive.openLazyBox<LocationModel>('location');
+
+  // Local Data Source
+  sl.registerLazySingleton<DuasLocalDataSource>(
+    () => DuasLocalDataSourceImpl(),
+  );
+  sl.registerLazySingleton<NamesLocalDataSource>(
+    () => NamesLocalDataSourceImpl(),
+  );
+  sl.registerLazySingleton<LocationLocalDataSource>(
+    () => LocationLocalDataSourceImpl(),
+  );
+  sl.registerLazySingleton<CalendarLocalDataSource>(
+    () => CalendarLocalDataSourceImpl(calendarDbHelper: sl()),
+  );
 
   // Remote Data Source
   sl.registerLazySingleton<CalendarRemoteDataSource>(
@@ -64,20 +85,12 @@ Future<void> initHomeInjections() async {
     () => RewardRemoteDataSourceImpl(authLocalDataSource: sl()),
   );
 
-  // Local Data Source
-  sl.registerLazySingleton<DuasLocalDataSource>(
-    () => DuasLocalDataSourceImpl(),
-  );
-  sl.registerLazySingleton<NamesLocalDataSource>(
-    () => NamesLocalDataSourceImpl(),
-  );
-  sl.registerLazySingleton<LocationLocalDataSource>(
-    () => LocationLocalDataSourceImpl(),
-  );
-
   // Repository
   sl.registerLazySingleton<CalendarRepository>(
-    () => CalendarRepositoryImpl(calendarRemoteDataSource: sl()),
+    () => CalendarRepositoryImpl(
+      calendarRemoteDataSource: sl(),
+      calendarLocalDataSource: sl(),
+    ),
   );
   sl.registerLazySingleton<DuasRepository>(
     () => DuasRepositoryImpl(duasLocalDataSource: sl()),
