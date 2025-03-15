@@ -13,6 +13,7 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerTitle;
   final bool border;
   final bool borderLight;
+  final bool titleWhite;
 
   const CustomAppbar({
     super.key,
@@ -23,6 +24,7 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.centerTitle = false,
     this.border = true,
     this.borderLight = false,
+    this.titleWhite = false,
   });
 
   @override
@@ -34,7 +36,11 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: bgColor ?? AppColors.lightGreen,
       leading: IconButton(
         onPressed: () => Get.back(),
-        icon: Iconify(AppIcons.arrowLeft, size: 14, color: AppColors.black),
+        icon: Iconify(
+          AppIcons.arrowLeft,
+          size: 14,
+          color: titleWhite ? AppColors.white : AppColors.black,
+        ),
       ),
       centerTitle: centerTitle,
       titleSpacing: 4,
@@ -43,13 +49,18 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           Text(
             title,
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(color: titleWhite ? AppColors.white : null),
           ),
           if (subTitle.isNotEmpty)
             Text(
               subTitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.black.withValues(alpha: 0.6),
+                  color: titleWhite
+                      ? AppColors.white.withValues(alpha: 0.8)
+                      : AppColors.black.withValues(alpha: 0.6),
                   fontFamily: lexendDeca),
             )
         ],
@@ -58,9 +69,11 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(1),
         child: border
-            ? borderLight
-                ? separator3
-                : separator2
+            ? titleWhite
+                ? separator4
+                : borderLight
+                    ? separator3
+                    : separator2
             : const SizedBox.shrink(),
       ),
     );

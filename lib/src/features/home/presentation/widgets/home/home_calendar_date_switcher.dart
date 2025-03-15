@@ -1,6 +1,8 @@
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/hijri_date_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -43,13 +45,16 @@ class CalendarDateSwitcher extends StatelessWidget {
     });
   }
 
-  Text buildDateText(hijri, BuildContext context) {
-    return Text(
-      '${hijri.day} ${hijri.month['en'] ?? ''} ${hijri.year} ${hijri.designation['abbreviated'] ?? ''}',
-      style: Theme.of(context)
-          .textTheme
-          .labelLarge
-          ?.copyWith(color: AppColors.white, fontFamily: lexendDeca),
+  Widget buildDateText(Hijri hijri, BuildContext context) {
+    return GestureDetector(
+      onTap: () => Get.toNamed(AppRouterConstants.calendar),
+      child: Text(
+        '${hijri.day} ${hijri.month['en'] ?? ''} ${hijri.year} ${hijri.designation['abbreviated'] ?? ''}',
+        style: Theme.of(context)
+            .textTheme
+            .labelLarge
+            ?.copyWith(color: AppColors.white, fontFamily: lexendDeca),
+      ),
     );
   }
 

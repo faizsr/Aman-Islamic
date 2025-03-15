@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/calendar/presentation/controllers/calendar_controller.dart';
@@ -13,69 +14,64 @@ class CalendarPrayerTimes extends StatelessWidget {
   Widget build(BuildContext context) {
     final calendarCtlr = Get.find<CalendarController>();
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        buildTitle(context),
-        vSpace8,
-        MediaQuery.removePadding(
-          context: context,
-          removeTop: true,
-          removeBottom: true,
-          child: Obx(() {
-            final timings = calendarCtlr.currentDay.value.timings;
-            final prayerTimes = [
-              timings?.fajr,
-              timings?.sunrise,
-              timings?.dhuhr,
-              timings?.asr,
-              timings?.maghrib,
-              timings?.isha
-            ];
+    return SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(12, 4, 12, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              removeBottom: true,
+              child: Obx(() {
+                final timings = calendarCtlr.currentDay.value.timings;
+                final prayerTimes = [
+                  timings?.fajr,
+                  timings?.sunrise,
+                  timings?.dhuhr,
+                  timings?.asr,
+                  timings?.maghrib,
+                  timings?.isha
+                ];
 
-            // final nextPrayerIndex =
-            //     getNextPrayerIndex(prayerTimes.map((t) => t ?? '').toList());
-            final nextPrayerIndex = 1;
+                final nextPrayerIndex = getNextPrayerIndex(
+                    prayerTimes.map((t) => t ?? '').toList());
+                final timezone = calendarCtlr.currentDay.value.meta?.timezone;
 
-            return ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              separatorBuilder: (context, index) => vSpace2,
-              itemCount: 6,
-              itemBuilder: (context, index) {
-                var prayer = prayerDummyData[index];
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  separatorBuilder: (context, index) => vSpace2,
+                  itemCount: 6,
+                  itemBuilder: (context, index) {
+                    var prayer = prayerDummyData[index];
 
-                return buildTimeTile(
-                  context: context,
-                  icon: prayer.icon,
-                  name: calendarCtlr.prayerNames[index],
-                  time: prayerTimes[index] ?? '',
-                  isNextPrayer: index == nextPrayerIndex,
+                    return buildTimeTile(
+                      context: context,
+                      icon: prayer.icon,
+                      name: calendarCtlr.prayerNames[index],
+                      time: prayerTimes[index] ?? '',
+                      isNextPrayer: index == nextPrayerIndex,
+                      timezone: timezone ?? '',
+                    );
+                  },
                 );
-              },
-            );
-          }),
+              }),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
   Widget buildTitle(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      padding: EdgeInsets.fromLTRB(12, 12, 12, 12),
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: AppColors.green,
-      ),
-      child: Text(
-        'Prayer Times',
-        style: Theme.of(context)
-            .textTheme
-            .labelLarge
-            ?.copyWith(color: AppColors.white),
-      ),
+    return Text(
+      'Prayer Times',
+      style: Theme.of(context)
+          .textTheme
+          .titleMedium
+          ?.copyWith(color: AppColors.black, fontFamily: sfPro),
     );
   }
 
@@ -85,6 +81,7 @@ class CalendarPrayerTimes extends StatelessWidget {
     required String icon,
     required String time,
     required bool isNextPrayer,
+    required String timezone,
   }) {
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 14, 10, 14),
@@ -106,7 +103,7 @@ class CalendarPrayerTimes extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            time,
+            convertToLocalTime(time, timezone),
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium

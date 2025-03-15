@@ -36,6 +36,7 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
           await authLocalDataSource.saveAccessToken(accessToken);
           await authLocalDataSource.saveRefreshToken(refreshToken);
         }
+        log('Fetched Rewards Successfully: $headers');
         return reward;
       }
     } on DioException catch (e) {

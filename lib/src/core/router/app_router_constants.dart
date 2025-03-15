@@ -51,4 +51,6 @@ class AppRouterConstants {
   static const String rewardHistory = '/reward-history';
 
   static const String introduction = '/introduction';
+
+  static const String settings = '/settings';
 }
