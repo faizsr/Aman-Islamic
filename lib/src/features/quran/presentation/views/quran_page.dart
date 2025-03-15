@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
 import 'package:aman_mobile/src/features/quran/presentation/widgets/quran_page_appbar.dart';
@@ -28,6 +29,9 @@ class QuranPage extends StatelessWidget {
 
   Widget buildSurahList(QuranController quranCtlr) {
     return Obx(() {
+      if (quranCtlr.isLoading.value) {
+        return const KCircularLoading();
+      }
       return ListView.separated(
         padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.surahs.length,
@@ -44,6 +48,9 @@ class QuranPage extends StatelessWidget {
 
   Widget buildJuzList(QuranController quranCtlr) {
     return Obx(() {
+      if (quranCtlr.isLoading.value) {
+        return const KCircularLoading();
+      }
       return ListView.separated(
         padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.juzs.length,

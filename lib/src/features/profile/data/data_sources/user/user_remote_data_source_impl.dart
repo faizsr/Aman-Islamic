@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/profile/data/data_sources/user/user_remote_data_source.dart';
 import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
@@ -12,7 +12,7 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
   UserRemoteDataSourceImpl({required this.authLocalDataSource});
 
   final dio = Dio();
-  final baseUrl = NetworkConstants.baseUrl;
+  final baseUrl = ApiConstants.baseUrl;
   final rewards = '/rewards';
 
   @override

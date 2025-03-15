@@ -1,5 +1,7 @@
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/di/dependency_injection.dart';
+import 'package:aman_mobile/src/core/helper/timezone_helper.dart';
 import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -7,15 +9,12 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
-class NotificationServices {
-  static final NotificationServices _instance =
-      NotificationServices._interval();
+class NotiServices {
+  static final NotiServices _instance = NotiServices._interval();
 
-  factory NotificationServices() {
-    return _instance;
-  }
+  factory NotiServices() => _instance;
 
-  NotificationServices._interval();
+  NotiServices._interval();
 
   final _notificationPlugin = FlutterLocalNotificationsPlugin();
   final permissionService = PermissionService();
@@ -32,8 +31,7 @@ class NotificationServices {
     // Intializing Flutter Timezone
     tz.initializeTimeZones();
     final timezone = await FlutterTimezone.getLocalTimezone();
-    log('Local Noti Init: ${tz.local}');
-    tz.setLocalLocation(tz.getLocation(timezone));
+    sl<TimezoneHelper>().saveTimezone(timezone);
 
     // Android Notification Settings
     const initializationSettingsAndroid =
@@ -55,21 +53,18 @@ class NotificationServices {
     await _notificationPlugin.initialize(initializationSettings);
   }
 
-  Future<void> scheduleNotification({
+  Future<void> scheduleNoti({
     required int id,
     required String title,
     required String body,
     required DateTime time,
   }) async {
-    tz.initializeTimeZones();
-    final timezone = await FlutterTimezone.getLocalTimezone();
-    log('Local: ${tz.local}');
-    tz.setLocalLocation(tz.getLocation(timezone));
-    tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, tz.local);
-    log('Id: $id Scheduled Time: $scheduledTime (TZ) $time (DateTime)');
+    final timezone = sl<TimezoneHelper>().getTimezone();
+    final local = tz.getLocation(timezone);
+    tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, local);
 
     try {
-      final notificationDetails = _notificationDetails();
+      final notificationDetails = _notiDetails();
       await _notificationPlugin.zonedSchedule(
         id,
         title,
@@ -77,16 +72,16 @@ class NotificationServices {
         scheduledTime,
         notificationDetails,
         androidScheduleMode: AndroidScheduleMode.alarmClock,
-        matchDateTimeComponents: DateTimeComponents.time,
+        matchDateTimeComponents: DateTimeComponents.dateAndTime,
         uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
+            UILocalNotificationDateInterpretation.wallClockTime,
       );
     } catch (e) {
-      log('Error in scheduling notification: $e');
+      log('Error in scheduling notificationssss: $e');
     }
   }
 
-  NotificationDetails _notificationDetails() {
+  NotificationDetails _notiDetails() {
     return const NotificationDetails(
       android: AndroidNotificationDetails(
         'prayer_time_noti',
@@ -95,12 +90,24 @@ class NotificationServices {
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
-        sound: RawResourceAndroidNotificationSound('@raw/adhan_call_to_prayer'),
+        sound: RawResourceAndroidNotificationSound('adhan_call_to_prayer'),
         actions: [
           AndroidNotificationAction('pray_now', 'Pray Now'),
         ],
         enableVibration: true,
+        audioAttributesUsage: AudioAttributesUsage.alarm,
       ),
     );
+  }
+
+  Future<void> cancelAllNoti() async {
+    await getPendingNoti();
+    await _notificationPlugin.cancelAll();
+    await getPendingNoti();
+  }
+
+  Future<void> getPendingNoti() async {
+    final list = await _notificationPlugin.pendingNotificationRequests();
+    log('Pending Noti Length: ${list.length}');
   }
 }

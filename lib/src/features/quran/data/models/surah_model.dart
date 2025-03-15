@@ -1,12 +1,23 @@
 import 'package:aman_mobile/src/features/quran/data/models/ayah_model.dart';
+import 'package:hive_ce_flutter/adapters.dart';
 
+part 'surah_model.g.dart';
+
+@HiveType(typeId: 2)
 class SurahModel {
+  @HiveField(0)
   final int number;
+  @HiveField(1)
   final String arName;
+  @HiveField(2)
   final String enName;
+  @HiveField(3)
   final String enNameTranslation;
+  @HiveField(4)
   final int numberOfAyahs;
+  @HiveField(5)
   final String revelationType;
+  @HiveField(6)
   List<AyahModel> ayahs;
 
   SurahModel({

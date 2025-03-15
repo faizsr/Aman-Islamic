@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
@@ -12,11 +13,10 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
-import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
-import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
-import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
-import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_calender_date_switcher.dart';
+import 'package:aman_mobile/src/features/home/data/models/home_models.dart';
+import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_calendar_date_switcher.dart';
 import 'package:intl/intl.dart';
 
 class HomeAllPrayerTimeCard extends StatefulWidget {
@@ -36,14 +36,12 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   @override
   void initState() {
     super.initState();
-    // Initialize prayer data once
     _prayerData = List.from(prayerDummyData)..removeAt(1);
   }
 
-  /// Handles page change in a more efficient way without isolates
   void _handlePageChange(int pageIndex) {
     _prayerTimesCtlr.changeDate(pageIndex);
-    final day = _prayerTimesCtlr.daysList[pageIndex];
+    final day = _prayerTimesCtlr.currentDay.value;
     _rewardCtlr.onDateChange(day);
   }
 
@@ -76,7 +74,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       child: Column(
         children: [
-          const CalenderDateSwitcher(),
+          const CalendarDateSwitcher(),
           vSpace8,
           Container(
             decoration: BoxDecoration(
@@ -84,7 +82,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
               borderRadius: BorderRadius.circular(6),
             ),
             child: SizedBox(
-              height: 248,
+              height: 250,
               child: isLoading
                   ? _buildPageView(context)
                   : PageView.builder(
@@ -106,68 +104,45 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
 
   Widget _buildPageView(BuildContext context, [DailyPrayer? day]) {
     return Obx(() {
-      final calender = _rewardCtlr.currentCalender.value;
-      final prayerChecklists = [
-        calender.fajr,
-        calender.dhuhr,
-        calender.asr,
-        calender.maghrib,
-        calender.isha
+      final currentCalendar = _rewardCtlr.currentCalendar.value;
+      final nextPrayerIndex = _prayerTimesCtlr.nextPrayerIndex.value;
+      final prayerRecordList = [
+        currentCalendar.fajr,
+        currentCalendar.dhuhr,
+        currentCalendar.asr,
+        currentCalendar.maghrib,
+        currentCalendar.isha,
       ];
-
-      // Calculate next prayer index once
-      int nextPrayerIndex = 0;
-      if (day != null) {
-        final timings = day.timings;
-        final prayerTimes = [
-          timings?.fajr ?? '',
-          timings?.dhuhr ?? '',
-          timings?.asr ?? '',
-          timings?.maghrib ?? '',
-          timings?.isha ?? ''
-        ];
-        nextPrayerIndex = getNextPrayerIndex(prayerTimes);
-      }
 
       return Padding(
         padding: const EdgeInsets.all(4),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: List.generate(
-            5,
-            (index) {
-              String prayerTime = '';
-              if (day != null) {
-                prayerTime = _getPrayerTime(day, index);
-              }
+          children: List.generate(5, (index) {
+            String prayerTime = '';
+            if (day != null) prayerTime = _getPrayerTime(day, index);
+            final prayer = _prayerData[index];
 
-              final prayer = _prayerData[index];
-
-              return _buildTimeTile(
-                context: context,
-                day: day,
-                icon: prayer.icon,
-                name: prayer.name,
-                time: prayerTime,
-                isSilent: prayer.isSilent,
-                isDone: prayerChecklists[index],
-                isNext: index == nextPrayerIndex,
-              );
-            },
-          ),
+            return _buildTimeTile(
+              prayer: prayer,
+              context: context,
+              day: day,
+              time: prayerTime,
+              isDone: prayerRecordList[index],
+              isNext: index == nextPrayerIndex,
+            );
+          }),
         ),
       );
     });
   }
 
   Widget _buildTimeTile({
+    required PrayerTestModel prayer,
     required BuildContext context,
-    required PrayerNamesEnum name,
-    required String icon,
     required String time,
-    required bool isDone,
+    bool isDone = false,
     required bool isNext,
-    bool isSilent = false,
     DailyPrayer? day,
   }) {
     final now = DateFormat('dd-MM-yyyy').format(DateTime.now());
@@ -188,11 +163,11 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           SizedBox(
             width: 20,
             height: 20,
-            child: Iconify(icon),
+            child: Iconify(prayer.icon),
           ),
           hSpace12,
           Text(
-            name.name.capitalize!,
+            prayer.name.name.capitalize!,
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium
@@ -207,13 +182,9 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           KCheckBox(
             check: isDone,
             onPress: _authCtlr.loggedInStatus.value
-                ? () {
-                    if (day != null) {
-                      _rewardCtlr.markPrayer(name, day, time);
-                    } else {
-                      debugPrint('Day is null');
-                    }
-                  }
+                ? () => day != null
+                    ? _rewardCtlr.recordPrayer(prayer.name, day, time)
+                    : null
                 : () => Get.toNamed(AppRouterConstants.signInEmail),
           ),
         ],
@@ -253,6 +224,6 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       timings?.maghrib ?? '',
       timings?.isha ?? ''
     ];
-    return convert24To12Format(prayerTimes[index]);
+    return convertToLocalTime(prayerTimes[index], day.meta!.timezone);
   }
 }

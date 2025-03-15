@@ -5,7 +5,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
-import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
+import 'package:aman_mobile/src/features/home/data/models/home_models.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:flutter/material.dart';
@@ -94,6 +94,8 @@ class HomeEarnImanPoints extends StatelessWidget {
                 vSpace12,
                 Text(
                   imanPointModel.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme

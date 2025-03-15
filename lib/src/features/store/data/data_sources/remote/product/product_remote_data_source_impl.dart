@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/data_sources/remote/product/product_remote_data_source.dart';
 import 'package:aman_mobile/src/features/store/data/models/category_model.dart';
@@ -13,7 +13,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   ProductRemoteDataSourceImpl({required this.authLocalDataSource});
 
   final dio = Dio();
-  final baseUrl = NetworkConstants.baseUrl;
+  final baseUrl = ApiConstants.baseUrl;
   final products = '/products';
   final product = '/product';
   final categories = '/categories';
@@ -55,8 +55,6 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   @override
   Future<ProductModel?> fetchProductById(String productId) async {
     final url = '$baseUrl$product/$productId';
-    log('URL: $url');
-
     try {
       final response = await dio.get(url);
       if (response.statusCode == 200) {
@@ -84,7 +82,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
 
   @override
   Future<List<CategoryModel>> fetchAllCategories() async {
-    final url = '${NetworkConstants.baseUrl}$categories';
+    final url = '${ApiConstants.baseUrl}$categories';
 
     try {
       final response = await dio.get(url);

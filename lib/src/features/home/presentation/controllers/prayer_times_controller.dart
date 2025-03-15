@@ -2,20 +2,22 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
-import 'package:aman_mobile/src/features/calender/data/models/calender_day_model.dart';
-import 'package:aman_mobile/src/features/calender/domain/usecases/fetch_calender_by_year_usecase.dart';
+import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
+import 'package:aman_mobile/src/features/calendar/domain/usecases/fetch_calendar_by_year_usecase.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PrayerTimesController extends GetxController {
-  final FetchCalenderByYearUsecase fetchCalenderByYearUsecase;
+  final FetchCalendarByYearUsecase fetchCalendarByYearUsecase;
 
-  PrayerTimesController({required this.fetchCalenderByYearUsecase});
+  PrayerTimesController({required this.fetchCalendarByYearUsecase});
 
   RxList<DailyPrayer> daysList = <DailyPrayer>[].obs;
   Rx<DailyPrayer> currentDay = DailyPrayer().obs;
+  Rx<DailyPrayer> todaysCalendar = DailyPrayer().obs;
   int _todaysIndex = 0;
   RxInt currentDayIndex = 0.obs;
+  RxInt nextPrayerIndex = 0.obs;
   RxBool isToday = RxBool(true);
 
   RxInt totalDays = 0.obs;
@@ -43,47 +45,45 @@ class PrayerTimesController extends GetxController {
     final start = DateTime(now.year, 1, 1);
     final end = DateTime(now.year, 12, 31);
     totalDays.value = end.difference(start).inDays + 1;
-    log('Total Days: $totalDays');
+    currentDayIndex.value = now.difference(start).inDays;
+    _todaysIndex = currentDayIndex.value;
+    log('Total Days: $totalDays, Current Day Index: $currentDayIndex');
   }
 
   void fetchCurrentYearPrayerTimes() async {
     isLoading(true);
-    final result = await fetchCalenderByYearUsecase.call();
+    final result = await fetchCalendarByYearUsecase.call('2025');
     if (result != null) {
       for (var i = 1; i <= 12; i++) {
         final monthPrayerList = result.monthlyPrayers['$i'];
         if (monthPrayerList != null) daysList.addAll(monthPrayerList);
       }
     }
+    log('Days Length: ${daysList.length}');
     isLoading(false);
-    getTodaysCalenderIndex();
+    getTodaysCalendar();
     _startMonitoring();
   }
 
-  void getTodaysCalenderIndex() async {
-    final temp = DateTime.now();
-    final now = DateTime(temp.year, temp.month, temp.day);
-
-    for (var i = 0; i < daysList.length; i++) {
-      final day = daysList[i];
-      final date = DateTime(
-        int.parse(day.date!.gregorian.year),
-        day.date!.gregorian.month['number'],
-        int.parse(day.date!.gregorian.day),
-      );
-      if (now == date) {
-        isToday(true);
-        _todaysIndex = i;
-        currentDay.value = day;
-        currentDayIndex.value = i;
-        break;
-      }
-    }
-    initialPage.value = currentDayIndex.value;
-    if (pageController.value.hasClients) {
-      pageController.value.jumpToPage(currentDayIndex.value);
+  void getTodaysCalendar([bool today = false]) async {
+    int index = 0;
+    if (today) {
+      isToday(true);
+      index = _todaysIndex;
     } else {
-      pageController.value = PageController(initialPage: currentDayIndex.value);
+      index = currentDayIndex.value;
+    }
+    initialPage.value = index;
+    currentDay.value = daysList[index];
+    todaysCalendar.value = daysList[index];
+    if (pageController.value.hasClients) {
+      pageController.value.animateToPage(
+        index,
+        curve: Curves.ease,
+        duration: Duration(microseconds: 400),
+      );
+    } else {
+      pageController.value = PageController(initialPage: index);
     }
   }
 
@@ -105,31 +105,29 @@ class PrayerTimesController extends GetxController {
 
   void _startMonitoring() async {
     _timer?.cancel();
-
-    final nextPrayer = _getNextPrayerTime();
-    _updateCountdown(await nextPrayer);
-
-    // Start countdown timer that updates every second
+    final nextPrayer = await _getNextPrayerTime();
+    _updateCountdown(nextPrayer);
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) async {
-      _updateCountdown(await nextPrayer);
+      _updateCountdown(nextPrayer);
     });
   }
 
   void _updateCountdown(DateTime nextPrayer) async {
-    final now = DateTime.now();
-    final ishaTime = currentDay.value.timings!.isha;
-    final isha = convertToDateTime(ishaTime!);
+    final now = DateTime.now().toLocal();
+    final isha = todaysCalendar.value.timings!.isha;
+    final timezone = todaysCalendar.value.meta!.timezone;
+    final ishaLocal = convertToLocalTime(isha!, timezone);
+    final ishaDateTime = convertToDateTime(ishaLocal, todaysCalendar.value);
 
     // If Isha is over showing fajr time
-    if (isha.isBefore(now)) {
+    if (ishaDateTime.isBefore(now)) {
       final newDayPrayerTime = daysList[currentDayIndex.value + 1];
-      final fajrTime = newDayPrayerTime.timings!.fajr;
-      final year = int.parse(newDayPrayerTime.date!.gregorian.year);
-      final month = newDayPrayerTime.date!.gregorian.month['number'];
-      final day = int.parse(newDayPrayerTime.date!.gregorian.day);
-      nextPrayer = convertToDateTime(fajrTime!, year, month, day);
+      final fajr = newDayPrayerTime.timings!.fajr;
+      final timezone = newDayPrayerTime.meta!.timezone;
+      final fajrLocal = convertToLocalTime(fajr!, timezone);
+      nextPrayer = convertToDateTime(fajrLocal, newDayPrayerTime);
       nextPrayerName('Fajr');
-      nextPrayerTime(convert24To12Format(fajrTime));
+      nextPrayerTime(fajrLocal);
     }
 
     final difference = nextPrayer.difference(now);
@@ -140,34 +138,47 @@ class PrayerTimesController extends GetxController {
     }
 
     // Format the duration as HH:mm:ss
-    final hours = difference.inHours;
-    final minutes = difference.inMinutes.remainder(60);
-    final seconds = difference.inSeconds.remainder(60);
+    final hours = difference.inHours.toString().padLeft(2, '0');
+    final minutes =
+        difference.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final seconds =
+        difference.inSeconds.remainder(60).toString().padLeft(2, '0');
 
-    timeUntilNextPrayer.value = '${('$hours').padLeft(2, '0')}:'
-        '${('$minutes').padLeft(2, '0')}:'
-        '${('$seconds').padLeft(2, '0')}';
+    timeUntilNextPrayer.value = '$hours:$minutes:$seconds';
   }
 
   Future<DateTime> _getNextPrayerTime() async {
     final now = DateTime.now();
     DateTime? nextPrayer;
-    final prayerTimes = currentDay.value.timings!.toJson();
+    final prayerTimes = todaysCalendar.value.timings?.toJson() ?? {};
+    final timings = todaysCalendar.value.timings;
+    final prayerTimesList = [
+      timings?.fajr ?? '',
+      timings?.dhuhr ?? '',
+      timings?.asr ?? '',
+      timings?.maghrib ?? '',
+      timings?.isha ?? ''
+    ];
+    final timezone = todaysCalendar.value.meta!.timezone;
 
     for (var key in prayerTimes.keys) {
-      final time = convertToDateTime(prayerTimes[key]);
+      final timeLocal = convertToLocalTime(prayerTimes[key], timezone);
+      final time = convertToDateTime(timeLocal, todaysCalendar.value);
       if (time.isAfter(now)) {
         nextPrayer = time;
         nextPrayerName(key);
-        nextPrayerTime(convert24To12Format(prayerTimes[key]));
+        nextPrayerTime(timeLocal);
         break;
       }
+      nextPrayerIndex.value = getNextPrayerIndex(prayerTimesList);
     }
 
     if (nextPrayer == null) {
-      nextPrayer = convertToDateTime(prayerTimes['Fajr']);
+      final timeLocal = convertToLocalTime(prayerTimes['Fajr'], timezone);
+      nextPrayer = convertToDateTime(timeLocal, currentDay.value);
       nextPrayerName('Fajr');
-      nextPrayerTime(convert24To12Format(prayerTimes['Fajr']));
+      nextPrayerTime(timeLocal);
+      nextPrayerIndex.value = getNextPrayerIndex(prayerTimesList);
     }
 
     return nextPrayer;

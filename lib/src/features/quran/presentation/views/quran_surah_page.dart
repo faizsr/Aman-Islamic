@@ -2,7 +2,11 @@ import 'dart:math' as math;
 
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
+import 'package:aman_mobile/src/core/common/k_icon_button.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_controller.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
 import 'package:aman_mobile/src/features/quran/presentation/widgets/juz_list_view.dart';
@@ -21,6 +25,7 @@ class QuranSurahPage extends StatefulWidget {
 class _QuranSurahPageState extends State<QuranSurahPage> {
   final quranCtlr = Get.find<QuranController>();
   final audioCtlr = Get.find<AudioController>();
+  final authCtlr = Get.find<AuthController>();
   final _scrollController = ScrollController();
 
   static const int _pageSize = 10;
@@ -32,31 +37,19 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
     super.initState();
     startTime = DateTime.now();
     _scrollController.addListener(_onScroll);
-    // AutoScroll based on audio playing
-    // audioCtlr.currentPositionStream.value.listen(
-    //   (event) => _scrollToPosition(event ?? -1),
-    // );
   }
 
   @override
   void dispose() {
-    final endTime = DateTime.now();
-    quranCtlr.saveDuration(startTime, endTime);
+    // Checking logged in status
+    if (authCtlr.loggedInStatus.value) {
+      final endTime = DateTime.now();
+      quranCtlr.saveDuration(startTime, endTime);
+    }
     _scrollController.dispose();
-    audioCtlr.stopAudio();
+    audioCtlr.disposePlayer();
     super.dispose();
   }
-
-  // void _scrollToPosition(int position) {
-  //   if (position >= 0 && position < _currentLastIndex) {
-  //     final double offset = position * 100.0;
-  //     _scrollController.animateTo(
-  //       offset,
-  //       duration: const Duration(milliseconds: 300),
-  //       curve: Curves.easeInOut,
-  //     );
-  //   }
-  // }
 
   void _onScroll() {
     final position = _scrollController.position;
@@ -124,12 +117,13 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
       bgColor: AppColors.white,
       centerTitle: isJuz,
       borderLight: true,
-      // actions: [
-      //   IconButton(
-      //     onPressed: () {},
-      //     icon: Iconify(AppIcons.settings, size: 20, color: AppColors.black),
-      //   ),
-      // ],
+      actions: [
+        KIconButton(
+          icon: AppIcons.settings,
+          iconSize: 20,
+          onPressed: () => Get.toNamed(AppRouterConstants.quranSettings),
+        )
+      ],
     );
   }
 }

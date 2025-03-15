@@ -19,22 +19,14 @@ dependencies:
   flutter_compass: ^0.8.1
   permission_handler: ^11.3.1
   haptic_feedback: ^0.5.1+1
-  sensors_plus: ^6.1.1
-  sqflite: ^2.4.1 
   path: ^1.9.0
   intl: ^0.20.2
-  hijri: ^3.0.0
   timezone: ^0.10.0
   flutter_local_notifications: ^18.0.1
   just_audio:
     git:
       url: https://github.com/ryanheise/just_audio.git
       path: just_audio
-  workmanager:
-    git:
-      url: https://github.com/fluttercommunity/flutter_workmanager.git
-      path: workmanager
-      ref: main
   geolocator: ^13.0.2
   hive_ce: ^2.10.1
   hive_ce_flutter: ^2.2.0
@@ -72,6 +64,7 @@ flutter:
     - assets/audio/
     - assets/images/
     - assets/images/hadiths/
+    - assets/images/recitors/
     - assets/vectors/
     - assets/lottie/
 

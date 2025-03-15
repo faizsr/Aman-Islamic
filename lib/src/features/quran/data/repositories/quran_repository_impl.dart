@@ -20,24 +20,48 @@ class QuranRepositoryImpl implements QuranRepository {
   }
 
   @override
-  Future<List<SurahModel>> fetchWholeQuran() async {
-    final surahs = await quranLocalDataSource.fetchWholeQuran();
+  Future<List<SurahModel>> fetchWholeQuran({
+    required String type,
+    required String recitor,
+  }) async {
+    // Getting data from local
+    final surahs = await quranLocalDataSource.fetchWholeQuran(type, recitor);
+    // Checking if its empty and calling api and saving
     if (surahs.isEmpty) {
-      return quranRemoteDataSource.fetchWholeQuran();
+      final quran = await quranRemoteDataSource.fetchWholeQuran(recitor);
+      quranLocalDataSource.saveWholeQuran(type, recitor, quran);
+      log('Fetched $type $recitor Quran From API: ${quran.length}');
+      return quran;
+    } else {
+      log('Fetched $type $recitor Quran From Local: ${surahs.length}');
     }
-    log('Surah List From Repository: ${surahs.length}');
     return surahs;
   }
 
   @override
-  Future<List<SurahModel>> fetchTranslatedQuran(String lang) async {
-    final surahs = await quranLocalDataSource.fetchTranslatedQuran(lang);
-    return surahs;
+  Future<List<String>> getSavedRecitors() async {
+    return await quranLocalDataSource.getSavedRecitors();
   }
 
   @override
-  Future<List<SurahModel>> fetchAudioQuran() async {
-    final surahs = await quranLocalDataSource.fetchAudioQuran();
-    return surahs;
+  Future<dynamic> getSavedSettings() async {
+    return await quranLocalDataSource.getSavedSettings();
+  }
+
+  @override
+  Future<void> saveSettings({
+    required bool translation,
+    required String textRecitor,
+    required String audioRecitor,
+    required double fontSize,
+    required String textDir,
+  }) async {
+    await quranLocalDataSource.saveSettings(
+      translation: translation,
+      textRecitor: textRecitor,
+      audioRecitor: audioRecitor,
+      fontSize: fontSize,
+      textDir: textDir,
+    );
   }
 }

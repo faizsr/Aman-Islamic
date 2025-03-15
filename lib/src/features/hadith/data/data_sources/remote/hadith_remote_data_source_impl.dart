@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
 import 'package:aman_mobile/src/features/hadith/data/data_sources/remote/hadith_remote_data_source.dart';
 import 'package:aman_mobile/src/features/hadith/data/models/hadith_book_model.dart';
 import 'package:aman_mobile/src/features/hadith/data/models/hadith_chapter_model.dart';
@@ -12,12 +12,12 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
 
   @override
   Future<List<HadithBookModel>> fetchAllBooks() async {
-    final url = '${NetworkConstants.hadithBaseUrl}/books';
+    final url = '${ApiConstants.hadithBaseUrl}/books';
 
     try {
       final response = await dio.get(
         url,
-        queryParameters: {'apiKey': NetworkConstants.hadithApiKey},
+        queryParameters: {'apiKey': ApiConstants.hadithApiKey},
       );
 
       if (response.statusCode == 200) {
@@ -33,12 +33,12 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
 
   @override
   Future<List<HadithChapterModel>> fetchAllChapters(String book) async {
-    final url = '${NetworkConstants.hadithBaseUrl}/$book/chapters';
+    final url = '${ApiConstants.hadithBaseUrl}/$book/chapters';
 
     try {
       final response = await dio.get(
         url,
-        queryParameters: {'apiKey': NetworkConstants.hadithApiKey},
+        queryParameters: {'apiKey': ApiConstants.hadithApiKey},
       );
 
       if (response.statusCode == 200) {
@@ -55,7 +55,7 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
 
   @override
   Future<List<HadithModel>> fetchAllHadiths(String book, String chapter) async {
-    final url = '${NetworkConstants.hadithBaseUrl}/hadiths';
+    final url = '${ApiConstants.hadithBaseUrl}/hadiths';
 
     try {
       final response = await dio.get(
@@ -63,7 +63,7 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
         queryParameters: {
           'book': book,
           'chapter': chapter,
-          'apiKey': NetworkConstants.hadithApiKey
+          'apiKey': ApiConstants.hadithApiKey
         },
       );
 

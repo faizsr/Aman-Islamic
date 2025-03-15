@@ -1,67 +1,36 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/services/api_service.dart';
 import 'package:aman_mobile/src/core/services/notification_services.dart';
-import 'package:aman_mobile/src/core/utils/constants/service_constants.dart';
-import 'package:workmanager/workmanager.dart';
 
-@pragma('vm:entry-point')
-void callbackDispatcher() {
-  log('Calling callback dispatcher');
-  final notificationService = NotificationServices();
-  Workmanager().executeTask(
-    (taskName, inputData) async {
-      try {
-        final dailyPrayer = await ApiService.fetchTodaysPrayerTimes();
-        final timings = dailyPrayer!.timings!.toJson();
-        timings.remove('Sunrise');
-        log('Timings: ${timings.keys.length}');
+Future<void> schedulePrayerNotifications() async {
+  final notiService = NotiServices();
+  final calendar = await ApiService.fetchTimingsForTwoWeeks();
+  await notiService.cancelAllNoti();
+  int id = 1;
 
-        int notificationId = 1;
+  if (calendar.isNotEmpty) {
+    for (var dailyPrayer in calendar) {
+      final timings = dailyPrayer.timings?.toJson() ?? {};
+      final timezone = dailyPrayer.meta!.timezone;
+      // Removing sunrise from timings
+      timings.remove('Sunrise');
 
-        for (var key in timings.keys) {
-          final time = timings[key];
-          log('$key $time');
+      for (var key in timings.keys) {
+        final now = DateTime.now();
+        final time = timings[key];
+        final localTime = convertToLocalTime(time, timezone);
+        final dateTime = convertToDateTime(localTime, dailyPrayer);
 
-          final dateTime = convertToDateTime(time);
-          final convertedTime = await convert24To12Format2(time);
+        final title = 'Pray $key now! $localTime';
+        final body = 'Perform Salah and record to earn rewards';
 
-          notificationService.scheduleNotification(
-            id: notificationId++,
-            title: 'Pray $key',
-            body: 'Time: $convertedTime',
-            time: dateTime,
-          );
+        if (dateTime.isAfter(now)) {
+          // Scheduling each prayer notification
+          notiService.scheduleNoti(
+              id: id++, title: title, body: body, time: dateTime);
         }
-
-        return Future.value(true);
-      } catch (e) {
-        log('Error in work manager: $e');
-        return Future.value(false);
       }
-    },
-  );
-}
-
-void initWorkManager() {
-  log('Initializing background service');
-  // Initializing work manager
-  Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
-
-  // Registering daily prayer time api calling and scheduling notification task
-  String dailyPrayerTimeTask = ServiceConstants.dailyPrayerTimeTask;
-  Workmanager().registerPeriodicTask(
-    dailyPrayerTimeTask,
-    dailyPrayerTimeTask,
-    frequency: const Duration(minutes: 15),
-    existingWorkPolicy: ExistingWorkPolicy.replace,
-    constraints: Constraints(
-      networkType: NetworkType.connected,
-      requiresBatteryNotLow: false,
-      requiresCharging: false,
-      requiresDeviceIdle: false,
-      requiresStorageNotLow: false,
-    ),
-  );
+    }
+  }
+  await notiService.getPendingNoti();
 }

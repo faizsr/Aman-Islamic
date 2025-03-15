@@ -84,6 +84,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
       child: Row(
         spacing: 8,
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           buildFeatureTile(
             title: 'Masjid',
@@ -97,17 +98,14 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             image: AppAssets.donation,
             onTap: () => Get.toNamed(AppRouterConstants.donation),
           ),
-          // buildFeatureTile(
-          //   title: 'News',
-          //   context: context,
-          //   image: AppAssets.news,
-          // ),
           buildFeatureTile(
             title: '99 Names',
             context: context,
             image: AppAssets.nintyNinenNames,
             onTap: () => Get.toNamed(AppRouterConstants.names),
           ),
+          Spacer(),
+          Spacer(),
         ],
       ),
     );
@@ -122,10 +120,10 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           buildFeatureTile(
-            title: 'Calender',
+            title: 'Calendar',
             context: context,
-            image: AppAssets.calender,
-            onTap: () => Get.toNamed(AppRouterConstants.calender),
+            image: AppAssets.calendar,
+            onTap: () => Get.toNamed(AppRouterConstants.calendar),
           ),
           buildFeatureTile(
             title: 'Zakat',
@@ -206,8 +204,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
     required String title,
     void Function()? onTap,
   }) {
-    return SizedBox(
-      width: 70,
+    return Expanded(
       child: GestureDetector(
         onTap: onTap,
         child: Column(
@@ -231,6 +228,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             vSpace2,
             Text(
               title,
+              maxLines: 1,
               style: Theme.of(context)
                   .textTheme
                   .labelMedium

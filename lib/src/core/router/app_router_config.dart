@@ -3,9 +3,9 @@ import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_in_page.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/sign_up_page.dart';
 import 'package:aman_mobile/src/features/auth/presentation/views/verify_otp_page.dart';
-import 'package:aman_mobile/src/features/calender/presentation/views/calender_page.dart';
-import 'package:aman_mobile/src/features/calender/presentation/bindings/fasting_bindings.dart';
-import 'package:aman_mobile/src/features/calender/presentation/views/fasting_page.dart';
+import 'package:aman_mobile/src/features/calendar/presentation/views/calendar_page.dart';
+import 'package:aman_mobile/src/features/calendar/presentation/bindings/fasting_bindings.dart';
+import 'package:aman_mobile/src/features/calendar/presentation/views/fasting_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/bindings/hadith_bindings.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
@@ -24,6 +24,7 @@ import 'package:aman_mobile/src/features/prayer/presentation/views/introduction_
 import 'package:aman_mobile/src/features/profile/presentation/views/daily_checklist_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
+import 'package:aman_mobile/src/features/quran/presentation/views/quran_settings_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/cart_bindings.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/order_bindings.dart';
@@ -51,6 +52,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.quranSurah,
       page: () => const QuranSurahPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.quranSettings,
+      page: () => const QuranSettingsPage(),
       transition: Transition.fade,
     ),
     GetPage(
@@ -90,8 +96,8 @@ class AppRouterConfig {
       binding: TasbihBindings(),
     ),
     GetPage(
-      name: AppRouterConstants.calender,
-      page: () => const CalenderPage(),
+      name: AppRouterConstants.calendar,
+      page: () => const CalendarPage(),
       transition: Transition.fade,
     ),
     GetPage(

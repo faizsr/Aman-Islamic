@@ -1,4 +1,45 @@
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
+
+const bismillahAr = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+
 class QuranData {
+  static Map<String, dynamic> settingsData = {
+    'flag': ['🇺🇸', '🇵🇰', '🇪🇸', '🇫🇷', '🇮🇳', '🇩🇪'],
+    'code': ['en', 'ur', 'es', 'fr', 'hi', 'de'],
+    'country': ['English', 'Urdu', 'Spanish', 'French', 'Hindi', 'German'],
+    'fontSize': [16.0, 22.0, 16.0, 16.0, 18.0, 16.0],
+    'textDirection': ['ltr', 'rtl', 'ltr', 'ltr', 'ltr', 'ltr'],
+    'recitor': [
+      'en.ahmedali',
+      'ur.ahmedali',
+      'es.cortes',
+      'fr.hamidullah',
+      'hi.hindi',
+      'de.aburida',
+    ],
+    'audioRecitorNames': [
+      'Adbul Rahman Al Sudais',
+      'Adbullah Basfar',
+      'Abu Bakr Ash Shaatri',
+      'Alafasy',
+      'Muhammad Jibreel',
+    ],
+    'audioRecitorIdentifiers': [
+      'ar.abdurrahmaansudais',
+      'ar.abdullahbasfar',
+      'ar.shaatree',
+      'ar.alafasy',
+      'ar.muhammadjibreel',
+    ],
+    'audioRecitorImages': [
+      AppAssets.adbulRahmanAlSudais,
+      AppAssets.abdullahBasfar,
+      AppAssets.abuBakrAshShaatri,
+      AppAssets.alafasy,
+      AppAssets.muhammadJibreel,
+    ]
+  };
+
   static final surahList = {
     "count": 114,
     "references": [

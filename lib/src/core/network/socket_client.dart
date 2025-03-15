@@ -2,24 +2,30 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:aman_mobile/src/core/network/network_constants.dart';
+import 'package:aman_mobile/src/core/network/api_constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class SocketClient {
   io.Socket? _socket;
-  final String _baseUrl = NetworkConstants.socketBaseUrl;
+  final String _baseUrl = ApiConstants.socketBaseUrl;
 
   // Stream specifically for totalPointUpdate events
   final _pointsUpdateController = StreamController.broadcast();
   Stream get pointsUpdateStream => _pointsUpdateController.stream;
 
-  Future<void> connect(String accessToken) async {
+  Future<void> connect() async {
+    SharedPreferences sf = await SharedPreferences.getInstance();
+    final accessToken = sf.getString('USER_TOKEN') ?? '';
+    log('AccessToken: $accessToken');
     try {
       _socket = io.io(
           _baseUrl,
           io.OptionBuilder()
               .setTransports(['websocket'])
               .disableAutoConnect()
+              .disableReconnection()
+              // .enableAutoConnect()
               .setExtraHeaders({'auth': accessToken})
               .build());
 
@@ -51,7 +57,7 @@ class SocketClient {
 
   Future<void> disconnect() async {
     if (_socket != null) {
-      _socket!.off('totalPointUpdate');
+      // _socket!.off('totalPointUpdate');
       _socket!.disconnect();
       _socket = null;
     }
