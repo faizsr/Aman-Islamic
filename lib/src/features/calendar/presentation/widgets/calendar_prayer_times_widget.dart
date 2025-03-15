@@ -1,4 +1,3 @@
-import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/calendar/presentation/controllers/calendar_controller.dart';
@@ -34,8 +33,9 @@ class CalendarPrayerTimes extends StatelessWidget {
               timings?.isha
             ];
 
-            final nextPrayerIndex =
-                getNextPrayerIndex(prayerTimes.map((t) => t ?? '').toList());
+            // final nextPrayerIndex =
+            //     getNextPrayerIndex(prayerTimes.map((t) => t ?? '').toList());
+            final nextPrayerIndex = 1;
 
             return ListView.separated(
               shrinkWrap: true,
@@ -86,8 +86,6 @@ class CalendarPrayerTimes extends StatelessWidget {
     required String time,
     required bool isNextPrayer,
   }) {
-    final convertedTime = convert24To12Format(time);
-
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 14, 10, 14),
       decoration: BoxDecoration(
@@ -108,7 +106,7 @@ class CalendarPrayerTimes extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            convertedTime,
+            time,
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium

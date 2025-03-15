@@ -103,11 +103,13 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       final response = await dio.get(url, options: Options(headers: headers));
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        final data = response.data['data'] as List;
-        final orders = data.map((e) => OrderModel.fromJson(e)).toList();
-        _saveToken(response);
-        log('Orders Fetched Successfully: ${orders.length}');
-        return orders;
+        if (response.data['message'] != 'No orders found') {
+          final data = response.data['data'] as List;
+          final orders = data.map((e) => OrderModel.fromJson(e)).toList();
+          _saveToken(response);
+          log('Orders Fetched Successfully: ${orders.length}');
+          return orders;
+        }
       }
     } on DioException catch (e) {
       log('Dio exception on fetching all orders: ${e.response?.statusCode} ${e.response?.data}');

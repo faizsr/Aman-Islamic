@@ -105,6 +105,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   Widget _buildPageView(BuildContext context, [DailyPrayer? day]) {
     return Obx(() {
       final currentCalendar = _rewardCtlr.currentCalendar.value;
+      final nextPrayerIndex = _prayerTimesCtlr.nextPrayerIndex.value;
       final prayerRecordList = [
         currentCalendar.fajr,
         currentCalendar.dhuhr,
@@ -112,19 +113,6 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
         currentCalendar.maghrib,
         currentCalendar.isha,
       ];
-      // Calculate next prayer index once
-      int nextPrayerIndex = 0;
-      if (day != null) {
-        final timings = day.timings;
-        final prayerTimes = [
-          timings?.fajr ?? '',
-          timings?.dhuhr ?? '',
-          timings?.asr ?? '',
-          timings?.maghrib ?? '',
-          timings?.isha ?? ''
-        ];
-        nextPrayerIndex = getNextPrayerIndex(prayerTimes);
-      }
 
       return Padding(
         padding: const EdgeInsets.all(4),
@@ -236,6 +224,6 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       timings?.maghrib ?? '',
       timings?.isha ?? ''
     ];
-    return convert24To12Format(prayerTimes[index]);
+    return convertToLocalTime(prayerTimes[index], day.meta!.timezone);
   }
 }

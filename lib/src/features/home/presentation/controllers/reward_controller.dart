@@ -93,15 +93,11 @@ class RewardController extends GetxController {
     DailyPrayer calendar,
     String prayerTime,
   ) async {
+    log('PrayerTime: $prayerTime');
     final now = DateTime.now();
-    final day = int.parse(calendar.date!.gregorian.day);
-    final month = calendar.date?.gregorian.month['number'];
-    final year = int.parse(calendar.date!.gregorian.year);
-    final createdAt = DateTime.utc(year, month, day);
-    final prayerDateTime = convert12To24DateTime(prayerTime);
-    final hour = prayerDateTime.hour;
-    final minute = prayerDateTime.minute;
-    final tempTime = DateTime(year, month, day, hour, minute);
+    final createdAt = convertToDateTime('00:00 00', calendar);
+    final tempTime = convertToDateTime(prayerTime, calendar);
+    log('Created At: ${createdAt.toIso8601String()} $tempTime');
     Map<String, dynamic> requestData = {};
     requestData = {'prayer': name.name};
 
@@ -150,7 +146,7 @@ class RewardController extends GetxController {
     rewardCalendar.refresh();
 
     // Send request to server
-    requestData['createdAt'] = createdAt.toString();
+    requestData['createdAt'] = '${createdAt.toIso8601String()}Z';
     if (requestData.containsKey('prayer')) {
       await addToCalendarUsecase.call(requestData);
     }
