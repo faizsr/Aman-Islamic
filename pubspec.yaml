@@ -64,6 +64,7 @@ flutter:
     - assets/audio/
     - assets/images/
     - assets/images/hadiths/
+    - assets/images/recitors/
     - assets/vectors/
     - assets/lottie/
 

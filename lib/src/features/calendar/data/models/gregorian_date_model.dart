@@ -1,10 +1,22 @@
+import 'package:hive_ce_flutter/adapters.dart';
+
+part 'gregorian_date_model.g.dart';
+
+@HiveType(typeId: 8)
 class Gregorian {
+  @HiveField(0)
   final String date;
+  @HiveField(1)
   final String format;
+  @HiveField(2)
   final String day;
+  @HiveField(3)
   final Map<String, String> weekday;
+  @HiveField(4)
   final Map<String, dynamic> month;
+  @HiveField(5)
   final String year;
+  @HiveField(6)
   final Map<String, String> designation;
 
   Gregorian({

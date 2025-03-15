@@ -15,7 +15,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
-import 'package:aman_mobile/src/features/home/presentation/utils/prayer_dummy_data.dart';
+import 'package:aman_mobile/src/features/home/data/models/home_models.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/home/home_calendar_date_switcher.dart';
 import 'package:intl/intl.dart';
 
@@ -105,6 +105,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
   Widget _buildPageView(BuildContext context, [DailyPrayer? day]) {
     return Obx(() {
       final currentCalendar = _rewardCtlr.currentCalendar.value;
+      final nextPrayerIndex = _prayerTimesCtlr.nextPrayerIndex.value;
       final prayerRecordList = [
         currentCalendar.fajr,
         currentCalendar.dhuhr,
@@ -112,19 +113,6 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
         currentCalendar.maghrib,
         currentCalendar.isha,
       ];
-      // Calculate next prayer index once
-      int nextPrayerIndex = 0;
-      if (day != null) {
-        final timings = day.timings;
-        final prayerTimes = [
-          timings?.fajr ?? '',
-          timings?.dhuhr ?? '',
-          timings?.asr ?? '',
-          timings?.maghrib ?? '',
-          timings?.isha ?? ''
-        ];
-        nextPrayerIndex = getNextPrayerIndex(prayerTimes);
-      }
 
       return Padding(
         padding: const EdgeInsets.all(4),
@@ -236,6 +224,6 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       timings?.maghrib ?? '',
       timings?.isha ?? ''
     ];
-    return convert24To12Format(prayerTimes[index]);
+    return convertToLocalTime(prayerTimes[index], day.meta!.timezone);
   }
 }

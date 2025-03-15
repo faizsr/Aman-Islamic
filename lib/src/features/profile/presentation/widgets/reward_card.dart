@@ -1,4 +1,3 @@
-import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -31,7 +30,8 @@ class RewardCard extends StatelessWidget {
               ),
               vSpace4,
               Text(
-                reward.createdAt?.formatDate() ?? '',
+                'created',
+                // reward.createdAt?.formatDate() ?? '',
                 style: Theme.of(context)
                     .textTheme
                     .bodyMedium

@@ -14,8 +14,8 @@ class CalendarRemoteDataSourceImpl implements CalendarRemoteDataSource {
   CalendarRemoteDataSourceImpl({required this.authLocalDataSource});
 
   @override
-  Future<CalendarModel?> fetchByYear() async {
-    final year = DateTime.now().year;
+  Future<CalendarModel?> fetchByYear(String year) async {
+    // final year = DateTime.now().year;
     CalendarModel? calendarModel;
     final dio = Dio();
 

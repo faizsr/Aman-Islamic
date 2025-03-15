@@ -1,5 +1,7 @@
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/di/dependency_injection.dart';
+import 'package:aman_mobile/src/core/helper/timezone_helper.dart';
 import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -29,7 +31,7 @@ class NotiServices {
     // Intializing Flutter Timezone
     tz.initializeTimeZones();
     final timezone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(timezone));
+    sl<TimezoneHelper>().saveTimezone(timezone);
 
     // Android Notification Settings
     const initializationSettingsAndroid =
@@ -57,10 +59,9 @@ class NotiServices {
     required String body,
     required DateTime time,
   }) async {
-    var timezone = await FlutterTimezone.getLocalTimezone();
-    tz.initializeTimeZones();
-    tz.setLocalLocation(tz.getLocation(timezone));
-    tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, tz.local);
+    final timezone = sl<TimezoneHelper>().getTimezone();
+    final local = tz.getLocation(timezone);
+    tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, local);
 
     try {
       final notificationDetails = _notiDetails();
@@ -71,11 +72,10 @@ class NotiServices {
         scheduledTime,
         notificationDetails,
         androidScheduleMode: AndroidScheduleMode.alarmClock,
-        matchDateTimeComponents: DateTimeComponents.time,
+        matchDateTimeComponents: DateTimeComponents.dateAndTime,
         uiLocalNotificationDateInterpretation:
-            UILocalNotificationDateInterpretation.absoluteTime,
+            UILocalNotificationDateInterpretation.wallClockTime,
       );
-      log('Notification Scheduled Successfully $scheduledTime');
     } catch (e) {
       log('Error in scheduling notificationssss: $e');
     }
@@ -98,5 +98,16 @@ class NotiServices {
         audioAttributesUsage: AudioAttributesUsage.alarm,
       ),
     );
+  }
+
+  Future<void> cancelAllNoti() async {
+    await getPendingNoti();
+    await _notificationPlugin.cancelAll();
+    await getPendingNoti();
+  }
+
+  Future<void> getPendingNoti() async {
+    final list = await _notificationPlugin.pendingNotificationRequests();
+    log('Pending Noti Length: ${list.length}');
   }
 }

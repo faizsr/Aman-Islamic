@@ -22,19 +22,12 @@ class CalendarDateSwitcher extends StatelessWidget {
           buildArrowBtn(
             icon: AppIcons.arrowLeftIos,
             onTap: () {
-              final index = prayerTimesCtlr.currentDayIndex.value;
-              prayerTimesCtlr.changeDate(index - 1);
+              final index = prayerTimesCtlr.currentDayIndex.value - 1;
+              prayerTimesCtlr.changeDate(index);
             },
           ),
           hSpace4,
-          if (hijri != null)
-            Text(
-              '${hijri.day} ${hijri.month['en'] ?? ''} ${hijri.year} ${hijri.designation['abbreviated'] ?? ''}',
-              style: Theme.of(context)
-                  .textTheme
-                  .labelLarge
-                  ?.copyWith(color: AppColors.white, fontFamily: lexendDeca),
-            ),
+          if (hijri != null) buildDateText(hijri, context),
           const Spacer(),
           buildTodayBtn(prayerTimesCtlr, isToday, context),
           hSpace4,
@@ -48,6 +41,16 @@ class CalendarDateSwitcher extends StatelessWidget {
         ],
       );
     });
+  }
+
+  Text buildDateText(hijri, BuildContext context) {
+    return Text(
+      '${hijri.day} ${hijri.month['en'] ?? ''} ${hijri.year} ${hijri.designation['abbreviated'] ?? ''}',
+      style: Theme.of(context)
+          .textTheme
+          .labelLarge
+          ?.copyWith(color: AppColors.white, fontFamily: lexendDeca),
+    );
   }
 
   GestureDetector buildTodayBtn(PrayerTimesController prayerTimesCtlr,

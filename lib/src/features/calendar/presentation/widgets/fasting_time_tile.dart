@@ -1,4 +1,3 @@
-import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +24,7 @@ class FastingTimeTile extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              convert24To12Format(time),
+              time,
               style: AppTextstyles.subTitlemd,
             ),
             Text(

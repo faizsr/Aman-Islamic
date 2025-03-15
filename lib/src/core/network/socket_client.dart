@@ -44,7 +44,6 @@ class SocketClient {
 
       // Listen specifically for totalPointUpdate event
       _socket!.on('totalPointUpdate', (data) {
-        log('Data: $data');
         _pointsUpdateController.add(data);
       });
 

@@ -14,8 +14,10 @@ class PrayerTimesController extends GetxController {
 
   RxList<DailyPrayer> daysList = <DailyPrayer>[].obs;
   Rx<DailyPrayer> currentDay = DailyPrayer().obs;
+  Rx<DailyPrayer> todaysCalendar = DailyPrayer().obs;
   int _todaysIndex = 0;
   RxInt currentDayIndex = 0.obs;
+  RxInt nextPrayerIndex = 0.obs;
   RxBool isToday = RxBool(true);
 
   RxInt totalDays = 0.obs;
@@ -50,7 +52,7 @@ class PrayerTimesController extends GetxController {
 
   void fetchCurrentYearPrayerTimes() async {
     isLoading(true);
-    final result = await fetchCalendarByYearUsecase.call();
+    final result = await fetchCalendarByYearUsecase.call('2025');
     if (result != null) {
       for (var i = 1; i <= 12; i++) {
         final monthPrayerList = result.monthlyPrayers['$i'];
@@ -73,6 +75,7 @@ class PrayerTimesController extends GetxController {
     }
     initialPage.value = index;
     currentDay.value = daysList[index];
+    todaysCalendar.value = daysList[index];
     if (pageController.value.hasClients) {
       pageController.value.animateToPage(
         index,
@@ -102,28 +105,29 @@ class PrayerTimesController extends GetxController {
 
   void _startMonitoring() async {
     _timer?.cancel();
-    final nextPrayer = _getNextPrayerTime();
-    _updateCountdown(await nextPrayer);
+    final nextPrayer = await _getNextPrayerTime();
+    _updateCountdown(nextPrayer);
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) async {
-      _updateCountdown(await nextPrayer);
+      _updateCountdown(nextPrayer);
     });
   }
 
   void _updateCountdown(DateTime nextPrayer) async {
-    final now = DateTime.now();
-    final ishaTime = currentDay.value.timings!.isha;
-    final isha = convertToDateTime(ishaTime!);
+    final now = DateTime.now().toLocal();
+    final isha = todaysCalendar.value.timings!.isha;
+    final timezone = todaysCalendar.value.meta!.timezone;
+    final ishaLocal = convertToLocalTime(isha!, timezone);
+    final ishaDateTime = convertToDateTime(ishaLocal, todaysCalendar.value);
 
     // If Isha is over showing fajr time
-    if (isha.isBefore(now)) {
+    if (ishaDateTime.isBefore(now)) {
       final newDayPrayerTime = daysList[currentDayIndex.value + 1];
-      final fajrTime = newDayPrayerTime.timings!.fajr;
-      final year = int.parse(newDayPrayerTime.date!.gregorian.year);
-      final month = newDayPrayerTime.date!.gregorian.month['number'];
-      final day = int.parse(newDayPrayerTime.date!.gregorian.day);
-      nextPrayer = convertToDateTime(fajrTime!, year, month, day);
+      final fajr = newDayPrayerTime.timings!.fajr;
+      final timezone = newDayPrayerTime.meta!.timezone;
+      final fajrLocal = convertToLocalTime(fajr!, timezone);
+      nextPrayer = convertToDateTime(fajrLocal, newDayPrayerTime);
       nextPrayerName('Fajr');
-      nextPrayerTime(convert24To12Format(fajrTime));
+      nextPrayerTime(fajrLocal);
     }
 
     final difference = nextPrayer.difference(now);
@@ -146,22 +150,35 @@ class PrayerTimesController extends GetxController {
   Future<DateTime> _getNextPrayerTime() async {
     final now = DateTime.now();
     DateTime? nextPrayer;
-    final prayerTimes = currentDay.value.timings?.toJson() ?? {};
+    final prayerTimes = todaysCalendar.value.timings?.toJson() ?? {};
+    final timings = todaysCalendar.value.timings;
+    final prayerTimesList = [
+      timings?.fajr ?? '',
+      timings?.dhuhr ?? '',
+      timings?.asr ?? '',
+      timings?.maghrib ?? '',
+      timings?.isha ?? ''
+    ];
+    final timezone = todaysCalendar.value.meta!.timezone;
 
     for (var key in prayerTimes.keys) {
-      final time = convertToDateTime(prayerTimes[key]);
+      final timeLocal = convertToLocalTime(prayerTimes[key], timezone);
+      final time = convertToDateTime(timeLocal, todaysCalendar.value);
       if (time.isAfter(now)) {
         nextPrayer = time;
         nextPrayerName(key);
-        nextPrayerTime(convert24To12Format(prayerTimes[key]));
+        nextPrayerTime(timeLocal);
         break;
       }
+      nextPrayerIndex.value = getNextPrayerIndex(prayerTimesList);
     }
 
     if (nextPrayer == null) {
-      nextPrayer = convertToDateTime(prayerTimes['Fajr']);
+      final timeLocal = convertToLocalTime(prayerTimes['Fajr'], timezone);
+      nextPrayer = convertToDateTime(timeLocal, currentDay.value);
       nextPrayerName('Fajr');
-      nextPrayerTime(convert24To12Format(prayerTimes['Fajr']));
+      nextPrayerTime(timeLocal);
+      nextPrayerIndex.value = getNextPrayerIndex(prayerTimesList);
     }
 
     return nextPrayer;
