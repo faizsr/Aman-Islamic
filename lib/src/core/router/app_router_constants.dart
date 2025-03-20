@@ -53,4 +53,6 @@ class AppRouterConstants {
   static const String introduction = '/introduction';
 
   static const String settings = '/settings';
+
+  static const String changeLocation = '/change-location';
 }

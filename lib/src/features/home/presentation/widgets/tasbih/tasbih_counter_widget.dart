@@ -5,6 +5,7 @@ import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/tasbih_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,6 +19,7 @@ class TasbihCounterWidget extends StatefulWidget {
 
 class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
   final tasbihCtlr = Get.find<TasbihController>();
+  final authCtlr = Get.find<AuthController>();
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
 
     return Obx(() {
       return GestureDetector(
-        onTap: () => tasbihCtlr.increment(),
+        onTap: () => tasbihCtlr.increment(authCtlr.loggedInStatus.value),
         child: Stack(
           children: [
             Column(

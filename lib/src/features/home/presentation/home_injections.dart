@@ -40,8 +40,10 @@ import 'package:aman_mobile/src/features/home/domain/usecases/get_calendar_useca
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_qibla_direction_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_reward_history_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/get_timezone_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/listen_reward_stream_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/search_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
@@ -150,6 +152,12 @@ Future<void> initHomeInjections() async {
   );
   sl.registerLazySingleton(
     () => ListenRewardStreamUsecase(rewardRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => SearchLocationUsecase(locationRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => GetTimezoneUsecase(locationRepository: sl()),
   );
 
   // Controller

@@ -50,22 +50,31 @@ class LocationModel {
   factory LocationModel.fromJson(Map json) {
     final properties = json['properties'];
     final context = properties['context'];
+    final geometry = json['geometry'];
     return LocationModel(
-      fullAddress: properties['place_formatted'],
+      fullAddress: properties['place_formatted'] ?? '',
       street: context['street'] != null ? context['street']['name'] : '',
       neighborhood: context['neighborhood'] != null
-          ? context['neighborhood']['name']
+          ? context['neighborhood']['name'] ?? ''
           : '',
-      postcode: context['postcode'] != null ? context['postcode']['name'] : '',
-      locality: context['locality'] != null ? context['locality']['name'] : '',
-      place: context['place'] != null ? context['place']['name'] : '',
-      district: context['district'] != null ? context['district']['name'] : '',
-      region: context['region'] != null ? context['region']['name'] : '',
-      regionCode:
-          context['region'] != null ? context['region']['region_code'] : '',
-      country: context['country'] != null ? context['country']['name'] : '',
-      countryCode:
-          context['country'] != null ? context['country']['country_code'] : '',
+      postcode:
+          context['postcode'] != null ? context['postcode']['name'] ?? '' : '',
+      locality:
+          context['locality'] != null ? context['locality']['name'] ?? '' : '',
+      place: context['place'] != null ? context['place']['name'] ?? '' : '',
+      district:
+          context['district'] != null ? context['district']['name'] ?? '' : '',
+      region: context['region'] != null ? context['region']['name'] ?? '' : '',
+      regionCode: context['region'] != null
+          ? context['region']['region_code'] ?? ''
+          : '',
+      country:
+          context['country'] != null ? context['country']['name'] ?? '' : '',
+      countryCode: context['country'] != null
+          ? context['country']['country_code'] ?? ''
+          : '',
+      latitude: geometry != null ? geometry['coordinates'][1] : 0,
+      longitude: geometry != null ? geometry['coordinates'][0] : 0,
     );
   }
 

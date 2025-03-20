@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -38,6 +40,7 @@ class CalendarPrayerTimes extends StatelessWidget {
                 final nextPrayerIndex = getNextPrayerIndex(
                     prayerTimes.map((t) => t ?? '').toList());
                 final timezone = calendarCtlr.currentDay.value.meta?.timezone;
+                log('Timezone: $timezone');
 
                 return ListView.separated(
                   shrinkWrap: true,

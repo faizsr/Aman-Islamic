@@ -34,9 +34,9 @@ class PrayerTimesController extends GetxController {
   RxBool isLoading = RxBool(false);
 
   @override
-  void onInit() {
+  void onInit() async {
     getCurrentYearTotalDays();
-    fetchCurrentYearPrayerTimes();
+    await fetchCurrentYearPrayerTimes();
     super.onInit();
   }
 
@@ -50,18 +50,20 @@ class PrayerTimesController extends GetxController {
     log('Total Days: $totalDays, Current Day Index: $currentDayIndex');
   }
 
-  void fetchCurrentYearPrayerTimes() async {
+  Future<void> fetchCurrentYearPrayerTimes([bool today = false]) async {
+    List<DailyPrayer> days = [];
     isLoading(true);
     final result = await fetchCalendarByYearUsecase.call('2025');
     if (result != null) {
       for (var i = 1; i <= 12; i++) {
         final monthPrayerList = result.monthlyPrayers['$i'];
-        if (monthPrayerList != null) daysList.addAll(monthPrayerList);
+        if (monthPrayerList != null) days.addAll(monthPrayerList);
       }
     }
-    log('Days Length: ${daysList.length}');
+    daysList.value = days;
+    log('Days List Length: ${daysList.length}');
     isLoading(false);
-    getTodaysCalendar();
+    getTodaysCalendar(today);
     _startMonitoring();
   }
 
@@ -70,6 +72,7 @@ class PrayerTimesController extends GetxController {
     if (today) {
       isToday(true);
       index = _todaysIndex;
+      currentDayIndex.value = index;
     } else {
       index = currentDayIndex.value;
     }

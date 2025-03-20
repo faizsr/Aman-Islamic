@@ -1,15 +1,19 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/di/dependency_injection.dart';
+import 'package:aman_mobile/src/core/helper/timezone_helper.dart';
 import 'package:aman_mobile/src/core/services/background_services.dart';
 import 'package:aman_mobile/src/core/services/permission_service.dart';
+import 'package:aman_mobile/src/features/calendar/presentation/controllers/calendar_controller.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/save_location_usecase.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:get/get.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 
 class HomeController extends GetxController {
@@ -30,13 +34,11 @@ class HomeController extends GetxController {
   RxDouble latitude = 0.0.obs;
   Rx<LocationModel?> location = LocationModel().obs;
   RxBool isLocationChanged = false.obs;
-  RxString currentTimezone = RxString('');
 
   @override
   void onInit() async {
-    await getCurrentTimezone();
     await requestPermissions();
-    await _initializeLocation();
+    await _initializeLocation(false);
     super.onInit();
   }
 
@@ -46,22 +48,17 @@ class HomeController extends GetxController {
     super.onClose();
   }
 
-  Future<void> getCurrentTimezone() async {
-    tz.initializeTimeZones();
-    currentTimezone.value = await FlutterTimezone.getLocalTimezone();
-    log('Local Time Zone: $currentTimezone');
-  }
-
-  Future<void> _initializeLocation() async {
+  Future<void> _initializeLocation(bool isManual) async {
     // First, try to get cached location
     final cachedLocation = await getLocationUsecase.call();
     if (cachedLocation != null) {
+      log('Not null: ${cachedLocation.toJson()}');
       location.value = cachedLocation;
       longitude.value = cachedLocation.longitude;
       latitude.value = cachedLocation.latitude;
 
       // Start monitoring for location changes
-      _startLocationMonitoring();
+      if (!isManual) _startLocationMonitoring();
     } else {
       // If no cached location, get current location
       await getCurrentLocation();
@@ -98,7 +95,7 @@ class HomeController extends GetxController {
       isLocationChanged.value = true;
       longitude.value = newPosition.longitude;
       latitude.value = newPosition.latitude;
-      _saveLocation();
+      saveLocation();
     }
   }
 
@@ -142,13 +139,41 @@ class HomeController extends GetxController {
       );
       longitude.value = position.longitude;
       latitude.value = position.latitude;
-      await _saveLocation();
+      await saveLocation();
       _startLocationMonitoring();
     }
   }
 
-  Future<void> _saveLocation() async {
-    await saveLocationUsecase.call(longitude.value, latitude.value);
-    _initializeLocation();
+  Future<void> saveLocation({
+    bool isManual = false,
+    String? timezone,
+    double? lon,
+    double? lat,
+  }) async {
+    await saveLocationUsecase.call(
+      lon ?? longitude.value,
+      lat ?? latitude.value,
+    );
+    await _initializeLocation(isManual);
+    _refresh(isManual, timezone);
+  }
+
+  void _refresh(bool isManual, String? timezone) async {
+    _saveTimezone(isManual, timezone);
+    final prayerTimesCtlr = Get.find<PrayerTimesController>();
+    final calendarCtlr = Get.find<CalendarController>();
+    await prayerTimesCtlr.fetchCurrentYearPrayerTimes(true);
+    await calendarCtlr.fetchByYear();
+    schedulePrayerNotifications();
+  }
+
+  Future<void> _saveTimezone(bool isManual, String? newTimezone) async {
+    if (isManual && newTimezone != null) {
+      sl<TimezoneHelper>().saveTimezone(newTimezone);
+    } else {
+      tz.initializeTimeZones();
+      final timezone = await FlutterTimezone.getLocalTimezone();
+      sl<TimezoneHelper>().saveTimezone(timezone);
+    }
   }
 }

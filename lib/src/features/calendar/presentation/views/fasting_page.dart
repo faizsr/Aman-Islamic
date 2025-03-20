@@ -3,8 +3,10 @@ import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:aman_mobile/src/features/calendar/presentation/controllers/calendar_controller.dart';
 import 'package:aman_mobile/src/features/calendar/presentation/widgets/calendar_date_widget.dart';
@@ -17,6 +19,16 @@ import 'package:get/get.dart';
 
 class FastingPage extends StatelessWidget {
   const FastingPage({super.key});
+
+  void checkIn(DailyPrayer day) {
+    final fastingCtlr = Get.find<FastingController>();
+    final authCtlr = Get.find<AuthController>();
+    if (authCtlr.loggedInStatus.value) {
+      fastingCtlr.checkIn(day);
+    } else {
+      Get.toNamed(AppRouterConstants.signInEmail);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +83,7 @@ class FastingPage extends StatelessWidget {
         borderRadius: 12,
         label: isChecked ? 'Checked-in' : 'Fasting Check-in',
         bgColor: isChecked ? AppColors.teal : AppColors.green,
-        onPressed: isChecked ? null : () => fastingCtlr.checkIn(day),
+        onPressed: isChecked ? null : () => checkIn(day),
       ),
     );
   }
