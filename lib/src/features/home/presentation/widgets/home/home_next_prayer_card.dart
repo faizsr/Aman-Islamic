@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
@@ -109,7 +110,7 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
     );
   }
 
-  Container buildLocationTile(BuildContext context) {
+  Widget buildLocationTile(BuildContext context) {
     String locationText = 'UAE';
     final location = homeCtlr.location.value;
     if (location != null &&
@@ -125,35 +126,40 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
     } else if (location != null && location.country.isNotEmpty) {
       locationText = location.country;
     }
-    return Container(
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        color: AppColors.green.withValues(alpha: 0.8),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: AppColors.lightGreen,
-              shape: BoxShape.circle,
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed(AppRouterConstants.changeLocation);
+      },
+      child: Container(
+        padding: const EdgeInsets.all(2),
+        decoration: BoxDecoration(
+          color: AppColors.green.withValues(alpha: 0.8),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: AppColors.lightGreen,
+                shape: BoxShape.circle,
+              ),
+              child: Iconify(
+                AppIcons.location,
+                size: 14,
+              ),
             ),
-            child: Iconify(
-              AppIcons.location,
-              size: 14,
+            hSpace8,
+            Text(
+              locationText,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: AppColors.white),
             ),
-          ),
-          hSpace8,
-          Text(
-            locationText,
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: AppColors.white),
-          ),
-          hSpace8,
-        ],
+            hSpace8,
+          ],
+        ),
       ),
     );
   }

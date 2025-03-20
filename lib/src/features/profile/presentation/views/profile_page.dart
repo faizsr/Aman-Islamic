@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
@@ -5,6 +6,7 @@ import 'package:aman_mobile/src/features/profile/presentation/widgets/action_til
 import 'package:aman_mobile/src/features/profile/presentation/widgets/profile_action_card.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/profile_header_card.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -27,6 +29,7 @@ class ProfilePage extends StatelessWidget {
               hPadding: 16,
               vPadding: 12,
               enableBg: true,
+              onTap: () => Get.toNamed(AppRouterConstants.settings),
             ),
           ],
         ),

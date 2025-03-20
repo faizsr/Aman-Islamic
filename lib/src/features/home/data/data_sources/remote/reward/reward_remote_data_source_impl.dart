@@ -39,7 +39,7 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'];
-        log('Calendar Added Successfully $data');
+        log('Calendar Added Successfully');
         final responseCalendar = RewardCalendarModel.fromJson(data);
         final accessToken = response.data['accessToken'];
         final refreshToken = response.data['refreshToken'];

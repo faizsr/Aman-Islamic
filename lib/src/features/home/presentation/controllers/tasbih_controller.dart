@@ -1,6 +1,3 @@
-import 'dart:developer';
-
-import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calendar_usecase.dart';
 import 'package:get/get.dart';
 import 'package:haptic_feedback/haptic_feedback.dart';
@@ -31,29 +28,29 @@ class TasbihController extends GetxController {
     tempLimit.value = value;
   }
 
-  void increment() async {
-    log('Count: $count, Limit: ${limit.value}');
+  void increment(bool isLoggedIn) async {
     if (count.value == int.tryParse(limit.value)) {
       round++;
       count.value = 0;
+      // Round reached haptic
+      Haptics.vibrate(HapticsType.success);
       if (round.value == 2) {
         final now = DateTime.now();
         final date = DateTime.utc(now.year, now.month, now.day);
         final requestData = {'tasbih': true, 'createdAt': '$date'};
-        await addToCalendarUsecase.call(requestData);
+        if (isLoggedIn) await addToCalendarUsecase.call(requestData);
       }
-      // Round reached haptic
-      Haptics.vibrate(HapticsType.light);
     } else {
+      Haptics.vibrate(HapticsType.light);
       // Tap sound
-      try {
-        AudioSource source = AudioSource.asset(AppAssets.tasbihSound);
-        await player.setAudioSource(source);
-        await player.play();
-        log('Finished');
-      } catch (e) {
-        log('Exception on sound: $e');
-      }
+      // try {
+      //   AudioSource source = AudioSource.asset(AppAssets.tasbihSound);
+      //   await player.setAudioSource(source);
+      //   await player.play();
+      //   log('Finished');
+      // } catch (e) {
+      //   log('Exception on sound: $e');
+      // }
       count++;
     }
   }

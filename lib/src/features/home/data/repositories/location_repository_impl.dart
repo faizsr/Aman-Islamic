@@ -27,4 +27,17 @@ class LocationRepositoryImpl implements LocationRepository {
       await locationLocalDataSource.saveLocation(location);
     }
   }
+
+  @override
+  Future<List<LocationModel>?> searchLocation(String query,
+      [double? latitude, double? longitude]) async {
+    final searchResult = await locationRemoteDataSource.searchLocation(
+        query, latitude, longitude);
+    return searchResult;
+  }
+
+  @override
+  Future<String?> getTimezone(double longitude, double latitude) async {
+    return await locationRemoteDataSource.getTimezone(longitude, latitude);
+  }
 }

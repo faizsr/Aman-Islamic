@@ -16,33 +16,36 @@ class CalendarDateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final calendarCtlr = Get.find<CalendarController>();
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Obx(() {
-          final day = calendarCtlr.currentDay.value;
-          final gDate =
-              """${day.date?.gregorian.month['en']} ${day.date?.gregorian.day}, ${day.date?.gregorian.year}""";
-          final hDate =
-              """${day.date?.hijri.month['en']} ${day.date?.hijri.day}, ${day.date?.hijri.year}""";
-
-          return Row(
-            children: [
-              buildDateTile(
-                context: context,
-                title: 'Gregorian Calendar',
-                date: gDate,
-              ),
-              hSpace12,
-              buildDateTile(
-                context: context,
-                title: 'Islamic Calendar',
-                date: hDate,
-              ),
-            ],
-          );
-        }),
-      ],
+    return Padding(
+      padding: EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Obx(() {
+            final day = calendarCtlr.currentDay.value;
+            final gDate =
+                """${day.date?.gregorian.month['en']} ${day.date?.gregorian.day}, ${day.date?.gregorian.year}""";
+            final hDate =
+                """${day.date?.hijri.month['en']} ${day.date?.hijri.day}, ${day.date?.hijri.year}""";
+      
+            return Row(
+              children: [
+                buildDateTile(
+                  context: context,
+                  title: 'Gregorian Calendar',
+                  date: gDate,
+                ),
+                hSpace12,
+                buildDateTile(
+                  context: context,
+                  title: 'Islamic Calendar',
+                  date: hDate,
+                ),
+              ],
+            );
+          }),
+        ],
+      ),
     );
   }
 

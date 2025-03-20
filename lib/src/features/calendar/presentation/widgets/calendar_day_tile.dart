@@ -14,12 +14,14 @@ class CalendarDayTile extends StatefulWidget {
     required this.isSelected,
     required this.day,
     required this.isFasting,
+    required this.isBgDark,
   });
 
   final bool isToday;
   final bool isSelected;
   final DailyPrayer day;
   final bool isFasting;
+  final bool isBgDark;
 
   @override
   State<CalendarDayTile> createState() => _CalendarDayTileState();
@@ -66,14 +68,15 @@ class _CalendarDayTileState extends State<CalendarDayTile> {
               children: [
                 Text(
                   widget.day.date!.gregorian.day,
-                  style: Theme.of(context).textTheme.labelLarge,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: widget.isBgDark ? AppColors.white : null),
                 ),
                 Text(
                   widget.day.date!.hijri.day,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: AppColors.black.withValues(alpha: 0.4)),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: widget.isBgDark
+                          ? AppColors.white.withValues(alpha: 0.6)
+                          : AppColors.black.withValues(alpha: 0.4)),
                 ),
               ],
             ),

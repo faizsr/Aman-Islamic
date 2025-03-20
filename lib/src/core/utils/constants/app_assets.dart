@@ -37,8 +37,6 @@ class AppAssets {
   static String lightLamp = 'assets/images/light-lamp.png';
   static String tasbihBorder = 'assets/images/tasbih-border.png';
   static String tasbihCounterBase = 'assets/images/tasbih-counter-base.png';
-  // Tasbih Sounds
-  static String tasbihSound = 'assets/audio/tasbih.mp3';
 
   // Hadith books Images
   static String alSilsilaSahiha = 'assets/images/hadiths/al-silsila-sahiha.jpg';

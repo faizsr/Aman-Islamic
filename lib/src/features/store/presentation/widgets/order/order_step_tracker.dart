@@ -4,6 +4,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/store/data/models/order_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class OrderStepTracker extends StatelessWidget {
   const OrderStepTracker({
@@ -104,10 +105,10 @@ class TrackingStep extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  trackingStep.title!,
+                  '${trackingStep.title!} ${(trackingStep.isCompleted! ? 'on ${trackingStep.time}' : '')}',
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
-                const SizedBox(height: 8.0),
+                vSpace8,
                 Text(
                   trackingStep.subtitle!,
                   maxLines: 2,
@@ -131,39 +132,47 @@ class TrackingStepData {
   final String? subtitle;
   final String? title;
   final bool? isCompleted;
+  final String? time;
 
   TrackingStepData({
     this.icon,
     this.title,
     this.subtitle,
     this.isCompleted,
+    this.time,
   });
 
   static List<TrackingStepData> getSteps(OrderModel order) {
+    const timeStyle = "dd-MM-yyyy 'at' hh:mm a";
     final steps = [
       TrackingStepData(
         icon: Icons.shopping_cart,
         title: 'Order Placed',
         subtitle: 'Your order has been placed successfully.',
         isCompleted: order.orderStatus?.initiated.isStatus,
+        time: DateFormat(timeStyle).format(order.orderStatus!.initiated.time),
       ),
       TrackingStepData(
         icon: Icons.local_shipping,
         title: 'Shipped',
         subtitle: 'Your order has been shipped.',
         isCompleted: order.orderStatus?.shipped.isStatus,
+        time: DateFormat(timeStyle).format(order.orderStatus!.shipped.time),
       ),
       TrackingStepData(
         icon: Icons.store,
         title: 'Out for Delivery',
         subtitle: 'Your order is out for delivery.',
         isCompleted: order.orderStatus?.outForDelivery.isStatus,
+        time: DateFormat(timeStyle)
+            .format(order.orderStatus!.outForDelivery.time),
       ),
       TrackingStepData(
         icon: Icons.home,
         title: 'Delivered',
         subtitle: 'Your order has been delivered.',
         isCompleted: order.orderStatus?.delivered.isStatus,
+        time: DateFormat(timeStyle).format(order.orderStatus!.delivered.time),
       ),
       if (order.orderStatus!.cancelled.isCancelled)
         TrackingStepData(
@@ -171,6 +180,7 @@ class TrackingStepData {
           title: 'Cancelled',
           subtitle: 'Your order has been cancelled.',
           isCompleted: order.orderStatus?.cancelled.isCancelled,
+          time: DateFormat(timeStyle).format(order.orderStatus!.cancelled.time),
         ),
     ];
 

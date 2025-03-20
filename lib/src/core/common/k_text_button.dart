@@ -20,6 +20,7 @@ class KTextButton extends StatelessWidget {
   final void Function()? onPressed;
   final bool labelLarge;
   final bool isLoading;
+  final AlignmentGeometry? alignment;
 
   const KTextButton({
     super.key,
@@ -36,6 +37,7 @@ class KTextButton extends StatelessWidget {
     this.onPressed,
     this.labelLarge = false,
     this.isLoading = false,
+    this.alignment,
   });
 
   @override
@@ -52,6 +54,7 @@ class KTextButton extends StatelessWidget {
             color: borderColor ?? AppColors.transparent,
           ),
         ),
+        alignment: alignment,
       ),
       icon: icon.isNotEmpty
           ? Iconify(icon, size: iconSize, color: iconColor)

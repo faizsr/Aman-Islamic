@@ -15,7 +15,6 @@ class CalendarRemoteDataSourceImpl implements CalendarRemoteDataSource {
 
   @override
   Future<CalendarModel?> fetchByYear(String year) async {
-    // final year = DateTime.now().year;
     CalendarModel? calendarModel;
     final dio = Dio();
 
@@ -25,9 +24,6 @@ class CalendarRemoteDataSourceImpl implements CalendarRemoteDataSource {
       final response = await dio.get(
         '${ApiConstants.calendarBaseUrl}/$year',
         queryParameters: {
-          // 'country': location?.countryCode ?? 'IN',
-          // 'state': location?.region ?? 'Kerala',
-          // 'city': location?.place ?? 'Perinthalmanna',
           'latitude': location?.latitude ?? '9.9312',
           'longitude': location?.longitude ?? '76.2673',
           'method': 3,
@@ -36,6 +32,7 @@ class CalendarRemoteDataSourceImpl implements CalendarRemoteDataSource {
       );
 
       if (response.statusCode == 200) {
+        log('Calendar Fetched Successfully');
         calendarModel = CalendarModel.fromJson(response.data['data']);
         final accessToken = response.data['accessToken'];
         final refreshToken = response.data['refreshToken'];

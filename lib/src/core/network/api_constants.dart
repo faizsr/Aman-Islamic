@@ -11,6 +11,8 @@ class ApiConstants {
   static String mapboxApiKey =
       'pk.eyJ1IjoiMzY5ZGVncmVldWFlIiwiYSI6ImNtNmtkbHJ5czBheGMyaW9sc2FiajB2c3kifQ.Gap9GZIuX2IvLRlW1VWsRA';
 
+  static String mapboxTileId = '369degreeuae.3g6un3yo';
+
   // Hosted URL
   static String baseUrl = 'https://server.amanislamic.com/user/e-com';
   static String socketBaseUrl = 'https://server.amanislamic.com';

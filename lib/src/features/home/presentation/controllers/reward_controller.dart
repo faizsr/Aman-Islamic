@@ -53,7 +53,6 @@ class RewardController extends GetxController {
     final now = DateTime.now();
     final startDate = DateTime.utc(now.year - 2, 1, 1);
     final todaysDate = DateTime.utc(now.year, now.month, now.day);
-    log('Today UTC Date: $todaysDate');
 
     final result = await getCalendarUsecase.call(startDate);
     if (result.isNotEmpty) rewardCalendar.value = result;
@@ -93,11 +92,9 @@ class RewardController extends GetxController {
     DailyPrayer calendar,
     String prayerTime,
   ) async {
-    log('PrayerTime: $prayerTime');
     final now = DateTime.now();
     final createdAt = convertToDateTime('00:00 00', calendar);
     final tempTime = convertToDateTime(prayerTime, calendar);
-    log('Created At: ${createdAt.toIso8601String()} $tempTime');
     Map<String, dynamic> requestData = {};
     requestData = {'prayer': name.name};
 

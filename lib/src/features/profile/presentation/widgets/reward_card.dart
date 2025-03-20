@@ -3,6 +3,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class RewardCard extends StatelessWidget {
   const RewardCard({
@@ -30,8 +31,9 @@ class RewardCard extends StatelessWidget {
               ),
               vSpace4,
               Text(
-                'created',
-                // reward.createdAt?.formatDate() ?? '',
+                DateFormat('dd-MM-yyy hh:mm a')
+                    .format(reward.createdAt!)
+                    .toString(),
                 style: Theme.of(context)
                     .textTheme
                     .bodyMedium
@@ -76,7 +78,7 @@ class RewardCard extends StatelessWidget {
         text = 'Reciting quran for 30 minutes';
       case 'sunnah':
         text = 'Performing sunnah';
-      case 'jummah':
+      case 'jumah':
         text = 'Attending jummah';
     }
     return text;

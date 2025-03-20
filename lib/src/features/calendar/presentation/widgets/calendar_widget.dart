@@ -12,9 +12,11 @@ class CalendarWidget extends StatefulWidget {
   const CalendarWidget({
     super.key,
     this.isFasting = false,
+    this.isBgDark = false,
   });
 
   final bool isFasting;
+  final bool isBgDark;
 
   @override
   State<CalendarWidget> createState() => _CalendarWidgetState();
@@ -109,15 +111,17 @@ class _CalendarWidgetState extends State<CalendarWidget> {
       isToday: isToday,
       isSelected: isSelected,
       isFasting: widget.isFasting,
+      isBgDark: widget.isBgDark,
     );
   }
 
   Container buildTopBar() {
     return Container(
+      // margin: widget.isBgDark ? EdgeInsets.fromLTRB(8, 8, 8, 0) : null,
       padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: AppColors.green,
+        color: widget.isBgDark ? AppColors.lightGreen : AppColors.green,
       ),
       child: Row(
         children: List.generate(

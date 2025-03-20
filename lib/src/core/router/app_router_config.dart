@@ -10,8 +10,10 @@ import 'package:aman_mobile/src/features/hadith/presentation/bindings/hadith_bin
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/bindings/location_bindings.dart';
 import 'package:aman_mobile/src/features/home/presentation/bindings/qibla_bindings.dart';
 import 'package:aman_mobile/src/features/home/presentation/bindings/tasbih_bindings.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/change_location_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/donation_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_view_page.dart';
@@ -24,6 +26,7 @@ import 'package:aman_mobile/src/features/prayer/presentation/views/introduction_
 import 'package:aman_mobile/src/features/profile/presentation/views/daily_checklist_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/settings_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_settings_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/cart_bindings.dart';
@@ -220,6 +223,17 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.introduction,
       page: () => IntroductionPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.settings,
+      page: () => SettingsPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.changeLocation,
+      page: () => ChangeLocationPage(),
+      binding: LocationBindings(),
       transition: Transition.fade,
     ),
   ];
