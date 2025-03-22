@@ -3,6 +3,7 @@ import 'package:aman_mobile/src/core/helper/timezone_helper.dart';
 import 'package:aman_mobile/src/features/calendar/data/models/calendar_day_model.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
+import 'package:timezone/data/latest_all.dart' as tz;
 
 String convertToLocalTime(String time, String sourceTimezone) {
   String timeStr = time.split(' ')[0];
@@ -18,6 +19,7 @@ String convertToLocalTime(String time, String sourceTimezone) {
   // Use provided date or current date
   final date = DateTime.now();
 
+  tz.initializeTimeZones();
   // Create DateTime in the source timezone
   final sourceLocation = tz.getLocation(sourceTimezone);
   final sourceTzDateTime = tz.TZDateTime(

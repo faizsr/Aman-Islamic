@@ -101,9 +101,9 @@ class ChangeLocationPage extends StatelessWidget {
     return Expanded(
       child: Obx(() {
         return ListView.separated(
-          padding: EdgeInsets.all(12),
+          padding: EdgeInsets.fromLTRB(0, 4, 0, 4),
           itemCount: locationCtlr.searchResults.length,
-          separatorBuilder: (context, index) => vSpace16,
+          separatorBuilder: (context, index) => vSpace2,
           itemBuilder: (context, index) {
             final location = locationCtlr.searchResults[index];
             String title = [
@@ -142,8 +142,8 @@ class ChangeLocationPage extends StatelessWidget {
         await locationCtlr.getTimezone(location.latitude, location.longitude);
         Get.back();
       },
-      child: Container(
-        color: AppColors.transparent,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(12, 8, 12, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

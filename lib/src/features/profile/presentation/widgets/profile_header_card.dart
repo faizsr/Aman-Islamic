@@ -80,7 +80,9 @@ class ProfileHeaderCard extends StatelessWidget {
                     children: [
                       KRichText(
                         text1: 'Salaam, ',
-                        text2: isLoggedIn ? user.name : 'tap to Log in',
+                        text2: isLoggedIn
+                            ? user.name.capitalize ?? ''
+                            : 'tap to Log in',
                         disableUnderline: true,
                         textStyle: Theme.of(context)
                             .textTheme
@@ -115,7 +117,7 @@ class ProfileHeaderCard extends StatelessWidget {
                   onSelected: (value) {
                     if (value == 'Logout') {
                       authCtlr.logout();
-                     prayerTimesCtlr.getTodaysCalendar(true) ;
+                      prayerTimesCtlr.getTodaysCalendar(true);
                       rewardCtlr.disconnectSocket();
                       rewardCtlr.disposeValues();
                     }

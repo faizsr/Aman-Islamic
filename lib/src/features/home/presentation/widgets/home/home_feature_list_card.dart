@@ -3,7 +3,6 @@ import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
@@ -18,16 +17,17 @@ class HomeFeatureListCard extends StatefulWidget {
 }
 
 class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
-  double height = 90;
-  bool showMore = false;
-  bool showAnimation = false;
+  // double height = 90;
+  double height = 185;
+  bool showMore = true;
+  bool showAnimation = true;
   int currentPage = 0;
 
-  void enableAnimation() async {
-    await Future.delayed(const Duration(milliseconds: 300));
-    showAnimation = true;
-    setState(() {});
-  }
+  // void enableAnimation() async {
+  //   await Future.delayed(const Duration(milliseconds: 300));
+  //   showAnimation = true;
+  //   setState(() {});
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +41,11 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
         color: AppColors.green,
         borderRadius: BorderRadius.circular(10),
       ),
-      onEnd: () async {
-        showMore = height == 185 ? true : false;
-        setState(() {});
-        enableAnimation();
-      },
+      // onEnd: () async {
+      //   showMore = height == 185 ? true : false;
+      //   setState(() {});
+      //   enableAnimation();
+      // },
       child: Column(
         children: [
           Expanded(
@@ -59,20 +59,21 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
                   children: [
                     vSpace16,
                     firstFeatureRow(context),
-                    if (showMore) ...[
-                      vSpace20,
-                      secondFeatureRow(context),
-                    ]
+                    // if (showMore) ...[
+                    vSpace20,
+                    secondFeatureRow(context),
+                    // ]
                   ],
                 ),
-                if (height == 185) thirdFeatureRow(context),
+                // if (height == 185) thirdFeatureRow(context),
+                thirdFeatureRow(context),
               ],
             ),
           ),
-          if (showMore) ...[
-            buildPageIndicator(),
-            vSpace12,
-          ]
+          // if (showMore) ...[
+          buildPageIndicator(),
+          vSpace12,
+          // ]
         ],
       ),
     );
@@ -86,12 +87,12 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          buildFeatureTile(
-            title: 'Masjid',
-            context: context,
-            image: AppAssets.masjid,
-            onTap: () => Get.toNamed(AppRouterConstants.masjidLocator),
-          ),
+          // buildFeatureTile(
+          //   title: 'Masjid',
+          //   context: context,
+          //   image: AppAssets.masjid,
+          //   onTap: () => Get.toNamed(AppRouterConstants.masjidLocator),
+          // ),
           buildFeatureTile(
             title: 'Donation',
             context: context,
@@ -104,6 +105,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             image: AppAssets.nintyNinenNames,
             onTap: () => Get.toNamed(AppRouterConstants.names),
           ),
+          Spacer(),
           Spacer(),
           Spacer(),
         ],
@@ -143,11 +145,17 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             image: AppAssets.tasbih,
             onTap: () => Get.toNamed(AppRouterConstants.tasbih),
           ),
+          // buildFeatureTile(
+          //   title: 'Store',
+          //   context: context,
+          //   image: AppAssets.store,
+          //   onTap: () => Get.toNamed(AppRouterConstants.store),
+          // ),
           buildFeatureTile(
-            title: 'Store',
+            title: 'Masjid',
             context: context,
-            image: AppAssets.store,
-            onTap: () => Get.toNamed(AppRouterConstants.store),
+            image: AppAssets.masjid,
+            onTap: () => Get.toNamed(AppRouterConstants.masjidLocator),
           ),
         ],
       ),
@@ -182,16 +190,22 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
           image: AppAssets.hadith,
           onTap: () => Get.toNamed(AppRouterConstants.hadithBooks),
         ),
+        // buildFeatureTile(
+        //   title: showMore ? 'Less' : 'More',
+        //   context: context,
+        //   svg: showMore ? AppIcons.less : AppIcons.more,
+        //   onTap: () {
+        //     showMore = false;
+        //     showAnimation = false;
+        //     height == 185 ? height = 90 : height = 90 + 95;
+        //     setState(() {});
+        //   },
+        // ),
         buildFeatureTile(
-          title: showMore ? 'Less' : 'More',
+          title: 'Store',
           context: context,
-          svg: showMore ? AppIcons.less : AppIcons.more,
-          onTap: () {
-            showMore = false;
-            showAnimation = false;
-            height == 185 ? height = 90 : height = 90 + 95;
-            setState(() {});
-          },
+          image: AppAssets.store,
+          onTap: () => Get.toNamed(AppRouterConstants.store),
         ),
       ],
     );

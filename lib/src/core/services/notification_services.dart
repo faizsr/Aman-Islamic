@@ -94,6 +94,7 @@ class NotiServices {
         actions: [
           AndroidNotificationAction('pray_now', 'Pray Now'),
         ],
+        autoCancel: false,
         enableVibration: true,
         audioAttributesUsage: AudioAttributesUsage.alarm,
       ),

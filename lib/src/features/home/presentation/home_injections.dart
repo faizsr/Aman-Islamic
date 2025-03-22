@@ -47,6 +47,7 @@ import 'package:aman_mobile/src/features/home/domain/usecases/search_location_us
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
+import 'package:aman_mobile/src/features/prayer/presentation/controller/youtube_video_controller.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -180,4 +181,5 @@ Future<void> initHomeInjections() async {
     listenRewardStreamUsecase: sl(),
     fetchCurrentUserUsecase: sl(),
   ));
+  Get.put(YoutubeVideoController());
 }

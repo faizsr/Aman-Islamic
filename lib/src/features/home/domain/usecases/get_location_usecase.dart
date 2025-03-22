@@ -6,7 +6,7 @@ class GetLocationUsecase {
 
   GetLocationUsecase({required this.locationRepository});
 
-  Future<LocationModel?> call() async {
-    return await locationRepository.getLocation();
+  Future<LocationModel?> call([double? lon, double? lat]) async {
+    return await locationRepository.getLocation(lon: lon, lat: lat);
   }
 }

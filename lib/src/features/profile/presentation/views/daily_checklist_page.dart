@@ -1,6 +1,7 @@
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/checklist_card.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/daily_checklist_appbar.dart';
@@ -16,10 +17,11 @@ class DailyChecklistPage extends StatefulWidget {
 
 class _DailyChecklistPageState extends State<DailyChecklistPage> {
   final userCtlr = Get.find<UserController>();
+  final authCtlr = Get.find<AuthController>();
 
   @override
   void initState() {
-    userCtlr.fetchRewards();
+    userCtlr.fetchRewards(authCtlr.loggedInStatus.value);
     super.initState();
   }
 

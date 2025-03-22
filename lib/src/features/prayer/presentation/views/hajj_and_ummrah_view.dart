@@ -9,9 +9,7 @@ import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HajjAndUmmrahView extends StatelessWidget {
-  const HajjAndUmmrahView({
-    super.key,
-  });
+  const HajjAndUmmrahView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -20,18 +18,15 @@ class HajjAndUmmrahView extends StatelessWidget {
       child: ListView(
         physics: const BouncingScrollPhysics(),
         children: [
+          vSpace16,
           YoutubeVideoCard(
             title: 'Makkah Live',
-            thumbnailUrl:
-                'https://img.youtube.com/vi/tko4c06NJeA/maxresdefault.jpg',
-            videoUrl: 'https://www.youtube.com/watch?v=tko4c06NJeA',
+            videoId: 'tko4c06NJeA',
           ),
           vSpace16,
           YoutubeVideoCard(
             title: 'Madina Live',
-            thumbnailUrl:
-                'https://img.youtube.com/vi/j_JS9cYi234/maxresdefault.jpg',
-            videoUrl: 'https://www.youtube.com/watch?v=j_JS9cYi234',
+            videoId: 'j_JS9cYi234',
           ),
           vSpace16,
           buildListTile(
@@ -91,3 +86,9 @@ class HajjAndUmmrahView extends StatelessWidget {
     );
   }
 }
+
+// YoutubeVideoCard(
+//   title: 'Madina Live',
+//   videoUrl: 'https://www.youtube.com/watch?v=j_JS9cYi234',
+//   thumbnailUrl: 'https://img.youtube.com/vi/j_JS9cYi234/maxresdefault.jpg',
+// ),

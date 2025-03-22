@@ -10,10 +10,14 @@ class UserController extends GetxController {
   Rx<RewardModel> reward = RewardModel().obs;
   RxBool isLoading = RxBool(false);
 
-  void fetchRewards() async {
+  void fetchRewards([bool isLoggedIn = false]) async {
     isLoading(true);
-    final result = await fetchRewardsUsecase.call();
-    if (result != null) reward.value = result;
+    if (isLoggedIn) {
+      final result = await fetchRewardsUsecase.call();
+      if (result != null) reward.value = result;
+    } else {
+      reward.value = RewardModel();
+    }
     isLoading(false);
   }
 }
