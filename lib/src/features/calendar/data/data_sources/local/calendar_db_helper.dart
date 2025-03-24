@@ -31,7 +31,6 @@ class CalendarDbHelper {
     required String year,
     required CalendarModel calendar,
   }) async {
-    log('Called Save Calendar Before DB Initialization');
     final key = 'calendar_$year';
 
     try {

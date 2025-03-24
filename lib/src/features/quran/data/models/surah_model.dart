@@ -36,14 +36,20 @@ class SurahModel {
       var ayahList = json['ayahs'] as List;
       ayahs = ayahList.map((i) => AyahModel.fromJson(i)).toList();
     }
+    if (json['verses'] != null) {
+      var ayahList = json['verses'] as List;
+      ayahs = ayahList.map((i) => AyahModel.fromJson(i)).toList();
+    }
 
     return SurahModel(
-      number: json['number'],
-      arName: json['name'],
-      enName: json['englishName'],
-      enNameTranslation: json['englishNameTranslation'],
-      numberOfAyahs: json['numberOfAyahs'] ?? ayahs.length,
-      revelationType: json['revelationType'],
+      number: json['id'] ?? json['number'],
+      arName: json['name'] ?? '',
+      enName: json['transliteration'] ?? json['englishName'] ?? '',
+      enNameTranslation:
+          json['translation'] ?? json['englishNameTranslation'] ?? '',
+      numberOfAyahs:
+          json['total_verses'] ?? json['numberOfAyahs'] ?? ayahs.length ?? 0,
+      revelationType: json['type'] ?? json['revelationType'],
       ayahs: ayahs,
     );
   }
@@ -54,5 +60,6 @@ class SurahModel {
         'englishName': enName,
         'englishNameTranslation': enNameTranslation,
         'revelationType': revelationType,
+        // 'ayahs': ayahs.map((e) => e.toJson()).toList(),
       };
 }

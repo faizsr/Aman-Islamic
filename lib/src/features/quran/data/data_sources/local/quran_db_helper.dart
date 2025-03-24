@@ -53,6 +53,7 @@ class QuranDbHelper {
   }) async {
     try {
       final key = 'type_$type-recitor_$recitor';
+      log('Quran Key: $key');
 
       Box quranBox = await Hive.openBox(key);
       if (quranBox.isOpen && quranBox.isNotEmpty) {

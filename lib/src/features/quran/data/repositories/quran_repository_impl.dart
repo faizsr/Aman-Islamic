@@ -25,10 +25,11 @@ class QuranRepositoryImpl implements QuranRepository {
     required String recitor,
   }) async {
     // Getting data from local
+    log('On Fetch $type $recitor');
     final surahs = await quranLocalDataSource.fetchWholeQuran(type, recitor);
     // Checking if its empty and calling api and saving
     if (surahs.isEmpty) {
-      final quran = await quranRemoteDataSource.fetchWholeQuran(recitor);
+      final quran = await quranRemoteDataSource.fetchWholeQuran(type, recitor);
       quranLocalDataSource.saveWholeQuran(type, recitor, quran);
       log('Fetched $type $recitor Quran From API: ${quran.length}');
       return quran;

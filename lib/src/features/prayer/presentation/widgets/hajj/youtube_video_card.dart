@@ -31,14 +31,17 @@ class _YoutubeVideoCardState extends State<YoutubeVideoCard> {
   YoutubePlayerController? _playerCtlr;
 
   Future<void> _launchUrl() async {
-    if (!widget.thumbnail) {
+    if (widget.thumbnail) {
+      indexChangeNotifier.value = 1;
+      prayerTabIndex.value = 1;
+    } else {
       _playerCtlr!.dispose();
       _videoCtlr.disposeValues();
-    }
-    final url = 'https://www.youtube.com/watch?v=${widget.videoId}';
-    final Uri uri = Uri.parse(url);
-    if (!await launchUrl(uri, mode: LaunchMode.inAppBrowserView)) {
-      throw Exception('Could not launch $url');
+      final url = 'https://www.youtube.com/watch?v=${widget.videoId}';
+      final Uri uri = Uri.parse(url);
+      if (!await launchUrl(uri, mode: LaunchMode.inAppBrowserView)) {
+        throw Exception('Could not launch $url');
+      }
     }
   }
 

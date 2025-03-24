@@ -29,7 +29,7 @@ class QiblaController extends GetxController {
   void onInit() async {
     isLoading(true);
     await checkPermission();
-    // await getCurrentLocation();
+    await getCurrentLocation();
     isLoading(false);
     super.onInit();
   }

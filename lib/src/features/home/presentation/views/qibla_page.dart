@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:developer' as logger;
 
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
@@ -52,7 +51,6 @@ class _QiblaPageState extends State<QiblaPage>
             stream: FlutterCompass.events,
             builder: (context, snapshot) {
               final direction = snapshot.data?.heading ?? 0;
-              logger.log('Direction: $direction');
               final qiblaAngle = qiblaCtlr.getQiblaAngle(direction);
               final text = qiblaCtlr.getDirectionText(qiblaAngle);
               final isMecca = qiblaAngle.abs() <= 5;

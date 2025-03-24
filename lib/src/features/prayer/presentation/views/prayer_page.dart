@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:aman_mobile/src/features/prayer/presentation/views/hajj_and_ummrah_view.dart';
 import 'package:aman_mobile/src/features/prayer/presentation/views/salah_view.dart';
 import 'package:aman_mobile/src/features/prayer/presentation/widgets/prayer_page_appbar.dart';
@@ -21,18 +19,15 @@ class _PrayerPageState extends State<PrayerPage>
 
   @override
   void initState() {
-    log('On Init State');
     controller = TabController(length: 2, vsync: this);
     controller.index = 0;
     tabBarViews = [const SalahView(), HajjAndUmmrahView()];
-    // For navigating to youtube video page
-    prayerTabIndex.value = 0;
+    controller.addListener(() {
+      prayerTabIndex.value = controller.index;
+    });
+    // For navigating to youtube video pageapp
     prayerTabIndex.addListener(() {
-      log('Inside');
-      if (mounted) {
-        log('Inside Working');
-        controller.animateTo(prayerTabIndex.value);
-      }
+      if (mounted) controller.animateTo(prayerTabIndex.value);
     });
     super.initState();
   }

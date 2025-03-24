@@ -10,7 +10,6 @@ class QiblaRemoteDataSourceImpl implements QiblaRemoteDataSource {
   @override
   Future<double?> getQibla(double longitude, double latitude) async {
     final url = '${ApiConstants.qiblaBaseUrl}/$latitude/$longitude';
-    log('Qibla Url: $url');
 
     try {
       final response = await dio.get(url);

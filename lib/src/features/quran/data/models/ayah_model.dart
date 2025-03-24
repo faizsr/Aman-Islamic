@@ -37,15 +37,15 @@ class AyahModel {
 
   factory AyahModel.fromJson(Map<String, dynamic> json) {
     return AyahModel(
-      number: json['number'] ?? 0,
-      text: json['text'],
+      number: json['id'] ?? json['number'] ?? 0,
+      text: json['transliteration'] ?? json['text'] ?? '',
       audio: json['audio'] ?? '',
-      numberInSurah: json['numberInSurah'],
-      juz: json['juz'],
-      manzil: json['manzil'],
-      page: json['page'],
-      ruku: json['ruku'],
-      hizbQuarter: json['hizbQuarter'],
+      numberInSurah: json['id'] ?? json['numberInSurah'] ?? 0,
+      juz: json['juz'] ?? 0,
+      manzil: json['manzil'] ?? 0,
+      page: json['page'] ?? 0,
+      ruku: json['ruku'] ?? 0,
+      hizbQuarter: json['hizbQuarter'] ?? 0,
     );
   }
 
