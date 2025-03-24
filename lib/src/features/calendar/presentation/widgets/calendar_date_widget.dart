@@ -27,7 +27,7 @@ class CalendarDateWidget extends StatelessWidget {
                 """${day.date?.gregorian.month['en']} ${day.date?.gregorian.day}, ${day.date?.gregorian.year}""";
             final hDate =
                 """${day.date?.hijri.month['en']} ${day.date?.hijri.day}, ${day.date?.hijri.year}""";
-      
+
             return Row(
               children: [
                 buildDateTile(

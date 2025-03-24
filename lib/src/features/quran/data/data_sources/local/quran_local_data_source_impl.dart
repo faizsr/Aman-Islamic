@@ -44,7 +44,8 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
 
   @override
   Future<List<SurahModel>> fetchWholeQuran(String type, String recitor) async {
-    final result = await quranDbHelper.getWholeQuran(type: type, recitor: recitor);
+    final result =
+        await quranDbHelper.getWholeQuran(type: type, recitor: recitor);
     // log('Result $type $recitor: ${result[0].toMap()}');
     return result;
   }
