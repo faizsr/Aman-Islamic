@@ -107,10 +107,15 @@ class AyatTile extends StatelessWidget {
   }
 
   Align buildSubTitle(BuildContext context) {
+    String text = 'TRANSLATED';
+    final quranCtlr = Get.find<QuranController>();
+    if (quranCtlr.selectedTextRecitor.value == 'en.uthmani') {
+      text = 'TRANSLITERATION';
+    }
     return Align(
       alignment: Alignment.centerLeft,
       child: Text(
-        'TRANSLATED',
+        text,
         style: Theme.of(context)
             .textTheme
             .bodySmall

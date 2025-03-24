@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
@@ -69,43 +70,36 @@ class HomeHeader extends StatelessWidget {
         child: Row(
           children: [
             if (isLoggedIn) ...[
-              hSpace12,
-              Image.asset(
-                AppAssets.pointCoin,
-                width: 16,
-              ),
-              hSpace8,
-              Text(
-                '$totalPoints',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: AppColors.white),
-              ),
-              hSpace8,
+              GestureDetector(
+                onTap: () {
+                  Get.toNamed(AppRouterConstants.rewardHistory);
+                },
+                child: Row(
+                  children: [
+                    hSpace12,
+                    Image.asset(
+                      AppAssets.pointCoin,
+                      width: 16,
+                    ),
+                    hSpace8,
+                    Text(
+                      '$totalPoints',
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelLarge
+                          ?.copyWith(color: AppColors.white),
+                    ),
+                    hSpace8,
+                  ],
+                ),
+              )
             ],
-            // if (!isLoggedIn) ...[
-            //   hSpace12,
-            //   GestureDetector(
-            //     onTap: () {
-            //       if (!isLoggedIn) {
-            //         Get.toNamed(AppRouterConstants.signInEmail);
-            //       }
-            //     },
-            //     child: Text(
-            //       'Tap to Login!',
-            //       style: Theme.of(context)
-            //           .textTheme
-            //           .labelLarge
-            //           ?.copyWith(color: AppColors.white),
-            //     ),
-            //   ),
-            //   hSpace8,
-            // ],
             GestureDetector(
               onTap: () {
                 if (!isLoggedIn) {
                   Get.toNamed(AppRouterConstants.signInEmail);
+                } else {
+                  indexChangeNotifier.value = 3;
                 }
               },
               child: Container(

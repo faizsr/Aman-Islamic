@@ -3,12 +3,14 @@ import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:flutter/material.dart';
 
 class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
-  final double height;
-
   const PrayerPageAppbar({
     super.key,
+    this.tabController,
     this.height = kToolbarHeight,
   });
+
+  final double height;
+  final TabController? tabController;
 
   @override
   Size get preferredSize => Size.fromHeight(height + 40);
@@ -32,6 +34,7 @@ class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
         child: Align(
           alignment: Alignment.centerLeft,
           child: TabBar(
+            controller: tabController,
             padding: const EdgeInsets.all(0),
             indicatorPadding: EdgeInsets.zero,
             labelPadding: const EdgeInsets.fromLTRB(16, 0, 16, 0),

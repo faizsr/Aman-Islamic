@@ -7,7 +7,6 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
-import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/qibla_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/widgets/qibla/compass_widget.dart';
 import 'package:flutter/material.dart';
@@ -24,17 +23,17 @@ class QiblaPage extends StatefulWidget {
 
 class _QiblaPageState extends State<QiblaPage>
     with SingleTickerProviderStateMixin {
-  final homeCtlr = Get.find<HomeController>();
+  // final homeCtlr = Get.find<HomeController>();
   final qiblaCtlr = Get.find<QiblaController>();
 
-  @override
-  void initState() {
-    final location = homeCtlr.location.value;
-    if (location != null) {
-      qiblaCtlr.getQiblaDirection(location.longitude, location.latitude);
-    }
-    super.initState();
-  }
+  // @override
+  // void initState() {
+  //   final location = homeCtlr.location.value;
+  //   if (location != null) {
+  //     qiblaCtlr.getQiblaDirection();
+  //   }
+  //   super.initState();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +134,7 @@ class _QiblaPageState extends State<QiblaPage>
           icon: AppIcons.location,
           iconColor: AppColors.black,
           iconSize: 18,
-          label: homeCtlr.location.value?.place ?? '',
+          label: qiblaCtlr.location.value,
           labelWeight: FontWeight.normal,
         );
       }),

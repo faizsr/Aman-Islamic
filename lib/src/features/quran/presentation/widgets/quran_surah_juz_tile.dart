@@ -39,9 +39,9 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
       onTap: () async {
         if (widget.juz != null) {
           quranCtlr.fetchJuzByNumber(widget.count - 1);
-            audioCtlr.createPlayList(
-              audioJuzSurahs: quranCtlr.audioJuzSurahs,
-            );
+          audioCtlr.createPlayList(
+            audioJuzSurahs: quranCtlr.audioJuzSurahs,
+          );
         } else {
           quranCtlr.fetchSurahByNumber(widget.count);
           audioCtlr.createPlayList(

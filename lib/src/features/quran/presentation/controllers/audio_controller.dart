@@ -65,8 +65,7 @@ class AudioController extends GetxController {
       log('Error in setting audio source: $e');
     }
     isLoading(false);
-    log('PlayList Completed');
-    log('Playlist 1: $_playList');
+    log('PlayList Length: ${_playList.length}');
   }
 
   // To update looping the audio of the playlist

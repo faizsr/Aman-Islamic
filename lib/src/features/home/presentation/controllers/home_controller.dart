@@ -52,7 +52,7 @@ class HomeController extends GetxController {
     // First, try to get cached location
     final cachedLocation = await getLocationUsecase.call();
     if (cachedLocation != null) {
-      log('Not null: ${cachedLocation.toJson()}');
+      log('Cached Location: ${cachedLocation.toJson()}');
       location.value = cachedLocation;
       longitude.value = cachedLocation.longitude;
       latitude.value = cachedLocation.latitude;

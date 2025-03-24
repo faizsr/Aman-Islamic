@@ -38,7 +38,7 @@ class HomeEarnImanPoints extends StatelessWidget {
             style: subTitleStyle ?? AppTextstyles.subTitleLg,
           ),
         ),
-        subTitleStyle != null ? vSpace8 : vSpace2,
+        subTitleStyle != null ? vSpace8 : vSpace4,
         SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(lPadding, 0, 14, 0),
           scrollDirection: Axis.horizontal,

@@ -46,8 +46,8 @@ class _RewardHistoryPageState extends State<RewardHistoryPage> {
         return ListView(
           shrinkWrap: true,
           children: [
-            if (rewardsForMonth.isNotEmpty) buildListview(rewardsForMonth),
             if (rewardsForToday.isNotEmpty) buildListview(rewardsForToday),
+            if (rewardsForMonth.isNotEmpty) buildListview(rewardsForMonth),
           ],
         );
       }),

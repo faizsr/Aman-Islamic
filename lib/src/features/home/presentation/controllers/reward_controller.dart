@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
+import 'package:aman_mobile/src/core/common/custom_snackbar.dart';
 import 'package:aman_mobile/src/core/helper/date_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/features/auth/domain/usecases/fetch_current_user_usecase.dart';
@@ -160,10 +161,15 @@ class RewardController extends GetxController {
 
   void listenToRewardStream() {
     listenRewardStreamUsecase.call().listen((data) {
+      final earnedPoint = data['rewards'] - totalPoints.value;
       if (data != null) {
         totalPoints.value = data['rewards'];
       }
-      log('total points: $totalPoints');
+      log('total points: $totalPoints $earnedPoint');
+      showCustomSnackbar(
+        type: SnackType.info,
+        content: 'Congrats You Have Earned $earnedPoint Point',
+      );
     });
   }
 

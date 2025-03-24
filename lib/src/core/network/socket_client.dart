@@ -23,9 +23,8 @@ class SocketClient {
           _baseUrl,
           io.OptionBuilder()
               .setTransports(['websocket'])
-              .disableAutoConnect()
-              .disableReconnection()
-              // .enableAutoConnect()
+              .enableAutoConnect()
+              .enableReconnection()
               .setExtraHeaders({'auth': accessToken})
               .build());
 

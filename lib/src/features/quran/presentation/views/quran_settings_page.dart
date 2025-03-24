@@ -45,6 +45,10 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
             vSpace20,
             separator3,
             vSpace20,
+            buildTitle('TRANSLITERATION', context),
+            vSpace8,
+            buildTransliteraionsList(),
+            vSpace20,
             buildTitle('TRANSLATION', context),
             vSpace8,
             buildTranslationsList()
@@ -91,6 +95,10 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
         },
       ),
     );
+  }
+
+  Widget buildTransliteraionsList() {
+    return buildLangTile('en', 'en.uthmani', '🇺🇸', 'English', 16.0, 'ltr');
   }
 
   Obx buildLangTile(

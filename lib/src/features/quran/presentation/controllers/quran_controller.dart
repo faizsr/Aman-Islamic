@@ -80,7 +80,9 @@ class QuranController extends GetxController {
       recitor: 'quran-simple',
     );
     translatedQuran.value = await fetchWholeQuranUsecase.call(
-      type: 'text',
+      type: selectedTextRecitor.value == 'en.uthmani'
+          ? 'transliteration'
+          : 'text',
       recitor: selectedTextRecitor.value,
     );
     audioQuran.value = await fetchWholeQuranUsecase.call(
@@ -92,38 +94,46 @@ class QuranController extends GetxController {
 
   Future<void> downloadTranslation(String recitor) async {
     downloadingRecitor.add(recitor);
-    final result =
-        await fetchWholeQuranUsecase.call(type: 'text', recitor: recitor);
+    final result = await fetchWholeQuranUsecase.call(
+      type: recitor == 'en.uthmani' ? 'transliteration' : 'text',
+      recitor: recitor,
+    );
     if (result.isNotEmpty) quranRecitorList.add(recitor);
     downloadingRecitor.remove(recitor);
   }
 
   Future<void> downloadAudio(String recitor) async {
     downloadingRecitor.add(recitor);
-    final result =
-        await fetchWholeQuranUsecase.call(type: 'audio', recitor: recitor);
+    final result = await fetchWholeQuranUsecase.call(
+      type: 'audio',
+      recitor: recitor,
+    );
     if (result.isNotEmpty) quranRecitorList.add(recitor);
     downloadingRecitor.remove(recitor);
   }
 
   Future<void> selectTranslation(
-      String recitor, double fontsize, String textDir) async {
-    translatedQuran.value =
-        await fetchWholeQuranUsecase.call(type: 'text', recitor: recitor);
+    String recitor,
+    double fontsize,
+    String textDir,
+  ) async {
+    translatedQuran.value = await fetchWholeQuranUsecase.call(
+      type: recitor == 'en.uthmani' ? 'transliteration' : 'text',
+      recitor: recitor,
+    );
+
     selectedLangFontSize.value = fontsize;
     selectedLangTextDir.value = textDir;
     if (!isJuz.value) fetchSurahByNumber(currentSurahNo.value);
     if (isJuz.value) fetchJuzByNumber(currentJuzNo.value);
-    saveSettings(
-      textRecitor: recitor,
-      fontSize: fontsize,
-      textDir: textDir,
-    );
+    saveSettings(textRecitor: recitor, fontSize: fontsize, textDir: textDir);
   }
 
   Future<void> selectAudio(String recitor) async {
-    audioQuran.value =
-        await fetchWholeQuranUsecase.call(type: 'audio', recitor: recitor);
+    audioQuran.value = await fetchWholeQuranUsecase.call(
+      type: 'audio',
+      recitor: recitor,
+    );
     selectedAudioRecitor.value = recitor;
     if (!isJuz.value) fetchSurahByNumber(currentSurahNo.value);
     if (isJuz.value) fetchJuzByNumber(currentJuzNo.value);
@@ -137,9 +147,7 @@ class QuranController extends GetxController {
     translatedSurah.value = translatedQuran.firstWhere(
       (surah) => surah.number == number,
     );
-    audioSurah.value = audioQuran.firstWhere(
-      (surah) => surah.number == number,
-    );
+    audioSurah.value = audioQuran.firstWhere((surah) => surah.number == number);
   }
 
   void fetchJuzByNumber(int number) async {
@@ -238,10 +246,22 @@ class QuranController extends GetxController {
   void saveDuration(DateTime startTime, DateTime endTime) async {
     final now = DateTime.now();
     final createdAt = DateTime.utc(now.year, now.month, now.day, 0, 0, 0, 0, 0);
-    final startUtc = DateTime.utc(startTime.year, startTime.month,
-        startTime.day, startTime.hour, startTime.minute, startTime.second);
-    final endUtc = DateTime.utc(endTime.year, endTime.month, endTime.day,
-        endTime.hour, endTime.minute, endTime.second);
+    final startUtc = DateTime.utc(
+      startTime.year,
+      startTime.month,
+      startTime.day,
+      startTime.hour,
+      startTime.minute,
+      startTime.second,
+    );
+    final endUtc = DateTime.utc(
+      endTime.year,
+      endTime.month,
+      endTime.day,
+      endTime.hour,
+      endTime.minute,
+      endTime.second,
+    );
     final difference = endTime.difference(startTime);
     final seconds = difference.inSeconds;
 
@@ -290,6 +310,8 @@ class QuranController extends GetxController {
       selectedLangTextDir.value = result['textDirection'];
       selectedAudioRecitor.value = result['audioRecitor'];
     }
-    log('Translation: $isTranslatedLayout, Text Recitor: $selectedTextRecitor, Audio Recitor: $selectedAudioRecitor');
+    log(
+      'Translation: $isTranslatedLayout, Text Recitor: $selectedTextRecitor, Audio Recitor: $selectedAudioRecitor',
+    );
   }
 }

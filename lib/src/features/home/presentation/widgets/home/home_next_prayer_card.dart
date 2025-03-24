@@ -111,7 +111,7 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
   }
 
   Widget buildLocationTile(BuildContext context) {
-    String locationText = 'UAE';
+    String locationText = '';
     final location = homeCtlr.location.value;
     if (location != null &&
         location.place.isNotEmpty &&
@@ -149,15 +149,17 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
                 size: 14,
               ),
             ),
-            hSpace8,
-            Text(
-              locationText,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: AppColors.white),
-            ),
-            hSpace8,
+            if (locationText.isNotEmpty) ...[
+              hSpace8,
+              Text(
+                locationText,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(color: AppColors.white),
+              ),
+              hSpace8,
+            ]
           ],
         ),
       ),

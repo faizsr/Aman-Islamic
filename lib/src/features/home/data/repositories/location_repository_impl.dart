@@ -13,7 +13,11 @@ class LocationRepositoryImpl implements LocationRepository {
   });
 
   @override
-  Future<LocationModel?> getLocation() async {
+  Future<LocationModel?> getLocation({double? lon, double? lat}) async {
+    if (lon != null && lat != null) {
+      final location = await locationRemoteDataSource.getLocation(lon, lat);
+      return location;
+    }
     final localLocation = await locationLocalDataSource.getLocation();
     return localLocation;
   }
