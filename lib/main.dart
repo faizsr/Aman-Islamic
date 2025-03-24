@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Aman Islamic',
+      title: 'Aman App',
       theme: AppTheme.light,
       themeMode: ThemeMode.light,
       initialRoute: AppRouterConstants.main,
