@@ -52,14 +52,10 @@ class ActionTileWidget extends StatelessWidget {
             : BoxDecoration(
                 border: Border(
                   top: tBorder
-                      ? BorderSide(
-                          color: AppColors.black.withValues(alpha: 0.15),
-                        )
+                      ? BorderSide(color: Theme.of(context).colorScheme.outline)
                       : BorderSide(color: AppColors.transparent),
                   bottom: bBorder
-                      ? BorderSide(
-                          color: AppColors.black.withValues(alpha: 0.15),
-                        )
+                      ? BorderSide(color: Theme.of(context).colorScheme.outline)
                       : BorderSide(color: AppColors.transparent),
                 ),
               ),

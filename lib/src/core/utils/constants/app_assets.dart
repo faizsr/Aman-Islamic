@@ -2,6 +2,7 @@ class AppAssets {
   static String amanLogo = 'assets/images/aman_logo.png';
   static String artBoard = 'assets/images/art_board.png';
   static String artBoard2 = 'assets/images/art_board_2.png';
+  static String artBoard3 = 'assets/images/art_board_3.png';
   static String mosque = 'assets/images/mosque.png';
   static String mosque2 = 'assets/images/mosque_2.png';
   static String pointCoin = 'assets/images/point_coin.png';
@@ -37,6 +38,8 @@ class AppAssets {
   static String lightLamp = 'assets/images/light-lamp.png';
   static String tasbihBorder = 'assets/images/tasbih-border.png';
   static String tasbihCounterBase = 'assets/images/tasbih-counter-base.png';
+  static String tasbihCounterBaseDark =
+      'assets/images/tasbih-counter-base-dark.png';
 
   // Hadith books Images
   static String alSilsilaSahiha = 'assets/images/hadiths/al-silsila-sahiha.jpg';
@@ -52,6 +55,8 @@ class AppAssets {
 
   static String dailyChecklist = 'assets/images/daily-checklist.png';
 
+  static String hadith2 = 'assets/images/hadith_2.png';
+
   // Order Success
   static String orderSuccess = 'assets/lottie/order_success.json';
 
@@ -63,6 +68,10 @@ class AppAssets {
       'assets/images/recitors/abu-bakr-ash-shaatri.jpeg';
   static String alafasy = 'assets/images/recitors/alafasy.jpg';
   static String muhammadJibreel = 'assets/images/recitors/muhammad-jibreel.jpg';
+
+  // Privacy policy
+  static String privacyPolicy = 'assets/markdown/privacy_policy.md';
+  static String termsAndCondtions = 'assets/markdown/terms_and_conditions.md';
 
   // Bismillah Text Svg
   static String bismillah =

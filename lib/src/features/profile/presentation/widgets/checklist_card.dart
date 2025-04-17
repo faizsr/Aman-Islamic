@@ -70,7 +70,11 @@ class ChecklistCard extends StatelessWidget {
                   Text(
                     '+$points Iman Points',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.black.withValues(alpha: 0.8)),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodySmall!
+                            .color!
+                            .withValues(alpha: 0.7)),
                   ),
                 ],
               )

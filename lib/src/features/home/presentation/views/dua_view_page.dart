@@ -1,6 +1,5 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/di/dependency_injection.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/home/data/models/dua_model.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/dua_controller.dart';
@@ -32,8 +31,8 @@ class _DuaViewPageState extends State<DuaViewPage> {
       appBar: CustomAppbar(
         title: title,
         border: false,
-        bgColor: AppColors.white,
         centerTitle: true,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: Obx(() {
         return ListView.separated(

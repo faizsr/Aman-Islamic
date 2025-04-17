@@ -34,22 +34,20 @@ class _NamesOfAllahListPageState extends State<NamesOfAllahListPage> {
       appBar: CustomAppbar(
         border: false,
         centerTitle: true,
-        bgColor: AppColors.white,
         title: '99 Names Of Allah',
+        bgColor: Theme.of(context).primaryColor,
       ),
-      body: Obx(
-        () {
-          return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-            itemCount: nameCtlr.namesOfAllah.length,
-            separatorBuilder: (context, index) => vSpace16,
-            itemBuilder: (context, index) {
-              final name = nameCtlr.namesOfAllah[index];
-              return buildCard(name, context);
-            },
-          );
-        },
-      ),
+      body: Obx(() {
+        return ListView.separated(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+          itemCount: nameCtlr.namesOfAllah.length,
+          separatorBuilder: (context, index) => vSpace16,
+          itemBuilder: (context, index) {
+            final name = nameCtlr.namesOfAllah[index];
+            return buildCard(name, context);
+          },
+        );
+      }),
     );
   }
 
@@ -101,7 +99,9 @@ class _NamesOfAllahListPageState extends State<NamesOfAllahListPage> {
               vSpace12,
               Text(
                 name.transliteration,
-                style: AppTextstyles.subTitleLg,
+                style: AppTextstyles.subTitleLg.copyWith(
+                  color: Theme.of(context).textTheme.bodyLarge!.color,
+                ),
               ),
               Text(
                 name.meaning,

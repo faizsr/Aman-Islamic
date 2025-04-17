@@ -24,7 +24,7 @@ class TasbihCounterPage extends StatelessWidget {
       body: Stack(
         children: [
           buildBackground(),
-          buildBgMosque(h),
+          if (!Get.isDarkMode) buildBgMosque(h),
           SafeArea(
             child: Column(
               children: [
@@ -52,12 +52,13 @@ class TasbihCounterPage extends StatelessWidget {
           KIconButton(
             icon: AppIcons.edit,
             iconSize: 22,
+            color: Theme.of(context).textTheme.labelLarge!.color,
             onPressed: () {
               showModalBottomSheet(
                 context: context,
                 isScrollControlled: true,
                 shape: const RoundedRectangleBorder(),
-                backgroundColor: AppColors.white,
+                backgroundColor: Theme.of(context).primaryColor,
                 builder: (context) => const TasbihSettingBottomSheet(),
               ).then((value) {
                 // Reseting back to selected limit
@@ -89,7 +90,7 @@ class TasbihCounterPage extends StatelessWidget {
       left: 0,
       right: 0,
       child: Opacity(
-        opacity: 0.3,
+        opacity: Get.isDarkMode ? 0.6 : 0.3,
         child: Transform.scale(
           scale: 2.2,
           child: Image.asset(AppAssets.artBoard2),

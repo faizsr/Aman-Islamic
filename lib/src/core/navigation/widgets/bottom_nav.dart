@@ -14,7 +14,7 @@ class BottomNav extends StatelessWidget {
       valueListenable: indexChangeNotifier,
       builder: (context, int newIndex, _) {
         return Container(
-          decoration: const BoxDecoration(color: Colors.white),
+          decoration: BoxDecoration(color: Theme.of(context).primaryColor),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
@@ -64,7 +64,7 @@ class BottomNav extends StatelessWidget {
         indexChangeNotifier.value = index;
       },
       child: AnimatedContainer(
-        color: Colors.white,
+        color: Theme.of(context).primaryColor,
         duration: const Duration(milliseconds: 250),
         padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         child: Column(
@@ -75,7 +75,7 @@ class BottomNav extends StatelessWidget {
               height: 3,
               width: selected ? 35 : 0,
               decoration: BoxDecoration(
-                color: AppColors.green,
+                color: Theme.of(context).indicatorColor,
                 borderRadius: BorderRadius.circular(20),
               ),
             ),

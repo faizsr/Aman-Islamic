@@ -70,7 +70,5 @@ Future<void> initQuranInjections() async {
       saveQuranSettingsUsecase: sl(),
     ),
   );
-  Get.put(
-    AudioController(),
-  );
+  Get.put(AudioController());
 }

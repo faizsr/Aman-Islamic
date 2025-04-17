@@ -3,7 +3,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/prayer/presentation/views/introduction_page.dart';
-import 'package:aman_mobile/src/features/prayer/presentation/widgets/hajj/youtube_video_card.dart';
+import 'package:aman_mobile/src/features/prayer/presentation/widgets/hajj/youtube_video_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
@@ -19,14 +19,14 @@ class HajjAndUmmrahView extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         children: [
           vSpace16,
-          YoutubeVideoCard(
+          YoutubeVideoPreview(
             title: 'Makkah Live',
-            videoId: 'tko4c06NJeA',
+            videoId: 'pnf7icrlXjc',
           ),
           vSpace16,
-          YoutubeVideoCard(
+          YoutubeVideoPreview(
             title: 'Madina Live',
-            videoId: 'j_JS9cYi234',
+            videoId: 'rHWSRMcGGBQ',
           ),
           vSpace16,
           buildListTile(

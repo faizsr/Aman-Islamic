@@ -15,7 +15,8 @@ class HowToPraySalah extends StatelessWidget {
       children: [
         Text(
           'How to Pray Salah?',
-          style: AppTextstyles.subTitlemd.copyWith(color: AppColors.green),
+          style: AppTextstyles.subTitlemd
+              .copyWith(color: Theme.of(context).colorScheme.onPrimary),
         ),
         vSpace4,
         Container(
@@ -23,7 +24,7 @@ class HowToPraySalah extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                AppColors.green.withValues(alpha: 0.2),
+                AppColors.green.withValues(alpha: 0.1),
                 AppColors.green.withValues(alpha: 0.4),
               ],
               begin: Alignment.bottomCenter,
@@ -49,15 +50,17 @@ class HowToPraySalah extends StatelessWidget {
                     ?.copyWith(fontFamily: sfPro),
               ),
               vSpace12,
-              const BulletText(
-                  'Standing upright (Qiyam) while reciting verses from the Quran'),
+              buildBulletText(
+                'Standing upright (Qiyam) while reciting verses from the Quran',
+              ),
               vSpace8,
-              const BulletText('Bowing down (Ruku) with hands on knees'),
+              buildBulletText('Bowing down (Ruku) with hands on knees'),
               vSpace8,
-              const BulletText('Rising back to standing position (Qiyam)'),
+              buildBulletText('Rising back to standing position (Qiyam)'),
               vSpace8,
-              const BulletText(
-                  'Prostrating (Sujud) with forehead, nose, palms, knees, and toes touching the ground'),
+              buildBulletText(
+                'Prostrating (Sujud) with forehead, nose, palms, knees, and toes touching the ground',
+              ),
             ],
           ),
         ),
@@ -65,7 +68,7 @@ class HowToPraySalah extends StatelessWidget {
         Container(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
           decoration: BoxDecoration(
-            color: AppColors.green.withValues(alpha: 0.2),
+            color: AppColors.green.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
@@ -79,19 +82,23 @@ class HowToPraySalah extends StatelessWidget {
                     ?.copyWith(fontFamily: sfPro),
               ),
               vSpace12,
-              const BulletText('Fajr (Dawn prayer) - two rakah'),
+              buildBulletText('Fajr (Dawn prayer) - two rakah'),
               vSpace8,
-              const BulletText('Dhuhr (Noon prayer) - four rakah'),
+              buildBulletText('Dhuhr (Noon prayer) - four rakah'),
               vSpace8,
-              const BulletText('Asr (Afternoon prayer) - four rakah'),
+              buildBulletText('Asr (Afternoon prayer) - four rakah'),
               vSpace8,
-              const BulletText('Maghrib (Sunset prayer) - three rakah'),
+              buildBulletText('Maghrib (Sunset prayer) - three rakah'),
               vSpace8,
-              const BulletText('Isha (Night prayer) - four rakah'),
+              buildBulletText('Isha (Night prayer) - four rakah'),
             ],
           ),
         ),
       ],
     );
+  }
+
+  BulletText buildBulletText(String text) {
+    return BulletText(text);
   }
 }

@@ -18,16 +18,16 @@ class IntroductionPage extends StatelessWidget {
     final data = loadHajjAndUmrahData();
 
     final subTitleStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
-        color: AppColors.green.withValues(alpha: 0.4),
+        color: AppColors.lightGreen,
         fontFamily: sfPro,
         fontWeight: FontWeight.bold);
 
     return Scaffold(
       appBar: CustomAppbar(
         title: isHajj ? 'Introduction to Hajj' : 'Introduction to Ummrah',
-        bgColor: AppColors.white,
         borderLight: true,
         centerTitle: true,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: isHajj
           ? buildHajjIntroduction(data, context, subTitleStyle)

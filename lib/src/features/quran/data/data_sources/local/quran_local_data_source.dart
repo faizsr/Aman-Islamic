@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/features/quran/data/models/quran_settings_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 
 abstract class QuranLocalDataSource {
@@ -10,13 +11,7 @@ abstract class QuranLocalDataSource {
 
   Future<List<String>> getSavedRecitors();
 
-  Future<void> saveSettings({
-    required bool translation,
-    required String textRecitor,
-    required String audioRecitor,
-    required double fontSize,
-    required String textDir,
-  });
+  Future<void> saveSettings({required QuranSettings quranSettings});
 
-  Future<dynamic> getSavedSettings();
+  Future<QuranSettings?> getSavedSettings();
 }

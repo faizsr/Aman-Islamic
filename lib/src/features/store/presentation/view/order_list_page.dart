@@ -40,7 +40,7 @@ class _OrderListPageState extends State<OrderListPage> {
         appBar: CustomAppbar(
           title: 'Your Orders',
           borderLight: true,
-          bgColor: AppColors.white,
+          bgColor: Theme.of(context).primaryColor,
           border: isLoading ? true : false,
         ),
         body: isLoading

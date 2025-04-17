@@ -109,7 +109,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     return CalendarDayTile(
       day: day,
       isToday: isToday,
-      isSelected: isSelected,
+      isSelected: isSelected, 
       isFasting: widget.isFasting,
       isBgDark: widget.isBgDark,
     );

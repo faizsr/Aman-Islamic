@@ -98,6 +98,7 @@ class _CheckoutAddressCardState extends State<CheckoutAddressCard> {
                   value: 'address',
                   groupValue: 'address',
                   border: true,
+                  onChanged: (val) {},
                 );
               },
             ),

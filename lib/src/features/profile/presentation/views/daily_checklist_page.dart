@@ -1,5 +1,5 @@
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
-import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
@@ -30,27 +30,37 @@ class _DailyChecklistPageState extends State<DailyChecklistPage> {
     double h = ResponsiveHelper.getHeight(context);
 
     return Scaffold(
-      body: Column(
-        children: [
-          DailyChecklistAppbar(h: h),
-          Expanded(
-            child: ListView.separated(
-              shrinkWrap: true,
-              itemCount: checkLists.length,
-              separatorBuilder: (context, index) => vSpace16,
-              padding: EdgeInsets.all(16),
-              itemBuilder: (context, index) {
-                final checklist = checkLists[index];
-                return ChecklistCard(
-                  icon: checklist.icon,
-                  title: checklist.title,
-                  points: checklist.points,
-                  isCheck: checklist.isChecked,
-                  action: checklist.action,
-                );
-              },
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            leading: const SizedBox.shrink(),
+            toolbarHeight: h / 3.5,
+            expandedHeight: h / 2.8,
+            backgroundColor: AppColors.white,
+            flexibleSpace: DailyChecklistAppbar(h: h),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final checklist = checkLists[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: ChecklistCard(
+                      icon: checklist.icon,
+                      title: checklist.title,
+                      points: checklist.points,
+                      isCheck: checklist.isChecked,
+                      action: checklist.action,
+                    ),
+                  );
+                },
+                childCount: checkLists.length,
+              ),
             ),
-          )
+          ),
         ],
       ),
     );

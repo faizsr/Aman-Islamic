@@ -26,12 +26,12 @@ class CalendarController extends GetxController {
     super.onInit();
   }
 
-  Future<void> fetchByYear() async {
-    isLoading(true);
+  Future<void> fetchByYear([bool loading = true]) async {
+    if (loading) isLoading(true);
     final result = await fetchCalendarByYearUsecase.call('2025');
     if (result != null) calendar.value = result;
     selectDate(null, true);
-    isLoading(false);
+    if (loading) isLoading(false);
   }
 
   List<DailyPrayer?> getExtentedCalendar(List<DailyPrayer> monthlyCalendar) {

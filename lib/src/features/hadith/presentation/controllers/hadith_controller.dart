@@ -52,7 +52,6 @@ class HadithController extends GetxController {
   void fetchAllBooks() async {
     if (books.isEmpty) {
       isLoading(true);
-
       final result = await fetchAllHadithBooksUsecase.call();
       log('Books Length: ${result.length}');
       if (result.isNotEmpty) books.value = result;
@@ -73,7 +72,9 @@ class HadithController extends GetxController {
     isLoading3(true);
     final result = await fetchAllHadithsUsecase.call(book, chapter);
     log('Hadiths: ${result.length}');
-    if (result.isNotEmpty) hadiths.value = result;
+    if (result.isNotEmpty) {
+      hadiths.value = result;
+    }
     isLoading3(false);
   }
 

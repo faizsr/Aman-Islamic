@@ -34,7 +34,7 @@ class _SignUpPageState extends State<SignUpPage> {
       enablaBackBtn: true,
       child: Scaffold(
         backgroundColor: AppColors.transparent,
-        appBar: AppBar(toolbarHeight: 0),
+           appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.green),
         body: SafeArea(
           child: AuthLayoutBuilder(
             child: Column(

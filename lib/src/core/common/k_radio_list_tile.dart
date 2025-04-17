@@ -2,7 +2,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 
-class KRadioListTile extends StatelessWidget {
+class KRadioListTile<T> extends StatelessWidget {
   const KRadioListTile({
     super.key,
     required this.title,
@@ -18,7 +18,7 @@ class KRadioListTile extends StatelessWidget {
   final dynamic value;
   final dynamic groupValue;
   final bool border;
-  final void Function(String?)? onChanged;
+  final void Function(T?)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class KRadioListTile extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         border: border
-            ? Border.all(color: AppColors.green.withValues(alpha: 0.2))
+            ? Border.all(color: Theme.of(context).colorScheme.outline)
             : null,
         borderRadius: BorderRadius.circular(8),
       ),
@@ -35,7 +35,7 @@ class KRadioListTile extends StatelessWidget {
           splashColor: AppColors.transparent,
           highlightColor: AppColors.transparent,
         ),
-        child: RadioListTile<String>(
+        child: RadioListTile<T>(
           activeColor: AppColors.green,
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,

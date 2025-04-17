@@ -1,4 +1,3 @@
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
@@ -34,10 +33,13 @@ class RewardCard extends StatelessWidget {
                 DateFormat('dd-MM-yyy hh:mm a')
                     .format(reward.createdAt!)
                     .toString(),
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: AppColors.black.withValues(alpha: 0.5)),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.color!
+                          .withValues(alpha: 0.6),
+                    ),
               ),
             ],
           ),

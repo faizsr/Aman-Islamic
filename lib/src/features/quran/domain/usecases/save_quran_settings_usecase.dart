@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/features/quran/data/models/quran_settings_model.dart';
 import 'package:aman_mobile/src/features/quran/domain/repositories/quran_repository.dart';
 
 class SaveQuranSettingsUsecase {
@@ -5,14 +6,7 @@ class SaveQuranSettingsUsecase {
 
   SaveQuranSettingsUsecase({required this.quranRepository});
 
-  Future<void> call(bool translation, String textRecitor,
-      String audioRecitor, double fontSize, String textDir) async {
-    quranRepository.saveSettings(
-      textDir: textDir,
-      fontSize: fontSize,
-      translation: translation,
-      textRecitor: textRecitor,
-      audioRecitor: audioRecitor,
-    );
+  Future<void> call(QuranSettings quranSettings) async {
+    quranRepository.saveSettings(quranSettings: quranSettings);
   }
 }

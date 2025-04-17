@@ -1,15 +1,21 @@
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:flutter/material.dart';
 
-class ProductDescriptionText extends StatelessWidget {
+class ProductDescriptionText extends StatefulWidget {
   const ProductDescriptionText({
     super.key,
     required this.product,
   });
 
   final ProductModel product;
+
+  @override
+  State<ProductDescriptionText> createState() => _ProductDescriptionTextState();
+}
+
+class _ProductDescriptionTextState extends State<ProductDescriptionText> {
+  bool _isExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -19,25 +25,50 @@ class ProductDescriptionText extends StatelessWidget {
         Text(
           'Item description',
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: AppColors.black.withValues(alpha: 0.6), fontFamily: sfPro),
+                color: Theme.of(context)
+                    .textTheme
+                    .labelLarge!
+                    .color!
+                    .withValues(alpha: 0.7),
+                fontFamily: sfPro,
+              ),
         ),
-        vSpace8,
+        const SizedBox(height: 8),
         Text(
-          product.description,
+          _isExpanded || widget.product.description.length <= 150
+              ? widget.product.description
+              : "${widget.product.description.substring(0, 150)}...",
           style: Theme.of(context)
               .textTheme
               .bodySmall
               ?.copyWith(fontFamily: sfPro),
         ),
-        // vSpace8,
-        // Text(
-        //   'View More',
-        //   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        //       color: AppColors.black.withValues(alpha: 0.4),
-        //       decoration: TextDecoration.underline,
-        //       decorationColor: AppColors.black.withValues(alpha: 0.4),
-        //       fontFamily: sfPro),
-        // ),
+        const SizedBox(height: 8),
+        if (widget.product.description.length > 150)
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                _isExpanded = !_isExpanded;
+              });
+            },
+            child: Text(
+              _isExpanded ? 'View Less' : 'View More',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context)
+                        .textTheme
+                        .labelLarge!
+                        .color!
+                        .withValues(alpha: 0.5),
+                    decoration: TextDecoration.underline,
+                    decorationColor: Theme.of(context)
+                        .textTheme
+                        .labelLarge!
+                        .color!
+                        .withValues(alpha: 0.4),
+                    fontFamily: sfPro,
+                  ),
+            ),
+          ),
       ],
     );
   }

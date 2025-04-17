@@ -1,6 +1,5 @@
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/common/k_radio_list_tile.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/store/presentation/controllers/product_controller.dart';
@@ -17,7 +16,7 @@ class SortbyBottomSheet extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(4, 8, 4, 8),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Theme.of(context).primaryColor,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       child: Obx(() {
@@ -27,8 +26,9 @@ class SortbyBottomSheet extends StatelessWidget {
             Row(
               children: [
                 KIconButton(
-                  icon: AppIcons.arrowLeft,
                   iconSize: 14,
+                  icon: AppIcons.arrowLeft,
+                  color: Theme.of(context).appBarTheme.foregroundColor,
                 ),
                 hSpace8,
                 Text(

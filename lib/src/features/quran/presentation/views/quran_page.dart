@@ -36,7 +36,7 @@ class QuranPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.surahs.length,
         separatorBuilder: (context, index) => Column(
-          children: [separator3],
+          children: [Get.isDarkMode ? dHSeperator : lHSeperator],
         ),
         itemBuilder: (context, index) => SurahJuzTile(
           count: index + 1,
@@ -55,7 +55,7 @@ class QuranPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.juzs.length,
         separatorBuilder: (context, index) => Column(
-          children: [separator3],
+          children: [Get.isDarkMode ? dHSeperator : lHSeperator],
         ),
         itemBuilder: (context, index) => SurahJuzTile(
           count: index + 1,

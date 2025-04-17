@@ -44,17 +44,16 @@ class StepByStepCard extends StatelessWidget {
               ),
               Text(
                 'Guide',
-                style: titleStyle?.copyWith(color: AppColors.green),
+                style: titleStyle?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary),
               ),
               vSpace4,
               SizedBox(
                 width: w / 1.9,
                 child: Text(
                   'Master the essential steps of Salah with this comprehensive prayer guide according to the Sunnah.',
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: AppColors.green),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary),
                 ),
               ),
               vSpace32,

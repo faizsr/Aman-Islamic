@@ -1,6 +1,8 @@
-import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
+import 'package:aman_mobile/src/core/common/loading_skelton.dart';
+import 'package:aman_mobile/src/core/common/network_image_with_loader.dart';
+import 'package:aman_mobile/src/core/common/shimmer_animate.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
@@ -44,7 +46,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
     double w = ResponsiveHelper.getWidth(context);
 
     return Scaffold(
-      appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.white),
+      appBar: AppBar(toolbarHeight: 0),
       body: MediaQuery.removePadding(
         context: context,
         removeTop: true,
@@ -52,8 +54,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           final product = productCtlr.product.value;
           return Stack(
             children: [
-              if (productCtlr.isSingleLoading.value) KCircularLoading(),
-              if (!productCtlr.isSingleLoading.value)
+              if (productCtlr.isSingleLoading.value) ...[
+                buildLoading(w, h),
+              ] else if (productCtlr.product.value != null)
                 ListView(
                   children: [
                     Padding(
@@ -61,7 +64,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          buildProductImage(w, h, product),
+                          buildProductImage(w, h, product!),
                           vSpace12,
                           buildNameAndPrice(product, context),
                           vSpace16,
@@ -75,19 +78,27 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                     ),
                     ActionTileWidget(
                       title: 'Return Policy',
-                      titleClr: AppColors.black.withValues(alpha: 0.6),
                       tBorder: true,
                       titleBold: true,
                       hPadding: 16,
                       trailingText: 'No Returns',
+                      titleClr: Theme.of(context)
+                          .textTheme
+                          .labelLarge!
+                          .color!
+                          .withValues(alpha: 0.7),
                     ),
                     ActionTileWidget(
                       title: 'Est. delivery',
-                      titleClr: AppColors.black.withValues(alpha: 0.6),
                       titleBold: true,
                       tBorder: true,
                       hPadding: 16,
                       trailingText: 'Min. 7 working days',
+                      titleClr: Theme.of(context)
+                          .textTheme
+                          .labelLarge!
+                          .color!
+                          .withValues(alpha: 0.7),
                     ),
                     vSpace20,
                   ],
@@ -125,7 +136,8 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         hSpace12,
         Text(
           'AED ${product.price}',
-          style: AppTextstyles.subTitleLg,
+          style: AppTextstyles.subTitleLg
+              .copyWith(color: Theme.of(context).colorScheme.onPrimary),
         ),
       ],
     );
@@ -213,11 +225,48 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         child: PageView.builder(
           itemCount: product.images.length,
           itemBuilder: (context, index) {
-            return Image.network(
+            return NetworkImageWithLoader(
               product.images[index],
               fit: BoxFit.cover,
             );
           },
+        ),
+      ),
+    );
+  }
+
+  ShimmerAnimate buildLoading(double w, double h) {
+    return ShimmerAnimate(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: w,
+              height: h / 2,
+              decoration: BoxDecoration(
+                color: AppColors.lightGreen.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+            vSpace16,
+            Row(
+              children: [
+                Expanded(flex: 3, child: LoadingSkelton(height: 24)),
+                hSpace20,
+                Expanded(child: LoadingSkelton(height: 24)),
+              ],
+            ),
+            vSpace24,
+            LoadingSkelton(width: w / 2),
+            vSpace12,
+            LoadingSkelton(),
+            vSpace12,
+            LoadingSkelton(),
+            vSpace12,
+            LoadingSkelton(),
+          ],
         ),
       ),
     );

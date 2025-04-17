@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/features/quran/data/models/quran_settings_model.dart';
 import 'package:aman_mobile/src/features/quran/domain/repositories/quran_repository.dart';
 
 class FetchQuranSettingsUsecase {
@@ -5,7 +6,7 @@ class FetchQuranSettingsUsecase {
 
   FetchQuranSettingsUsecase({required this.quranRepository});
 
-  Future<dynamic> call() async {
+  Future<QuranSettings?> call() async {
     return await quranRepository.getSavedSettings();
   }
 }

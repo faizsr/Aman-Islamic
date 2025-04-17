@@ -45,7 +45,7 @@ class RewardController extends GetxController {
   @override
   void onInit() async {
     fetchRewardCalendar();
-    await getTotalRewards();
+    getTotalRewards();
     connectSocket();
     super.onInit();
   }
@@ -73,6 +73,7 @@ class RewardController extends GetxController {
 
     bool foundCalendar = false;
     for (var calendar in rewardCalendar) {
+      log('Reward Calendar Length: ${rewardCalendar.length}');
       if (calendar.createdAt == currentDate) {
         currentCalendar.value = calendar;
         foundCalendar = true;

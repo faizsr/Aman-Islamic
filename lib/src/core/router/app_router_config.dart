@@ -11,14 +11,17 @@ import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_l
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/bindings/location_bindings.dart';
-import 'package:aman_mobile/src/features/home/presentation/bindings/qibla_bindings.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/privacy_policy_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/terms_and_conditions_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/theme_switch_page.dart';
+import 'package:aman_mobile/src/features/qibla_finder/presentation/bindings/qibla_bindings.dart';
 import 'package:aman_mobile/src/features/home/presentation/bindings/tasbih_bindings.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/change_location_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/donation_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/dua_view_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/names_of_allah_list_page.dart';
-import 'package:aman_mobile/src/features/home/presentation/views/qibla_page.dart';
+import 'package:aman_mobile/src/features/qibla_finder/presentation/views/qibla_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/tasbih_counter_page.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/bindings/masjid_locator_bindings.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/views/mosque_list_page.dart';
@@ -27,8 +30,11 @@ import 'package:aman_mobile/src/features/profile/presentation/views/daily_checkl
 import 'package:aman_mobile/src/features/profile/presentation/views/edit_profile_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/reward_history_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/settings_page.dart';
+import 'package:aman_mobile/src/features/quran/presentation/views/quran_fontsize_editor_page.dart';
+import 'package:aman_mobile/src/features/quran/presentation/views/quran_layout_editor_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_settings_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
+import 'package:aman_mobile/src/features/splash/presentation/view/splash_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/cart_bindings.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/order_bindings.dart';
 import 'package:aman_mobile/src/features/store/presentation/bindings/product_bindings.dart';
@@ -41,12 +47,17 @@ import 'package:aman_mobile/src/features/store/presentation/view/product_detail_
 import 'package:aman_mobile/src/features/store/presentation/view/product_filter_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/product_search_list_page.dart';
 import 'package:aman_mobile/src/features/store/presentation/view/store_products_list_page.dart';
-import 'package:aman_mobile/src/features/zakat_calculator/presentation/bindings/zakat_bindings.dart';
-import 'package:aman_mobile/src/features/zakat_calculator/presentation/views/zakat_calculator_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/bindings/zakat_bindings.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/zakat_calculator_page.dart';
 import 'package:get/get.dart';
 
 class AppRouterConfig {
   static final routes = [
+    GetPage(
+      name: AppRouterConstants.splash,
+      page: () => SplashPage(),
+      transition: Transition.fade,
+    ),
     GetPage(
       name: AppRouterConstants.main,
       page: () => BottomNavPage(),
@@ -60,6 +71,16 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.quranSettings,
       page: () => const QuranSettingsPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.quranLayoutEditor,
+      page: () => const QuranLayoutEditorPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.quranFontsizeEditor,
+      page: () => const QuranFontsizeEditorPage(),
       transition: Transition.fade,
     ),
     GetPage(
@@ -228,6 +249,21 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.settings,
       page: () => SettingsPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.theme,
+      page: () => ThemeSwitchPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.privacyPolicy,
+      page: () => PrivacyPolicyPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.termsAndConditions,
+      page: () => TermsAndConditionsPage(),
       transition: Transition.fade,
     ),
     GetPage(

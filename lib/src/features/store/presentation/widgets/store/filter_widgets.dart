@@ -20,13 +20,13 @@ class FilterByItemsList extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border(
-          right: BorderSide(color: AppColors.darkGreen.withValues(alpha: 0.2)),
+          right: BorderSide(color: Theme.of(context).colorScheme.outline),
         ),
       ),
       child: Scrollbar(
         child: ListView.separated(
           itemCount: filters.length,
-          separatorBuilder: (context, index) => vSpace12,
+          separatorBuilder: (context, index) => vSpace8,
           itemBuilder: (context, index) {
             String filter = filters[index];
             return buildItemBtn(context, filter, index);
@@ -44,16 +44,15 @@ class FilterByItemsList extends StatelessWidget {
           onTap: () => filterSelectedIndex.value = index,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+            padding: const EdgeInsets.fromLTRB(12, 12, 8, 12),
             decoration: BoxDecoration(
-              color: AppColors.green.withValues(
-                alpha: index == selectedIndex ? 0.1 : 0.0,
-              ),
+              color: index == selectedIndex
+                  ? Theme.of(context).colorScheme.secondary
+                  : null,
             ),
             child: Text(
               filter,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: index == selectedIndex ? AppColors.green : null),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(),
             ),
           ),
         );
@@ -85,7 +84,7 @@ class FilterItemValuesList extends StatelessWidget {
             itemCount: values.length,
             separatorBuilder: (context, index) => vSpace2,
             itemBuilder: (context, index) {
-              return buildTile(values[index], selectedIndex);
+              return buildTile(values[index], selectedIndex, context);
             },
           );
         });
@@ -93,7 +92,7 @@ class FilterItemValuesList extends StatelessWidget {
     );
   }
 
-  Widget buildTile(dynamic value, int index) {
+  Widget buildTile(dynamic value, int index, BuildContext context) {
     final productCtlr = Get.find<ProductController>();
     bool isCheck = false;
     String text = '';
@@ -123,8 +122,8 @@ class FilterItemValuesList extends StatelessWidget {
               Text(text),
               KCheckBox(
                 check: isCheck,
-                iconColor: AppColors.black,
-                bgColor: AppColors.green.withValues(alpha: 0.1),
+                iconColor: Theme.of(context).colorScheme.onPrimary,
+                bgColor: Theme.of(context).colorScheme.secondary,
               ),
             ],
           ),

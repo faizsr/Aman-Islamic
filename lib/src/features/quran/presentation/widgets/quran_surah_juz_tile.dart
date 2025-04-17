@@ -1,5 +1,4 @@
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
@@ -39,9 +38,9 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
       onTap: () async {
         if (widget.juz != null) {
           quranCtlr.fetchJuzByNumber(widget.count - 1);
-            audioCtlr.createPlayList(
-              audioJuzSurahs: quranCtlr.audioJuzSurahs,
-            );
+          audioCtlr.createPlayList(
+            audioJuzSurahs: quranCtlr.audioJuzSurahs,
+          );
         } else {
           quranCtlr.fetchSurahByNumber(widget.count);
           audioCtlr.createPlayList(
@@ -52,7 +51,7 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
       },
       child: Container(
         padding: const EdgeInsets.fromLTRB(0, 14, 2, 14),
-        color: AppColors.white,
+        color: Theme.of(context).primaryColor,
         child: Row(
           children: [
             Stack(
@@ -63,7 +62,7 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
                   height: 45,
                   child: Image.asset(
                     AppAssets.quranNumCount,
-                    color: AppColors.black,
+                    color: Theme.of(context).textTheme.labelLarge!.color,
                   ),
                 ),
                 Text(
@@ -90,7 +89,11 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
                       : '${widget.surah!.numberOfAyahs} - Ayahs',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         fontFamily: sfPro,
-                        color: AppColors.black.withValues(alpha: 0.8),
+                        color: Theme.of(context)
+                            .textTheme
+                            .bodySmall!
+                            .color!
+                            .withValues(alpha: 0.7),
                       ),
                 ),
               ],
@@ -100,7 +103,7 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
             if (isJuz)
               Iconify(
                 AppIcons.arrowRightIos,
-                color: AppColors.black,
+                color: Theme.of(context).appBarTheme.foregroundColor,
               ),
           ],
         ),

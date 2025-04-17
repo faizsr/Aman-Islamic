@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:aman_mobile/src/features/quran/data/models/ayah_model.dart';
+import 'package:aman_mobile/src/features/quran/data/models/quran_settings_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -72,39 +73,28 @@ class QuranDbHelper {
         return _quranRecitors.get(_quranRecitorsKey) ?? [];
       }
     } catch (e) {
-      log('Error in retrieving downloaded lang keys');
+      log('Error in retrieving downloaded lang keys: $e');
     }
     return [];
   }
 
-  Future<void> saveSettings({
-    required bool translation,
-    required String textRecitor,
-    required String audioRecitor,
-    required double fontSize,
-    required String textDir,
-  }) async {
+  Future<void> saveSettings({required QuranSettings quranSettings}) async {
     try {
-      final setting = {
-        'translation': translation,
-        'textRecitor': textRecitor,
-        'audioRecitor': audioRecitor,
-        'fontSize': fontSize,
-        'textDirection': textDir,
-      };
+      final setting = quranSettings.toMap();
       await _quranSettings.put(_quranSettingsKey, setting);
     } catch (e) {
       log('Error in saving quran settings: $e');
     }
   }
 
-  Future<dynamic> getSavedSettings() async {
+  Future<QuranSettings?> getSavedSettings() async {
     try {
       if (_quranSettings.isOpen && _quranSettings.isNotEmpty) {
-        return _quranSettings.get(_quranSettingsKey);
+        final data = _quranSettings.get(_quranSettingsKey);
+        return QuranSettings.fromJson(Map<String,dynamic>.from(data));
       }
     } catch (e) {
-      log('Error in retrieving downloaded lang keys');
+      log('Error in retrieving saved settings: $e');
     }
     return null;
   }

@@ -45,7 +45,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
       enablaBackBtn: true,
       child: Scaffold(
         backgroundColor: AppColors.transparent,
-        appBar: AppBar(toolbarHeight: 0),
+        appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.green),
         body: SafeArea(
           child: AuthLayoutBuilder(
             child: Column(

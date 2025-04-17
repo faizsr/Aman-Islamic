@@ -51,7 +51,7 @@ class _SignInPageState extends State<SignInPage> {
       enablaBackBtn: true,
       child: Scaffold(
         backgroundColor: AppColors.transparent,
-        appBar: AppBar(toolbarHeight: 0),
+        appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.green),
         body: SafeArea(
           child: AuthLayoutBuilder(
             child: AuthBgCard(

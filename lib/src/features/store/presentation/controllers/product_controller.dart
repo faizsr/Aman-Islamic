@@ -19,7 +19,7 @@ class ProductController extends GetxController {
   });
 
   RxList<ProductModel> products = <ProductModel>[].obs;
-  Rx<ProductModel> product = ProductModel().obs;
+  Rx<ProductModel?> product = ProductModel().obs;
   RxList<ProductModel> searchResult = <ProductModel>[].obs;
   RxList<CategoryModel> categories = <CategoryModel>[].obs;
   RxList<SubcategoryModel> subCategories = <SubcategoryModel>[].obs;
@@ -32,6 +32,9 @@ class ProductController extends GetxController {
   RxList<String> selectedSubcategories = <String>[].obs;
 
   RxString sortType = RxString('latest');
+
+  int currentPage = 1;
+  bool hasMore = true;
 
   @override
   void onInit() {
@@ -52,7 +55,7 @@ class ProductController extends GetxController {
     }
   }
 
-  Future<void> fetchAllProducts() async {
+  Future<void> fetchAllProducts([bool onInitial = false]) async {
     Map<String, dynamic> query = {};
     if (sortType.value == 'latest') {
       query.addAll({'sortField': 'createdAt', 'sortValue': 'desc'});
@@ -65,22 +68,35 @@ class ProductController extends GetxController {
     }
     if (selectedCategories.isNotEmpty) {
       final categories = selectedCategories.join(',');
-      log('Categories: $categories');
       query.addAll({'categoryId': categories});
     }
     if (selectedSubcategories.isNotEmpty) {
       final subcategories = selectedSubcategories.join(',');
-      log('Subcategories: $subcategories');
       query.addAll({'subcategoryId': subcategories});
     }
-    log('Query on state: $query');
 
-    isLoading(true);
-    final result = await fetchAllProductsUsecase.call(query);
-    if (result.isNotEmpty) {
-      products(result);
-      log('Products Length: ${result.length}');
+    if (onInitial) {
+      isLoading(true);
+      currentPage = 1;
+      products.clear();
+      hasMore = true;
+    } else {
+      if (hasMore) currentPage++;
     }
+
+    query.addAll({'page': currentPage}); // to paginate data
+
+    if (hasMore) {
+      final result = await fetchAllProductsUsecase.call(query);
+      if (result.isNotEmpty) {
+        products.addAll(result);
+        hasMore = products.length < products[0].count;
+        log('Products Length: ${products.length} ${products[0].count}');
+      }
+    } else {
+      hasMore = false;
+    }
+
     isLoading(false);
   }
 

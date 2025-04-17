@@ -2,6 +2,9 @@ import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
+import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/action_tile_widget.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/profile_action_card.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/profile_header_card.dart';
@@ -14,7 +17,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(toolbarHeight: 0, backgroundColor: AppColors.white),
+      appBar: AppBar(toolbarHeight: 0),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -23,17 +26,57 @@ class ProfilePage extends StatelessWidget {
             vSpace16,
             const ProfileActionCard(),
             vSpace16,
-            ActionTileWidget(
-              leading: AppIcons.settings,
-              title: 'Settings',
-              hPadding: 16,
-              vPadding: 12,
-              enableBg: true,
-              onTap: () => Get.toNamed(AppRouterConstants.settings),
-            ),
+            buildLogoutAndSettingsTile(context),
+            vSpace16,
           ],
         ),
       ),
     );
+  }
+
+  Widget buildLogoutAndSettingsTile(BuildContext context) {
+    final authCtlr = Get.find<AuthController>();
+
+    return Obx(() {
+      return Container(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 0),
+        decoration: BoxDecoration(
+          color: AppColors.lightGreen,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          children: [
+            ActionTileWidget(
+              leading: AppIcons.settings,
+              title: 'Settings',
+              vPadding: 12,
+              enableBg: false,
+              onTap: () => Get.toNamed(AppRouterConstants.settings),
+            ),
+            if (authCtlr.loggedInStatus.value) ...[
+              separator4,
+              ActionTileWidget(
+                leading: AppIcons.logout,
+                title: 'Logout',
+                vPadding: 12,
+                enableBg: false,
+                onTap: onLogoutPressed,
+              ),
+            ]
+          ],
+        ),
+      );
+    });
+  }
+
+  void onLogoutPressed() {
+    final authCtlr = Get.find<AuthController>();
+    final rewardCtlr = Get.find<RewardController>();
+    final prayerTimesCtlr = Get.find<PrayerTimesController>();
+
+    authCtlr.logout();
+    prayerTimesCtlr.getTodaysCalendar(true);
+    rewardCtlr.disconnectSocket();
+    rewardCtlr.disposeValues();
   }
 }

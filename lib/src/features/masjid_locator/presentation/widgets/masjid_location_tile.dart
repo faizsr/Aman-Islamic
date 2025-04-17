@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/helper/location_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
@@ -16,10 +17,7 @@ class MasjidLocationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final masjidCtlr = Get.find<MasjidLocatorController>();
-    final distance = masjidCtlr.calculateDistance(
-      mosque.latitude,
-      mosque.longitude,
-    );
+    final distance = calculateDistance(mosque.latitude, mosque.longitude);
 
     return GestureDetector(
       onTap: () {
@@ -33,7 +31,7 @@ class MasjidLocationTile extends StatelessWidget {
               topRight: Radius.circular(16),
             ),
           ),
-          backgroundColor: AppColors.white,
+          backgroundColor: Theme.of(context).primaryColor,
           builder: (context) {
             return MasjidDetailBottomSheet(mosque: mosque);
           },
@@ -57,7 +55,12 @@ class MasjidLocationTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.black.withValues(alpha: 0.6)),
+                          color: Theme.of(context)
+                              .textTheme
+                              .labelLarge!
+                              .color!
+                              .withValues(alpha: 0.6),
+                        ),
                   ),
                 ],
               ),
@@ -80,10 +83,12 @@ class MasjidLocationTile extends StatelessWidget {
                 vSpace8,
                 Text(
                   '$distance km',
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context)
+                          .textTheme
+                          .labelLarge!
+                          .color!
+                          .withValues(alpha: 0.6)),
                 ),
               ],
             ),

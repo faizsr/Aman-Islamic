@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:aman_mobile/src/core/common/k_check_box.dart';
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
+import 'package:aman_mobile/src/core/common/network_image_with_loader.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
@@ -73,7 +74,7 @@ class CartTile extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              buildQuantityTile(),
+              buildQuantityTile(context),
               Text(
                 'AED ${product.totalPrice}',
                 style: AppTextstyles.subTitlemd,
@@ -85,7 +86,7 @@ class CartTile extends StatelessWidget {
     );
   }
 
-  Widget buildQuantityTile() {
+  Widget buildQuantityTile(BuildContext context) {
     final cartCtlr = Get.find<CartController>();
 
     return Row(
@@ -95,7 +96,8 @@ class CartTile extends StatelessWidget {
           iconSize: 16,
           onPressed: () => cartCtlr.updateQuantity(product, false),
           padding: EdgeInsets.all(6),
-          bgColor: AppColors.black.withValues(alpha: 0.05),
+          color: Theme.of(context).colorScheme.onPrimary,
+          bgColor: Theme.of(context).colorScheme.secondary,
         ),
         hSpace12,
         Text('${product.quantity}'), // Use product.quantity directly
@@ -105,7 +107,8 @@ class CartTile extends StatelessWidget {
           icon: AppIcons.plus,
           iconSize: 16,
           onPressed: () => cartCtlr.updateQuantity(product, true),
-          bgColor: AppColors.black.withValues(alpha: 0.05),
+          color: Theme.of(context).colorScheme.onPrimary,
+          bgColor: Theme.of(context).colorScheme.secondary,
         ),
       ],
     );
@@ -126,7 +129,7 @@ class CartTile extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(6),
-              child: Image.network(
+              child: NetworkImageWithLoader(
                 product.productThumbnail,
                 fit: BoxFit.cover,
               ),

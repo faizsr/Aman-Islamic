@@ -6,6 +6,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class DonationPage extends StatelessWidget {
   const DonationPage({super.key});
@@ -26,13 +27,10 @@ class DonationPage extends StatelessWidget {
                 vSpace40,
                 vSpace20,
                 buildMessageCard(context),
-                vSpace40,
-                vSpace40,
-                vSpace20,
                 buildAccountDetailsCard(w, context)
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -48,8 +46,8 @@ class DonationPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
             width: w,
             decoration: BoxDecoration(
-              color: AppColors.green.withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(4),
+              color: AppColors.lightGreen.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,7 +84,8 @@ class DonationPage extends StatelessWidget {
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.teal),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.lightGreen),
       ),
       child: Column(
         children: [
@@ -126,7 +125,7 @@ class DonationPage extends StatelessWidget {
       left: 0,
       right: 0,
       child: Opacity(
-        opacity: 0.3,
+        opacity: Get.isDarkMode ? 0.6 : 0.3,
         child: Transform.scale(
           scale: 2.2,
           child: Image.asset(AppAssets.artBoard2),
@@ -135,15 +134,13 @@ class DonationPage extends StatelessWidget {
     );
   }
 
-  Positioned buildBgMosque(double h) {
-    return Positioned(
-      height: h / 0.9,
-      left: 0,
-      right: -8,
+  Widget buildBgMosque(double h) {
+    return Align(
+      alignment: Alignment.bottomCenter,
       child: Opacity(
         opacity: 0.6,
         child: Transform.scale(
-          scale: 1.8,
+          scale: 1.6,
           child: Image.asset(AppAssets.mosque2),
         ),
       ),

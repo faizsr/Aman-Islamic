@@ -37,7 +37,7 @@ class FastingPage extends StatelessWidget {
     final now = DateTime.now();
 
     return Scaffold(
-      appBar: buildAppbar(),
+      appBar: buildAppbar(context),
       body: Obx(() {
         if (calendarCtlr.isLoading.value) {
           return const KCircularLoading();
@@ -116,7 +116,7 @@ class FastingPage extends StatelessWidget {
     );
   }
 
-  PreferredSize buildAppbar() {
+  PreferredSize buildAppbar(BuildContext context) {
     final calendarCtlr = Get.find<CalendarController>();
 
     return PreferredSize(
@@ -134,8 +134,8 @@ class FastingPage extends StatelessWidget {
         return CustomAppbar(
           title: title,
           subTitle: subTitle,
-          bgColor: AppColors.white,
           borderLight: true,
+          bgColor: Theme.of(context).primaryColor,
         );
       }),
     );

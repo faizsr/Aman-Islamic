@@ -41,7 +41,7 @@ class CalendarPage extends StatelessWidget {
                   Container(color: AppColors.green),
                   Container(
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: Theme.of(context).primaryColor,
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(12),
                       ),

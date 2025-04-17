@@ -36,7 +36,7 @@ class ConfirmOrderBottomsheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Theme.of(context).primaryColor,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(24),
           topRight: Radius.circular(24),
@@ -58,8 +58,11 @@ class ConfirmOrderBottomsheet extends StatelessWidget {
           Text(
             'Please ensure the provided details are valid and confirm your order.',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontFamily: sfPro,
-                color: AppColors.black.withValues(alpha: 0.6)),
+                  fontFamily: sfPro,
+                  color: Get.isDarkMode
+                      ? AppColors.white.withValues(alpha: 0.8)
+                      : AppColors.black.withValues(alpha: 0.6),
+                ),
           ),
           vSpace20,
           Row(
@@ -116,7 +119,7 @@ class ConfirmOrderBottomsheet extends StatelessWidget {
                   child: KTextButton(
                     label: 'Cancel',
                     borderRadius: 8,
-                    iconColor: AppColors.green,
+                    iconColor: Theme.of(context).textTheme.bodyLarge!.color,
                     bgColor: AppColors.teal.withValues(alpha: 0.2),
                     onPressed: () => Get.back(),
                   ),

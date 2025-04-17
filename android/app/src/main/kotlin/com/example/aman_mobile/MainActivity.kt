@@ -1,4 +1,4 @@
-package com.example.aman_mobile
+package com.mobile.aman_islamic
 
 import io.flutter.embedding.android.FlutterActivity
 

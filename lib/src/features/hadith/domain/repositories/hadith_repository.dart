@@ -6,4 +6,5 @@ abstract class HadithRepository {
   Future<List<HadithBookModel>> fetchAllBooks();
   Future<List<HadithChapterModel>> fetchAllChapters(String book);
   Future<List<HadithModel>> fetchAllHadiths(String book, String chapter);
+  Future<HadithModel?> fetchHadithByNumber(int number);
 }

@@ -25,6 +25,7 @@ class PaymentMethodCard extends StatelessWidget {
           groupValue: 'cod',
           value: 'cod',
           border: true,
+          onChanged: (val) {},
         ),
       ],
     );

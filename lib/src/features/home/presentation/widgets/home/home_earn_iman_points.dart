@@ -17,7 +17,7 @@ class HomeEarnImanPoints extends StatelessWidget {
 
   const HomeEarnImanPoints({
     super.key,
-    this.lPadding = 14,
+    this.lPadding = 16,
     this.subTitleStyle,
     this.cardBg,
   });
@@ -35,12 +35,16 @@ class HomeEarnImanPoints extends StatelessWidget {
             subTitleStyle != null
                 ? 'How to Earn Iman Points?'
                 : 'Earn Iman Points',
-            style: subTitleStyle ?? AppTextstyles.subTitleLg,
+            style: subTitleStyle ??
+                AppTextstyles.subTitlemd.copyWith(
+                  color: Theme.of(context).colorScheme.onPrimary,
+                  height: 1,
+                ),
           ),
         ),
-        subTitleStyle != null ? vSpace8 : vSpace4,
+        vSpace8,
         SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(lPadding, 0, 14, 0),
+          padding: EdgeInsets.fromLTRB(lPadding, 0, 16, 0),
           scrollDirection: Axis.horizontal,
           physics: const BouncingScrollPhysics(),
           child: Wrap(
@@ -74,13 +78,16 @@ class HomeEarnImanPoints extends StatelessWidget {
           Positioned(
             right: -90,
             left: 10,
-            child: Transform.rotate(
-              angle: 2.1,
-              child: Opacity(
-                opacity: 0.5,
-                child: Image.asset(
-                  AppAssets.artBoard,
-                  fit: BoxFit.cover,
+            child: Transform.scale(
+              scale: 1.2,
+              child: Transform.rotate(
+                angle: 2.0,
+                child: Opacity(
+                  opacity: 0.5,
+                  child: Image.asset(
+                    AppAssets.artBoard,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),

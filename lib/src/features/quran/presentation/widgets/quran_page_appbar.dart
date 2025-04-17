@@ -1,5 +1,4 @@
 import 'package:aman_mobile/src/core/common/iman_point_tile.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
@@ -17,10 +16,12 @@ class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
     final authCtlr = Get.find<AuthController>();
 
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).primaryColor,
       title: Text(
         'Quran',
-        style: AppTextstyles.subTitleLg,
+        style: AppTextstyles.subTitleLg.copyWith(
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
       ),
       actions: [
         Obx(() {
@@ -54,9 +55,15 @@ class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
             unselectedLabelStyle: Theme.of(context)
                 .textTheme
                 .bodyMedium
-                ?.copyWith(color: AppColors.darkGreen.withValues(alpha: 0.6)),
-            indicatorColor: AppColors.darkGreen,
+                ?.copyWith(
+                    color: Theme.of(context)
+                        .textTheme
+                        .bodyLarge!
+                        .color!
+                        .withValues(alpha: 0.6)),
+            indicatorColor: Theme.of(context).indicatorColor,
             indicatorSize: TabBarIndicatorSize.tab,
+            dividerColor: Theme.of(context).colorScheme.outline,
             tabs: const [
               Tab(text: 'Surah'),
               Tab(text: 'Juz'),

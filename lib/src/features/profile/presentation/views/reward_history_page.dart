@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/profile/data/models/reward_model.dart';
 import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/widgets/reward_card.dart';
@@ -18,40 +19,43 @@ class RewardHistoryPage extends StatefulWidget {
 
 class _RewardHistoryPageState extends State<RewardHistoryPage> {
   final userCtlr = Get.find<UserController>();
+  final authCtlr = Get.find<AuthController>();
 
   @override
   void initState() {
-    userCtlr.fetchRewards();
+    userCtlr.fetchRewards(authCtlr.loggedInStatus.value);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppbar(
-        title: 'Reward History',
-        centerTitle: true,
-        borderLight: true,
-        bgColor: AppColors.white,
-      ),
-      body: Obx(() {
-        var rewardsForMonth = userCtlr.reward.value.rewardsForMonth;
-        var rewardsForToday = userCtlr.reward.value.rewardsForToday;
-        if (userCtlr.isLoading.value) {
-          return KCircularLoading();
-        }
-        if (rewardsForMonth.isEmpty && rewardsForToday.isEmpty) {
-          return Center(child: Text('No history found'));
-        }
-        return ListView(
-          shrinkWrap: true,
-          children: [
-            if (rewardsForToday.isNotEmpty) buildListview(rewardsForToday),
-            if (rewardsForMonth.isNotEmpty) buildListview(rewardsForMonth),
-          ],
-        );
-      }),
-    );
+    return Obx(() {
+      return Scaffold(
+        appBar: CustomAppbar(
+          title: 'Reward History',
+          centerTitle: true,
+          border: userCtlr.isLoading.value ? true : false,
+          bgColor: Theme.of(context).primaryColor,
+        ),
+        body: Builder(builder: (context) {
+          var rewardsForMonth = userCtlr.reward.value.rewardsForMonth;
+          var rewardsForToday = userCtlr.reward.value.rewardsForToday;
+          if (userCtlr.isLoading.value) {
+            return KCircularLoading();
+          }
+          if (rewardsForMonth.isEmpty && rewardsForToday.isEmpty) {
+            return Center(child: Text('No history found'));
+          }
+          return ListView(
+            shrinkWrap: true,
+            children: [
+              if (rewardsForToday.isNotEmpty) buildListview(rewardsForToday),
+              if (rewardsForMonth.isNotEmpty) buildListview(rewardsForMonth),
+            ],
+          );
+        }),
+      );
+    });
   }
 
   Widget buildListview(List<RewardDataModel> list) {

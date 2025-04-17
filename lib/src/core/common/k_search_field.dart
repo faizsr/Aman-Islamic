@@ -19,8 +19,11 @@ class KSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textStyle = Theme.of(context).textTheme.bodyMedium;
+
     return CupertinoSearchTextField(
       controller: controller,
+      cursorColor: textStyle?.color?.withValues(alpha: 0.2),
       backgroundColor: AppColors.lightGreen.withValues(alpha: 0.1),
       prefixInsets: EdgeInsetsDirectional.zero,
       suffixInsets: const EdgeInsetsDirectional.only(end: 10),
@@ -29,7 +32,10 @@ class KSearchField extends StatelessWidget {
         margin: const EdgeInsets.only(left: 10, right: 4),
         child: Iconify(AppIcons.search, color: AppColors.lightGreen),
       ),
-      suffixIcon: const Icon(CupertinoIcons.xmark_circle_fill),
+      suffixIcon: Icon(
+        CupertinoIcons.xmark_circle_fill,
+        color: AppColors.lightGreen,
+      ),
       autofocus: autofocus,
       placeholderStyle: Theme.of(context)
           .textTheme

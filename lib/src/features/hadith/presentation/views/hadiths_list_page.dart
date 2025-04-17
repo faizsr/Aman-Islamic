@@ -1,6 +1,5 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/hadith/data/models/hadith_chapter_model.dart';
@@ -17,13 +16,16 @@ class HadithsListPage extends StatefulWidget {
 }
 
 class _HadithsListPageState extends State<HadithsListPage> {
-  final scrollController = ScrollController();
   final hadithCtlr = Get.find<HadithController>();
   final authCtlr = Get.find<AuthController>();
-  final chapter = Get.arguments as HadithChapterModel;
+  final scrollController = ScrollController();
+  final arguments = Get.arguments;
+
+  late HadithChapterModel chapter;
 
   @override
   void initState() {
+    chapter = arguments['chapter'];
     scrollController.addListener(() {
       if (scrollController.offset >=
           scrollController.position.maxScrollExtent) {
@@ -40,9 +42,9 @@ class _HadithsListPageState extends State<HadithsListPage> {
     return Scaffold(
       appBar: CustomAppbar(
         title: chapter.chapterEn,
-        bgColor: AppColors.white,
         border: false,
         centerTitle: true,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: Obx(() {
         if (hadithCtlr.isLoading3.value) {

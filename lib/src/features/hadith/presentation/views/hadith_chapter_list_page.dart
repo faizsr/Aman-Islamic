@@ -1,6 +1,5 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/hadith/data/models/hadith_book_model.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/controllers/hadith_controller.dart';
@@ -31,8 +30,8 @@ class _HadithChapterListPageState extends State<HadithChapterListPage> {
       appBar: CustomAppbar(
         title: book.bookName,
         border: false,
-        bgColor: AppColors.white,
         centerTitle: true,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: Obx(() {
         if (hadithCtlr.isLoading2.value) {

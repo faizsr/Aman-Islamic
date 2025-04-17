@@ -174,7 +174,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           ),
           const Spacer(),
           Text(
-            time,
+            time.isNotEmpty ? time : "------",
             style: Theme.of(context).textTheme.labelLarge,
           ),
           hSpace2,

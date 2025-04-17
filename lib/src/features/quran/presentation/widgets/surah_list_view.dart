@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
@@ -11,10 +9,10 @@ import 'package:iconify_flutter/iconify_flutter.dart';
 class SurahListView extends StatelessWidget {
   const SurahListView({
     super.key,
-    required this.currentLastIndex,
+    this.audio = true,
   });
 
-  final int currentLastIndex;
+  final bool audio;
 
   @override
   Widget build(BuildContext context) {
@@ -23,35 +21,41 @@ class SurahListView extends StatelessWidget {
     return Obx(() {
       final surah = quranCtlr.surah.value;
       final translatedSurah = quranCtlr.translatedSurah.value;
+      final transliteratedSurah = quranCtlr.transliteratedSurah.value;
       final audioSurah = quranCtlr.audioSurah.value;
-      return Column(
-        children: [
-          if (surah.number != 1 && surah.number != 9) ...[
-            vSpace24,
-            Iconify(AppAssets.bismillah, size: 28),
-            vSpace24,
-            separator3,
-          ],
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: math.min(currentLastIndex, surah.ayahs.length),
-            separatorBuilder: (context, index) => separator3,
-            itemBuilder: (context, index) {
-              final ayah = surah.ayahs[index];
-              final translatedAyah = translatedSurah.ayahs[index];
-              final audioAyah = audioSurah.ayahs[index];
-              return AyatTile(
+      return ListView.separated(
+        itemCount: surah.ayahs.length,
+        separatorBuilder: (context, index) =>
+            Get.isDarkMode ? dHSeperator : lHSeperator,
+        itemBuilder: (context, index) {
+          final ayah = surah.ayahs[index];
+          final translatedAyah = translatedSurah.ayahs[index];
+          final transliteratedAyah = transliteratedSurah.ayahs[index];
+          final audioAyah = audioSurah.ayahs[index];
+          return Column(
+            children: [
+              if (surah.number != 1 && surah.number != 9 && index == 0) ...[
+                vSpace24,
+                Iconify(
+                  AppAssets.bismillah,
+                  size: 28,
+                  color: Theme.of(context).textTheme.labelLarge!.color,
+                ),
+                vSpace24,
+                Get.isDarkMode ? dHSeperator : lHSeperator,
+              ],
+              AyatTile(
                 surahNo: surah.number,
                 ayahNo: index + 1,
                 arText: ayah.text,
                 translatedText: translatedAyah.text,
-                audioArText: audioAyah.text,
-                audio: audioAyah.audio,
-              );
-            },
-          ),
-        ],
+                transliteratedText: transliteratedAyah.text,
+                audioArText: audio ? audioAyah.text : '',
+                audio: audio ? audioAyah.audio : '',
+              ),
+            ],
+          );
+        },
       );
     });
   }
