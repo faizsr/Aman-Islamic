@@ -35,12 +35,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   @override
   Widget build(BuildContext context) {
+    var seperator = Get.isDarkMode ? dHSeperator : lHSeperator;
+
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       appBar: CustomAppbar(
         title: 'Order Checkout',
         borderLight: true,
-        bgColor: AppColors.white,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: Obx(() {
         if (cartCtlr.isLoading2.value) {
@@ -51,7 +53,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           children: [
             buildProductList(context),
             vSpace12,
-            separator3,
+            seperator,
             vSpace24,
             CheckoutAddressCard(),
             vSpace24,
@@ -64,6 +66,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Column buildProductList(BuildContext context) {
+    var seperator = Get.isDarkMode ? dHSeperator : lHSeperator;
+
     return Column(
       children: [
         MediaQuery.removePadding(
@@ -82,7 +86,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
           ),
         ),
         vSpace16,
-        separator3,
+        seperator,
         vSpace12,
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

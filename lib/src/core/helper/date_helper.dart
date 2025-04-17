@@ -5,11 +5,17 @@ import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz;
 
-String convertToLocalTime(String time, String sourceTimezone) {
+String convertToLocalTime(String time, String sourceTimezone,
+    [String localTimezone = '']) {
   String timeStr = time.split(' ')[0];
 
   // Get local timezone
-  final String localTimezoneName = sl<TimezoneHelper>().getTimezone();
+  String localTimezoneName = '';
+  if (localTimezone.isNotEmpty) {
+    localTimezoneName = localTimezone;
+  } else {
+    localTimezoneName = sl<TimezoneHelper>().getTimezone();
+  }
 
   // Parse the time string (assuming "HH:mm" format)
   final timeParts = timeStr.split(':');

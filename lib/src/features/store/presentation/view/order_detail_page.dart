@@ -46,14 +46,14 @@ class _OrderDetailPageState extends State<OrderDetailPage>
   @override
   Widget build(BuildContext context) {
     final orderCtlr = Get.find<OrderController>();
+    var seperator = Get.isDarkMode ? dHSeperator : lHSeperator;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       appBar: CustomAppbar(
         title: '#${order.userOrderId}',
-        bgColor: AppColors.white,
         borderLight: true,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: Obx(() {
         if (orderCtlr.isSingleLoading.value) {
@@ -69,9 +69,9 @@ class _OrderDetailPageState extends State<OrderDetailPage>
               vSpace16,
               OrderProductCard(order: order),
               vSpace16,
-              separator3,
+              seperator,
               buildOrderAddressTile(context, newOrder),
-              separator3,
+              seperator,
               OrderStepTracker(
                 relevantSteps: relevantSteps,
                 animationController: _animationController,
@@ -120,7 +120,9 @@ class _OrderDetailPageState extends State<OrderDetailPage>
           Text(
             'DELIVERY ADDRESS:',
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: AppColors.black.withValues(alpha: 0.6),
+                  color: Get.isDarkMode
+                      ? AppColors.white.withValues(alpha: 0.8)
+                      : AppColors.black.withValues(alpha: 0.6),
                 ),
           ),
           vSpace8,

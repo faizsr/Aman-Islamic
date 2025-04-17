@@ -22,7 +22,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   Future<List<ProductModel>> fetchAllProducts(
       Map<String, dynamic> queries) async {
     final url = '$baseUrl$products';
-    Map<String, dynamic> query = {};
+    Map<String, dynamic> query = {'limit': 6};
 
     if (queries.containsKey('search')) {
       query.addAll(queries);
@@ -33,14 +33,16 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     } else if (queries.containsKey('sortField')) {
       query.addAll(queries);
     }
-    log('Search query: $query');
 
     try {
       final response = await dio.get(url, queryParameters: query);
       if (response.statusCode == 200) {
         final data = response.data['data'] as List;
-        final products = data.map((e) => ProductModel.fromJson(e)).toList();
-        log('Products Length on api: ${data.length}');
+        final products = data.map((e) {
+          var product = ProductModel.fromJson(e);
+          product.count = response.data['count'];
+          return product;
+        }).toList();
         _saveToken(response);
         return products;
       }

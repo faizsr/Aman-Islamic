@@ -37,7 +37,7 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
         padding: const EdgeInsets.fromLTRB(0, 16, 0, 16),
         decoration: BoxDecoration(
           border: Border(
-            top: BorderSide(color: AppColors.darkGreen.withValues(alpha: 0.2)),
+            top: BorderSide(color: Theme.of(context).colorScheme.outline),
           ),
         ),
         child: IntrinsicHeight(
@@ -59,7 +59,7 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                     children: [
                       KIconButton(
                         icon: AppIcons.backward,
-                        color: Colors.black,
+                        color: Theme.of(context).textTheme.labelLarge!.color,
                         onPressed: () {
                           log('Current Position: $currentPosition');
                           if (currentPosition == -1) {
@@ -84,7 +84,7 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                       hSpace12,
                       KIconButton(
                         icon: AppIcons.forward,
-                        color: Colors.black,
+                        color: Theme.of(context).textTheme.labelLarge!.color,
                         onPressed: () {
                           log('Current Position: $currentPosition');
                           if (currentPosition == -1) {
@@ -98,7 +98,7 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                   ),
                   vSpace8,
                   Text(
-                    'Abdul Rahman As Sudais',
+                    quranCtlr .selectedAudioRecitorName.value,
                     style: AppTextstyles.extraSmall,
                   ),
                 ],
@@ -111,13 +111,13 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                   onPressed: () {
                     showModalBottomSheet(
                       context: context,
-                      backgroundColor: AppColors.white,
+                      backgroundColor: Theme.of(context).primaryColor,
                       shape: const RoundedRectangleBorder(),
                       builder: (context) => const AudioRecitorsWidget(),
                     );
                   },
                   icon: AppIcons.audio,
-                  color: Colors.black,
+                  color: Theme.of(context).textTheme.labelLarge!.color,
                 ),
               )
             ],

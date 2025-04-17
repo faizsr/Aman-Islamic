@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/network_image_with_loader.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
@@ -27,7 +28,10 @@ class CheckoutProductTile extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(6),
-                child: Image.network(item.productThumbnail, fit: BoxFit.cover),
+                child: NetworkImageWithLoader(
+                  item.productThumbnail,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),

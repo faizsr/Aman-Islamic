@@ -1,6 +1,10 @@
 class AppRouterConstants {
+  static const String splash = '/splash';
+
   static const String quranSurah = '/quran-surah';
   static const String quranSettings = '/quran-settings';
+  static const String quranLayoutEditor = '/quran-layout-editor';
+  static const String quranFontsizeEditor = '/quran-fontsize-editor';
 
   static const String store = '/store';
   static const String product = '/product';
@@ -53,6 +57,9 @@ class AppRouterConstants {
   static const String introduction = '/introduction';
 
   static const String settings = '/settings';
+  static const String theme = '/theme';
+  static const String privacyPolicy = '/privacy_policy';
+  static const String termsAndConditions = '/terms_and_conditions';
 
   static const String changeLocation = '/change-location';
 }

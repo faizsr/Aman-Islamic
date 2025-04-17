@@ -22,9 +22,9 @@ class CartBottomSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(color: AppColors.darkGreen.withValues(alpha: 0.2)),
+          top: BorderSide(color: Theme.of(context).colorScheme.outline),
         ),
-        color: AppColors.white,
+        color: Theme.of(context).primaryColor,
       ),
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: Obx(() {

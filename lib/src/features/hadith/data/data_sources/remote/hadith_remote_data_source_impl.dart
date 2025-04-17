@@ -77,4 +77,35 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
     }
     return [];
   }
+
+  @override
+  Future<HadithModel?> fetchHadithByNumber(int number) async {
+    final url = '${ApiConstants.hadithBaseUrl}/hadiths';
+
+    try {
+      final response = await dio.get(
+        url,
+        queryParameters: {
+          'hadithNumber': number,
+          'apiKey': ApiConstants.hadithApiKey
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.data['hadiths']['data'] as List;
+        final hadiths = data.map((e) => HadithModel.fromJson(e)).toList();
+        final filtered =
+            hadiths.where((h) => h.hadithEn.trim().isNotEmpty).toList();
+
+        if (filtered.isNotEmpty) {
+          filtered
+              .sort((a, b) => a.hadithEn.length.compareTo(b.hadithEn.length));
+          return filtered.first;
+        }
+      }
+    } catch (e) {
+      log('Error in fetch all hadith books $e');
+    }
+    return null;
+  }
 }

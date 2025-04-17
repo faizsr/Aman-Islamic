@@ -1,4 +1,5 @@
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
+import 'package:aman_mobile/src/core/helper/location_helper.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -21,10 +22,7 @@ class MasjidDetailBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     double w = ResponsiveHelper.getWidth(context);
     final masjidCtlr = Get.find<MasjidLocatorController>();
-    final distance = masjidCtlr.calculateDistance(
-      mosque.latitude,
-      mosque.longitude,
-    );
+    final distance = calculateDistance(mosque.latitude, mosque.longitude);
 
     return Container(
       width: w,
@@ -92,10 +90,12 @@ class MasjidDetailBottomSheet extends StatelessWidget {
             vSpace2,
             Text(
               distance,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context)
+                      .textTheme
+                      .labelLarge!
+                      .color!
+                      .withValues(alpha: 0.6)),
             ),
           ],
         ),

@@ -46,11 +46,7 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
                     children: [
                       buildLocationTile(context),
                       const Spacer(),
-                      // Iconify(
-                      //   AppIcons.settings,
-                      //   color: AppColors.lightGreen,
-                      //   size: 20,
-                      // ),
+                      // buildAllowNotiWarning(context)
                     ],
                   ),
                   vSpace20,
@@ -64,6 +60,33 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
         ),
       );
     });
+  }
+
+  Container buildAllowNotiWarning(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+      decoration: BoxDecoration(
+        color: Color(0xFFFF8800),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Iconify(
+            AppIcons.error2,
+            size: 18,
+            color: AppColors.white,
+          ),
+          hSpace4,
+          Text(
+            'Allow Adhan Notification',
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: AppColors.white),
+          ),
+        ],
+      ),
+    );
   }
 
   Row buildNextPrayerInTimer(BuildContext context) {

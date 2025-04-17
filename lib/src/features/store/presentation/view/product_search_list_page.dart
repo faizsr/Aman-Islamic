@@ -1,5 +1,6 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_search_field.dart';
+import 'package:aman_mobile/src/core/common/network_image_with_loader.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
@@ -21,8 +22,8 @@ class ProductSearchListPage extends StatelessWidget {
       appBar: CustomAppbar(
         title: 'Search',
         centerTitle: true,
-        bgColor: AppColors.white,
         border: false,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
@@ -83,15 +84,19 @@ class ProductSearchListPage extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.network(
+                child: NetworkImageWithLoader(
                   product.thumbnail,
                   fit: BoxFit.cover,
                 ),
               ),
             ),
             hSpace12,
-            Column(
-              children: [Text(product.name)],
+            Expanded(
+              child: Text(
+                product.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             )
           ],
         ),

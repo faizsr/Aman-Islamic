@@ -32,7 +32,7 @@ final separator = Divider(
   height: 1,
 );
 final separator4 = Divider(
-  color: AppColors.white.withValues(alpha: 0.4),
+  color: AppColors.white.withValues(alpha: 0.2),
   height: 1,
 );
 final separator2 = Divider(
@@ -46,4 +46,14 @@ final separator3 = Divider(
 final vSeparator = VerticalDivider(
   color: AppColors.darkGreen.withValues(alpha: 0.2),
   width: 1,
+);
+
+final lHSeperator = Divider(
+  height: 1,
+  color: AppColors.darkGreen.withValues(alpha: 0.15),
+);
+
+final dHSeperator = Divider(
+  height: 1,
+  color: AppColors.white.withValues(alpha: 0.2),
 );

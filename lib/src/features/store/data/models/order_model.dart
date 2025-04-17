@@ -44,8 +44,8 @@ class OrderModel {
       grandTotal: json['grandTotal'] ?? 0,
       deliveryCharge: json['deliveryCharge'] ?? 0,
       paymentStatus: json['paymentStatus'] ?? '',
-      createdAt:
-          DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
+        createdAt:
+            DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
       orderStatus: OrderStatus.fromJson(json['orderStatus'] ?? {}),
       userOrderId: json['userOrderId'] ?? '',
       productId: json['productId'] ?? '',

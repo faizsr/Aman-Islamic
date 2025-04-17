@@ -1,55 +1,41 @@
 import 'dart:developer';
 
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class YoutubeVideoController extends GetxController {
-  final Map<String, RxBool> isPlayingMap = <String, RxBool>{};
-  final Map<String, RxBool> hideCtrlMap = <String, RxBool>{};
-
-  RxBool isPlaying(String videoId) {
-    isPlayingMap.putIfAbsent(videoId, () => RxBool(false));
-    return isPlayingMap[videoId]!;
-  }
-
-  RxBool hideCtrl(String videoId) {
-    hideCtrlMap.putIfAbsent(videoId, () => RxBool(false));
-    return hideCtrlMap[videoId]!;
-  }
+  RxBool isPlaying = RxBool(false);
+  RxBool hideCtlr = RxBool(false);
 
   void play(String videoId, YoutubePlayerController playerCtlr) {
-    for (final id in isPlayingMap.keys) {
-      if (id != videoId && isPlayingMap[id]!.value) {
-        isPlayingMap[id]?.value = false;
-      }
-    }
-
     playerCtlr.play();
-    isPlaying(videoId).value = true;
-    hideCtrl(videoId).value = true;
-
-    log('ON PLAY'); 
-    log('Is Play Map: $isPlayingMap');
-    log('Hide Map: $hideCtrlMap');
+    isPlaying.value = true;
+    hideCtlr.value = true;
   }
 
   void pause(String videoId, YoutubePlayerController playerCtlr,
       [bool pause = false]) {
     if (pause) {
       playerCtlr.pause();
-      isPlaying(videoId).value = false;
+      isPlaying.value = false;
     } else {
-      if (isPlaying(videoId).value) {
-        hideCtrl(videoId).value = (!hideCtrl(videoId).value);
+      if (isPlaying.value) {
+        hideCtlr.value = !hideCtlr.value;
       }
     }
-    log('ON PAUSE');
-    log('Is Play Map: $isPlayingMap');
-    log('Hide Map: $hideCtrlMap');
+  }
+
+  Future<void> launchYoutube(String videoId) async {
+    final url = 'https://www.youtube.com/watch?v=$videoId';
+    final Uri uri = Uri.parse(url);
+    if (!await launchUrl(uri, mode: LaunchMode.inAppBrowserView)) {
+      log('Could not launch $url');
+    }
   }
 
   void disposeValues() {
-    isPlayingMap.clear();
-    hideCtrlMap.clear();
+    isPlaying(false);
+    hideCtlr(false);
   }
 }

@@ -107,6 +107,7 @@ class _TasbihSettingBottomSheetState extends State<TasbihSettingBottomSheet> {
           KIconButton(
             icon: AppIcons.close,
             iconSize: 30,
+            color: Theme.of(context).appBarTheme.foregroundColor,
             onPressed: () => Get.back(),
           ),
           hSpace4,
@@ -117,8 +118,8 @@ class _TasbihSettingBottomSheetState extends State<TasbihSettingBottomSheet> {
           const Spacer(),
           KTextButton(
             label: 'Done',
-            iconColor: AppColors.green,
-            borderColor: AppColors.black.withValues(alpha: 0.2),
+            iconColor: Theme.of(context).appBarTheme.foregroundColor,
+            borderColor: Theme.of(context).colorScheme.outline,
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
             onPressed: () {
               tasbihCtlr.changeLimit(customLimit: textCtlr.text);

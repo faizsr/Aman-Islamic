@@ -56,42 +56,56 @@ class ProfileActionCard extends StatelessWidget {
       child: Column(
         children: [
           separator4,
-          ActionTileWidget(
+          buildActionTile(
             title: 'Store',
             leading: AppIcons.store,
             onTap: () => Get.toNamed(AppRouterConstants.store),
           ),
           separator4,
-          ActionTileWidget(
+          buildActionTile(
             title: 'Daily Checklist',
             leading: AppIcons.bookmark,
             onTap: () => Get.toNamed(AppRouterConstants.dailyChecklist),
           ),
           separator4,
-          ActionTileWidget(
+          buildActionTile(
             title: 'Charity Donation',
             leading: AppIcons.recieveMoney,
             onTap: () => Get.toNamed(AppRouterConstants.donation),
           ),
           separator4,
-          ActionTileWidget(
+          buildActionTile(
             title: 'FAQ & Feedback',
             leading: AppIcons.faq,
           ),
           separator4,
-          ActionTileWidget(
+          buildActionTile(
             title: 'Rate Us',
             leading: AppIcons.thumbLike,
             iconSize: 18,
           ),
           separator4,
-          ActionTileWidget(
+          buildActionTile(
             title: 'Share & Invite Friends',
             leading: AppIcons.share,
             iconSize: 24,
           ),
         ],
       ),
+    );
+  }
+
+  ActionTileWidget buildActionTile({
+    required String title,
+    required String leading,
+    void Function()? onTap,
+    double iconSize = 20,
+  }) {
+    return ActionTileWidget(
+      title: title,
+      leading: leading,
+      onTap: onTap,
+      iconSize: iconSize,
     );
   }
 

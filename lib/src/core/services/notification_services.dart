@@ -6,6 +6,7 @@ import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -31,7 +32,8 @@ class NotiServices {
     // Intializing Flutter Timezone
     tz.initializeTimeZones();
     final timezone = await FlutterTimezone.getLocalTimezone();
-    sl<TimezoneHelper>().saveTimezone(timezone);
+    final sf = await SharedPreferences.getInstance();
+    TimezoneHelper(sf).saveTimezone(timezone);
 
     // Android Notification Settings
     const initializationSettingsAndroid =
@@ -58,13 +60,18 @@ class NotiServices {
     required String title,
     required String body,
     required DateTime time,
+    bool fajr = false,
   }) async {
     final timezone = sl<TimezoneHelper>().getTimezone();
     final local = tz.getLocation(timezone);
     tz.TZDateTime scheduledTime = tz.TZDateTime.from(time, local);
 
     try {
-      final notificationDetails = _notiDetails();
+      NotificationDetails notificationDetails = _notiDetails1();
+      if (fajr) {
+        notificationDetails = _notiDetails2();
+      }
+
       await _notificationPlugin.zonedSchedule(
         id,
         title,
@@ -81,16 +88,36 @@ class NotiServices {
     }
   }
 
-  NotificationDetails _notiDetails() {
+  NotificationDetails _notiDetails1() {
     return const NotificationDetails(
       android: AndroidNotificationDetails(
-        'prayer_time_noti',
+        'prayer_time_noti_1',
         'Prayer Times',
         channelDescription: 'Alerts for salah',
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
         sound: RawResourceAndroidNotificationSound('adhan_call_to_prayer'),
+        actions: [
+          AndroidNotificationAction('pray_now', 'Pray Now'),
+        ],
+        autoCancel: false,
+        enableVibration: true,
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+      ),
+    );
+  }
+
+  NotificationDetails _notiDetails2() {
+    return const NotificationDetails(
+      android: AndroidNotificationDetails(
+        'prayer_time_noti_2',
+        'Prayer Times',
+        channelDescription: 'Alerts for salah',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        sound: RawResourceAndroidNotificationSound('adhan_for_fajr'),
         actions: [
           AndroidNotificationAction('pray_now', 'Pray Now'),
         ],

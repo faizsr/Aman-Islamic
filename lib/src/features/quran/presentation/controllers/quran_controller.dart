@@ -1,7 +1,9 @@
 import 'dart:developer';
 
 import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calendar_usecase.dart';
+import 'package:aman_mobile/src/features/quran/data/data_sources/utils/quran_meta_data.dart';
 import 'package:aman_mobile/src/features/quran/data/models/juz_model.dart';
+import 'package:aman_mobile/src/features/quran/data/models/quran_settings_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_all_juz_usecase.dart';
 import 'package:aman_mobile/src/features/quran/domain/usecases/fetch_all_surah_usecase.dart';
@@ -34,7 +36,7 @@ class QuranController extends GetxController {
   void onInit() async {
     fetchSettings();
     fetchAllSurahAndJuz();
-    await fetchWholeQuran();
+    fetchWholeQuran();
     fetchSavedRecitors();
     super.onInit();
   }
@@ -45,22 +47,24 @@ class QuranController extends GetxController {
   RxList<JuzModel> juzs = <JuzModel>[].obs;
   RxList<SurahModel> quran = <SurahModel>[].obs;
   RxList<SurahModel> translatedQuran = <SurahModel>[].obs;
+  RxList<SurahModel> transliteratedQuran = <SurahModel>[].obs;
   RxList<SurahModel> audioQuran = <SurahModel>[].obs;
   Rx<SurahModel> surah = SurahModel().obs;
   Rx<SurahModel> translatedSurah = SurahModel().obs;
+  Rx<SurahModel> transliteratedSurah = SurahModel().obs;
   Rx<SurahModel> audioSurah = SurahModel().obs;
 
   RxList<SurahModel> juzSurahs = RxList<SurahModel>([]);
   RxList<SurahModel> translatedJuzSurahs = RxList<SurahModel>([]);
+  RxList<SurahModel> transliteratedJuzSurahs = RxList<SurahModel>([]);
   RxList<SurahModel> audioJuzSurahs = RxList<SurahModel>([]);
 
   RxList<String> quranRecitorList = RxList<String>([]);
 
-  RxBool isTranslatedLayout = RxBool(true);
-  RxDouble selectedLangFontSize = RxDouble(16);
-  RxString selectedLangTextDir = RxString('ltr');
-  RxString selectedTextRecitor = RxString('en.ahmedali');
-  RxString selectedAudioRecitor = RxString('ar.abdurrahmaansudais');
+  Rx<QuranSettings> quranSettings = QuranSettings().obs;
+
+  RxString selectedTransliteratedRecitor = RxString('en.uthmani');
+  RxString selectedAudioRecitorName = RxString('Adbul Rahman Al Sudais');
 
   RxInt currentSurahNo = RxInt(1);
   RxInt currentJuzNo = RxInt(1);
@@ -80,14 +84,16 @@ class QuranController extends GetxController {
       recitor: 'quran-simple',
     );
     translatedQuran.value = await fetchWholeQuranUsecase.call(
-      type: selectedTextRecitor.value == 'en.uthmani'
-          ? 'transliteration'
-          : 'text',
-      recitor: selectedTextRecitor.value,
+      type: 'text',
+      recitor: quranSettings.value.textRecitor,
+    );
+    transliteratedQuran.value = await fetchWholeQuranUsecase.call(
+      type: 'transliteration',
+      recitor: selectedTransliteratedRecitor.value,
     );
     audioQuran.value = await fetchWholeQuranUsecase.call(
       type: 'audio',
-      recitor: selectedAudioRecitor.value,
+      recitor: quranSettings.value.audioRecitor,
     );
     isLoading(false);
   }
@@ -95,7 +101,7 @@ class QuranController extends GetxController {
   Future<void> downloadTranslation(String recitor) async {
     downloadingRecitor.add(recitor);
     final result = await fetchWholeQuranUsecase.call(
-      type: recitor == 'en.uthmani' ? 'transliteration' : 'text',
+      type: 'text',
       recitor: recitor,
     );
     if (result.isNotEmpty) quranRecitorList.add(recitor);
@@ -112,29 +118,42 @@ class QuranController extends GetxController {
     downloadingRecitor.remove(recitor);
   }
 
+  Future<void> cancelDownload(String recitor) async {
+    downloadingRecitor.remove(recitor);
+    await fetchWholeQuranUsecase.call(
+        type: 'audio', recitor: recitor, cancel: true);
+    if (quranRecitorList.contains(recitor)) {
+      quranRecitorList.remove(recitor);
+    }
+  }
+
   Future<void> selectTranslation(
     String recitor,
     double fontsize,
     String textDir,
   ) async {
     translatedQuran.value = await fetchWholeQuranUsecase.call(
-      type: recitor == 'en.uthmani' ? 'transliteration' : 'text',
+      type: 'text',
       recitor: recitor,
     );
 
-    selectedLangFontSize.value = fontsize;
-    selectedLangTextDir.value = textDir;
+    quranSettings.value.translatedTextFontSize = fontsize;
+    quranSettings.value.translatedTextDir = textDir;
     if (!isJuz.value) fetchSurahByNumber(currentSurahNo.value);
     if (isJuz.value) fetchJuzByNumber(currentJuzNo.value);
     saveSettings(textRecitor: recitor, fontSize: fontsize, textDir: textDir);
   }
 
-  Future<void> selectAudio(String recitor) async {
+  Future<void> selectAudio(String recitor, String name) async {
     audioQuran.value = await fetchWholeQuranUsecase.call(
       type: 'audio',
       recitor: recitor,
     );
-    selectedAudioRecitor.value = recitor;
+    quranSettings.value.audioRecitor = recitor;
+    int index = (QuranData.settingsData['audioRecitorIdentifiers'] as List)
+        .indexWhere((e) => e == quranSettings.value.audioRecitor);
+    quranSettings.value.audioRecitorName =
+        QuranData.settingsData['audioRecitorNames'][index];
     if (!isJuz.value) fetchSurahByNumber(currentSurahNo.value);
     if (isJuz.value) fetchJuzByNumber(currentJuzNo.value);
     saveSettings(audioRecitor: recitor);
@@ -147,6 +166,9 @@ class QuranController extends GetxController {
     translatedSurah.value = translatedQuran.firstWhere(
       (surah) => surah.number == number,
     );
+    transliteratedSurah.value = transliteratedQuran.firstWhere(
+      (surah) => surah.number == number,
+    );
     audioSurah.value = audioQuran.firstWhere((surah) => surah.number == number);
   }
 
@@ -154,6 +176,7 @@ class QuranController extends GetxController {
     // Clearing previous data on each Juz
     juzSurahs.clear();
     translatedJuzSurahs.clear();
+    transliteratedJuzSurahs.clear();
     audioJuzSurahs.clear();
     currentJuzNo(number);
     isJuz(true);
@@ -197,6 +220,21 @@ class QuranController extends GetxController {
           endAyah: endAyah,
         );
         if (surahCopy.ayahs.isNotEmpty) translatedJuzSurahs.add(surahCopy);
+      }
+    }
+    // Extracting all Transliterated Surahs of Juz
+    for (var surah in transliteratedQuran) {
+      if (surah.number >= startSurah && surah.number <= endSurah) {
+        var surahCopy = SurahModel.fromJson(surah.toMap());
+        surahCopy = _getAyahs(
+          surah: surah,
+          surahCopy: surahCopy,
+          startSurah: startSurah,
+          endSurah: endSurah,
+          startAyah: startAyah,
+          endAyah: endAyah,
+        );
+        if (surahCopy.ayahs.isNotEmpty) transliteratedJuzSurahs.add(surahCopy);
       }
     }
     // Extracting all Audio Surahs of Juz
@@ -246,22 +284,10 @@ class QuranController extends GetxController {
   void saveDuration(DateTime startTime, DateTime endTime) async {
     final now = DateTime.now();
     final createdAt = DateTime.utc(now.year, now.month, now.day, 0, 0, 0, 0, 0);
-    final startUtc = DateTime.utc(
-      startTime.year,
-      startTime.month,
-      startTime.day,
-      startTime.hour,
-      startTime.minute,
-      startTime.second,
-    );
-    final endUtc = DateTime.utc(
-      endTime.year,
-      endTime.month,
-      endTime.day,
-      endTime.hour,
-      endTime.minute,
-      endTime.second,
-    );
+    final startUtc = DateTime.utc(startTime.year, startTime.month,
+        startTime.day, startTime.hour, startTime.minute, startTime.second);
+    final endUtc = DateTime.utc(endTime.year, endTime.month, endTime.day,
+        endTime.hour, endTime.minute, endTime.second);
     final difference = endTime.difference(startTime);
     final seconds = difference.inSeconds;
 
@@ -284,34 +310,39 @@ class QuranController extends GetxController {
   }
 
   void saveSettings({
-    bool? translation,
+    String? layout,
     String? lang,
     String? textRecitor,
     double? fontSize,
+    double? arFontSize,
+    double? enFontSize,
     String? textDir,
     String? audioRecitor,
   }) async {
-    await saveQuranSettingsUsecase.call(
-      translation ?? isTranslatedLayout.value,
-      textRecitor ?? selectedTextRecitor.value,
-      audioRecitor ?? selectedAudioRecitor.value,
-      fontSize ?? selectedLangFontSize.value,
-      textDir ?? selectedLangTextDir.value,
+    final updatedSettings = quranSettings.value.copyWith(
+      layout: layout,
+      textRecitor: textRecitor,
+      audioRecitor: audioRecitor,
+      translatedTextFontSize: fontSize,
+      translatedTextDir: textDir,
+      arTextFontSize: arFontSize,
+      enTextFontSize: enFontSize,
     );
+    quranSettings.value = updatedSettings;
+    await saveQuranSettingsUsecase.call(quranSettings.value);
     fetchSettings();
   }
 
   void fetchSettings() async {
     final result = await fetchQuranSettingsUsecase.call();
     if (result != null) {
-      isTranslatedLayout.value = result['translation'];
-      selectedTextRecitor.value = result['textRecitor'];
-      selectedLangFontSize.value = result['fontSize'];
-      selectedLangTextDir.value = result['textDirection'];
-      selectedAudioRecitor.value = result['audioRecitor'];
+      quranSettings.value = result;
+      // finding audio recitor name from DB
+      int index = (QuranData.settingsData['audioRecitorIdentifiers'] as List)
+          .indexWhere((e) => e == result.audioRecitor);
+      selectedAudioRecitorName.value =
+          QuranData.settingsData['audioRecitorNames'][index];
     }
-    log(
-      'Translation: $isTranslatedLayout, Text Recitor: $selectedTextRecitor, Audio Recitor: $selectedAudioRecitor',
-    );
+    log('Settings: ${quranSettings.value.toMap()}');
   }
 }

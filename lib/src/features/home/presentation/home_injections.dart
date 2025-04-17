@@ -16,29 +16,26 @@ import 'package:aman_mobile/src/features/home/data/data_sources/local/location/l
 import 'package:aman_mobile/src/features/home/data/data_sources/local/location/location_local_data_source_impl.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/location/location_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/location/location_remote_data_source_impl.dart';
-import 'package:aman_mobile/src/features/home/data/data_sources/remote/qibla/qibla_remote_data_source.dart';
-import 'package:aman_mobile/src/features/home/data/data_sources/remote/qibla/qibla_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/reward/reward_remote_data_source_impl.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/duas_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/location_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/names_repository_impl.dart';
-import 'package:aman_mobile/src/features/home/data/repositories/qibla_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/data/repositories/reward_repository_impl.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/duas_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/location_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/names_repository.dart';
-import 'package:aman_mobile/src/features/home/domain/repositories/qibla_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/reward_repository.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/add_to_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/connect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/disconnect_reward_socket_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_99_names_of_allah_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/fetch_all_duas_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/fetch_hadith_by_number_usecase.dart';
+import 'package:aman_mobile/src/features/home/domain/usecases/fetch_nearest_mosque_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_calendar_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
-import 'package:aman_mobile/src/features/home/domain/usecases/get_qibla_direction_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_reward_history_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_timezone_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/listen_reward_stream_usecase.dart';
@@ -47,7 +44,6 @@ import 'package:aman_mobile/src/features/home/domain/usecases/search_location_us
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/prayer_times_controller.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/reward_controller.dart';
-import 'package:aman_mobile/src/features/prayer/presentation/controller/youtube_video_controller.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 
@@ -81,34 +77,28 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton<LocationRemoteDataSource>(
     () => LocationRemoteDataSourceImpl(),
   );
-  sl.registerLazySingleton<QiblaRemoteDataSource>(
-    () => QiblaRemoteDataSourceImpl(),
-  );
   sl.registerLazySingleton<RewardRemoteDataSource>(
     () => RewardRemoteDataSourceImpl(authLocalDataSource: sl()),
   );
 
   // Repository
-  sl.registerLazySingleton<CalendarRepository>(
-    () => CalendarRepositoryImpl(
-      calendarRemoteDataSource: sl(),
-      calendarLocalDataSource: sl(),
-    ),
-  );
   sl.registerLazySingleton<DuasRepository>(
     () => DuasRepositoryImpl(duasLocalDataSource: sl()),
   );
   sl.registerLazySingleton<NamesRepository>(
     () => NamesRepositoryImpl(namesLocalDataSource: sl()),
   );
+  sl.registerLazySingleton<CalendarRepository>(
+    () => CalendarRepositoryImpl(
+      calendarRemoteDataSource: sl(),
+      calendarLocalDataSource: sl(),
+    ),
+  );
   sl.registerLazySingleton<LocationRepository>(
     () => LocationRepositoryImpl(
       locationLocalDataSource: sl(),
       locationRemoteDataSource: sl(),
     ),
-  );
-  sl.registerLazySingleton<QiblaRepository>(
-    () => QiblaRepositoryImpl(qiblaRemoteDataSource: sl()),
   );
   sl.registerLazySingleton<RewardRepository>(
     () => RewardRepositoryImpl(
@@ -134,9 +124,6 @@ Future<void> initHomeInjections() async {
     () => SaveLocationUsecase(locationRepository: sl()),
   );
   sl.registerLazySingleton(
-    () => GetQiblaDirectionUsecase(qiblaRepository: sl()),
-  );
-  sl.registerLazySingleton(
     () => AddToCalendarUsecase(rewardRepository: sl()),
   );
   sl.registerLazySingleton(
@@ -160,17 +147,25 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton(
     () => GetTimezoneUsecase(locationRepository: sl()),
   );
+  sl.registerLazySingleton(
+    () => FetchHadithByNumberUsecase(hadithRepository: sl()),
+  );
+  sl.registerLazySingleton(
+    () => FetchNearestMosqueUsecase(locationRepository: sl()),
+  );
 
   // Controller
-  Get.put(HomeController(
-    getLocationUsecase: sl(),
-    saveLocationUsecase: sl(),
-  ));
   Get.put(CalendarController(
     fetchCalendarByYearUsecase: sl(),
   ));
   Get.put(PrayerTimesController(
     fetchCalendarByYearUsecase: sl(),
+  ));
+  Get.put(HomeController(
+    getLocationUsecase: sl(),
+    saveLocationUsecase: sl(),
+    fetchHadithByNumberUsecase: sl(),
+    fetchNearestMosqueUsecase: sl(),
   ));
   Get.put(RewardController(
     addToCalendarUsecase: sl(),
@@ -181,5 +176,4 @@ Future<void> initHomeInjections() async {
     listenRewardStreamUsecase: sl(),
     fetchCurrentUserUsecase: sl(),
   ));
-  Get.put(YoutubeVideoController());
 }

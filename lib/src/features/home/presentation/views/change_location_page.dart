@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_search_field.dart';
@@ -10,13 +12,28 @@ import 'package:aman_mobile/src/features/home/presentation/controllers/location_
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ChangeLocationPage extends StatelessWidget {
+class ChangeLocationPage extends StatefulWidget {
   const ChangeLocationPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final locationCtlr = Get.find<LocationController>();
+  State<ChangeLocationPage> createState() => _ChangeLocationPageState();
+}
 
+class _ChangeLocationPageState extends State<ChangeLocationPage> {
+  final locationCtlr = Get.find<LocationController>();
+  Timer? _debounce;
+
+  void onSearch(String val) {
+    if (_debounce?.isActive ?? false) {
+      _debounce?.cancel();
+    }
+    _debounce = Timer(const Duration(milliseconds: 200), () {
+      if (val.isNotEmpty) locationCtlr.search(val);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Obx(() {
       final isLoading = locationCtlr.isLoading.value;
 
@@ -27,8 +44,8 @@ class ChangeLocationPage extends StatelessWidget {
             child: Scaffold(
               appBar: CustomAppbar(
                 title: 'Select Location',
-                bgColor: AppColors.white,
                 borderLight: true,
+                bgColor: Theme.of(context).primaryColor,
               ),
               body: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,9 +57,9 @@ class ChangeLocationPage extends StatelessWidget {
                       children: [
                         KSearchField(
                           autofocus: false,
-                          onChanged: (val) => locationCtlr.search(val),
+                          onChanged: onSearch,
                         ),
-                        buildCurrentLocationTile(),
+                        buildCurrentLocationTile(context),
                       ],
                     ),
                   ),
@@ -62,14 +79,14 @@ class ChangeLocationPage extends StatelessWidget {
     });
   }
 
-  SizedBox buildCurrentLocationTile() {
+  SizedBox buildCurrentLocationTile(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: KTextButton(
         icon: AppIcons.location2,
         iconSize: 24,
         label: 'Use Current Location',
-        iconColor: AppColors.black,
+        iconColor: Theme.of(context).textTheme.labelLarge!.color,
         labelWeight: FontWeight.normal,
         padding: EdgeInsets.all(8),
         alignment: Alignment.centerLeft,

@@ -3,7 +3,9 @@ import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
+import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:aman_mobile/src/features/profile/presentation/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,8 +20,9 @@ class DailyChecklistAppbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authCtlr = Get.find<AuthController>();
+
     return SizedBox(
-      height: h / 2.4,
       width: double.infinity,
       child: Stack(
         children: [
@@ -33,14 +36,29 @@ class DailyChecklistAppbar extends StatelessWidget {
           buildCenterTitle(context),
           Positioned(
             right: 20,
-            bottom: 20,
-            child: ImanPointCard(
-              isLoggedIn: true,
-              decoration: true,
-              radius: 20,
-              border: true,
-              showClickArrow: true,
-              value: 152,
+            bottom: 40,
+            child: Obx(() {
+              bool isLoggedIn = authCtlr.loggedInStatus.value;
+
+              return ImanPointCard(
+                isLoggedIn: isLoggedIn,
+                decoration: true,
+                radius: 20,
+                showClickArrow: true,
+              );
+            }),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              height: 20,
+              decoration: BoxDecoration(
+                color: Theme.of(context).primaryColor,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(40),
+                  topRight: Radius.circular(40),
+                ),
+              ),
             ),
           )
         ],
@@ -48,14 +66,14 @@ class DailyChecklistAppbar extends StatelessWidget {
     );
   }
 
-  Align buildCenterTitle(BuildContext context) {
+  Widget buildCenterTitle(BuildContext context) {
     final userCtlr = Get.find<UserController>();
 
     return Align(
-      alignment: Alignment.center,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          vSpace20,
           Obx(() {
             var totalPoints = userCtlr.reward.value.totalPointsForToday;
             return Text(
@@ -78,6 +96,7 @@ class DailyChecklistAppbar extends StatelessWidget {
 
   AppBar buildAppbar(BuildContext context) {
     return AppBar(
+      backgroundColor: AppColors.transparent,
       leading: KIconButton(
         icon: AppIcons.arrowLeft,
         color: AppColors.white,

@@ -72,7 +72,11 @@ class HadithBookTile extends StatelessWidget {
                         'Written By: ${hadithBook.writerName}',
                         style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.black.withValues(alpha: 0.6),
+                          color: Theme.of(context)
+                              .textTheme
+                              .labelLarge!
+                              .color!
+                              .withValues(alpha: 0.7),
                         ),
                       ),
                       const Spacer(),
@@ -80,7 +84,11 @@ class HadithBookTile extends StatelessWidget {
                         'Chapters: ${hadithBook.chaptersCount}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontFamily: sfPro,
-                            color: AppColors.black.withValues(alpha: 0.5)),
+                            color: Theme.of(context)
+                                .textTheme
+                                .labelLarge!
+                                .color!
+                                .withValues(alpha: 0.5)),
                       )
                     ],
                   ),

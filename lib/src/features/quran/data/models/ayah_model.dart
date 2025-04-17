@@ -35,19 +35,19 @@ class AyahModel {
     required this.hizbQuarter,
   });
 
-  factory AyahModel.fromJson(Map<String, dynamic> json) {
-    return AyahModel(
-      number: json['id'] ?? json['number'] ?? 0,
-      text: json['transliteration'] ?? json['text'] ?? '',
-      audio: json['audio'] ?? '',
-      numberInSurah: json['id'] ?? json['numberInSurah'] ?? 0,
-      juz: json['juz'] ?? 0,
-      manzil: json['manzil'] ?? 0,
-      page: json['page'] ?? 0,
-      ruku: json['ruku'] ?? 0,
-      hizbQuarter: json['hizbQuarter'] ?? 0,
-    );
-  }
+    factory AyahModel.fromJson(Map<String, dynamic> json) {
+      return AyahModel(
+        number: json['id'] ?? json['number'] ?? 0,
+        text: json['transliteration'] ?? json['text'] ?? '',
+        audio: json['audio'] ?? '',
+        numberInSurah: json['id'] ?? json['numberInSurah'] ?? 0,
+        juz: json['juz'] ?? 0,
+        manzil: json['manzil'] ?? 0,
+        page: json['page'] ?? 0,
+        ruku: json['ruku'] ?? 0,
+        hizbQuarter: json['hizbQuarter'] ?? 0,
+      );
+    }
 
   Map<String, dynamic> toJson() {
     return {

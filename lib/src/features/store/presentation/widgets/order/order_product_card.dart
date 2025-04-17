@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/network_image_with_loader.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/store/data/models/order_model.dart';
@@ -32,7 +33,7 @@ class OrderProductCard extends StatelessWidget {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
+                  child: NetworkImageWithLoader(
                     order.productThumbnail,
                     fit: BoxFit.cover,
                   ),

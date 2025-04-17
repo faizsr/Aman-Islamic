@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
@@ -23,6 +21,7 @@ class JuzListView extends StatelessWidget {
     return Obx(() {
       final juzSurahs = quranCtlr.juzSurahs;
       final translatedJuzSurahs = quranCtlr.translatedJuzSurahs;
+      final transliteratedJuzSurahs = quranCtlr.transliteratedJuzSurahs;
       final audioJuzSurahs = quranCtlr.audioJuzSurahs;
 
       // Calculate total ayahs across all surahs in the juz
@@ -37,7 +36,8 @@ class JuzListView extends StatelessWidget {
       // Calculate which surah and ayah to show based on currentLastIndex
       int currentSurahIndex = 0;
       int currentAyahCount = 0;
-      int remainingAyahs = math.min(currentLastIndex, totalAyahs);
+      // int remainingAyahs = math.min(currentLastIndex, totalAyahs);
+      int remainingAyahs = totalAyahs;
 
       while (remainingAyahs > 0 && currentSurahIndex < juzSurahs.length) {
         if (remainingAyahs >= ayahsPerSurah[currentSurahIndex]) {
@@ -50,12 +50,13 @@ class JuzListView extends StatelessWidget {
       }
 
       return ListView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
+        // shrinkWrap: true,
+        // physics: const NeverScrollableScrollPhysics(),
         itemCount: currentSurahIndex + (currentAyahCount > 0 ? 1 : 0),
         itemBuilder: (context, surahIndex) {
           final juzSurah = juzSurahs[surahIndex];
           final translatedJuzSurah = translatedJuzSurahs[surahIndex];
+          final transliteratedJuzSurah = transliteratedJuzSurahs[surahIndex];
           final audioJuzSurah = audioJuzSurahs[surahIndex];
 
           // Calculate how many ayahs to show for this surah
@@ -70,10 +71,13 @@ class JuzListView extends StatelessWidget {
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: ayahsToShow,
-                separatorBuilder: (context, index) => separator3,
+                separatorBuilder: (context, index) =>
+                    Get.isDarkMode ? dHSeperator : lHSeperator,
                 itemBuilder: (context, ayahIndex) {
                   final ayah = juzSurah.ayahs[ayahIndex];
                   final translatedAyah = translatedJuzSurah.ayahs[ayahIndex];
+                  final transliteratedAyah =
+                      transliteratedJuzSurah.ayahs[ayahIndex];
                   final audioAyah = audioJuzSurah.ayahs[ayahIndex];
 
                   return AyatTile(
@@ -81,6 +85,7 @@ class JuzListView extends StatelessWidget {
                     ayahNo: ayahIndex + 1,
                     arText: ayah.text,
                     translatedText: translatedAyah.text,
+                    transliteratedText: transliteratedAyah.text,
                     audioArText: audioAyah.text,
                     audio: audioAyah.audio,
                   );

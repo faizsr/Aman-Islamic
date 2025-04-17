@@ -64,7 +64,11 @@ class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
                 ),
                 Transform.scale(
                   scale: 1.1,
-                  child: Image.asset(AppAssets.tasbihCounterBase),
+                  child: Image.asset(
+                    Get.isDarkMode
+                        ? AppAssets.tasbihCounterBaseDark
+                        : AppAssets.tasbihCounterBase,
+                  ),
                 ),
               ],
             ),
@@ -74,6 +78,7 @@ class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
               child: KIconButton(
                 icon: AppIcons.restart,
                 iconSize: 20,
+                color: Theme.of(context).textTheme.labelLarge!.color,
                 onPressed: () => tasbihCtlr.reset(),
               ),
             ),

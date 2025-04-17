@@ -1,7 +1,6 @@
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
@@ -14,17 +13,19 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
   const StorePageAppbar({super.key});
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 40);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 48);
 
   @override
   Widget build(BuildContext context) {
+    final foregroundColor = Theme.of(context).appBarTheme.foregroundColor;
+
     return AppBar(
       toolbarHeight: kToolbarHeight,
-      backgroundColor: AppColors.white,
       title: Text(
         'Store',
         style: AppTextstyles.subTitleLg.copyWith(
           fontWeight: FontWeight.w500,
+          color: foregroundColor,
         ),
       ),
       leading: IconButton(
@@ -32,7 +33,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
         icon: Iconify(
           AppIcons.arrowLeft,
           size: 14,
-          color: AppColors.black,
+          color: foregroundColor,
         ),
       ),
       centerTitle: true,
@@ -40,7 +41,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
         KIconButton(
           icon: AppIcons.search,
           iconSize: 22,
-          color: AppColors.black,
+          color: foregroundColor,
           onPressed: () {
             Get.toNamed(AppRouterConstants.productSearch);
           },
@@ -49,7 +50,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
         KIconButton(
           icon: AppIcons.bag,
           iconSize: 22,
-          color: AppColors.black,
+          color: foregroundColor,
           onPressed: () {
             Get.toNamed(AppRouterConstants.cart);
           },
@@ -58,7 +59,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
         KIconButton(
           icon: AppIcons.orderTruck,
           iconSize: 22,
-          color: AppColors.black,
+          color: foregroundColor,
           onPressed: () {
             Get.toNamed(AppRouterConstants.orders);
           },
@@ -73,7 +74,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 12, 0),
+              padding: const EdgeInsets.fromLTRB(16, 4, 12, 8),
               child: Row(
                 children: [
                   Text(
@@ -87,9 +88,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
                   KTextButton(
                     label: 'Sort By',
                     labelSmall: true,
-                    iconColor: AppColors.black,
+                    iconColor: foregroundColor,
                     padding: EdgeInsets.fromLTRB(10, 6, 10, 6),
-                    borderColor: AppColors.green.withValues(alpha: 0.2),
+                    borderColor: Theme.of(context).colorScheme.outline,
                     onPressed: () {
                       Get.bottomSheet(SortbyBottomSheet());
                     },
@@ -99,9 +100,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
                     label: 'Filter',
                     icon: AppIcons.filter,
                     labelSmall: true,
-                    iconColor: AppColors.black,
+                    iconColor: foregroundColor,
                     padding: EdgeInsets.fromLTRB(10, 6, 10, 6),
-                    borderColor: AppColors.green.withValues(alpha: 0.2),
+                    borderColor: Theme.of(context).colorScheme.outline,
                     onPressed: () {
                       Get.toNamed(AppRouterConstants.productFilter);
                     },

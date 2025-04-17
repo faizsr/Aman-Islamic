@@ -29,10 +29,12 @@ class FastingTimeTile extends StatelessWidget {
             ),
             Text(
               title,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context)
+                      .textTheme
+                      .labelLarge!
+                      .color!
+                      .withValues(alpha: 0.7)),
             ),
           ],
         ),

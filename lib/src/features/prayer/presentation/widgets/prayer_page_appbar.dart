@@ -1,4 +1,3 @@
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:flutter/material.dart';
 
@@ -18,10 +17,12 @@ class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).primaryColor,
       title: Text(
         'Prayer',
-        style: AppTextstyles.subTitleLg,
+        style: AppTextstyles.subTitleLg.copyWith(
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
       ),
       // actions: [
       //   IconButton(
@@ -45,8 +46,13 @@ class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
             unselectedLabelStyle: Theme.of(context)
                 .textTheme
                 .bodyMedium
-                ?.copyWith(color: AppColors.darkGreen.withValues(alpha: 0.6)),
-            indicatorColor: AppColors.darkGreen,
+                ?.copyWith(
+                    color: Theme.of(context)
+                        .textTheme
+                        .bodyLarge!
+                        .color!
+                        .withValues(alpha: 0.6)),
+            indicatorColor: Theme.of(context).indicatorColor,
             indicatorSize: TabBarIndicatorSize.label,
             tabAlignment: TabAlignment.start,
             tabs: const [

@@ -38,7 +38,16 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
       duration: const Duration(milliseconds: 400),
       padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
       decoration: BoxDecoration(
-        color: AppColors.green,
+        // color: AppColors.darkGreen,
+        gradient: LinearGradient(
+          colors: [
+            AppColors.lightGreen,
+            AppColors.green.withValues(alpha: 0.8),
+            AppColors.darkGreen.withValues(alpha: 0.9),
+          ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
         borderRadius: BorderRadius.circular(10),
       ),
       // onEnd: () async {

@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
@@ -9,6 +12,7 @@ import 'package:aman_mobile/src/features/quran/presentation/controllers/audio_co
 import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
 
 class AudioRecitorsWidget extends StatelessWidget {
   const AudioRecitorsWidget({
@@ -33,26 +37,26 @@ class AudioRecitorsWidget extends StatelessWidget {
               Text(
                 'Audio',
                 style: AppTextstyles.subTitleLg.copyWith(
-                  color: AppColors.black,
+                  color: Theme.of(context).textTheme.labelLarge!.color,
                 ),
               ),
               const Spacer(),
               KIconButton(
                 icon: AppIcons.close,
                 iconSize: 30,
-                color: AppColors.black,
+                color: Theme.of(context).textTheme.labelLarge!.color,
                 onPressed: () => Get.back(),
               )
             ],
           ),
         ),
-        separator2,
+        Get.isDarkMode ? dHSeperator : lHSeperator,
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Text(
             'Recitors',
             style: AppTextstyles.subTitlemd.copyWith(
-              color: AppColors.black,
+              color: Theme.of(context).textTheme.labelLarge!.color,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -90,13 +94,13 @@ class AudioRecitorsWidget extends StatelessWidget {
     double w = ResponsiveHelper.getWidth(context);
 
     return Obx(() {
-      final selectedRecitor = quranCtlr.selectedAudioRecitor.value;
+      final selectedRecitor = quranCtlr.quranSettings.value.audioRecitor;
       final recitorList = quranCtlr.quranRecitorList;
 
       return GestureDetector(
         onTap: recitorList.contains(identifier)
             ? () async {
-                await quranCtlr.selectAudio(identifier);
+                await quranCtlr.selectAudio(identifier, name);
                 audioCtlr.stopAudio();
                 if (quranCtlr.isJuz.value) {
                   audioCtlr.createPlayList(
@@ -136,11 +140,34 @@ class AudioRecitorsWidget extends StatelessWidget {
                       iconSize: 20,
                       padding: EdgeInsets.all(6),
                       bgColor: AppColors.white,
-                      isLoading:
-                          quranCtlr.downloadingRecitor.contains(identifier),
                       onPressed: () {
                         quranCtlr.downloadAudio(identifier);
                       },
+                    ),
+                  ),
+                if (quranCtlr.downloadingRecitor.contains(identifier))
+                  GestureDetector(
+                    onTap: () {
+                      quranCtlr.cancelDownload(identifier);
+                      log('Cancel Download');
+                    },
+                    child: Container(
+                      height: 32,
+                      width: 32,
+                      margin: EdgeInsets.all(8),
+                      padding: EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          KCircularLoading(),
+                          Iconify(AppIcons.close,
+                              color: AppColors.black, size: 20),
+                        ],
+                      ),
                     ),
                   ),
                 if (identifier == selectedRecitor)
@@ -177,7 +204,11 @@ class AudioRecitorsWidget extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.black.withValues(alpha: 0.6)),
+                        color: Theme.of(context)
+                            .textTheme
+                            .labelLarge!
+                            .color!
+                            .withValues(alpha: 0.6)),
                   ),
                 ],
               ),

@@ -7,9 +7,18 @@ import 'package:dio/dio.dart';
 
 class QuranRemoteDataSourceImpl implements QuranRemoteDataSource {
   final dio = Dio();
+  CancelToken? cancelToken;
 
   @override
-  Future<List<SurahModel>> fetchWholeQuran(String type, String name) async {
+  Future<List<SurahModel>> fetchWholeQuran(String type, String name,
+      {bool cancel = false}) async {
+    // To cancel API call
+    if (cancel && cancelToken != null && !cancelToken!.isCancelled) {
+      cancelToken!.cancel('Manually canceled $name');
+      log('Download cancelled: $type $name');
+      return [];
+    }
+
     var url = '';
     if (type == 'transliteration') {
       url = ApiConstants.quranTransliterationUrl;
@@ -18,8 +27,9 @@ class QuranRemoteDataSourceImpl implements QuranRemoteDataSource {
     }
     log('Url: $url');
 
+    cancelToken = CancelToken();
     try {
-      final response = await dio.get(url);
+      final response = await dio.get(url, cancelToken: cancelToken);
 
       if (response.statusCode == 200) {
         final data = response.data;
@@ -35,6 +45,8 @@ class QuranRemoteDataSourceImpl implements QuranRemoteDataSource {
         log('Surahs List API: ${surahs.length}');
         return surahs;
       }
+    } on DioException catch (e) {
+      log('Dio exception on fetching all surahs: ${e.message}');
     } catch (e) {
       log('Error fetching all surahs: $e');
     }

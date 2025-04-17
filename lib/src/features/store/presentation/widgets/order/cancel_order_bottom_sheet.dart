@@ -23,7 +23,7 @@ class CancelOrderBottomSheet extends StatelessWidget {
     return Container(
       padding: EdgeInsets.fromLTRB(0, 20, 0, 20),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Theme.of(context).primaryColor,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),
           topRight: Radius.circular(20),
@@ -38,11 +38,11 @@ class CancelOrderBottomSheet extends StatelessWidget {
             AuthTextField(
               label: 'Reason',
               maxLines: 3,
-              labelColor: AppColors.black,
               borderColor: AppColors.teal,
               padding: EdgeInsets.all(16),
               hintText: 'Write your reason here...',
               controller: orderCtlr.cancelReasonCtlr,
+              labelColor: Theme.of(context).textTheme.labelLarge!.color,
               validator: (value) => InputValidator.required(value, 'Reason'),
             ),
             Container(

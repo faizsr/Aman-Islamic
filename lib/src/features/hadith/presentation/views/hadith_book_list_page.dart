@@ -1,6 +1,5 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/controllers/hadith_controller.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/widgets/hadith_book_tile.dart';
@@ -18,8 +17,8 @@ class HadithBookListPage extends StatelessWidget {
       appBar: CustomAppbar(
         border: false,
         centerTitle: true,
-        bgColor: AppColors.white,
         title: 'Hadith Collections',
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: Obx(() {
         if (hadithCtlr.isLoading.value) {

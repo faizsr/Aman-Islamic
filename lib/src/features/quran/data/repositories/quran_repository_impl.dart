@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:aman_mobile/src/features/quran/data/data_sources/local/quran_local_data_source.dart';
 import 'package:aman_mobile/src/features/quran/data/data_sources/remote/quran_remote_data_source.dart';
+import 'package:aman_mobile/src/features/quran/data/models/quran_settings_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 import 'package:aman_mobile/src/features/quran/domain/repositories/quran_repository.dart';
 
@@ -23,14 +24,18 @@ class QuranRepositoryImpl implements QuranRepository {
   Future<List<SurahModel>> fetchWholeQuran({
     required String type,
     required String recitor,
+    bool cancel = false,
   }) async {
     // Getting data from local
     log('On Fetch $type $recitor');
     final surahs = await quranLocalDataSource.fetchWholeQuran(type, recitor);
     // Checking if its empty and calling api and saving
     if (surahs.isEmpty) {
-      final quran = await quranRemoteDataSource.fetchWholeQuran(type, recitor);
-      quranLocalDataSource.saveWholeQuran(type, recitor, quran);
+      final quran = await quranRemoteDataSource.fetchWholeQuran(type, recitor,
+          cancel: cancel);
+      if (!cancel && quran.isNotEmpty) {
+        quranLocalDataSource.saveWholeQuran(type, recitor, quran);
+      }
       log('Fetched $type $recitor Quran From API: ${quran.length}');
       return quran;
     } else {
@@ -45,24 +50,12 @@ class QuranRepositoryImpl implements QuranRepository {
   }
 
   @override
-  Future<dynamic> getSavedSettings() async {
+  Future<QuranSettings?> getSavedSettings() async {
     return await quranLocalDataSource.getSavedSettings();
   }
 
   @override
-  Future<void> saveSettings({
-    required bool translation,
-    required String textRecitor,
-    required String audioRecitor,
-    required double fontSize,
-    required String textDir,
-  }) async {
-    await quranLocalDataSource.saveSettings(
-      translation: translation,
-      textRecitor: textRecitor,
-      audioRecitor: audioRecitor,
-      fontSize: fontSize,
-      textDir: textDir,
-    );
+  Future<void> saveSettings({required QuranSettings quranSettings}) async {
+    await quranLocalDataSource.saveSettings(quranSettings: quranSettings);
   }
 }

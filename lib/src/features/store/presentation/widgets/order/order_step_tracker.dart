@@ -75,7 +75,7 @@ class TrackingStep extends StatelessWidget {
                 CupertinoIcons.check_mark_circled_solid,
                 size: 20,
                 color: trackingStep.isCompleted!
-                    ? AppColors.darkGreen
+                    ? Theme.of(context).colorScheme.tertiary
                     : AppColors.lightGreen.withValues(alpha: 0.2),
               ),
               vSpace8,
@@ -89,7 +89,7 @@ class TrackingStep extends StatelessWidget {
                           : stepHeight - 50,
                       width: 2,
                       color: isNextCompleted
-                          ? AppColors.darkGreen
+                          ? Theme.of(context).colorScheme.tertiary
                           : AppColors.lightGreen.withValues(alpha: 0.2),
                       child: child,
                     );
@@ -116,7 +116,7 @@ class TrackingStep extends StatelessWidget {
                   style: Theme.of(context)
                       .textTheme
                       .bodyMedium
-                      ?.copyWith(color: AppColors.black.withValues(alpha: 0.6)),
+                      ?.copyWith(color: AppColors.lightGreen),
                 ),
               ],
             ),

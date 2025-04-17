@@ -4,6 +4,7 @@ import 'package:aman_mobile/src/features/quran/data/data_sources/local/quran_db_
 import 'package:aman_mobile/src/features/quran/data/data_sources/local/quran_local_data_source.dart';
 import 'package:aman_mobile/src/features/quran/data/models/juz_model.dart';
 import 'package:aman_mobile/src/features/quran/data/data_sources/utils/quran_meta_data.dart';
+import 'package:aman_mobile/src/features/quran/data/models/quran_settings_model.dart';
 import 'package:aman_mobile/src/features/quran/data/models/surah_model.dart';
 
 class QuranLocalDataSourceImpl implements QuranLocalDataSource {
@@ -63,24 +64,12 @@ class QuranLocalDataSourceImpl implements QuranLocalDataSource {
   }
 
   @override
-  Future<dynamic> getSavedSettings() async {
+  Future<QuranSettings?> getSavedSettings() async {
     return await quranDbHelper.getSavedSettings();
   }
 
   @override
-  Future<void> saveSettings({
-    required bool translation,
-    required String textRecitor,
-    required String audioRecitor,
-    required double fontSize,
-    required String textDir,
-  }) async {
-    await quranDbHelper.saveSettings(
-      translation: translation,
-      textRecitor: textRecitor,
-      audioRecitor: audioRecitor,
-      fontSize: fontSize,
-      textDir: textDir,
-    );
+  Future<void> saveSettings({required QuranSettings quranSettings}) async {
+    await quranDbHelper.saveSettings(quranSettings: quranSettings);
   }
 }

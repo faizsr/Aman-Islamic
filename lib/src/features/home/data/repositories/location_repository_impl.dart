@@ -2,6 +2,7 @@ import 'package:aman_mobile/src/features/home/data/data_sources/local/location/l
 import 'package:aman_mobile/src/features/home/data/data_sources/remote/location/location_remote_data_source.dart';
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/domain/repositories/location_repository.dart';
+import 'package:aman_mobile/src/features/masjid_locator/data/models/mosque_model.dart';
 
 class LocationRepositoryImpl implements LocationRepository {
   final LocationLocalDataSource locationLocalDataSource;
@@ -43,5 +44,12 @@ class LocationRepositoryImpl implements LocationRepository {
   @override
   Future<String?> getTimezone(double longitude, double latitude) async {
     return await locationRemoteDataSource.getTimezone(longitude, latitude);
+  }
+
+  @override
+  Future<MosqueModel?> fetchNearestMosque(
+      double longitude, double latitude) async {
+    return await locationRemoteDataSource.fetchNearestMosque(
+        longitude, latitude);
   }
 }

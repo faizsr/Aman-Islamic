@@ -25,4 +25,9 @@ class HadithRepositoryImpl implements HadithRepository {
   Future<List<HadithModel>> fetchAllHadiths(String book, String chapter) async {
     return await hadithRemoteDataSource.fetchAllHadiths(book, chapter);
   }
+
+  @override
+  Future<HadithModel?> fetchHadithByNumber(int number) async {
+    return await hadithRemoteDataSource.fetchHadithByNumber(number);
+  }
 }

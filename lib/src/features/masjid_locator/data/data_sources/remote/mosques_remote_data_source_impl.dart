@@ -29,6 +29,7 @@ class MosquesRemoteDataSourceImpl implements MosquesRemoteDataSource {
       if (response.statusCode == 200) {
         final data = response.data['features'] as List;
         final mosques = data.map((e) => MosqueModel.fromJson(e)).toList();
+        log('Mosques Length: ${mosques.length} $longitude $latitude');
         return mosques;
       }
     } catch (e) {

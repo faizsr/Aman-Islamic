@@ -2,7 +2,6 @@ import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
 import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
@@ -49,7 +48,7 @@ class _CartPageState extends State<CartPage> {
           appBar: CustomAppbar(
             title: 'Your Cart',
             borderLight: true,
-            bgColor: AppColors.white,
+            bgColor: Theme.of(context).primaryColor,
             actions: cartCtlr.removedItemIds.isNotEmpty
                 ? [
                     KIconButton(

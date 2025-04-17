@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/features/home/data/models/location_model.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_location_usecase.dart';
 import 'package:aman_mobile/src/features/home/domain/usecases/get_timezone_usecase.dart';
@@ -38,6 +40,7 @@ class LocationController extends GetxController {
     isLoading(true);
     final timezone = await getTimezoneUsecase.call(longitude, latitude);
     if (timezone != null) {
+      log('From here location controller');
       final homeCtlr = Get.find<HomeController>();
       await homeCtlr.saveLocation(
         isManual: true,

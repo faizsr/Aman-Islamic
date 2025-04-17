@@ -1,6 +1,5 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/common/k_circular_loading.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/home/presentation/controllers/home_controller.dart';
 import 'package:aman_mobile/src/features/masjid_locator/presentation/controllers/masjid_locator_controller.dart';
@@ -33,13 +32,18 @@ class _MosquesListPageState extends State<MosquesListPage> {
     return Scaffold(
       appBar: CustomAppbar(
         title: 'Near by Mosques',
-        bgColor: AppColors.white,
         borderLight: true,
+        bgColor: Theme.of(context).primaryColor,
       ),
       body: Obx(
         () {
           if (masjidLocatorCtlr.isLoading.value) {
             return KCircularLoading();
+          }
+          if (masjidLocatorCtlr.mosques.isEmpty) {
+            return Center(
+              child: Text('No nearby mosques found'),
+            );
           }
           return ListView.separated(
             padding: EdgeInsets.all(16),

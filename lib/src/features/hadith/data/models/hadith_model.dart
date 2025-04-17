@@ -16,26 +16,26 @@ class HadithModel {
   final String bookSlug;
   final String volume;
   final String status;
-  final HadithBookModel hadithBook;
-  final HadithChapterModel hadithChapter;
+  final HadithBookModel? hadithBook;
+  final HadithChapterModel? hadithChapter;
 
   HadithModel({
     this.id = 0,
-    required this.hadithNo,
-    required this.enNarrator,
-    required this.urNarrator,
-    required this.hadithEn,
-    required this.hadithUr,
-    required this.hadithAr,
-    required this.headingEn,
-    required this.headingUr,
-    required this.headingAr,
-    required this.chapterId,
-    required this.bookSlug,
-    required this.volume,
-    required this.status,
-    required this.hadithBook,
-    required this.hadithChapter,
+    this.hadithNo = '',
+    this.enNarrator = '',
+    this.urNarrator = '',
+    this.hadithEn = '',
+    this.hadithUr = '',
+    this.hadithAr = '',
+    this.headingEn = '',
+    this.headingUr = '',
+    this.headingAr = '',
+    this.chapterId = '',
+    this.bookSlug = '',
+    this.volume = '',
+    this.status = '',
+    this.hadithBook,
+    this.hadithChapter,
   });
 
   factory HadithModel.fromJson(Map<String, dynamic> json) {
@@ -74,7 +74,7 @@ class HadithModel {
         "bookSlug": bookSlug,
         "volume": volume,
         "status": status,
-        "book": hadithBook.toJson(),
-        "chapter": hadithChapter.toJson(),
+        "book": hadithBook?.toJson() ?? {},
+        "chapter": hadithChapter?.toJson() ?? {},
       };
 }

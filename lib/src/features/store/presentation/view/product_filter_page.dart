@@ -20,11 +20,11 @@ class ProductFilterPage extends StatelessWidget {
         title: 'Filter',
         centerTitle: true,
         borderLight: true,
-        bgColor: AppColors.white,
+        bgColor: Theme.of(context).primaryColor,
         actions: [
           KTextButton(
             label: 'Reset All',
-            iconColor: AppColors.black,
+            iconColor: Theme.of(context).textTheme.labelLarge!.color,
             onPressed: () => productCtlr.clearFilters(),
           ),
           hSpace8,

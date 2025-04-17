@@ -22,6 +22,7 @@ class ProductModel {
   final num threeStar;
   final num fourStar;
   final num fiveStar;
+  int count;
 
   ProductModel({
     this.id = '',
@@ -45,6 +46,7 @@ class ProductModel {
     this.threeStar = 0,
     this.fourStar = 0,
     this.fiveStar = 0,
+    this.count = 0,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {

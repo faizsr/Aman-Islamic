@@ -36,7 +36,7 @@ class PrayerTimesController extends GetxController {
   @override
   void onInit() async {
     getCurrentYearTotalDays();
-    await fetchCurrentYearPrayerTimes();
+    fetchCurrentYearPrayerTimes();
     super.onInit();
   }
 
@@ -50,21 +50,34 @@ class PrayerTimesController extends GetxController {
     log('Total Days: $totalDays, Current Day Index: $currentDayIndex');
   }
 
-  Future<void> fetchCurrentYearPrayerTimes([bool today = false]) async {
+  Future<void> fetchCurrentYearPrayerTimes(
+      [bool today = false, bool loading = true]) async {
     List<DailyPrayer> days = [];
-    isLoading(true);
+    if (loading) isLoading(true);
     final result = await fetchCalendarByYearUsecase.call('2025');
     if (result != null) {
       for (var i = 1; i <= 12; i++) {
         final monthPrayerList = result.monthlyPrayers['$i'];
         if (monthPrayerList != null) days.addAll(monthPrayerList);
       }
+      daysList.value = days;
+    } else {
+      // If Calendar is null fetching from local
+      final res = await fetchCalendarByYearUsecase.call('2025', true);
+      if (res != null) {
+        for (var i = 1; i <= 12; i++) {
+          final monthPrayerList = res.monthlyPrayers['$i'];
+          if (monthPrayerList != null) days.addAll(monthPrayerList);
+        }
+        daysList.value = days;
+      }
     }
-    daysList.value = days;
-    log('Days List Length: ${daysList.length}');
-    isLoading(false);
-    getTodaysCalendar(today);
-    _startMonitoring();
+    if (loading) isLoading(false);
+    if (daysList.isNotEmpty) {
+      log('Days List Length: ${daysList.length}');
+      getTodaysCalendar(today);
+      _startMonitoring();
+    }
   }
 
   void getTodaysCalendar([bool today = false]) async {
@@ -136,7 +149,7 @@ class PrayerTimesController extends GetxController {
     final difference = nextPrayer.difference(now);
 
     if (difference.isNegative) {
-      _startMonitoring(); // Refresh to get next prayer time
+      _startMonitoring; // Refresh to get next prayer time
       return;
     }
 

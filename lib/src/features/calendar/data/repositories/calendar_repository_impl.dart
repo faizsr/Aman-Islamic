@@ -13,14 +13,13 @@ class CalendarRepositoryImpl implements CalendarRepository {
   });
 
   @override
-  Future<CalendarModel?> fetchByYear(String year) async {
-    // final calendar = await calendarLocalDataSource.fetchCalendar(year);
-    // Checking if its empty and calling api and saving
-    // if (calendar == null) {
+  Future<CalendarModel?> fetchByYear(String year, bool local) async {
+    if (local) {
+      final result = await calendarLocalDataSource.fetchCalendar(year);
+      if (result != null) return result;
+    }
     final result = await calendarRemoteDataSource.fetchByYear(year);
     if (result != null) calendarLocalDataSource.saveCalendar(year, result);
     return result;
-    // }
-    // return calendar;
   }
 }

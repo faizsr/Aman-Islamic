@@ -75,8 +75,12 @@ class _CalendarDayTileState extends State<CalendarDayTile> {
                   widget.day.date!.hijri.day,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: widget.isBgDark
-                          ? AppColors.white.withValues(alpha: 0.6)
-                          : AppColors.black.withValues(alpha: 0.4)),
+                          ? AppColors.white.withValues(alpha: 0.8)
+                          : Theme.of(context)
+                              .textTheme
+                              .labelLarge!
+                              .color!
+                              .withValues(alpha: 0.6)),
                 ),
               ],
             ),
