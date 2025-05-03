@@ -1,5 +1,4 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:flutter/material.dart';
@@ -47,9 +46,7 @@ class TermsAndConditionsPage extends StatelessWidget {
       blockSpacing: 12,
       h3Padding: EdgeInsets.only(top: 12),
       a: style,
-      p: style.copyWith(
-        color: AppColors.darkGreen,
-      ),
+      p: style,
       h1: style.copyWith(
         fontWeight: FontWeight.w600,
       ),
