@@ -11,6 +11,10 @@ import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_book_l
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadith_chapter_list_page.dart';
 import 'package:aman_mobile/src/features/hadith/presentation/views/hadiths_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/bindings/location_bindings.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/all_feature_list_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/menstrual_guide_detail_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/menstrual_guide_list_page.dart';
+import 'package:aman_mobile/src/features/home/presentation/views/moulid_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/privacy_policy_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/terms_and_conditions_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/theme_switch_page.dart';
@@ -81,6 +85,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.quranFontsizeEditor,
       page: () => const QuranFontsizeEditorPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.featureList,
+      page: () => const AllFeatureListPage(),
       transition: Transition.fade,
     ),
     GetPage(
@@ -270,6 +279,21 @@ class AppRouterConfig {
       name: AppRouterConstants.changeLocation,
       page: () => ChangeLocationPage(),
       binding: LocationBindings(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.moulid,
+      page: () => MoulidPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.menstrualGuide,
+      page: () => MenstrualGuidePage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.menstrualGuideDetail,
+      page: () => MenstrualGuideDetailPage(),
       transition: Transition.fade,
     ),
   ];

@@ -51,6 +51,7 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           Text(
             title,
+            maxLines: 1,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: titleWhite
                     ? AppColors.white

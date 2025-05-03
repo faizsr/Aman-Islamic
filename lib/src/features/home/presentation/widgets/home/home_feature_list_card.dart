@@ -1,11 +1,12 @@
+import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HomeFeatureListCard extends StatefulWidget {
   const HomeFeatureListCard({
@@ -17,17 +18,10 @@ class HomeFeatureListCard extends StatefulWidget {
 }
 
 class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
-  // double height = 90;
   double height = 185;
   bool showMore = true;
   bool showAnimation = true;
   int currentPage = 0;
-
-  // void enableAnimation() async {
-  //   await Future.delayed(const Duration(milliseconds: 300));
-  //   showAnimation = true;
-  //   setState(() {});
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +32,6 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
       duration: const Duration(milliseconds: 400),
       padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
       decoration: BoxDecoration(
-        // color: AppColors.darkGreen,
         gradient: LinearGradient(
           colors: [
             AppColors.lightGreen,
@@ -50,11 +43,6 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
         ),
         borderRadius: BorderRadius.circular(10),
       ),
-      // onEnd: () async {
-      //   showMore = height == 185 ? true : false;
-      //   setState(() {});
-      //   enableAnimation();
-      // },
       child: Column(
         children: [
           Expanded(
@@ -68,21 +56,16 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
                   children: [
                     vSpace16,
                     firstFeatureRow(context),
-                    // if (showMore) ...[
                     vSpace20,
                     secondFeatureRow(context),
-                    // ]
                   ],
                 ),
-                // if (height == 185) thirdFeatureRow(context),
                 thirdFeatureRow(context),
               ],
             ),
           ),
-          // if (showMore) ...[
           buildPageIndicator(),
           vSpace12,
-          // ]
         ],
       ),
     );
@@ -96,12 +79,18 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          // buildFeatureTile(
-          //   title: 'Masjid',
-          //   context: context,
-          //   image: AppAssets.masjid,
-          //   onTap: () => Get.toNamed(AppRouterConstants.masjidLocator),
-          // ),
+          buildFeatureTile(
+            title: 'Moulid',
+            context: context,
+            image: AppAssets.moulid,
+            onTap: () => Get.toNamed(AppRouterConstants.moulid),
+          ),
+          buildFeatureTile(
+            title: 'Menstrual Guide',
+            context: context,
+            image: AppAssets.menstrualGuide,
+            onTap: () => Get.toNamed(AppRouterConstants.menstrualGuide),
+          ),
           buildFeatureTile(
             title: 'Donation',
             context: context,
@@ -114,9 +103,18 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             image: AppAssets.nintyNinenNames,
             onTap: () => Get.toNamed(AppRouterConstants.names),
           ),
-          Spacer(),
-          Spacer(),
-          Spacer(),
+          hSpace4,
+          Align(
+            alignment: Alignment.bottomRight,
+            child: KTextButton(
+              label: 'View all',
+              labelSmall: true,
+              decoration: TextDecoration.underline,
+              padding: EdgeInsets.fromLTRB(4, 2, 4, 2),
+              onPressed: () => Get.toNamed(AppRouterConstants.featureList),
+            ),
+          ),
+          hSpace4,
         ],
       ),
     );
@@ -154,12 +152,6 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             image: AppAssets.tasbih,
             onTap: () => Get.toNamed(AppRouterConstants.tasbih),
           ),
-          // buildFeatureTile(
-          //   title: 'Store',
-          //   context: context,
-          //   image: AppAssets.store,
-          //   onTap: () => Get.toNamed(AppRouterConstants.store),
-          // ),
           buildFeatureTile(
             title: 'Masjid',
             context: context,
@@ -199,17 +191,6 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
           image: AppAssets.hadith,
           onTap: () => Get.toNamed(AppRouterConstants.hadithBooks),
         ),
-        // buildFeatureTile(
-        //   title: showMore ? 'Less' : 'More',
-        //   context: context,
-        //   svg: showMore ? AppIcons.less : AppIcons.more,
-        //   onTap: () {
-        //     showMore = false;
-        //     showAnimation = false;
-        //     height == 185 ? height = 90 : height = 90 + 95;
-        //     setState(() {});
-        //   },
-        // ),
         buildFeatureTile(
           title: 'Store',
           context: context,
@@ -251,7 +232,9 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
             vSpace2,
             Text(
               title,
-              maxLines: 1,
+              maxLines: title.length < 10 ? 1 : 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
                   .labelMedium

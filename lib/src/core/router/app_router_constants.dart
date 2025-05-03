@@ -6,6 +6,8 @@ class AppRouterConstants {
   static const String quranLayoutEditor = '/quran-layout-editor';
   static const String quranFontsizeEditor = '/quran-fontsize-editor';
 
+  static const String featureList = '/feature-list';
+
   static const String store = '/store';
   static const String product = '/product';
   static const String productSearch = '/product-search';
@@ -24,7 +26,12 @@ class AppRouterConstants {
   static const String duas = '/duas';
   static const String duaView = '/dua-view';
 
+  static const String moulid = '/moulid';
+
   static const String names = '/99names';
+
+  static const String menstrualGuide = '/menstrual-guide';
+  static const String menstrualGuideDetail = '/menstrual-guide-detail';
 
   static const String donation = '/donation';
 
