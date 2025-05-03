@@ -21,6 +21,8 @@ class KTextButton extends StatelessWidget {
   final bool labelLarge;
   final bool isLoading;
   final AlignmentGeometry? alignment;
+  final IconAlignment? iconAlignment;
+  final TextDecoration? decoration;
 
   const KTextButton({
     super.key,
@@ -38,6 +40,8 @@ class KTextButton extends StatelessWidget {
     this.labelLarge = false,
     this.isLoading = false,
     this.alignment,
+    this.iconAlignment,
+    this.decoration,
   });
 
   @override
@@ -55,6 +59,7 @@ class KTextButton extends StatelessWidget {
           ),
         ),
         alignment: alignment,
+        iconAlignment: iconAlignment,
       ),
       icon: icon.isNotEmpty
           ? Iconify(icon, size: iconSize, color: iconColor)
@@ -75,15 +80,22 @@ class KTextButton extends StatelessWidget {
               label,
               style: labelLarge
                   ? Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontFamily: sfPro, color: iconColor ?? AppColors.white)
+                      fontFamily: sfPro,
+                      color: iconColor ?? AppColors.white,
+                      decorationColor: iconColor ?? AppColors.white,
+                      decoration: decoration)
                   : labelSmall
                       ? Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontFamily: sfPro,
-                          color: iconColor ?? AppColors.white)
+                          color: iconColor ?? AppColors.white,
+                          decorationColor: iconColor ?? AppColors.white,
+                          decoration: decoration)
                       : Theme.of(context).textTheme.labelLarge?.copyWith(
                           fontFamily: sfPro,
                           color: iconColor ?? AppColors.white,
-                          fontWeight: labelWeight),
+                          decorationColor: iconColor ?? AppColors.white,
+                          fontWeight: labelWeight,
+                          decoration: decoration),
             ),
     );
   }

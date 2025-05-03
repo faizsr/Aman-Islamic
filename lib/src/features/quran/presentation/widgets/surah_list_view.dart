@@ -1,10 +1,11 @@
+import 'package:aman_mobile/src/core/helper/responsive_helper.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/features/quran/presentation/controllers/quran_controller.dart';
 import 'package:aman_mobile/src/features/quran/presentation/widgets/ayat_tile.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
 
 class SurahListView extends StatelessWidget {
   const SurahListView({
@@ -36,11 +37,7 @@ class SurahListView extends StatelessWidget {
             children: [
               if (surah.number != 1 && surah.number != 9 && index == 0) ...[
                 vSpace24,
-                Iconify(
-                  AppAssets.bismillah,
-                  size: 28,
-                  color: Theme.of(context).textTheme.labelLarge!.color,
-                ),
+                buildBismillahText(context),
                 vSpace24,
                 Get.isDarkMode ? dHSeperator : lHSeperator,
               ],
@@ -58,5 +55,16 @@ class SurahListView extends StatelessWidget {
         },
       );
     });
+  }
+
+  SvgPicture buildBismillahText(BuildContext context) {
+    double w = ResponsiveHelper.getWidth(context);
+    return SvgPicture.asset(
+      width: w / 1.5,
+      AppAssets.bismillah,
+      theme: SvgTheme(
+        currentColor: Theme.of(context).textTheme.labelLarge!.color!,
+      ),
+    );
   }
 }
