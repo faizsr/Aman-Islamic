@@ -103,13 +103,13 @@ class AllFeatureListPage extends StatelessWidget {
         itemCount: featureList.length,
         itemBuilder: (context, index) {
           final feature = featureList[index];
-          return Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: AppColors.lightGreen.withValues(alpha: 0.2),
-            ),
-            child: GestureDetector(
-              onTap: feature.onTap,
+          return GestureDetector(
+            onTap: feature.onTap,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                color: AppColors.lightGreen.withValues(alpha: 0.2),
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
