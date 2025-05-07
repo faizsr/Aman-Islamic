@@ -164,6 +164,12 @@ class AuthController extends GetxController {
         }
 
         Get.offAllNamed(AppRouterConstants.main);
+
+      case ResponseTypeStatus.error:
+        showCustomSnackbar(
+          content: 'Something Went Wrong',
+          type: SnackType.failure,
+        );
       default:
     }
 

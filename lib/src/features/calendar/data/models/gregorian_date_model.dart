@@ -18,6 +18,8 @@ class Gregorian {
   final String year;
   @HiveField(6)
   final Map<String, String> designation;
+  @HiveField(7)
+  final List<String> holidays;
 
   Gregorian({
     required this.date,
@@ -27,6 +29,7 @@ class Gregorian {
     required this.month,
     required this.year,
     required this.designation,
+    required this.holidays,
   });
 
   factory Gregorian.fromJson(Map<String, dynamic> json) {
@@ -38,6 +41,7 @@ class Gregorian {
       month: json['month'],
       year: json['year'],
       designation: Map<String, String>.from(json['designation']),
+      holidays: json['holidays'] ?? [],
     );
   }
 
@@ -50,6 +54,7 @@ class Gregorian {
       'month': month,
       'year': year,
       'designation': designation,
+      'holidays': holidays,
     };
   }
 }

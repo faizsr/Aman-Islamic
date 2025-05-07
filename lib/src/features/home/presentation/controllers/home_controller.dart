@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:aman_mobile/src/core/di/dependency_injection.dart';
 import 'package:aman_mobile/src/core/helper/timezone_helper.dart';
 import 'package:aman_mobile/src/core/services/background_services.dart';
+import 'package:aman_mobile/src/core/services/notification_services.dart';
 import 'package:aman_mobile/src/core/services/permission_service.dart';
 import 'package:aman_mobile/src/features/calendar/presentation/controllers/calendar_controller.dart';
 import 'package:aman_mobile/src/features/hadith/data/models/hadith_model.dart';
@@ -35,6 +36,7 @@ class HomeController extends GetxController {
   });
 
   final PermissionService permissionService = PermissionService();
+  final NotiServices notiServices = NotiServices();
 
   StreamSubscription<Position>? _positionStreamSubscription;
 
@@ -48,6 +50,9 @@ class HomeController extends GetxController {
   RxBool isLoading = RxBool(false);
   Rx<MosqueModel> nearestMosque = MosqueModel().obs;
   RxBool mosqueLoading = RxBool(false);
+
+  RxBool locationEnabled = RxBool(false);
+  RxBool notificationEnabled = RxBool(false);
 
   @override
   void onInit() async {
@@ -123,28 +128,46 @@ class HomeController extends GetxController {
     await checkNotiPermission();
   }
 
-  Future<bool> checkLocationPermission() async {
+  Future<bool> checkLocationPermission([bool manualRequest = false]) async {
     var permission = Permission.location;
     var result = await permissionService.checkPermissionStatus(permission);
     if (result == PermissionStatus.denied) {
       log('Location Denied');
-      // showPermissionDeniedDialog();
+      locationEnabled(false);
+      if (manualRequest) await openAppSettings();
     } else if (result == PermissionStatus.permanentlyDenied) {
       log('Location Denied Forever');
-      // showPermissionDeniedDialog();
+      locationEnabled(false);
+      if (manualRequest) await openAppSettings();
     } else if (result == PermissionStatus.granted) {
+      log('Location Permission Granted');
+      locationEnabled(true);
       return true;
     }
     return false;
   }
 
-  Future<void> checkNotiPermission() async {
+  Future<void> checkNotiPermission([bool manualRequest = false]) async {
     var permission = Permission.notification;
     var result = await permissionService.checkPermissionStatus(permission);
-    if (result == PermissionStatus.granted) {
+    if (result == PermissionStatus.denied) {
+      log('Notification Denied');
+      notificationEnabled(false);
+      if (manualRequest) await openAppSettings();
+    } else if (result == PermissionStatus.permanentlyDenied) {
+      log('Notification Denied Forever');
+      notificationEnabled(false);
+      if (manualRequest) await openAppSettings();
+    } else if (result == PermissionStatus.granted) {
       log('Notification Permission Granted');
+      notificationEnabled(true);
       schedulePrayerNotifications();
     }
+  }
+
+  Future<void> disableNotification() async {
+    notiServices.cancelAllNoti();
+    notificationEnabled(false);
   }
 
   Future<void> getCurrentLocation() async {
