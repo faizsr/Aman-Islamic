@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/k_icon_button.dart';
 import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
@@ -46,7 +47,6 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
                     children: [
                       buildLocationTile(context),
                       const Spacer(),
-                      // buildAllowNotiWarning(context)
                     ],
                   ),
                   vSpace20,
@@ -56,35 +56,68 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
                 ],
               ),
             ),
+            buildPermissionWarning(context),
           ],
         ),
       );
     });
   }
 
-  Container buildAllowNotiWarning(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
-      decoration: BoxDecoration(
-        color: Color(0xFFFF8800),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        children: [
-          Iconify(
-            AppIcons.error2,
-            size: 18,
+  Positioned buildPermissionWarning(BuildContext context) {
+    return Positioned(
+      top: 4,
+      right: 4,
+      child: Obx(() {
+        final noti = homeCtlr.notificationEnabled.value;
+        final loc = homeCtlr.locationEnabled.value;
+        final isLabelVisible = !noti && !loc
+            ? true
+            : !noti || !loc
+                ? true
+                : false;
+        return Badge(
+          offset: Offset(-8, 0),
+          alignment: Alignment.centerRight,
+          label: Iconify(AppIcons.warning, size: 18),
+          isLabelVisible: isLabelVisible,
+          child: KIconButton(
+            icon: AppIcons.settings,
+            iconSize: 22,
             color: AppColors.white,
+            onPressed: () => Get.toNamed(AppRouterConstants.settings),
           ),
-          hSpace4,
-          Text(
-            'Allow Adhan Notification',
-            style: Theme.of(context)
-                .textTheme
-                .bodySmall
-                ?.copyWith(color: AppColors.white),
-          ),
-        ],
+        );
+      }),
+    );
+  }
+
+  Expanded buildAllowNotiWarning(BuildContext context) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+        decoration: BoxDecoration(
+          color: Color(0xFFFF8800),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            Iconify(
+              AppIcons.error2,
+              size: 18,
+              color: AppColors.white,
+            ),
+            hSpace4,
+            Expanded(
+              child: Text(
+                'Allow Adhan Notification',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(color: AppColors.white),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

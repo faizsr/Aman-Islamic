@@ -24,13 +24,14 @@ class GregorianAdapter extends TypeAdapter<Gregorian> {
       month: (fields[4] as Map).cast<String, dynamic>(),
       year: fields[5] as String,
       designation: (fields[6] as Map).cast<String, String>(),
+      holidays: fields[7] != null ? (fields[7] as List).cast<String>() : [],
     );
   }
 
   @override
   void write(BinaryWriter writer, Gregorian obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(8)
       ..writeByte(0)
       ..write(obj.date)
       ..writeByte(1)
@@ -44,7 +45,9 @@ class GregorianAdapter extends TypeAdapter<Gregorian> {
       ..writeByte(5)
       ..write(obj.year)
       ..writeByte(6)
-      ..write(obj.designation);
+      ..write(obj.designation)
+      ..writeByte(7)
+      ..write(obj.holidays);
   }
 
   @override

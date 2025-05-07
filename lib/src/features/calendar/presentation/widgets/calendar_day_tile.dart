@@ -48,10 +48,12 @@ class _CalendarDayTileState extends State<CalendarDayTile> {
 
   @override
   Widget build(BuildContext context) {
+    bool holiday = widget.day.date!.hijri.holidays.isNotEmpty;
     return GestureDetector(
       onTap: () => calendarCtlr.selectDate(widget.day),
       child: Stack(
         children: [
+          // date tile
           Container(
             alignment: Alignment.center,
             decoration: BoxDecoration(
@@ -85,13 +87,15 @@ class _CalendarDayTileState extends State<CalendarDayTile> {
               ],
             ),
           ),
+          // show circle marking for fasting days
           if (fastingCtlr != null)
             Positioned(
               top: 2,
               right: 4,
               child: Obx(() {
+                bool isCheckIn = fastingCtlr!.checkInDays.contains(currentDate);
                 return Visibility(
-                  visible: fastingCtlr!.checkInDays.contains(currentDate),
+                  visible: isCheckIn,
                   child: Container(
                     height: 10,
                     width: 10,
@@ -102,6 +106,23 @@ class _CalendarDayTileState extends State<CalendarDayTile> {
                   ),
                 );
               }),
+            ),
+          // if contains any holiday show circle marking
+          if (holiday)
+            Positioned(
+              top: 4,
+              right: 4,
+              child: Visibility(
+                visible: holiday && !widget.isFasting,
+                child: Container(
+                  height: 8,
+                  width: 8,
+                  decoration: BoxDecoration(
+                    color: AppColors.lightGreen,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
             ),
         ],
       ),

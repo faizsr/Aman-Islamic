@@ -17,11 +17,6 @@ class PermissionService {
   }
 
   Future<Map<Permission, PermissionStatus>> requestAllPermissions() async {
-    // final results = await Future.wait([
-    //   requestNotificationPermission(),
-    //   requestLocationPermission(),
-    // ]);
-
     Map<Permission, PermissionStatus> status = await [
       Permission.location,
       Permission.notification,
@@ -31,12 +26,6 @@ class PermissionService {
   }
 
   Future<PermissionStatus> _requestPermission(Permission permission) async {
-    // if (await permission.isGranted) {
-    //   return true;
-    // }
-
-    // final status = await permission.request();
-    // return status.isGranted;
     await permission.request();
     return await permission.status;
   }

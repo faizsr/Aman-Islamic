@@ -1,3 +1,4 @@
+import 'package:aman_mobile/src/core/common/k_text_button.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
@@ -17,6 +18,7 @@ class ActionTileWidget extends StatelessWidget {
   final bool bBorder;
   final void Function()? onTap;
   final String trailingText;
+  final String warningCount;
 
   const ActionTileWidget({
     super.key,
@@ -32,6 +34,7 @@ class ActionTileWidget extends StatelessWidget {
     this.bBorder = false,
     this.onTap,
     this.trailingText = '',
+    this.warningCount = '',
   });
 
   @override
@@ -72,13 +75,26 @@ class ActionTileWidget extends StatelessWidget {
               ),
               hSpace12,
             ],
-            Text(
-              title,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: titleClr ?? AppColors.white,
-                    fontFamily: sfPro,
-                    fontWeight: titleBold ? FontWeight.w500 : null,
+            Row(
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: titleClr ?? AppColors.white,
+                        fontFamily: sfPro,
+                        fontWeight: titleBold ? FontWeight.w500 : null,
+                      ),
+                ),
+                if (warningCount.isNotEmpty) ...[
+                  hSpace8,
+                  KTextButton(
+                    label: '$warningCount warning',
+                    bgColor: AppColors.orange,
+                    labelSmall: true,
+                    iconColor: AppColors.black,
                   ),
+                ]
+              ],
             ),
             const Spacer(),
             if (trailingText.isEmpty)

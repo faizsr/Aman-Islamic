@@ -235,4 +235,7 @@ class AppIcons {
 
   static String tickCircle =
       '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="m15.809 8.646l-5.647 5.647l-2.47-2.47l-.008-.007a.5.5 0 1 0-.7.714l2.825 2.824a.5.5 0 0 0 .707 0l6-6l.007-.008a.5.5 0 0 0-.714-.7M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10c5.52-.006 9.994-4.48 10-10c0-5.523-4.477-10-10-10m0 19a9 9 0 1 1 0-18a9.01 9.01 0 0 1 9 9a9 9 0 0 1-9 9"/></svg>';
+
+  static String warning =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16"><g fill="none"><path fill="url(#fluentColorWarning160)" d="M9.092 2.638a1.25 1.25 0 0 0-2.182 0L2.157 11.14A1.25 1.25 0 0 0 3.247 13h9.504a1.25 1.25 0 0 0 1.091-1.86z"/><path fill="url(#fluentColorWarning161)" d="M8.75 10.25a.75.75 0 1 1-1.5 0a.75.75 0 0 1 1.5 0M7.5 8V5.5a.5.5 0 0 1 1 0V8a.5.5 0 0 1-1 0"/><defs><linearGradient id="fluentColorWarning160" x1="3.872" x2="10.725" y1=".279" y2="14.525" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcd0f"/><stop offset="1" stop-color="#fe8401"/></linearGradient><linearGradient id="fluentColorWarning161" x1="6" x2="8.466" y1="5" y2="11.575" gradientUnits="userSpaceOnUse"><stop stop-color="#4a4a4a"/><stop offset="1" stop-color="#212121"/></linearGradient></defs></g></svg>';
 }

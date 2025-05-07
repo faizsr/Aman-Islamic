@@ -56,7 +56,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       }
 
       // ----- internal error -----
-      if (e.response?.statusCode == 500) {
+      if ((e.response?.statusCode ?? 0) >= 500) {
         log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
         return AuthResponseModel(message: ResponseTypeStatus.error);
       }
@@ -127,6 +127,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           );
         }
       }
+
+      // ----- internal error -----
+      if ((e.response?.statusCode ?? 0) >= 500) {
+        log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
+        return AuthResponseModel(message: ResponseTypeStatus.error);
+      }
     } catch (e) {
       log('Error in email login: $e');
     }
@@ -152,6 +158,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if (e.response?.statusCode == 404) {
         log('---- User Not Found ----');
         return AuthResponseModel(message: ResponseTypeStatus.notExist);
+      }
+
+      // ----- internal error -----
+      if ((e.response?.statusCode ?? 0) >= 500) {
+        log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
+        return AuthResponseModel(message: ResponseTypeStatus.error);
       }
       log('Error in Sign In With Phone ${e.response?.data}');
     }
@@ -203,7 +215,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           }
 
           // ----- internal error -----
-          if (e.response?.statusCode == 500) {
+          if ((e.response?.statusCode ?? 0) >= 500) {
             log('Body: ${e.response?.data} ${e.response?.statusCode}');
             return AuthResponseModel(message: ResponseTypeStatus.error);
           }
@@ -254,6 +266,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         log('(if) invalid otp');
         return AuthResponseModel(message: ResponseTypeStatus.invalidOtp);
       }
+
+      // ----- internal error -----
+      if ((e.response?.statusCode ?? 0) >= 500) {
+        log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
+        return AuthResponseModel(message: ResponseTypeStatus.error);
+      }
       log('(not) ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
       log('Error in verify: $e');
@@ -288,6 +306,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if (e.response?.statusCode == 404) {
         return AuthResponseModel(message: ResponseTypeStatus.notExist);
       }
+
+      // ----- internal error -----
+      if ((e.response?.statusCode ?? 0) >= 500) {
+        log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
+        return AuthResponseModel(message: ResponseTypeStatus.error);
+      }
     } catch (e) {
       log('Error in resend otp: $e');
     }
@@ -317,6 +341,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if (e.response?.statusCode == 404) {
         log('(if) User Not Found ${e.response?.data}');
         return AuthResponseModel(message: ResponseTypeStatus.notExist);
+      }
+
+      // ----- internal error -----
+      if ((e.response?.statusCode ?? 0) >= 500) {
+        log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
+        return AuthResponseModel(message: ResponseTypeStatus.error);
       }
       log('(not) ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
@@ -357,6 +387,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if (e.response?.statusCode == 401) {
         log('(if) Incorrect Old Password ${e.response?.statusCode}');
         return AuthResponseModel(message: ResponseTypeStatus.notAuthorized);
+      }
+
+      // ----- internal error -----
+      if ((e.response?.statusCode ?? 0) >= 500) {
+        log('(if) Body: ${e.response?.data} ${e.response?.statusCode}');
+        return AuthResponseModel(message: ResponseTypeStatus.error);
       }
       log('(not) ${e.response?.statusCode} ${e.response?.data}');
     } catch (e) {
