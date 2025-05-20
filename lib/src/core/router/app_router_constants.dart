@@ -5,6 +5,7 @@ class AppRouterConstants {
   static const String quranSettings = '/quran-settings';
   static const String quranLayoutEditor = '/quran-layout-editor';
   static const String quranFontsizeEditor = '/quran-fontsize-editor';
+  static const String quranSearch = '/quran-search';
 
   static const String featureList = '/feature-list';
 

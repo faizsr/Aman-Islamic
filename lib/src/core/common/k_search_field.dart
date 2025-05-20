@@ -10,10 +10,12 @@ class KSearchField extends StatelessWidget {
     super.key,
     this.onChanged,
     this.controller,
+    this.placeholder,
     this.autofocus = true,
   });
 
   final bool autofocus;
+  final String? placeholder;
   final TextEditingController? controller;
   final void Function(String)? onChanged;
 
@@ -37,6 +39,7 @@ class KSearchField extends StatelessWidget {
         color: AppColors.lightGreen,
       ),
       autofocus: autofocus,
+      placeholder: placeholder,
       placeholderStyle: Theme.of(context)
           .textTheme
           .bodyMedium

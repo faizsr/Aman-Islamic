@@ -44,6 +44,7 @@ class QuranController extends GetxController {
   RxBool isJuz = RxBool(false);
 
   RxList<SurahModel> surahs = <SurahModel>[].obs;
+  RxList<SurahModel> surahSearchResults = <SurahModel>[].obs;
   RxList<JuzModel> juzs = <JuzModel>[].obs;
   RxList<SurahModel> quran = <SurahModel>[].obs;
   RxList<SurahModel> translatedQuran = <SurahModel>[].obs;
@@ -69,9 +70,27 @@ class QuranController extends GetxController {
   RxInt currentSurahNo = RxInt(1);
   RxInt currentJuzNo = RxInt(1);
 
+  RxString searchQuery = RxString('');
+
   void fetchAllSurahAndJuz() {
     juzs.value = fetchAllJuzUsecase.call();
     surahs.value = fetchAllSurahUsecase.call();
+  }
+
+  void searchSurah(String query) {
+    searchQuery.value = query;
+
+    if (query.isEmpty) {
+      surahSearchResults.clear();
+    } else {
+      final lowerQuery = query.toLowerCase();
+      surahSearchResults.value = surahs.where((surah) {
+        return surah.enName.toLowerCase().contains(lowerQuery) ||
+            surah.enNameTranslation.toLowerCase().contains(lowerQuery) ||
+            surah.arName.toLowerCase().contains(lowerQuery) ||
+            surah.number.toString().contains(lowerQuery);
+      }).toList();
+    }
   }
 
   RxBool isLoading = RxBool(false);

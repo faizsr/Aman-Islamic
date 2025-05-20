@@ -36,6 +36,7 @@ import 'package:aman_mobile/src/features/profile/presentation/views/reward_histo
 import 'package:aman_mobile/src/features/profile/presentation/views/settings_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_fontsize_editor_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_layout_editor_page.dart';
+import 'package:aman_mobile/src/features/quran/presentation/views/quran_search_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_settings_page.dart';
 import 'package:aman_mobile/src/features/quran/presentation/views/quran_surah_page.dart';
 import 'package:aman_mobile/src/features/splash/presentation/view/splash_page.dart';
@@ -85,6 +86,11 @@ class AppRouterConfig {
     GetPage(
       name: AppRouterConstants.quranFontsizeEditor,
       page: () => const QuranFontsizeEditorPage(),
+      transition: Transition.fade,
+    ),
+    GetPage(
+      name: AppRouterConstants.quranSearch,
+      page: () => const QuranSearchPage(),
       transition: Transition.fade,
     ),
     GetPage(

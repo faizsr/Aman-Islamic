@@ -85,4 +85,3 @@ For any questions or concerns regarding these Terms, please contact us at:
 **Address:** 369 Startup, Sheikh Zayed Road, Dubai
 
 **Email:** info@amanislamic.com
-#

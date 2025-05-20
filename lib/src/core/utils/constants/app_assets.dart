@@ -71,6 +71,10 @@ class AppAssets {
   static String alafasy = 'assets/images/recitors/alafasy.jpg';
   static String muhammadJibreel = 'assets/images/recitors/muhammad-jibreel.jpg';
 
+  // Introduction to Hajj & Umrah
+  static String introToHajj = 'assets/markdown/intro_to_hajj.md';
+  static String introToUmrah = 'assets/markdown/intro_to_umrah.md';
+
   // Privacy policy
   static String privacyPolicy = 'assets/markdown/privacy_policy.md';
   static String termsAndCondtions = 'assets/markdown/terms_and_conditions.md';

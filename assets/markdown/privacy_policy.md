@@ -160,5 +160,3 @@ If you have any questions about this Privacy Policy, You can contact us:
 
 - By email: [info@amanislamic.com](mailto:info@amanislamic.com)
 - By visiting our website: [https://www.369startup.com/contact](https://www.369startup.com/contact)
-
-#

@@ -18,4 +18,3 @@ Painful cramps, emotional stress, and fatigue are the most common symptoms to ac
 ### 3. Peppermint Oil
 ### How to Use It?
 Take one peppermint oil capsule every day during the first 3 days when your periods start to reduce painful cramps.
-#

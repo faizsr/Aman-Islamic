@@ -13,7 +13,7 @@ Unfortunately, menstrual dehydration can worsen some already painful periods-rel
 
 ### How to Treat Menstruation Dehydration?
 To avoid menstruation dehydration, one must practice a higher water intake along with keeping aware of mistakes that generally lead bodies to lose water more rapidly.
-#
+
 Here are a few tips that will help you treat menstruation dehydration effectively:
 
 - Consume at least 9 to 10 glasses of water per day. Set multiple alarms or reminders throughout the day for this so that you can maintain a healthy hydration level.
@@ -21,4 +21,3 @@ Here are a few tips that will help you treat menstruation dehydration effectivel
 - Headache, bloating, cramps, constipation, fatigue, and diarrhea – all these symptoms indicate dehydration during periods. Therefore, drinking a glass of water should always be your first course of action when feeling any of these symptoms.
 
 While maintaining a healthy hydration level may not eliminate all those unpleasant sensations that come as a package deal with periods, consuming more water definitely reduces their intensity and keeps you relatively comfortable.
-#

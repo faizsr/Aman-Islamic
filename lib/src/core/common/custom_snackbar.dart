@@ -11,6 +11,8 @@ void showCustomSnackbar({
   required SnackType type,
   String content = '',
   DismissDirection? dismissDirection,
+  String? actionText,
+  void Function()? onActionPressed,
   Duration duration = const Duration(seconds: 4),
 }) {
   Widget? leading;
@@ -45,6 +47,8 @@ void showCustomSnackbar({
             Expanded(
               child: Text(
                 content,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: Theme.of(Get.context!)
                     .textTheme
                     .labelLarge
@@ -53,6 +57,13 @@ void showCustomSnackbar({
             ),
           ],
         ),
+        action: actionText != null
+            ? SnackBarAction(
+                label: 'Login',
+                onPressed: onActionPressed!,
+                textColor: AppColors.orange,
+              )
+            : null,
       ),
     );
   }
