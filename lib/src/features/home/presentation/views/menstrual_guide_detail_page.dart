@@ -1,8 +1,9 @@
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:markdown_widget/markdown_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:get/get.dart';
 
 class MenstrualGuideDetailPage extends StatelessWidget {
@@ -32,11 +33,12 @@ class MenstrualGuideDetailPage extends StatelessWidget {
                   aspectRatio: 16 / 9,
                   child: Image.asset(image, fit: BoxFit.cover),
                 ),
-                Markdown(
+                MarkdownWidget(
                   shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
                   data: snapshot.data!,
-                  styleSheet: buildSheetStyle(),
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  physics: const NeverScrollableScrollPhysics(),
+                  config: MarkdownConfig(configs: buildConfigList(context)),
                 ),
               ],
             );
@@ -49,24 +51,34 @@ class MenstrualGuideDetailPage extends StatelessWidget {
     );
   }
 
-  MarkdownStyleSheet buildSheetStyle() {
-    final style = TextStyle(fontFamily: sfPro);
-    return MarkdownStyleSheet(
-      blockSpacing: 12,
-      h3Padding: EdgeInsets.only(top: 12),
-      a: style,
-      p: style,
-      h1: style.copyWith(
-        fontWeight: FontWeight.w600,
+  List<WidgetConfig> buildConfigList(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    return [
+      LinkConfig(
+        style: theme.bodyMedium!.copyWith(
+          color: Color(0xff0969da),
+          fontFamily: sfPro,
+        ),
+        onTap: (value) => launchUrl(Uri.parse(value)),
       ),
-      h2: style,
-      h3: style.copyWith(
-        fontWeight: FontWeight.w600,
+      PConfig(textStyle: theme.bodyMedium!.copyWith(fontFamily: sfPro)),
+      H1Config(
+        style: theme.headlineSmall!.copyWith(
+          fontWeight: FontWeight.w600,
+          fontFamily: sfPro,
+        ),
       ),
-      h4: style,
-      h5: style,
-      h6: style,
-      listBullet: style,
-    );
+      H2Config(style: theme.titleLarge!.copyWith(fontFamily: sfPro)),
+      H3Config(
+        style: theme.titleMedium!.copyWith(
+          fontWeight: FontWeight.w600,
+          fontFamily: sfPro,
+        ),
+      ),
+      H4Config(style: theme.bodyLarge!.copyWith(fontFamily: sfPro)),
+      H5Config(style: theme.bodyLarge!.copyWith(fontFamily: sfPro)),
+      H6Config(style: theme.bodyLarge!.copyWith(fontFamily: sfPro)),
+      PreConfig(textStyle: theme.bodyMedium!.copyWith(fontFamily: sfPro)),
+    ];
   }
 }

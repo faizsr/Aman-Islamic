@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:aman_mobile/src/core/common/k_gradient_button.dart';
 import 'package:aman_mobile/src/core/common/k_rich_text.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
@@ -34,6 +36,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
 
   @override
   void initState() {
+    log('Verify Otp Page Init');
     otpType = arguments['otpType'] as OtpType;
     user = arguments['user'] as UserModel;
     super.initState();

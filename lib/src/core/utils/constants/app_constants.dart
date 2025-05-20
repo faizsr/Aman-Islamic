@@ -5,6 +5,9 @@ const bricolageGrotesque = 'Bricolage-Grotesque';
 const sfPro = 'SF-Pro';
 const lexendDeca = 'Lexend-Deca';
 
+const playStoreLink =
+    'https://play.google.com/store/apps/details?id=com.mobile.aman_islamic';
+
 const vSpace2 = SizedBox(height: 2);
 const vSpace4 = SizedBox(height: 4);
 const vSpace8 = SizedBox(height: 8);

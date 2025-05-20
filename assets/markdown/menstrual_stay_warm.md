@@ -1,8 +1,8 @@
 # STAY WARM
 For most women, heat therapy works wonders during their menstruation cycle when dealing with pain and period cramps.
-#
+
 The reason behind this is pretty simple. When the body is all warmed up, it lessens the pain caused due to menstruation by relaxing the body muscles and increasing the blood flow throughout the body.
-#
+
 Here are the most effective heat therapy strategies that you can add to your routine during menstruation days:
 
 ### Use a Heating Pad
@@ -16,4 +16,3 @@ Including aromatherapy with a hot shower also creates a more relaxing and restfu
 
 ### Have a Warm Beverage
 Lastly, having a hot cup of herbal tea is a quick way to warm up and also provide relief from painful menstruation symptoms.
-#

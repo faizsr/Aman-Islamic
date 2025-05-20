@@ -30,20 +30,19 @@ Here’s the proper way of taking a ghusl (bath) to get rid of all impurities af
 - Now, pass water all over your body 3 times such that the water flows through your head first, followed by your right shoulder and then your left shoulder, reaching the rest of the body afterwards.
 
 ### There are three fard of taking a ghusl:
-1. Rinsing your mouth
-2. Rinsing your nose
-3. Rinsing your whole body
+- Rinsing your mouth
+- Rinsing your nose
+- Rinsing your whole body
 
-#
+
 Remember that even if just one hair on your body remains dry during your ghusl, you’ll still remain impure. Therefore, it is vital that you wash the insides of your nose and ears thoroughly during your ghusl. 
-#
+
 Moreover, if you’re wearing a ring (or rings) on your finger, make sure you move the piece of jewelry aside such that the water passes beneath the surface and reaches your finder as well.
-#
+
 Similarly, it is crucial that you properly remove your nail polish if applied during your periods so that the water reaches your nails without any obstruction. If there’s any dirt stuck between your nails, make sure you also remove that before taking your ghusl.
-#
+
 Ultimately, anything that could prevent the water from flowing freely over your body (be it nail polish, nail dirt, jewelry items) must be removed before taking a ghusl.
-#
+
 As for your hair, it is necessary to wet all your hair properly if they are left open at the time of ghusl. However, if you’ve left them braided or in any other state where it isn’t possible to wet all your hair, it is enough just to wet the roots of your hair thoroughly.
-#
+
 The same method of taking a ghusl applies when needing to get rid of any impurities besides menstruation.
-#

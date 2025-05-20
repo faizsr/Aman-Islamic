@@ -285,6 +285,18 @@ class AuthController extends GetxController {
 
   Future<void> fetchCurrentUser() async {
     final result = await fetchCurrentUserUsecase.call();
-    if (result != null) user.value = result;
+    if (result != null) {
+      user.value = result;
+    } else {
+      // if auth failed
+      logout();
+      showCustomSnackbar(
+        type: SnackType.failure,
+        content: 'You have been logged out due to inactivity',
+        actionText: 'Login',
+        onActionPressed: () => Get.toNamed(AppRouterConstants.signInEmail),
+      );
+      log('User Logged Out Due To Inactivity');
+    }
   }
 }

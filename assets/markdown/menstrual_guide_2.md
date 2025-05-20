@@ -1,6 +1,6 @@
 # Say Goodbye to the Period Cramps!
 There are several common tips we can try to get relief from period cramps. However, while some of those tips may work for one person, that might not be the case for another.
-#
+
 Keeping this unfortunate fact under observation, we’re pointing you to a dozen tips that may work in your favor:
 
 - Apply heat to your abdomen or back using a heating pad, heating patches, or soaking in a warm bath.

@@ -21,6 +21,7 @@ class ChangeLocationPage extends StatefulWidget {
 
 class _ChangeLocationPageState extends State<ChangeLocationPage> {
   final locationCtlr = Get.find<LocationController>();
+  bool isEmpty = true;
   Timer? _debounce;
 
   void onSearch(String val) {
@@ -63,8 +64,18 @@ class _ChangeLocationPageState extends State<ChangeLocationPage> {
                       ],
                     ),
                   ),
-                  buildSearchResultTitle(context),
-                  buildSearchResultView(locationCtlr),
+                  AnimatedOpacity(
+                    opacity: locationCtlr.sQuery.isEmpty ? 0 : 1,
+                    duration: Duration(milliseconds: 300),
+                    child: buildSearchResultTitle(context),
+                  ),
+                  Expanded(
+                    child: AnimatedOpacity(
+                      opacity: locationCtlr.sQuery.isEmpty ? 0 : 1,
+                      duration: Duration(milliseconds: 300),
+                      child: buildSearchResultView(locationCtlr),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -114,37 +125,35 @@ class _ChangeLocationPageState extends State<ChangeLocationPage> {
     );
   }
 
-  Expanded buildSearchResultView(LocationController locationCtlr) {
-    return Expanded(
-      child: Obx(() {
-        return ListView.separated(
-          padding: EdgeInsets.fromLTRB(0, 4, 0, 4),
-          itemCount: locationCtlr.searchResults.length,
-          separatorBuilder: (context, index) => vSpace2,
-          itemBuilder: (context, index) {
-            final location = locationCtlr.searchResults[index];
-            String title = [
-              location.place,
-              location.street,
-              location.district,
-              location.locality,
-              location.region,
-              location.country,
-            ].firstWhere((e) => e.isNotEmpty, orElse: () => '');
+  Widget buildSearchResultView(LocationController locationCtlr) {
+    return Obx(() {
+      return ListView.separated(
+        padding: EdgeInsets.fromLTRB(0, 4, 0, 4),
+        itemCount: locationCtlr.searchResults.length,
+        separatorBuilder: (context, index) => vSpace2,
+        itemBuilder: (context, index) {
+          final location = locationCtlr.searchResults[index];
+          String title = [
+            location.place,
+            location.street,
+            location.district,
+            location.locality,
+            location.region,
+            location.country,
+          ].firstWhere((e) => e.isNotEmpty, orElse: () => '');
 
-            String subtitle = [
-              location.street,
-              location.locality,
-              location.district,
-              location.region,
-              location.country
-            ].where((e) => e.isNotEmpty).join(', ');
+          String subtitle = [
+            location.street,
+            location.locality,
+            location.district,
+            location.region,
+            location.country
+          ].where((e) => e.isNotEmpty).join(', ');
 
-            return buildResultTile(title, subtitle, context, location);
-          },
-        );
-      }),
-    );
+          return buildResultTile(title, subtitle, context, location);
+        },
+      );
+    });
   }
 
   Widget buildResultTile(

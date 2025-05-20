@@ -62,9 +62,8 @@ class SurahListView extends StatelessWidget {
     return SvgPicture.asset(
       width: w / 1.5,
       AppAssets.bismillah,
-      theme: SvgTheme(
-        currentColor: Theme.of(context).textTheme.labelLarge!.color!,
-      ),
+      // ignore: deprecated_member_use
+      color: Theme.of(context).textTheme.labelLarge!.color!,
     );
   }
 }

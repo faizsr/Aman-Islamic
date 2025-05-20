@@ -78,6 +78,8 @@ class KTextButton extends StatelessWidget {
               : CupertinoActivityIndicator(color: AppColors.white)
           : Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: labelLarge
                   ? Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontFamily: sfPro,

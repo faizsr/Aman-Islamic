@@ -10,6 +10,8 @@ import 'package:aman_mobile/src/features/profile/presentation/widgets/action_til
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfileActionCard extends StatelessWidget {
   const ProfileActionCard({
@@ -83,12 +85,16 @@ class ProfileActionCard extends StatelessWidget {
             title: 'Rate Us',
             leading: AppIcons.thumbLike,
             iconSize: 18,
+            onTap: () => launchUrl(Uri.parse(playStoreLink)),
           ),
           separator4,
           buildActionTile(
             title: 'Share & Invite Friends',
             leading: AppIcons.share,
             iconSize: 24,
+            onTap: () => SharePlus.instance.share(
+              ShareParams(text: 'Check out this application: $playStoreLink'),
+            ),
           ),
         ],
       ),

@@ -1,6 +1,9 @@
 import 'package:aman_mobile/src/core/common/iman_point_tile.dart';
+import 'package:aman_mobile/src/core/common/k_icon_button.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:aman_mobile/src/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,15 +35,13 @@ class QuranPageAppbar extends StatelessWidget implements PreferredSizeWidget {
             decoration: true,
           );
         }),
-        hSpace12,
-        // IconButton(
-        //   onPressed: () {},
-        //   icon: Iconify(
-        //     AppIcons.settings,
-        //     size: 22,
-        //     color: AppColors.darkGreen,
-        //   ),
-        // ),
+        hSpace8,
+        KIconButton(
+          onPressed: () => Get.toNamed(AppRouterConstants.quranSearch),
+          icon: AppIcons.search,
+          color: Theme.of(context).textTheme.labelLarge?.color,
+        ),
+        hSpace8,
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(40),

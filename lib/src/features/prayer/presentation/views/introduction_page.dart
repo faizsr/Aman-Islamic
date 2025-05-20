@@ -1,10 +1,11 @@
-import 'package:aman_mobile/src/core/common/bulleted_text.dart';
 import 'package:aman_mobile/src/core/common/custom_appbar.dart';
-import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
-import 'package:aman_mobile/src/features/prayer/data/models/hajj_and_ummrah_model.dart';
+import 'package:markdown_widget/markdown_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 enum IntroductionType { hajj, umrah }
 
@@ -15,12 +16,6 @@ class IntroductionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final type = Get.arguments as IntroductionType;
     final isHajj = type == IntroductionType.hajj;
-    final data = loadHajjAndUmrahData();
-
-    final subTitleStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
-        color: AppColors.lightGreen,
-        fontFamily: sfPro,
-        fontWeight: FontWeight.bold);
 
     return Scaffold(
       appBar: CustomAppbar(
@@ -29,148 +24,55 @@ class IntroductionPage extends StatelessWidget {
         centerTitle: true,
         bgColor: Theme.of(context).primaryColor,
       ),
-      body: isHajj
-          ? buildHajjIntroduction(data, context, subTitleStyle)
-          : buildUmrahIndroduction(data, context, subTitleStyle),
+      body: FutureBuilder(
+        future: rootBundle.loadString(
+          isHajj ? AppAssets.introToHajj : AppAssets.introToUmrah,
+        ),
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            return MarkdownWidget(
+              data: snapshot.data!,
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 20),
+              config: MarkdownConfig(configs: buildConfigList(context)),
+            );
+          }
+          return Center(
+            child: Text('Not found ${snapshot.error}'),
+          );
+        },
+      ),
     );
   }
 
-  ListView buildHajjIntroduction(
-    HajjAndUmrahData data,
-    BuildContext context,
-    TextStyle? subTitleStyle,
-  ) {
-    return ListView(
-      padding: EdgeInsets.all(16),
-      children: [
-        Text(
-          data.hajjKnowledge.introduction,
-          textAlign: TextAlign.center,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.normal),
+  List<WidgetConfig> buildConfigList(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    return [
+      LinkConfig(
+        style: theme.bodyMedium!.copyWith(
+          color: Color(0xff0969da),
+          fontFamily: sfPro,
         ),
-        vSpace12,
-        Text(
-          'PILLERS OF HAJJ',
-          style: subTitleStyle,
+        onTap: (value) => launchUrl(Uri.parse(value)),
+      ),
+      PConfig(textStyle: theme.bodyMedium!.copyWith(fontFamily: sfPro)),
+      H1Config(
+        style: theme.headlineSmall!.copyWith(
+          fontWeight: FontWeight.w600,
+          fontFamily: sfPro,
         ),
-        vSpace4,
-        Column(
-          spacing: 2,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: List.generate(
-            data.hajjKnowledge.pillarsOfHajj.length,
-            (index) {
-              return BulletText(data.hajjKnowledge.pillarsOfHajj[index]);
-            },
-          ),
+      ),
+      H2Config(style: theme.titleLarge!.copyWith(fontFamily: sfPro)),
+      H3Config(
+        style: theme.titleMedium!.copyWith(
+          fontWeight: FontWeight.w600,
+          fontFamily: sfPro,
         ),
-        vSpace20,
-        Text(
-          'TYPES OF HAJJ',
-          style: subTitleStyle,
-        ),
-        vSpace4,
-        Column(
-          children: List.generate(
-            data.hajjKnowledge.typesOfHajj.length,
-            (index) {
-              final key = data.hajjKnowledge.typesOfHajj.keys.toList()[index];
-              final value =
-                  data.hajjKnowledge.typesOfHajj.values.toList()[index];
-              return BulletText('$key - $value');
-            },
-          ),
-        ),
-        vSpace20,
-        Text(
-          'IMPORTANT LOCATIONS',
-          style: subTitleStyle,
-        ),
-        vSpace4,
-        Column(
-          children: List.generate(
-            data.hajjKnowledge.importantLocations.length,
-            (index) {
-              final key =
-                  data.hajjKnowledge.importantLocations.keys.toList()[index];
-              final value =
-                  data.hajjKnowledge.importantLocations.values.toList()[index];
-              return BulletText('$key - $value');
-            },
-          ),
-        ),
-        vSpace20,
-        Text(
-          'STEPS TO PERFORM HAJJ',
-          style: subTitleStyle,
-        ),
-        vSpace4,
-        Column(
-          spacing: 2,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: List.generate(
-            data.hajjKnowledge.stepByStepGuide.length,
-            (index) {
-              return BulletText(data.hajjKnowledge.stepByStepGuide[index]);
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  ListView buildUmrahIndroduction(
-    HajjAndUmrahData data,
-    BuildContext context,
-    TextStyle? subTitleStyle,
-  ) {
-    return ListView(
-      padding: EdgeInsets.all(16),
-      children: [
-        Text(
-          data.umrahKnowledge.introduction,
-          textAlign: TextAlign.center,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontWeight: FontWeight.normal),
-        ),
-        vSpace12,
-        Text(
-          'PILLERS OF UMRAH',
-          style: subTitleStyle,
-        ),
-        vSpace4,
-        Column(
-          spacing: 2,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: List.generate(
-            data.umrahKnowledge.pillarsOfUmrah.length,
-            (index) {
-              return BulletText(data.umrahKnowledge.pillarsOfUmrah[index]);
-            },
-          ),
-        ),
-        vSpace20,
-        Text(
-          'STEPS TO PERFORM UMRAH',
-          style: subTitleStyle,
-        ),
-        vSpace4,
-        Column(
-          spacing: 2,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: List.generate(
-            data.umrahKnowledge.stepByStepGuide.length,
-            (index) {
-              return BulletText(data.umrahKnowledge.stepByStepGuide[index]);
-            },
-          ),
-        ),
-      ],
-    );
+      ),
+      H4Config(style: theme.bodyLarge!.copyWith(fontFamily: sfPro)),
+      H5Config(style: theme.bodyLarge!.copyWith(fontFamily: sfPro)),
+      H6Config(style: theme.bodyLarge!.copyWith(fontFamily: sfPro)),
+      PreConfig(textStyle: theme.bodyMedium!.copyWith(fontFamily: sfPro)),
+    ];
   }
 }

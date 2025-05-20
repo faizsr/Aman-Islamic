@@ -1,8 +1,8 @@
 # HEALTHY DIET
 One of the most neglected points of consideration when aiming for healthy and pain-free periods is a healthy diet.
-#
+
 It is important to understand that your diet plays a vital role in determining the level of comfort (or discomfort) you feel during your blue days.
-#
+
 Therefore, knowing what to eat and what to specifically avoid adding to your diet is crucial for every woman on her period.
 
 ### Best Food to Have During Periods
