@@ -6,6 +6,7 @@ class AppAssets {
   static String mosque = 'assets/images/mosque.png';
   static String mosque2 = 'assets/images/mosque_2.png';
   static String pointCoin = 'assets/images/point_coin.png';
+  static String aiChatBot = 'assets/vectors/ai-chat-bot.png';
 
   // Feature Vectors
   static String zakat = 'assets/vectors/zakat.png';
