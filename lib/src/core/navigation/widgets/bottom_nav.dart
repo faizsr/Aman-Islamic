@@ -1,8 +1,11 @@
 import 'package:aman_mobile/src/core/navigation/views/bottom_nav_page.dart';
+import 'package:aman_mobile/src/core/router/app_router_constants.dart';
 import 'package:aman_mobile/src/core/styles/app_colors.dart';
+import 'package:aman_mobile/src/core/utils/constants/app_assets.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:aman_mobile/src/core/utils/constants/app_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class BottomNav extends StatelessWidget {
@@ -31,6 +34,15 @@ class BottomNav extends StatelessWidget {
                 filledIcon: AppIcons.prayerFilled,
               ),
               kIconButton(
+                index: 4,
+                text: 'AI Chat',
+                context: context,
+                filledIcon: AppAssets.aiChatBot,
+                isImage: true,
+                iconSize: 22,
+                onTap: () => Get.toNamed(AppRouterConstants.aiChatBot),
+              ),
+              kIconButton(
                 index: 2,
                 text: 'Quran',
                 context: context,
@@ -55,14 +67,14 @@ class BottomNav extends StatelessWidget {
     required BuildContext context,
     required String text,
     required String filledIcon,
+    bool isImage = false,
     double iconSize = 24,
+    void Function()? onTap,
   }) {
     final selected = indexChangeNotifier.value == index;
 
     return GestureDetector(
-      onTap: () {
-        indexChangeNotifier.value = index;
-      },
+      onTap: onTap ?? () => indexChangeNotifier.value = index,
       child: AnimatedContainer(
         color: Theme.of(context).primaryColor,
         duration: const Duration(milliseconds: 250),
@@ -83,7 +95,9 @@ class BottomNav extends StatelessWidget {
             vSpace2,
             SizedBox(
               height: 24,
-              child: Iconify(filledIcon, size: iconSize),
+              child: isImage
+                  ? Image.asset(filledIcon)
+                  : Iconify(filledIcon, size: iconSize),
             ),
             vSpace4,
             Text(

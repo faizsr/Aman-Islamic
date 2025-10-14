@@ -123,7 +123,7 @@ class NotiServices {
         ],
         autoCancel: false,
         enableVibration: true,
-        audioAttributesUsage: AudioAttributesUsage.alarm,
+        audioAttributesUsage: AudioAttributesUsage.media,
       ),
     );
   }

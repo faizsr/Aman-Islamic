@@ -70,4 +70,6 @@ class AppRouterConstants {
   static const String termsAndConditions = '/terms_and_conditions';
 
   static const String changeLocation = '/change-location';
+
+  static const String aiChatBot = '/ai-chatbot';
 }
