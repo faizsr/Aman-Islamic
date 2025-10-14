@@ -15,6 +15,7 @@ import 'package:aman_mobile/src/features/home/presentation/views/all_feature_lis
 import 'package:aman_mobile/src/features/home/presentation/views/menstrual_guide_detail_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/menstrual_guide_list_page.dart';
 import 'package:aman_mobile/src/features/home/presentation/views/moulid_page.dart';
+import 'package:aman_mobile/src/features/profile/presentation/views/ai_chat_bot_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/privacy_policy_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/terms_and_conditions_page.dart';
 import 'package:aman_mobile/src/features/profile/presentation/views/theme_switch_page.dart';
@@ -302,5 +303,10 @@ class AppRouterConfig {
       page: () => MenstrualGuideDetailPage(),
       transition: Transition.fade,
     ),
+    GetPage(
+      name: AppRouterConstants.aiChatBot,
+      page: () => AiChatBotPage(),
+      transition: Transition.rightToLeft,
+    )
   ];
 }
