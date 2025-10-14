@@ -5,11 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class KPopupMenuButton extends StatelessWidget {
-  const KPopupMenuButton({
-    super.key,
-    required this.choices,
-    this.onSelected,
-  });
+  const KPopupMenuButton({super.key, required this.choices, this.onSelected});
 
   final List<String> choices;
   final void Function(String)? onSelected;
@@ -29,9 +25,7 @@ class KPopupMenuButton extends StatelessWidget {
       color: AppColors.green,
       iconColor: AppColors.white,
       offset: const Offset(-16, -2),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       onSelected: onSelected,
       itemBuilder: (BuildContext context) {
         return choices.map((String choice) {
@@ -40,18 +34,14 @@ class KPopupMenuButton extends StatelessWidget {
             value: choice,
             child: Row(
               children: [
-                Iconify(
-                  AppIcons.logout,
-                  size: 16,
-                  color: AppColors.white,
-                ),
+                Iconify(AppIcons.logout, size: 16, color: AppColors.white),
                 hSpace8,
                 Text(
                   choice,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(fontFamily: sfPro, color: AppColors.white),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontFamily: sfPro,
+                    color: AppColors.white,
+                  ),
                 ),
               ],
             ),

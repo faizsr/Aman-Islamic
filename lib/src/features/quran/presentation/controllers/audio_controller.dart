@@ -7,7 +7,7 @@ import 'package:just_audio/just_audio.dart';
 class AudioController extends GetxController {
   AudioPlayer player = AudioPlayer();
   Rx<Stream<int?>> currentPositionStream = Rx(Stream.value(-1));
-  RxList<LoopingAudioSource> playList = <LoopingAudioSource>[].obs;
+  RxList<AudioSource> playList = <AudioSource>[].obs;
   final List<String> _playList = <String>[];
 
   RxInt currentPosition = RxInt(-1);
@@ -32,13 +32,9 @@ class AudioController extends GetxController {
     // Surah Playlist
     if (audioSurah != null) {
       for (var ayah in audioSurah.ayahs) {
-        playList.add(LoopingAudioSource(
-          count: 1,
-          child: AudioSource.uri(
-            Uri.parse(ayah.audio),
-            tag: [ayah.text, ayah.audio],
-          ),
-        ));
+        playList.add(
+          AudioSource.uri(Uri.parse(ayah.audio), tag: [ayah.text, ayah.audio]),
+        );
         _playList.add(ayah.audio);
       }
     }
@@ -46,21 +42,20 @@ class AudioController extends GetxController {
     else if (audioJuzSurahs != null) {
       for (var surah in audioJuzSurahs) {
         for (var ayah in surah.ayahs) {
-          playList.add(LoopingAudioSource(
-            count: 1,
-            child: AudioSource.uri(
+          playList.add(
+            AudioSource.uri(
               Uri.parse(ayah.audio),
               tag: [ayah.text, ayah.audio],
             ),
-          ));
+          );
           _playList.add(ayah.audio);
         }
       }
     }
     // Setting up source to audio player
-    final source = ConcatenatingAudioSource(children: playList);
     try {
-      await player.setAudioSource(source);
+      await player.setAudioSources(playList);
+      // await player.setLoopMode(LoopMode.all);
     } catch (e) {
       log('Error in setting audio source: $e');
     }
@@ -68,18 +63,16 @@ class AudioController extends GetxController {
     log('PlayList Length: ${_playList.length}');
   }
 
-  // To update looping the audio of the playlist
-  void updatePlaylist(int index, int count) {
-    final existingAudio = playList[index].child;
-    playList[index] = LoopingAudioSource(child: existingAudio, count: count);
-  }
-
-  Future<void> playAudio(String ayahArText, String ayahAudio, int position,
-      [bool isMainController = false]) async {
+  Future<void> playAudio(
+    String ayahArText,
+    String ayahAudio,
+    int position, [
+    bool isMainController = false,
+  ]) async {
     log('Playlist: ${_playList.length} ${playList.length}');
     log('Ayah: $ayahArText $ayahAudio $position');
     currentAyah.value = ayahArText;
-    final currentAudio = player.sequenceState?.currentSource?.tag[1];
+    final currentAudio = player.sequenceState.currentSource?.tag[1];
     // Pausing if same audio is playing again
     if (player.playing && currentAudio == ayahAudio) {
       await player.pause();
@@ -89,19 +82,13 @@ class AudioController extends GetxController {
       if (isMainController) currentPosition.value = tempPosition;
     } else {
       // Continuing from position
-      player.playingStream.listen(
-        (event) => isPlaying.value = event,
-      );
-      player.currentIndexStream.listen(
-        (event) {
-          currentPosition.value = event ?? -1;
-        },
-      );
-      player.sequenceStateStream.listen(
-        (event) {
-          currentAyah.value = event?.currentSource?.tag[0];
-        },
-      );
+      player.playingStream.listen((event) => isPlaying.value = event);
+      player.currentIndexStream.listen((event) {
+        currentPosition.value = event ?? -1;
+      });
+      player.sequenceStateStream.listen((event) {
+        currentAyah.value = event.currentSource?.tag[0];
+      });
       // When page is initial
       if (isMainController && position == -1) {
         position = 0;

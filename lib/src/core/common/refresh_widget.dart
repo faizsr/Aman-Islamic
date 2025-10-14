@@ -81,10 +81,7 @@ class KRefreshWidgetConfig extends StatelessWidget {
               text: "Load Completed",
             );
           }
-          return SizedBox(
-            height: 45.0,
-            child: Center(child: body),
-          );
+          return SizedBox(height: 45.0, child: Center(child: body));
         },
       ),
       footerBuilder: () => CustomFooter(
@@ -138,11 +135,7 @@ class RefreshHelperWidget extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Iconify(
-          icon,
-          size: 24,
-          color: CupertinoColors.systemGrey2,
-        ),
+        Iconify(icon, size: 24, color: CupertinoColors.systemGrey2),
         // const SpaceWidget(size: 10),
         // Text(
         //   text,

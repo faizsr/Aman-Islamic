@@ -2,11 +2,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class KSwitchButton extends StatelessWidget {
-  const KSwitchButton({
-    super.key,
-    required this.value,
-    this.onChanged,
-  });
+  const KSwitchButton({super.key, required this.value, this.onChanged});
 
   final bool value;
   final void Function(bool)? onChanged;
@@ -20,10 +16,11 @@ class KSwitchButton extends StatelessWidget {
         onChanged: onChanged,
         inactiveThumbColor: AppColors.lightGreen,
         inactiveTrackColor: AppColors.lightGreen.withValues(alpha: 0.1),
-        activeColor: Theme.of(context).appBarTheme.foregroundColor,
+        activeThumbColor: Theme.of(context).appBarTheme.foregroundColor,
         activeTrackColor: AppColors.lightGreen.withValues(alpha: 0.1),
-        trackOutlineColor:
-            WidgetStatePropertyAll(Theme.of(context).colorScheme.outline),
+        trackOutlineColor: WidgetStatePropertyAll(
+          Theme.of(context).colorScheme.outline,
+        ),
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
     );

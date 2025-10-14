@@ -53,13 +53,14 @@ class KIconButton extends StatelessWidget {
                 child: KCircularLoading(),
               )
             : icon.isEmpty
-                ? SizedBox(height: iconSize, width: iconSize)
-                : Iconify(
-                    icon,
-                    size: iconSize,
-                    color: color ??
-                        (gradient ? AppColors.lightGreen : AppColors.darkGreen),
-                  ),
+            ? SizedBox(height: iconSize, width: iconSize)
+            : Iconify(
+                icon,
+                size: iconSize,
+                color:
+                    color ??
+                    (gradient ? AppColors.lightGreen : AppColors.darkGreen),
+              ),
       ),
     );
   }

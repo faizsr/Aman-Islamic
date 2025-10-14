@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class ShimmerAnimate extends StatelessWidget {
-  const ShimmerAnimate({
-    super.key,
-    required this.child,
-    this.delay,
-  });
+  const ShimmerAnimate({super.key, required this.child, this.delay});
 
   final Duration? delay;
   final Widget child;
@@ -15,9 +11,7 @@ class ShimmerAnimate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return child
-        .animate(
-          onPlay: (controller) => controller.repeat(),
-        )
+        .animate(onPlay: (controller) => controller.repeat())
         .shimmer(
           padding: 0,
           duration: 1500.ms,

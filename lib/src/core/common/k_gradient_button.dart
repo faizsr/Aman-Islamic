@@ -93,12 +93,8 @@ class KGradientButton extends StatelessWidget {
                         : CupertinoActivityIndicator(color: AppColors.white),
                   if (icon != null) ...[
                     hSpace8,
-                    Iconify(
-                      icon!,
-                      size: 20,
-                      color: AppColors.white,
-                    )
-                  ]
+                    Iconify(icon!, size: 20, color: AppColors.white),
+                  ],
                 ],
               ),
             ),

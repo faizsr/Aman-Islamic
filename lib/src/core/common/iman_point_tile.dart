@@ -41,10 +41,7 @@ class ImanPointCard extends StatelessWidget {
               ? BoxDecoration(
                   borderRadius: BorderRadius.circular(radius),
                   gradient: LinearGradient(
-                    colors: [
-                      AppColors.black,
-                      AppColors.green,
-                    ],
+                    colors: [AppColors.black, AppColors.green],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                   ),
@@ -55,18 +52,14 @@ class ImanPointCard extends StatelessWidget {
               : BoxDecoration(color: AppColors.transparent),
           child: Row(
             children: [
-              Image.asset(
-                AppAssets.pointCoin,
-                width: 16,
-              ),
+              Image.asset(AppAssets.pointCoin, width: 16),
               hSpace8,
               Obx(() {
                 return Text(
                   '${rewardCtlr.totalPoints.value}',
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge
-                      ?.copyWith(color: AppColors.white),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(color: AppColors.white),
                 );
               }),
               if (showClickArrow) Iconify(AppIcons.arrowRightIos),
@@ -90,18 +83,14 @@ class ImanPointCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Image.asset(
-              AppAssets.pointCoin,
-              width: 14,
-            ),
+            Image.asset(AppAssets.pointCoin, width: 14),
             hSpace8,
             Text(
               'Earn',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: AppColors.white),
-            )
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AppColors.white),
+            ),
           ],
         ),
       ),

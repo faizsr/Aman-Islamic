@@ -2,10 +2,7 @@ import 'package:aman_mobile/src/core/styles/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class KCircularLoading extends StatelessWidget {
-  const KCircularLoading({
-    super.key,
-    this.color,
-  });
+  const KCircularLoading({super.key, this.color});
 
   final Color? color;
 

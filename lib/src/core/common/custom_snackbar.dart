@@ -49,10 +49,9 @@ void showCustomSnackbar({
                 content,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(Get.context!)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
+                style: Theme.of(Get.context!).textTheme.labelLarge?.copyWith(
+                  color: AppColors.white.withValues(alpha: 0.8),
+                ),
               ),
             ),
           ],

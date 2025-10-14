@@ -14,7 +14,7 @@ class AppTheme {
       foregroundColor: AppColors.black,
     ),
     primaryColor: AppColors.white,
-    indicatorColor: AppColors.green,
+    tabBarTheme: TabBarThemeData(indicatorColor: AppColors.green),
     brightness: Brightness.light,
     colorScheme: ColorScheme(
       brightness: Brightness.light,
@@ -46,9 +46,7 @@ class AppTheme {
       titleMedium: TextStyle(color: AppColors.black),
       titleSmall: TextStyle(color: AppColors.black),
     ),
-    bottomSheetTheme: BottomSheetThemeData(
-      dragHandleColor: AppColors.green,
-    ),
+    bottomSheetTheme: BottomSheetThemeData(dragHandleColor: AppColors.green),
   );
 
   static ThemeData dark = ThemeData(
@@ -62,7 +60,7 @@ class AppTheme {
       foregroundColor: AppColors.white,
     ),
     primaryColor: AppColors.brown,
-    indicatorColor: AppColors.lightGreen,
+    tabBarTheme: TabBarThemeData(indicatorColor: AppColors.lightGreen),
     brightness: Brightness.dark,
     colorScheme: ColorScheme(
       brightness: Brightness.dark,

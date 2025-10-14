@@ -43,16 +43,13 @@ class PrayerPageAppbar extends StatelessWidget implements PreferredSizeWidget {
             isScrollable: true,
             indicatorWeight: 1,
             labelStyle: Theme.of(context).textTheme.bodyMedium,
-            unselectedLabelStyle: Theme.of(context)
-                .textTheme
-                .bodyMedium
+            unselectedLabelStyle: Theme.of(context).textTheme.bodyMedium
                 ?.copyWith(
-                    color: Theme.of(context)
-                        .textTheme
-                        .bodyLarge!
-                        .color!
-                        .withValues(alpha: 0.6)),
-            indicatorColor: Theme.of(context).indicatorColor,
+                  color: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge!.color!.withValues(alpha: 0.6),
+                ),
+            indicatorColor: Theme.of(context).tabBarTheme.indicatorColor,
             indicatorSize: TabBarIndicatorSize.label,
             tabAlignment: TabAlignment.start,
             tabs: const [

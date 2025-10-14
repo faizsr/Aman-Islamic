@@ -87,7 +87,7 @@ class BottomNav extends StatelessWidget {
               height: 3,
               width: selected ? 35 : 0,
               decoration: BoxDecoration(
-                color: Theme.of(context).indicatorColor,
+                color: Theme.of(context).tabBarTheme.indicatorColor,
                 borderRadius: BorderRadius.circular(20),
               ),
             ),
@@ -102,10 +102,9 @@ class BottomNav extends StatelessWidget {
             vSpace4,
             Text(
               text,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(color: AppColors.green),
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(color: AppColors.green),
             ),
           ],
         ),
