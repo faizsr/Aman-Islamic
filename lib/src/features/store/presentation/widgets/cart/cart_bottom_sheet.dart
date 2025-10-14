@@ -6,11 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CartBottomSheet extends StatelessWidget {
-  const CartBottomSheet({
-    super.key,
-    required this.h,
-    required this.w,
-  });
+  const CartBottomSheet({super.key, required this.h, required this.w});
 
   final double h;
   final double w;
@@ -37,10 +33,7 @@ class CartBottomSheet extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Total Amount:',
-                    style: TextStyle(fontSize: 12),
-                  ),
+                  const Text('Total Amount:', style: TextStyle(fontSize: 12)),
                   Text(
                     '${cartCtlr.totalAmount.value} AED',
                     style: const TextStyle(
@@ -63,7 +56,7 @@ class CartBottomSheet extends StatelessWidget {
                   cartCtlr.cartCheckout();
                 },
               ),
-            )
+            ),
           ],
         );
       }),

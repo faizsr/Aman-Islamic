@@ -58,8 +58,9 @@ class _CalendarWidgetState extends State<CalendarWidget> {
               return Obx(() {
                 final monthlyCalendar =
                     calendarCtlr.calendar.value.monthlyPrayers;
-                final extendedCalendar = calendarCtlr
-                    .getExtentedCalendar(monthlyCalendar['${index + 1}'] ?? []);
+                final extendedCalendar = calendarCtlr.getExtentedCalendar(
+                  monthlyCalendar['${index + 1}'] ?? [],
+                );
                 final selectedDate =
                     calendarCtlr.currentDay.value.date?.gregorian.date;
 
@@ -72,11 +73,11 @@ class _CalendarWidgetState extends State<CalendarWidget> {
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 7,
-                      childAspectRatio: 1 / 1,
-                      mainAxisSpacing: 4,
-                      crossAxisSpacing: 4,
-                    ),
+                          crossAxisCount: 7,
+                          childAspectRatio: 1 / 1,
+                          mainAxisSpacing: 4,
+                          crossAxisSpacing: 4,
+                        ),
                     itemCount: extendedCalendar.length,
                     itemBuilder: (context, index) {
                       final day = extendedCalendar[index];
@@ -109,7 +110,7 @@ class _CalendarWidgetState extends State<CalendarWidget> {
     return CalendarDayTile(
       day: day,
       isToday: isToday,
-      isSelected: isSelected, 
+      isSelected: isSelected,
       isFasting: widget.isFasting,
       isBgDark: widget.isBgDark,
     );

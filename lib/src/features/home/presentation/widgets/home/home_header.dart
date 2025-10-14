@@ -11,9 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({
-    super.key,
-  });
+  const HomeHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -30,22 +28,16 @@ class HomeHeader extends StatelessWidget {
           Positioned.fill(
             child: Opacity(
               opacity: 0.3,
-              child: Image.asset(
-                AppAssets.artBoard,
-                fit: BoxFit.cover,
-              ),
+              child: Image.asset(AppAssets.artBoard, fit: BoxFit.cover),
             ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
             child: Row(
               children: [
-                Image.asset(
-                  AppAssets.amanLogo,
-                  width: 30,
-                ),
+                Image.asset(AppAssets.amanLogo, width: 30),
                 const Spacer(),
-                buildUserTile(context)
+                buildUserTile(context),
               ],
             ),
           ),
@@ -62,9 +54,7 @@ class HomeHeader extends StatelessWidget {
       num totalPoints = rewardCtlr.totalPoints.value;
       return Container(
         decoration: BoxDecoration(
-          border: Border.all(
-            color: AppColors.white.withValues(alpha: 0.3),
-          ),
+          border: Border.all(color: AppColors.white.withValues(alpha: 0.3)),
           borderRadius: BorderRadius.circular(70),
         ),
         child: Row(
@@ -77,22 +67,18 @@ class HomeHeader extends StatelessWidget {
                 child: Row(
                   children: [
                     hSpace12,
-                    Image.asset(
-                      AppAssets.pointCoin,
-                      width: 16,
-                    ),
+                    Image.asset(AppAssets.pointCoin, width: 16),
                     hSpace8,
                     Text(
                       '$totalPoints',
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelLarge
-                          ?.copyWith(color: AppColors.white),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelLarge?.copyWith(color: AppColors.white),
                     ),
                     hSpace8,
                   ],
                 ),
-              )
+              ),
             ],
             GestureDetector(
               onTap: () {

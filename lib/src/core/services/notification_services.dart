@@ -36,8 +36,9 @@ class NotiServices {
     TimezoneHelper(sf).saveTimezone(timezone);
 
     // Android Notification Settings
-    const initializationSettingsAndroid =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+    const initializationSettingsAndroid = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
 
     // iOS Notification Settings
     const initializationSettingsIOS = DarwinInitializationSettings(
@@ -98,9 +99,7 @@ class NotiServices {
         priority: Priority.high,
         playSound: true,
         sound: RawResourceAndroidNotificationSound('adhan_call_to_prayer'),
-        actions: [
-          AndroidNotificationAction('pray_now', 'Pray Now'),
-        ],
+        actions: [AndroidNotificationAction('pray_now', 'Pray Now')],
         autoCancel: false,
         enableVibration: true,
         audioAttributesUsage: AudioAttributesUsage.alarm,
@@ -118,9 +117,7 @@ class NotiServices {
         priority: Priority.high,
         playSound: true,
         sound: RawResourceAndroidNotificationSound('adhan_for_fajr'),
-        actions: [
-          AndroidNotificationAction('pray_now', 'Pray Now'),
-        ],
+        actions: [AndroidNotificationAction('pray_now', 'Pray Now')],
         autoCancel: false,
         enableVibration: true,
         audioAttributesUsage: AudioAttributesUsage.media,

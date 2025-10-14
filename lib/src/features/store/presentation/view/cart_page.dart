@@ -36,55 +36,51 @@ class _CartPageState extends State<CartPage> {
     double h = ResponsiveHelper.getHeight(context);
     double w = ResponsiveHelper.getWidth(context);
 
-    return Obx(
-      () {
-        if (!authCtlr.loggedInStatus.value) {
-          return const SignInPage();
-        }
-        return Scaffold(
-          bottomSheet: cartCtlr.cartItems.isNotEmpty
-              ? CartBottomSheet(h: h, w: w)
-              : null,
-          appBar: CustomAppbar(
-            title: 'Your Cart',
-            borderLight: true,
-            bgColor: Theme.of(context).primaryColor,
-            actions: cartCtlr.removedItemIds.isNotEmpty
-                ? [
-                    KIconButton(
-                      icon: AppIcons.remove,
-                      onPressed: () => cartCtlr.removeCartItems(remove: true),
-                    ),
-                    hSpace4
-                  ]
-                : [],
-          ),
-          body: Obx(() {
-            if (cartCtlr.isLoading.value) {
-              return KCircularLoading();
-            }
-            if (cartCtlr.cartItems.isEmpty) {
-              return buildEmptyPlaceholder();
-            }
-            return ListView.separated(
-              shrinkWrap: true,
-              padding: const EdgeInsets.all(15),
-              itemCount: cartCtlr.cartItems.length,
-              separatorBuilder: (context, index) => vSpace24,
-              itemBuilder: (context, index) {
-                final product = cartCtlr.cartItems[index];
-                return CartTile(product: product);
-              },
-            );
-          }),
-        );
-      },
-    );
+    return Obx(() {
+      if (!authCtlr.loggedInStatus.value) {
+        return const SignInPage();
+      }
+      return Scaffold(
+        bottomSheet: cartCtlr.cartItems.isNotEmpty
+            ? CartBottomSheet(h: h, w: w)
+            : null,
+        appBar: CustomAppbar(
+          title: 'Your Cart',
+          borderLight: true,
+          bgColor: Theme.of(context).primaryColor,
+          actions: cartCtlr.removedItemIds.isNotEmpty
+              ? [
+                  KIconButton(
+                    icon: AppIcons.remove,
+                    onPressed: () => cartCtlr.removeCartItems(remove: true),
+                  ),
+                  hSpace4,
+                ]
+              : [],
+        ),
+        body: Obx(() {
+          if (cartCtlr.isLoading.value) {
+            return KCircularLoading();
+          }
+          if (cartCtlr.cartItems.isEmpty) {
+            return buildEmptyPlaceholder();
+          }
+          return ListView.separated(
+            shrinkWrap: true,
+            padding: const EdgeInsets.all(15),
+            itemCount: cartCtlr.cartItems.length,
+            separatorBuilder: (context, index) => vSpace24,
+            itemBuilder: (context, index) {
+              final product = cartCtlr.cartItems[index];
+              return CartTile(product: product);
+            },
+          );
+        }),
+      );
+    });
   }
 
   Widget buildEmptyPlaceholder() {
-    return Center(
-      child: Text('Your Cart is Empty'),
-    );
+    return Center(child: Text('Your Cart is Empty'));
   }
 }

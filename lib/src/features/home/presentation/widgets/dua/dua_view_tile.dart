@@ -4,11 +4,7 @@ import 'package:aman_mobile/src/features/home/data/models/dua_model.dart';
 import 'package:flutter/material.dart';
 
 class DuaViewTile extends StatelessWidget {
-  const DuaViewTile({
-    super.key,
-    required this.dua,
-    required this.index,
-  });
+  const DuaViewTile({super.key, required this.dua, required this.index});
 
   final int index;
   final DuaModel dua;
@@ -21,8 +17,9 @@ class DuaViewTile extends StatelessWidget {
         Container(
           padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
           decoration: BoxDecoration(
-              color: AppColors.teal.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(8)),
+            color: AppColors.teal.withValues(alpha: 0.3),
+            borderRadius: BorderRadius.circular(8),
+          ),
           child: Text(
             '${index + 1}. ${dua.title}',
             style: Theme.of(context).textTheme.labelLarge,
@@ -32,9 +29,7 @@ class DuaViewTile extends StatelessWidget {
         Container(
           padding: const EdgeInsets.fromLTRB(14, 16, 14, 12),
           decoration: BoxDecoration(
-            border: Border.all(
-              color: AppColors.teal.withValues(alpha: 0.3),
-            ),
+            border: Border.all(color: AppColors.teal.withValues(alpha: 0.3)),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Column(
@@ -60,19 +55,16 @@ class DuaViewTile extends StatelessWidget {
               ),
               if (dua.benefits.isNotEmpty) ...[
                 vSpace20,
-                Text(
-                  'Benefits',
-                  style: TextStyle(color: AppColors.lightGreen),
-                ),
+                Text('Benefits', style: TextStyle(color: AppColors.lightGreen)),
                 vSpace2,
                 Text(
                   dua.benefits,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-              ]
+              ],
             ],
           ),
-        )
+        ),
       ],
     );
   }

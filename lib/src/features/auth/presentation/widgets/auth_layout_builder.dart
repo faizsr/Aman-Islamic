@@ -16,9 +16,7 @@ class AuthLayoutBuilder extends StatelessWidget {
               minHeight: constraints.maxHeight,
               minWidth: constraints.maxWidth,
             ),
-            child: IntrinsicHeight(
-              child: child,
-            ),
+            child: IntrinsicHeight(child: child),
           ),
         );
       },

@@ -15,12 +15,7 @@ class SurahJuzTile extends StatefulWidget {
   final JuzModel? juz;
   final SurahModel? surah;
 
-  const SurahJuzTile({
-    super.key,
-    required this.count,
-    this.juz,
-    this.surah,
-  });
+  const SurahJuzTile({super.key, required this.count, this.juz, this.surah});
 
   @override
   State<SurahJuzTile> createState() => _SurahJuzTileState();
@@ -38,14 +33,10 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
       onTap: () async {
         if (widget.juz != null) {
           quranCtlr.fetchJuzByNumber(widget.count - 1);
-          audioCtlr.createPlayList(
-            audioJuzSurahs: quranCtlr.audioJuzSurahs,
-          );
+          audioCtlr.createPlayList(audioJuzSurahs: quranCtlr.audioJuzSurahs);
         } else {
           quranCtlr.fetchSurahByNumber(widget.count);
-          audioCtlr.createPlayList(
-            audioSurah: quranCtlr.audioSurah.value,
-          );
+          audioCtlr.createPlayList(audioSurah: quranCtlr.audioSurah.value);
         }
         Get.toNamed(AppRouterConstants.quranSurah);
       },
@@ -77,10 +68,9 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
               children: [
                 Text(
                   isJuz ? 'Juz ${widget.count}' : widget.surah!.enName,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge
-                      ?.copyWith(fontFamily: sfPro),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(fontFamily: sfPro),
                 ),
                 vSpace2,
                 Text(
@@ -88,13 +78,11 @@ class _SurahJuzTileState extends State<SurahJuzTile> {
                       ? '${widget.juz!.surahEnName} ${widget.juz!.surah}:${widget.juz!.ayah}'
                       : '${widget.surah!.numberOfAyahs} - Ayahs',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontFamily: sfPro,
-                        color: Theme.of(context)
-                            .textTheme
-                            .bodySmall!
-                            .color!
-                            .withValues(alpha: 0.7),
-                      ),
+                    fontFamily: sfPro,
+                    color: Theme.of(
+                      context,
+                    ).textTheme.bodySmall!.color!.withValues(alpha: 0.7),
+                  ),
                 ),
               ],
             ),

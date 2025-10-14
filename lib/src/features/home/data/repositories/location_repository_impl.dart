@@ -25,8 +25,10 @@ class LocationRepositoryImpl implements LocationRepository {
 
   @override
   Future<void> saveLocation(double longitude, double latitude) async {
-    final location =
-        await locationRemoteDataSource.getLocation(longitude, latitude);
+    final location = await locationRemoteDataSource.getLocation(
+      longitude,
+      latitude,
+    );
 
     if (location != null) {
       await locationLocalDataSource.saveLocation(location);
@@ -34,10 +36,16 @@ class LocationRepositoryImpl implements LocationRepository {
   }
 
   @override
-  Future<List<LocationModel>?> searchLocation(String query,
-      [double? latitude, double? longitude]) async {
+  Future<List<LocationModel>?> searchLocation(
+    String query, [
+    double? latitude,
+    double? longitude,
+  ]) async {
     final searchResult = await locationRemoteDataSource.searchLocation(
-        query, latitude, longitude);
+      query,
+      latitude,
+      longitude,
+    );
     return searchResult;
   }
 
@@ -48,8 +56,12 @@ class LocationRepositoryImpl implements LocationRepository {
 
   @override
   Future<MosqueModel?> fetchNearestMosque(
-      double longitude, double latitude) async {
+    double longitude,
+    double latitude,
+  ) async {
     return await locationRemoteDataSource.fetchNearestMosque(
-        longitude, latitude);
+      longitude,
+      latitude,
+    );
   }
 }

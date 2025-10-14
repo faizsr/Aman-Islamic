@@ -42,7 +42,7 @@ class _TasbihSettingBottomSheetState extends State<TasbihSettingBottomSheet> {
                 buildCountValueCard(context: context, value: 'custom'),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -71,10 +71,7 @@ class _TasbihSettingBottomSheetState extends State<TasbihSettingBottomSheet> {
           ),
           alignment: Alignment.center,
           child: value != 'custom'
-              ? Text(
-                  value,
-                  style: Theme.of(context).textTheme.titleLarge,
-                )
+              ? Text(value, style: Theme.of(context).textTheme.titleLarge)
               : buildCustomInputField(context, value),
         ),
       );
@@ -125,7 +122,7 @@ class _TasbihSettingBottomSheetState extends State<TasbihSettingBottomSheet> {
               tasbihCtlr.changeLimit(customLimit: textCtlr.text);
               Get.back();
             },
-          )
+          ),
         ],
       ),
     );

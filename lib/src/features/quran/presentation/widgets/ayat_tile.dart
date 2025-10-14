@@ -138,10 +138,9 @@ class AyatTile extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Text(
         text,
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall
-            ?.copyWith(color: AppColors.lightGreen),
+        style: Theme.of(
+          context,
+        ).textTheme.bodySmall?.copyWith(color: AppColors.lightGreen),
       ),
     );
   }
@@ -179,10 +178,7 @@ class AyatTile extends StatelessWidget {
                     height: 32,
                     color: Theme.of(context).textTheme.labelLarge!.color,
                   ),
-                  Text(
-                    '$ayahNo',
-                    style: const TextStyle(fontSize: 10),
-                  )
+                  Text('$ayahNo', style: const TextStyle(fontSize: 10)),
                 ],
               ),
             ),

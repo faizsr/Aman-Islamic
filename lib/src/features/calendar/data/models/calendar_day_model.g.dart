@@ -19,8 +19,10 @@ class CalendarModelAdapter extends TypeAdapter<CalendarModel> {
     return CalendarModel(
       monthlyPrayers: fields[0] == null
           ? const {}
-          : (fields[0] as Map).map((dynamic k, dynamic v) =>
-              MapEntry(k as String, (v as List).cast<DailyPrayer>())),
+          : (fields[0] as Map).map(
+              (dynamic k, dynamic v) =>
+                  MapEntry(k as String, (v as List).cast<DailyPrayer>()),
+            ),
     );
   }
 

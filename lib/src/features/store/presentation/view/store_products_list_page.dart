@@ -56,9 +56,8 @@ class _StoreProductsListPageState extends State<StoreProductsListPage> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: List.generate(
                   10,
-                  (index) => ShimmerAnimate(
-                    child: ProductCard(isLoading: true),
-                  ),
+                  (index) =>
+                      ShimmerAnimate(child: ProductCard(isLoading: true)),
                 ),
               ),
             );

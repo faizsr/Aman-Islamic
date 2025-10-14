@@ -26,15 +26,12 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
     final refreshToken = await authLocalDataSource.getRefreshToken();
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
     log('Called');
 
     try {
-      final response = await dio.get(
-        url,
-        options: Options(headers: headers),
-      );
+      final response = await dio.get(url, options: Options(headers: headers));
 
       if (response.statusCode == 200) {
         final data = response.data['data'] as List;
@@ -53,13 +50,15 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
 
   @override
   Future<ResponseTypeStatus> saveAnOrder(
-      String addressId, String paymentMethod) async {
+    String addressId,
+    String paymentMethod,
+  ) async {
     final url = '$baseUrl$order';
     final token = await authLocalDataSource.getAccessToken();
     final refreshToken = await authLocalDataSource.getRefreshToken();
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
 
     final data = {
@@ -96,7 +95,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
     final refreshToken = await authLocalDataSource.getRefreshToken();
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
 
     try {
@@ -112,7 +111,9 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
         }
       }
     } on DioException catch (e) {
-      log('Dio exception on fetching all orders: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on fetching all orders: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on fetching all orders: $e');
     }
@@ -126,7 +127,7 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
     final refreshToken = await authLocalDataSource.getRefreshToken();
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
 
     try {
@@ -139,7 +140,9 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
         return order;
       }
     } on DioException catch (e) {
-      log('Dio exception on getting order by id: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on getting order by id: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on getting order by id: $e');
     }
@@ -173,7 +176,9 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
         return updatedOrder;
       }
     } on DioException catch (e) {
-      log('Dio exception in fetching order ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception in fetching order ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception in fetching order $e');
     }
@@ -203,14 +208,17 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
       "name": addressModel.name,
       "address": addressModel.address,
       "pin": addressModel.pin,
-      "phone": addressModel.phone
+      "phone": addressModel.phone,
     };
 
     log('Body: $url $body');
 
     try {
-      final response =
-          await dio.post(url, data: body, options: Options(headers: headers));
+      final response = await dio.post(
+        url,
+        data: body,
+        options: Options(headers: headers),
+      );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'];
@@ -220,7 +228,9 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
         return address;
       }
     } on DioException catch (e) {
-      log('Dio exception on adding address: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on adding address: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on adding address: $e');
     }

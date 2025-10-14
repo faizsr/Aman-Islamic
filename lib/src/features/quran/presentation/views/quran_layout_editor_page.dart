@@ -23,7 +23,7 @@ class QuranLayoutEditorPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
             child: Text('Preview'),
           ),
-          Expanded(child: SurahListView(audio: false))
+          Expanded(child: SurahListView(audio: false)),
         ],
       ),
     );

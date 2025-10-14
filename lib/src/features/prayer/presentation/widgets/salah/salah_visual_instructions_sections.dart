@@ -4,9 +4,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 
 class SalahVisualInstructions extends StatelessWidget {
-  const SalahVisualInstructions({
-    super.key,
-  });
+  const SalahVisualInstructions({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,9 +47,9 @@ class SalahVisualInstructions extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium,
                 subTitleMaxLines: 1,
               ),
-            )
+            ),
           ],
-        )
+        ),
       ],
     );
   }
@@ -80,25 +78,26 @@ class SalahVisualInstructions extends StatelessWidget {
           title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: style?.copyWith(fontFamily: sfPro) ??
-              Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(fontFamily: sfPro),
+          style:
+              style?.copyWith(fontFamily: sfPro) ??
+              Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontFamily: sfPro),
         ),
         vSpace2,
         Text(
           subTitle,
           maxLines: subTitleMaxLines,
           overflow: TextOverflow.ellipsis,
-          style: style?.copyWith(
+          style:
+              style?.copyWith(
                 fontFamily: sfPro,
                 color: AppColors.darkGreen.withValues(alpha: 0.6),
               ) ??
               Theme.of(context).textTheme.labelLarge?.copyWith(
-                    fontFamily: sfPro,
-                    color: AppColors.darkGreen.withValues(alpha: 0.6),
-                  ),
+                fontFamily: sfPro,
+                color: AppColors.darkGreen.withValues(alpha: 0.6),
+              ),
         ),
       ],
     );

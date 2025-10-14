@@ -13,13 +13,11 @@ class OrderSuccessFailurePage extends StatelessWidget {
   _navigateToStore() {
     final cartCtlr = Get.find<CartController>();
 
-    Future.microtask(
-      () {
-        cartCtlr.clearCart();
-        Get.back();
-        Get.back();
-      },
-    );
+    Future.microtask(() {
+      cartCtlr.clearCart();
+      Get.back();
+      Get.back();
+    });
   }
 
   @override
@@ -45,10 +43,9 @@ class OrderSuccessFailurePage extends StatelessWidget {
                 ),
                 Text(
                   'Order Confirmed!',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 vSpace12,
                 const Text(

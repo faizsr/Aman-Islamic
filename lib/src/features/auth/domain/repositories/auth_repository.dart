@@ -2,8 +2,10 @@ import 'package:aman_mobile/src/features/auth/data/models/user_model.dart';
 
 abstract class AuthRepository {
   Future<AuthResponseModel> signUp({required UserModel user});
-  Future<AuthResponseModel> verfiyOtp(
-      {required UserModel user, required String type});
+  Future<AuthResponseModel> verfiyOtp({
+    required UserModel user,
+    required String type,
+  });
   Future<AuthResponseModel> resendOtp({required UserModel user});
   Future<AuthResponseModel> emailLogin({required UserModel user});
   Future<AuthResponseModel> phoneLogin({required UserModel user});

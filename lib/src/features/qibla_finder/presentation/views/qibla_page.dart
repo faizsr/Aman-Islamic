@@ -152,9 +152,7 @@ class _QiblaPageState extends State<QiblaPage>
           angle: 1.57,
           child: Opacity(
             opacity: Get.isDarkMode ? 0.6 : 0.3,
-            child: Image.asset(
-              AppAssets.artBoard2,
-            ),
+            child: Image.asset(AppAssets.artBoard2),
           ),
         ),
       ),

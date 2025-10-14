@@ -20,13 +20,14 @@ class SocketClient {
     log('AccessToken: $accessToken');
     try {
       _socket = io.io(
-          _baseUrl,
-          io.OptionBuilder()
-              .setTransports(['websocket'])
-              .enableAutoConnect()
-              .enableReconnection()
-              .setExtraHeaders({'auth': accessToken})
-              .build());
+        _baseUrl,
+        io.OptionBuilder()
+            .setTransports(['websocket'])
+            .enableAutoConnect()
+            .enableReconnection()
+            .setExtraHeaders({'auth': accessToken})
+            .build(),
+      );
 
       if (_socket!.connected) {
         _socket!.disconnect();

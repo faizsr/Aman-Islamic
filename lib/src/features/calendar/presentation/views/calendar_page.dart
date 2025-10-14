@@ -50,10 +50,7 @@ class CalendarPage extends StatelessWidget {
                       length: 2,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          buildTabbar(context),
-                          buildTabbarViews(),
-                        ],
+                        children: [buildTabbar(context), buildTabbarViews()],
                       ),
                     ),
                   ),
@@ -69,10 +66,7 @@ class CalendarPage extends StatelessWidget {
   Expanded buildTabbarViews() {
     return Expanded(
       child: TabBarView(
-        children: [
-          const CalendarPrayerTimes(),
-          const CalendarDateWidget(),
-        ],
+        children: [const CalendarPrayerTimes(), const CalendarDateWidget()],
       ),
     );
   }
@@ -88,12 +82,13 @@ class CalendarPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       dividerHeight: 0,
-      labelStyle: Theme.of(context)
-          .textTheme
-          .labelLarge
-          ?.copyWith(fontFamily: sfPro, color: AppColors.white),
-      unselectedLabelStyle:
-          Theme.of(context).textTheme.labelLarge?.copyWith(fontFamily: sfPro),
+      labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+        fontFamily: sfPro,
+        color: AppColors.white,
+      ),
+      unselectedLabelStyle: Theme.of(
+        context,
+      ).textTheme.labelLarge?.copyWith(fontFamily: sfPro),
       tabs: const [
         Tab(text: 'Prayer Times'),
         Tab(text: 'Info'),
@@ -113,8 +108,9 @@ class CalendarPage extends StatelessWidget {
         String title = gregorian != null
             ? '${gregorian.month['en']}, ${gregorian.year}'
             : '';
-        String subTitle =
-            hijri != null ? "${hijri.month["en"]}, ${hijri.year}" : '';
+        String subTitle = hijri != null
+            ? "${hijri.month["en"]}, ${hijri.year}"
+            : '';
 
         return CustomAppbar(
           title: title,

@@ -82,10 +82,9 @@ class _MenstrualGuidePageState extends State<MenstrualGuidePage> {
   @override
   Widget build(BuildContext context) {
     double w = ResponsiveHelper.getWidth(context);
-    TextStyle? style = Theme.of(context)
-        .textTheme
-        .titleSmall
-        ?.copyWith(fontFamily: sfPro, color: AppColors.white);
+    TextStyle? style = Theme.of(
+      context,
+    ).textTheme.titleSmall?.copyWith(fontFamily: sfPro, color: AppColors.white);
 
     return Scaffold(
       appBar: CustomAppbar(
@@ -105,7 +104,7 @@ class _MenstrualGuidePageState extends State<MenstrualGuidePage> {
             padding: EdgeInsets.fromLTRB(16, 20, 16, 0),
             child: Text(title2, style: Theme.of(context).textTheme.titleMedium),
           ),
-          buildGuideList(w, style)
+          buildGuideList(w, style),
         ],
       ),
     );
@@ -125,7 +124,7 @@ class _MenstrualGuidePageState extends State<MenstrualGuidePage> {
             arguments: {
               'title': title2,
               'image': guideList[index]['image'],
-              'data': guideList[index]['data']
+              'data': guideList[index]['data'],
             },
           ),
           child: ClipRRect(
@@ -183,7 +182,7 @@ class _MenstrualGuidePageState extends State<MenstrualGuidePage> {
               arguments: {
                 'title': title1,
                 'image': tipsList[index]['image'],
-                'data': tipsList[index]['data']
+                'data': tipsList[index]['data'],
               },
             ),
             child: ClipRRect(

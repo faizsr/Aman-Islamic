@@ -9,11 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({
-    super.key,
-    this.product,
-    this.isLoading = false,
-  });
+  const ProductCard({super.key, this.product, this.isLoading = false});
 
   final ProductModel? product;
   final bool isLoading;
@@ -25,9 +21,9 @@ class ProductCard extends StatelessWidget {
     return GestureDetector(
       onTap: product != null
           ? () => Get.toNamed(
-                AppRouterConstants.product,
-                arguments: {'productId': product!.id},
-              )
+              AppRouterConstants.product,
+              arguments: {'productId': product!.id},
+            )
           : null,
       child: SizedBox(
         width: (w / 2) - 24,
@@ -74,14 +70,13 @@ class ProductCard extends StatelessWidget {
                   // const Spacer(),
                   Text(
                     'AED ${product!.price}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelLarge
-                        ?.copyWith(fontWeight: FontWeight.w600),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               ),
-            if (isLoading) LoadingSkelton(width: w / 5)
+            if (isLoading) LoadingSkelton(width: w / 5),
           ],
         ),
       ),

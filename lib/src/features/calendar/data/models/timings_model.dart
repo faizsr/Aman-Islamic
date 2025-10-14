@@ -58,15 +58,15 @@ class Timings {
   }
 
   Map<String, dynamic> toJson() => {
-        "Fajr": fajr,
-        "Sunrise": sunrise,
-        "Dhuhr": dhuhr,
-        "Asr": asr,
-        "Maghrib": maghrib,
-        "Isha": isha,
-        // "Imsak": imsak,
-        // "Midnight": midnight,
-        // "Firstthird": firstthird,
-        // "Lastthird": lastthird,
-      };
+    "Fajr": fajr,
+    "Sunrise": sunrise,
+    "Dhuhr": dhuhr,
+    "Asr": asr,
+    "Maghrib": maghrib,
+    "Isha": isha,
+    // "Imsak": imsak,
+    // "Midnight": midnight,
+    // "Firstthird": firstthird,
+    // "Lastthird": lastthird,
+  };
 }

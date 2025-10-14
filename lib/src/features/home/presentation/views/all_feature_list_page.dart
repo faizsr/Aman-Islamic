@@ -129,7 +129,7 @@ class AllFeatureListPage extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.labelLarge,
-                  )
+                  ),
                 ],
               ),
             ),

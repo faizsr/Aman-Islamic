@@ -3,9 +3,7 @@ import 'package:aman_mobile/src/core/utils/constants/app_constants.dart';
 import 'package:flutter/material.dart';
 
 class PaymentMethodCard extends StatelessWidget {
-  const PaymentMethodCard({
-    super.key,
-  });
+  const PaymentMethodCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,10 +12,9 @@ class PaymentMethodCard extends StatelessWidget {
       children: [
         Text(
           'PAYMENT METHOD',
-          style: Theme.of(context)
-              .textTheme
-              .labelMedium
-              ?.copyWith(fontFamily: sfPro),
+          style: Theme.of(
+            context,
+          ).textTheme.labelMedium?.copyWith(fontFamily: sfPro),
         ),
         vSpace8,
         KRadioListTile(

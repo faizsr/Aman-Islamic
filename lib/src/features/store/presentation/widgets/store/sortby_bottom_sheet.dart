@@ -31,10 +31,7 @@ class SortbyBottomSheet extends StatelessWidget {
                   color: Theme.of(context).appBarTheme.foregroundColor,
                 ),
                 hSpace8,
-                Text(
-                  'Sort By',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+                Text('Sort By', style: Theme.of(context).textTheme.titleMedium),
               ],
             ),
             KRadioListTile(

@@ -23,11 +23,7 @@ class YoutubeVideoPreview extends StatelessWidget {
       Dialog(
         alignment: Alignment.center,
         insetPadding: EdgeInsets.fromLTRB(12, 0, 12, 0),
-        child: YoutubeVideoCard(
-          autoPlay: true,
-          title: title,
-          videoId: videoId,
-        ),
+        child: YoutubeVideoCard(autoPlay: true, title: title, videoId: videoId),
       ),
     );
   }
@@ -77,14 +73,15 @@ class YoutubeVideoPreview extends StatelessWidget {
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.white, fontWeight: FontWeight.bold),
+                  color: AppColors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               Text(
                 'Click to Watch',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.white.withValues(alpha: 0.8),
+                ),
               ),
             ],
           ),

@@ -32,11 +32,12 @@ class CalendarPrayerTimes extends StatelessWidget {
                   timings?.dhuhr,
                   timings?.asr,
                   timings?.maghrib,
-                  timings?.isha
+                  timings?.isha,
                 ];
 
                 final nextPrayerIndex = getNextPrayerIndex(
-                    prayerTimes.map((t) => t ?? '').toList());
+                  prayerTimes.map((t) => t ?? '').toList(),
+                );
                 final timezone = calendarCtlr.currentDay.value.meta?.timezone;
 
                 return ListView.separated(
@@ -68,10 +69,10 @@ class CalendarPrayerTimes extends StatelessWidget {
   Widget buildTitle(BuildContext context) {
     return Text(
       'Prayer Times',
-      style: Theme.of(context)
-          .textTheme
-          .titleMedium
-          ?.copyWith(color: AppColors.black, fontFamily: sfPro),
+      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+        color: AppColors.black,
+        fontFamily: sfPro,
+      ),
     );
   }
 
@@ -87,8 +88,9 @@ class CalendarPrayerTimes extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 14, 10, 14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        color:
-            isNextPrayer ? AppColors.lightGreen.withValues(alpha: 0.1) : null,
+        color: isNextPrayer
+            ? AppColors.lightGreen.withValues(alpha: 0.1)
+            : null,
       ),
       child: Row(
         children: [
@@ -96,18 +98,16 @@ class CalendarPrayerTimes extends StatelessWidget {
           hSpace16,
           Text(
             name,
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
-                ?.copyWith(fontFamily: lexendDeca),
+            style: Theme.of(
+              context,
+            ).textTheme.labelLarge?.copyWith(fontFamily: lexendDeca),
           ),
           const Spacer(),
           Text(
             convertToLocalTime(time, timezone),
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(fontFamily: lexendDeca),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontFamily: lexendDeca),
           ),
         ],
       ),

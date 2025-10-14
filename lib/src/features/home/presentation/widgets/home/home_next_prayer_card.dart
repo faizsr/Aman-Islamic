@@ -12,9 +12,7 @@ import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HomeNextPrayerCard extends StatefulWidget {
-  const HomeNextPrayerCard({
-    super.key,
-  });
+  const HomeNextPrayerCard({super.key});
 
   @override
   State<HomeNextPrayerCard> createState() => _HomeNextPrayerCardState();
@@ -44,10 +42,7 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      buildLocationTile(context),
-                      const Spacer(),
-                    ],
+                    children: [buildLocationTile(context), const Spacer()],
                   ),
                   vSpace20,
                   buildNextPrayerTile(context),
@@ -73,8 +68,8 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
         final isLabelVisible = !noti && !loc
             ? true
             : !noti || !loc
-                ? true
-                : false;
+            ? true
+            : false;
         return Badge(
           offset: Offset(-8, 0),
           alignment: Alignment.centerRight,
@@ -101,19 +96,14 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
         ),
         child: Row(
           children: [
-            Iconify(
-              AppIcons.error2,
-              size: 18,
-              color: AppColors.white,
-            ),
+            Iconify(AppIcons.error2, size: 18, color: AppColors.white),
             hSpace4,
             Expanded(
               child: Text(
                 'Allow Adhan Notification',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: AppColors.white),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.white),
               ),
             ),
           ],
@@ -128,10 +118,9 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
       children: [
         Text(
           'Next prayer in $timer',
-          style: Theme.of(context)
-              .textTheme
-              .labelLarge
-              ?.copyWith(height: 1, color: AppColors.white),
+          style: Theme.of(
+            context,
+          ).textTheme.labelLarge?.copyWith(height: 1, color: AppColors.white),
         ),
         hSpace12,
         Expanded(child: separator),
@@ -153,12 +142,16 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
             Text(
               prayerTime.isNotEmpty ? prayerTime.split(' ')[0] : '',
               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  color: AppColors.white, fontWeight: FontWeight.bold),
+                color: AppColors.white,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             Text(
               prayerTime.isNotEmpty ? ' ${prayerTime.split(' ')[1]}' : '',
               style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  color: AppColors.lightGreen, fontWeight: FontWeight.bold),
+                color: AppColors.lightGreen,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
@@ -200,22 +193,18 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
                 color: AppColors.lightGreen,
                 shape: BoxShape.circle,
               ),
-              child: Iconify(
-                AppIcons.location,
-                size: 14,
-              ),
+              child: Iconify(AppIcons.location, size: 14),
             ),
             if (locationText.isNotEmpty) ...[
               hSpace8,
               Text(
                 locationText,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodySmall
-                    ?.copyWith(color: AppColors.white),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.white),
               ),
               hSpace8,
-            ]
+            ],
           ],
         ),
       ),
@@ -228,10 +217,7 @@ class _HomeNextPrayerCardState extends State<HomeNextPrayerCard> {
         borderRadius: BorderRadius.circular(10),
         child: Opacity(
           opacity: 0.2,
-          child: Image.asset(
-            AppAssets.mosque,
-            fit: BoxFit.cover,
-          ),
+          child: Image.asset(AppAssets.mosque, fit: BoxFit.cover),
         ),
       ),
     );

@@ -4,10 +4,7 @@ class HajjAndUmrahData {
   final HajjKnowledge hajjKnowledge;
   final UmrahKnowledge umrahKnowledge;
 
-  HajjAndUmrahData({
-    required this.hajjKnowledge,
-    required this.umrahKnowledge,
-  });
+  HajjAndUmrahData({required this.hajjKnowledge, required this.umrahKnowledge});
 
   factory HajjAndUmrahData.fromJson(Map<String, dynamic> json) {
     return HajjAndUmrahData(

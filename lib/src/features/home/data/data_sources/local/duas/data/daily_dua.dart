@@ -7,7 +7,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The Prophet, peace and blessings be upon him, always started and ended his day with dhikr.",
-    "source": "HR. al-Bukhari"
+    "source": "HR. al-Bukhari",
   },
   {
     "title": "Supplication Upon Waking Up",
@@ -20,7 +20,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "By reciting the supplication above, a servant begins his day by praising the name of Allah, the Giver of Life and the Bringer of Death.",
-    "source": "HR. Bukhari: 6327"
+    "source": "HR. Bukhari: 6327",
   },
   {
     "title": "Supplication Entering the Bathroom",
@@ -31,7 +31,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "This supplication acts as a barrier between a servant's private parts and the jinn when entering the bathroom.",
-    "source": "HR. al-Bukhari and Muslim"
+    "source": "HR. al-Bukhari and Muslim",
   },
   {
     "title": "Supplication Leaving the Bathroom",
@@ -41,7 +41,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The bathroom is one of the homes of the jinn and devils, so it is recommended to ask for forgiveness for any mistakes, intentional or unintentional, made while in the bathroom.",
-    "source": "HR. at-Tirmidzi"
+    "source": "HR. at-Tirmidzi",
   },
   {
     "title": "Supplication Before Eating",
@@ -51,7 +51,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The benefit of reciting Bismillah before eating is to prevent Satan from joining humans in eating.",
-    "source": "HR. al-Bukari No. 5376 and Muslim No. 2022"
+    "source": "HR. al-Bukari No. 5376 and Muslim No. 2022",
   },
   {
     "title": "Supplication If Forgetting Bismillah at the Beginning of a Meal",
@@ -61,7 +61,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Islam pays great attention to etiquette. If someone forgets to recite the supplication before eating at the beginning, it is still recommended to recite it in the middle, even if there is only a spoonful of rice left.",
-    "source": "HR. Abu Dawud"
+    "source": "HR. Abu Dawud",
   },
   {
     "title": "Supplication After Eating",
@@ -74,7 +74,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said that if someone recites this supplication, then his past sins will be forgiven.",
-    "source": "Shahih at-Tirmidzi"
+    "source": "Shahih at-Tirmidzi",
   },
   {
     "title": "Supplication Entering the Mosque",
@@ -84,7 +84,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The mosque is the house of Allah; a servant should honor it and hope for Allah's mercy within it.",
-    "source": "HR. Muslim"
+    "source": "HR. Muslim",
   },
   {
     "title": "Supplication Leaving the Mosque",
@@ -94,7 +94,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Allah's earth is vast, and there are many ways to seek provision. A servant should ask for Allah's bounty to be facilitated in obtaining the provision that Allah has distributed to all His servants.",
-    "source": "HR. Muslim No. 713"
+    "source": "HR. Muslim No. 713",
   },
   {
     "title": "Supplication Before Performing Ablution",
@@ -104,7 +104,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "It is prescribed to begin every important matter by saying Bismillah, whether it be an act of worship or otherwise.",
-    "source": "HR. at-Tirmidzi and al-Baihaqi"
+    "source": "HR. at-Tirmidzi and al-Baihaqi",
   },
   {
     "title": "Supplication After Performing Ablution",
@@ -117,7 +117,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Whoever recites this supplication, eight gates of Paradise will be opened for him, and he may enter from whichever gate he wishes.",
-    "source": "HR. Muslim, at-Tirmidzi and an-Nasa'i"
+    "source": "HR. Muslim, at-Tirmidzi and an-Nasa'i",
   },
   {
     "title": "Supplication for Breaking the Fast",
@@ -131,7 +131,7 @@ final dailyDuas = [
     "benefits":
         "It is highly recommended for those who are fasting to increase their supplications before and after breaking the fast, because the supplication of a fasting person is one of the three supplications that are not rejected.",
     "source":
-        "HR. Abu Daud, As-Sunan Al-Kubra Lil Baihaqi, Vol. 4, p. 239, al-Hakim in Mustadrak 'alas Shahihain No. 1484"
+        "HR. Abu Daud, As-Sunan Al-Kubra Lil Baihaqi, Vol. 4, p. 239, al-Hakim in Mustadrak 'alas Shahihain No. 1484",
   },
   {
     "title": "Supplication Entering the House #1",
@@ -141,7 +141,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The greeting is a supplication of hope, a hope that you will be safe from all kinds of sorrow and suffering, and be enveloped in mercy and blessings.",
-    "source": "HR. at-Tirmidzi"
+    "source": "HR. at-Tirmidzi",
   },
   {
     "title": "Supplication Entering the House #2",
@@ -151,7 +151,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The greeting is a supplication of hope, a hope that you will be safe from all kinds of sorrow and suffering, and be enveloped in mercy and blessings.",
-    "source": "HR. at-Tirmidzi"
+    "source": "HR. at-Tirmidzi",
   },
   {
     "title": "Supplication Leaving the House",
@@ -164,7 +164,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Whoever recites this supplication, it will be said to him: \"You will be guided, sufficed, and protected.\" Satan will then depart from him. Another satan will say: \"How can you harm someone who has been guided, sufficed, and protected?!\"",
-    "source": "HR. Abu Dawud and at-Tirmidzi"
+    "source": "HR. Abu Dawud and at-Tirmidzi",
   },
   {
     "title":
@@ -178,7 +178,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "When a person leaves the house, they will encounter all kinds of things, both good and bad, especially harm caused by themselves. Therefore, it is commanded to seek refuge from oneself and from others.",
-    "source": "HR. Abu Dawud, at-Tirmidzi, Ibn Majah and an-Nasa'i"
+    "source": "HR. Abu Dawud, at-Tirmidzi, Ibn Majah and an-Nasa'i",
   },
   {
     "title": "Travel Supplication",
@@ -191,7 +191,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "This supplication has two parts. The first is praise of Allah and the submission of the servant. The second is a request to Allah for ease in travel and in the affairs of what the servant has left at home.",
-    "source": "HR. Muslim"
+    "source": "HR. Muslim",
   },
   {
     "title": "Supplication of a Resident for Someone Who is Traveling",
@@ -203,7 +203,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Three priorities of a servant that must be maintained everywhere: religion, trust, and deeds, because a person will be resurrected according to their deeds.",
-    "source": "HR. Abu Dawud: 2601"
+    "source": "HR. Abu Dawud: 2601",
   },
   {
     "title":
@@ -217,7 +217,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Piety is the best provision that a servant must prepare for the Hereafter, because there is no salvation except through piety.",
-    "source": "HR. at-Tirmidzi"
+    "source": "HR. at-Tirmidzi",
   },
   {
     "title": "Supplication When Wearing New Clothes",
@@ -230,7 +230,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "By reciting this supplication, one asks that the clothes they have bought may provide goodness and also be a protection against various evils.",
-    "source": "HR. Ahmad, Abu Dawud, at-Tirmidzi and Al-Hakim"
+    "source": "HR. Ahmad, Abu Dawud, at-Tirmidzi and Al-Hakim",
   },
   {
     "title": "Supplication When Wearing Clothes",
@@ -243,7 +243,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The virtue of reciting this supplication is that past sins will be forgiven, God willing.",
-    "source": "HR. all compilers of Sunan books, except Nasa'i"
+    "source": "HR. all compilers of Sunan books, except Nasa'i",
   },
   {
     "title": "Supplication When Mounting a Vehicle",
@@ -256,7 +256,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "By reciting the supplication for mounting a vehicle, our journey will always be under the protection of Allah. In addition, we will also receive rewards, help, and a calmer heart.",
-    "source": "HR. Abu Dawud and at-Tirmidzi"
+    "source": "HR. Abu Dawud and at-Tirmidzi",
   },
   {
     "title": "Supplication When it Rains",
@@ -266,7 +266,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "It is encouraged to pray when it rains so that goodness and blessings increase, as well as its benefits.",
-    "source": "HR. al-Bukhari No. 1032"
+    "source": "HR. al-Bukhari No. 1032",
   },
   {
     "title": "Supplication During Heavy Rain",
@@ -279,7 +279,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "The supplication above is recited when the rain gets heavier or there is a concern that the rain will cause harm.",
-    "source": "HR. al-Bukhari No. 1014"
+    "source": "HR. al-Bukhari No. 1014",
   },
   {
     "title": "Supplication After it Rains",
@@ -289,7 +289,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "By reciting this supplication, one believes that rain falls by the will of Allah (Allah's virtue), not by the stars, so they do not become disbelievers in Allah.",
-    "source": "HR. al-Bukhari No. 846 and Muslim No. 71"
+    "source": "HR. al-Bukhari No. 846 and Muslim No. 71",
   },
   {
     "title": "Supplication During Strong Wind",
@@ -301,7 +301,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Among the signs of Allah's power is a strong wind that can bring blessings and punishment, namely good and bad. Therefore, a servant should continue to ask for good and seek refuge from all harm.",
-    "source": "HR. Abu Dawud and Ibnu Majah"
+    "source": "HR. Abu Dawud and Ibnu Majah",
   },
   {
     "title":
@@ -316,7 +316,7 @@ final dailyDuas = [
     "benefits":
         "Whoever recites it with certainty in the evening, and then he dies, he will enter Paradise, and likewise if (recited) in the morning.",
     "source":
-        "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280"
+        "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280",
   },
   {
     "title": "Supplication for Ease in All Matters",
@@ -329,7 +329,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Ease comes only from Allah. Even something difficult can become easy if Allah wills it.",
-    "source": "HR. Ibn Hibban"
+    "source": "HR. Ibn Hibban",
   },
   {
     "title": "Supplication When Afflicted by Calamity",
@@ -342,7 +342,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "A servant should recite the supplication above when afflicted by calamity with certainty and hope. God willing, with this, they will receive a better replacement.",
-    "source": "HR. Muslim"
+    "source": "HR. Muslim",
   },
   {
     "title": "Supplication When in Debt",
@@ -355,7 +355,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Lawful provision, even if it is little, is better than abundant unlawful wealth.",
-    "source": "HR. at-Tirmidzi No. 2563"
+    "source": "HR. at-Tirmidzi No. 2563",
   },
   {
     "title": "Supplication for Protection from Laziness, Sadness, and Debt",
@@ -368,7 +368,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Abu Umamah then narrated: After I practiced this supplication, Allah truly removed my anxiety and gave me the ability to repay my debt.",
-    "source": "HR. Abu Dawud No. 1555"
+    "source": "HR. Abu Dawud No. 1555",
   },
   {
     "title": "Supplication After Sneezing",
@@ -378,7 +378,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Indeed, Allah loves sneezing because it moves a person to worship. It is encouraged to respond to the praise of Allah by someone who praises Allah, and vice versa.",
-    "source": "HR. al-Bukhari"
+    "source": "HR. al-Bukhari",
   },
   {
     "title": "Supplication Upon Hearing Someone Sneeze",
@@ -388,7 +388,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Indeed, Allah loves sneezing because it moves a person to worship. It is encouraged to respond to the praise of Allah by someone who praises Allah, and vice versa.",
-    "source": "HR. al-Bukhari"
+    "source": "HR. al-Bukhari",
   },
   {
     "title": "Response to Someone Who Says 'Yarhamukallah' After You Sneeze",
@@ -398,7 +398,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "Indeed, Allah loves sneezing because it moves a person to worship. It is encouraged to respond to the praise of Allah by someone who praises Allah, and vice versa.",
-    "source": "HR. al-Bukhari"
+    "source": "HR. al-Bukhari",
   },
   {
     "title": "Supplication for Good Character",
@@ -409,7 +409,7 @@ final dailyDuas = [
     "notes": null,
     "benefits":
         "A charming appearance is not enough provision for a Muslim, but it must be accompanied by noble character. Therefore, a Muslim should constantly ask for their character to be improved and beautified.",
-    "source": "HR. Ahmad, authenticated by al-Albani in al-Irwa', 1/115"
+    "source": "HR. Ahmad, authenticated by al-Albani in al-Irwa', 1/115",
   },
   {
     "title": "Prayer for Protection from Satan",
@@ -422,7 +422,7 @@ final dailyDuas = [
     "notes": null,
     "fawaid":
         "Indeed, Allah commands the Prophet Muhammad and all his followers to seek refuge from the whispers of Satan in all activities, especially when approaching death. Satan whispers evil into the hearts of humans, encouraging wrongdoing.",
-    "source": "QS. Al-Mu'minun: 97-98"
+    "source": "QS. Al-Mu'minun: 97-98",
   },
   {
     "title": "Prayer After the Adhan",
@@ -436,7 +436,7 @@ final dailyDuas = [
     "fawaid":
         "This prayer is recommended by the Prophet Muhammad (peace be upon him) for those who hear the call to prayer. It has many benefits, including receiving intercession from the Prophet on the Day of Judgment, attaining the wasilah and honor in Paradise for the Prophet, and receiving great and commendable reward from Allah. It is also a way to show respect and admiration for Allah and His Messenger, expressing love and longing for the Prophet Muhammad, the role model for Muslims.",
     "source":
-        "Narrated by Abu Dawud (529), at-Tirmidhi (211), an-Nasa'i (2:26), Ibn Majah (722)"
+        "Narrated by Abu Dawud (529), at-Tirmidhi (211), an-Nasa'i (2:26), Ibn Majah (722)",
   },
   {
     "title": "Prayer for Forgiveness for Parents",
@@ -449,6 +449,6 @@ final dailyDuas = [
     "notes": null,
     "fawaid":
         "This is a prayer of Prophet Ibrahim (peace be upon him), teaching us to honor and love our parents, remember the Day of Judgment, and care for fellow believers. By making this prayer, we hope that Allah will forgive our sins and make us among the faithful.",
-    "source": "QS. Ibrahim: 41"
-  }
+    "source": "QS. Ibrahim: 41",
+  },
 ];

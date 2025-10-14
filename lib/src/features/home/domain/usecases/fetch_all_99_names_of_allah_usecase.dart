@@ -4,9 +4,7 @@ import 'package:aman_mobile/src/features/home/domain/repositories/names_reposito
 class FetchAll99NamesOfAllahUsecase {
   final NamesRepository namesRepository;
 
-  FetchAll99NamesOfAllahUsecase({
-    required this.namesRepository,
-  });
+  FetchAll99NamesOfAllahUsecase({required this.namesRepository});
 
   List<NamesModel> call() {
     return namesRepository.fetchAll99NamesOfAllah();

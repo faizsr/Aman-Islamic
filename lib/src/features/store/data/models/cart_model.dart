@@ -20,7 +20,7 @@ class CartModel {
     this.price = 0,
     this.stock = 0,
     this.totalPrice = 0,
-    this.totalAmountOnCheckout =0,
+    this.totalAmountOnCheckout = 0,
   });
 
   factory CartModel.fromJson(Map<String, dynamic> json) {
@@ -38,14 +38,14 @@ class CartModel {
   }
 
   Map<String, dynamic> toJson() => {
-        '_id': id,
-        'quantity': quantity,
-        'productId': productId,
-        'productName': productName,
-        'productDescription': productDescription,
-        'productThumbnail': productThumbnail,
-        'price': price,
-        'stock': stock,
-        'totalPrice': totalPrice,
-      };
+    '_id': id,
+    'quantity': quantity,
+    'productId': productId,
+    'productName': productName,
+    'productDescription': productDescription,
+    'productThumbnail': productThumbnail,
+    'price': price,
+    'stock': stock,
+    'totalPrice': totalPrice,
+  };
 }

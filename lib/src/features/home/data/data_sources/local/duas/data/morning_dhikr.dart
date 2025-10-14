@@ -10,7 +10,7 @@ final morningDikr = [
     "notes": "Recite 1x",
     "fawaid":
         "Whoever reads this verse in the morning, he will be protected until evening. And whoever reads it in the evening, he will be protected until morning.",
-    "source": "HR. at-Tirmidzi: 2879"
+    "source": "HR. at-Tirmidzi: 2879",
   },
   {
     "title": "Al-Ikhlas",
@@ -23,7 +23,7 @@ final morningDikr = [
     "notes": "Recite 3x",
     "fawaid":
         "Rasulullah shallallahu 'alaihi wa sallam said: Say (read the surahs), Qulhuwallahu ahad, and Al-Muawwidzatain (Al-Falaq & An-Naas) three times in the evening and morning, then these verses will suffice you (guard you) from evening.",
-    "source": "HR. Abu Dawud No. 4241"
+    "source": "HR. Abu Dawud No. 4241",
   },
   {
     "title": "Al-Falaq",
@@ -36,7 +36,7 @@ final morningDikr = [
     "notes": "Recite 3x",
     "fawaid":
         "Rasulullah shallallahu 'alaihi wa sallam said: Say (read the surahs), Qulhuwallahu ahad, and Al-Muawwidzatain (Al-Falaq & An-Naas) three times in the evening and morning, then these verses will suffice you (guard you) from evening.",
-    "source": "HR. Abu Dawud No. 4241"
+    "source": "HR. Abu Dawud No. 4241",
   },
   {
     "title": "An-Naas",
@@ -49,7 +49,7 @@ final morningDikr = [
     "notes": "Recite 3x",
     "fawaid":
         "Rasulullah shallallahu 'alaihi wa sallam said: Say (read the surahs), Qulhuwallahu ahad, and Al-Muawwidzatain (Al-Falaq & An-Naas) three times in the evening and morning, then these verses will suffice you (guard you) from evening.",
-    "source": "HR. Abu Dawud No. 4241"
+    "source": "HR. Abu Dawud No. 4241",
   },
   {
     "title": "Upon Entering The Morning by Asking for Protection from Allah",
@@ -63,7 +63,7 @@ final morningDikr = [
     "fawaid":
         "Asking for protection from evil takes precedence, the rule that shows the importance of this is: \"Preventing harm is more important and takes precedence than bringing good\".",
     "source":
-        "HR. Muslim No. 2723 (75), Abu Dawud No. 5071, and at-Tirmidzi 3390, shahih from Abdullah Ibnu Mas'ud"
+        "HR. Muslim No. 2723 (75), Abu Dawud No. 5071, and at-Tirmidzi 3390, shahih from Abdullah Ibnu Mas'ud",
   },
   {
     "title": "Upon Entering The Morning with The Grace of Allah",
@@ -77,7 +77,7 @@ final morningDikr = [
     "fawaid":
         "Everything we do from morning to evening, from when we start our life until we die, is all under the control of Allah and to Him we return.",
     "source":
-        "HR. al-Bukhari in al-Abadul Mufrad No. 1199, this lafazh is lafazh al-Bukhari, at-Tirmidzi No. 3391, Abu Dawud No. 5068, Ahmad 11/354, Ibnu Majah No. 3868"
+        "HR. al-Bukhari in al-Abadul Mufrad No. 1199, this lafazh is lafazh al-Bukhari, at-Tirmidzi No. 3391, Abu Dawud No. 5068, Ahmad 11/354, Ibnu Majah No. 3868",
   },
   {
     "title": "Sayyid al-Istighfar",
@@ -91,7 +91,7 @@ final morningDikr = [
     "fawaid":
         "Whoever reads it with confidence in the evening, then he dies, he will enter heaven, so also if (read) in the morning.",
     "source":
-        "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280"
+        "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280",
   },
   {
     "title": "Dua for Protection and Good Health",
@@ -105,7 +105,7 @@ final morningDikr = [
     "fawaid":
         "By asking Allah to grant us well-being in our body, we are asking to be cured from all physical and spritual ailments, so that we possess both a healthy body and a pure heart, and therefore use this healthy body in a way that pleases Allah.",
     "source":
-        "HR. al-Bukhari n Shahiib al-Adabil Mufrad No. 701, Abu Dawud No. 5090, Ahmad V/42, hasan"
+        "HR. al-Bukhari n Shahiib al-Adabil Mufrad No. 701, Abu Dawud No. 5090, Ahmad V/42, hasan",
   },
   {
     "title": "Dua for Salvation in The World and Hereafter",
@@ -119,7 +119,7 @@ final morningDikr = [
     "fawaid":
         "The Prophet shallallahu 'alaihi wa sallam never left this prayer in the morning and evening. It contains protection and safety for religion, the world, family and property from various kinds of disturbances that come from various directions.",
     "source":
-        "HR. al-Bukhari in al-Abadul Mufrad No. 1200, Abu Dawud No. 5074, an-Nasa'i VII/282, Ibnu Majah No. 3871, al-Hakim 1/517-518, and others from Ibnu Umar radhiyallahu 'anhumaa"
+        "HR. al-Bukhari in al-Abadul Mufrad No. 1200, Abu Dawud No. 5074, an-Nasa'i VII/282, Ibnu Majah No. 3871, al-Hakim 1/517-518, and others from Ibnu Umar radhiyallahu 'anhumaa",
   },
   {
     "title": "Dua for Protection from Shaytan Whispers",
@@ -133,7 +133,7 @@ final morningDikr = [
     "fawaid":
         "The Prophet Muhammad shallallahu 'alaihi wa sallam said to Abu Bakr ash-Shiddiq radhiyallahu 'anhu 'Say morning and evening and when you are going to sleep'.",
     "source":
-        "HR. al-Bukhari in al-Abadul Mufrad No. 1202, at-Tirmidzi No. 3392 and Abu Dawud No. 5067"
+        "HR. al-Bukhari in al-Abadul Mufrad No. 1202, at-Tirmidzi No. 3392 and Abu Dawud No. 5067",
   },
   {
     "title": "Asking for Protection from All Harms",
@@ -147,7 +147,7 @@ final morningDikr = [
     "fawaid":
         "Whoever reads it three times in the morning and evening, then nothing will harm him.",
     "source":
-        "HR. at-Tirmidzi No. 3388, Abu Dawud No. 5088, Ibnu Majah No. 3869, al-Hakim 1/514, and Ahmad No. 446 and 474"
+        "HR. at-Tirmidzi No. 3388, Abu Dawud No. 5088, Ibnu Majah No. 3869, al-Hakim 1/514, and Ahmad No. 446 and 474",
   },
   {
     "title":
@@ -162,7 +162,7 @@ final morningDikr = [
     "fawaid":
         "Whoever reads it three times in the morning and evening, Allah will give His pleasure to him and the Day of Judgment.",
     "source":
-        "HR. Ahmad IV/337, Abu Dawud No. 5072, at-Tirmidzi No. 3389, Ibnu Majah No. 3870, an-Nasa'i in 'Amalul Yaum wal Lailah No. 4 and Ibnus Sunni No. 68"
+        "HR. Ahmad IV/337, Abu Dawud No. 5072, at-Tirmidzi No. 3389, Ibnu Majah No. 3870, an-Nasa'i in 'Amalul Yaum wal Lailah No. 4 and Ibnus Sunni No. 68",
   },
   {
     "title": "Asking Allah for Guidance",
@@ -176,7 +176,7 @@ final morningDikr = [
     "fawaid":
         "The meaning of this prayer is that humans really need Allah and pray that Allah will not leave him even for a moment.",
     "source":
-        "HR. an-Nasa'i in 'Amalul Yaum wal Lailah No. 575, and al-Hakim 1/545, Shahiih at-Targhiib wat Tarhiib 1/417 No. 661, Ash-shahiihah No. 227, hasan"
+        "HR. an-Nasa'i in 'Amalul Yaum wal Lailah No. 575, and al-Hakim 1/545, Shahiih at-Targhiib wat Tarhiib 1/417 No. 661, Ash-shahiihah No. 227, hasan",
   },
   {
     "title": "Entering The Morning Upon The Natural Religion of Islam",
@@ -190,7 +190,7 @@ final morningDikr = [
     "fawaid":
         "'Fitratil Islam' means above the sunnah, 'kalimatil Ikhlas' means the Syahadah and 'hanifan' means the heart is inclined to the straight path and goodness.",
     "source":
-        "HR. Ahmad III/406, 407, ad-Darimi II/292 and Ibnus Sunni in Amalul Yaum wal Lailah No. 34, Misykaatul Mashaabiih No. 2415, Shahiihal-Jaami'ish Shaghiir No. 4674, shahih"
+        "HR. Ahmad III/406, 407, ad-Darimi II/292 and Ibnus Sunni in Amalul Yaum wal Lailah No. 34, Misykaatul Mashaabiih No. 2415, Shahiihal-Jaami'ish Shaghiir No. 4674, shahih",
   },
   {
     "title": "Tawheed Dhikr",
@@ -204,7 +204,7 @@ final morningDikr = [
     "fawaid":
         "Whoever reads it 100 times a day, then for him (the reward) is like freeing ten slaves, writing a hundred good things, removing a hundred bad things from him, getting protection from the devil that day until the evening. It is not that a person can bring better than what he brought unless he did more than that.",
     "source":
-        "HR al-Bukhari No. 3293 and 6403, Muslim IV/2071 No. 2691 (28), at-Tirmidzi No. 3468, Ibnu Majah No. 3798"
+        "HR al-Bukhari No. 3293 and 6403, Muslim IV/2071 No. 2691 (28), at-Tirmidzi No. 3468, Ibnu Majah No. 3798",
   },
   {
     "title": "Read Tasbih",
@@ -218,7 +218,7 @@ final morningDikr = [
     "fawaid":
         "The Prophet shallallahu 'alaihi wa sallam told Juwairiyah that the dhikr above had defeated the dhikr Read by Juwairiyah from after Fajr to Duha time.",
     "source":
-        "HR. Muslim No. 2726. Syarah Muslim XVII/44. From Juwairiyah binti al-Harits radhiyallahu 'anhuma"
+        "HR. Muslim No. 2726. Syarah Muslim XVII/44. From Juwairiyah binti al-Harits radhiyallahu 'anhuma",
   },
   {
     "title": "Dua for Useful Knowledge, Good Sustenance, and Accepted Deeds",
@@ -232,7 +232,7 @@ final morningDikr = [
     "fawaid":
         "This prayer is recommended in the morning because morning time has more privileges and blessings. as the words of Rasulullah shallallahu 'alaihi wa sallam \"O Allah, bless my people in the morning\".",
     "source":
-        "HR. Ibnu Majah No. 925, Shahiih Ibni Majah 1/152 No. 753 Ibnus Sunni in 'Amalul Yaum wal Lailah No. 54, 110, and Ahmad VI/294, 305, 318, 322. From Ummu Salamah, shahih"
+        "HR. Ibnu Majah No. 925, Shahiih Ibni Majah 1/152 No. 753 Ibnus Sunni in 'Amalul Yaum wal Lailah No. 54, 110, and Ahmad VI/294, 305, 318, 322. From Ummu Salamah, shahih",
   },
   {
     "title": "Daily Tasbih and Tahmid",
@@ -243,7 +243,7 @@ final morningDikr = [
     "fawaid":
         "Whoever says the phrase 'subhanallah wa bi hamdih' in the morning and evening 100 times, then no one will come on the Day of Judgement that is better than what he did except the person who said something like or more thant that.",
     "source":
-        "HR. Muslim No. 2691 and No. 2692, from Abu Hurairah radhiyallahu 'anhu Syarah Muslim XVII/17-18, Shahiih at-Targhiib wat Tarhiib 1/413 No. 653"
+        "HR. Muslim No. 2691 and No. 2692, from Abu Hurairah radhiyallahu 'anhu Syarah Muslim XVII/17-18, Shahiih at-Targhiib wat Tarhiib 1/413 No. 653",
   },
   {
     "title": "Istighfar 100x a Day",
@@ -253,6 +253,6 @@ final morningDikr = [
     "notes": "Recite 100x a day",
     "fawaid":
         "From Ibn 'Umar he said: The Mesengger of Allah Muhammad shallallahu 'alaihi wa sallam said: 'O people, repent to Allah, in fact I repent to Him a hundred times a day'.",
-    "source": "HR. al-Bukhari/Fat-hul Baari XI/101 and Muslim No. 2702"
-  }
+    "source": "HR. al-Bukhari/Fat-hul Baari XI/101 and Muslim No. 2702",
+  },
 ];

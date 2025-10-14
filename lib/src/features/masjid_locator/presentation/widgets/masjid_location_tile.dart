@@ -55,12 +55,10 @@ class MasjidLocationTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Theme.of(context)
-                              .textTheme
-                              .labelLarge!
-                              .color!
-                              .withValues(alpha: 0.6),
-                        ),
+                      color: Theme.of(
+                        context,
+                      ).textTheme.labelLarge!.color!.withValues(alpha: 0.6),
+                    ),
                   ),
                 ],
               ),
@@ -84,11 +82,10 @@ class MasjidLocationTile extends StatelessWidget {
                 Text(
                   '$distance km',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context)
-                          .textTheme
-                          .labelLarge!
-                          .color!
-                          .withValues(alpha: 0.6)),
+                    color: Theme.of(
+                      context,
+                    ).textTheme.labelLarge!.color!.withValues(alpha: 0.6),
+                  ),
                 ),
               ],
             ),

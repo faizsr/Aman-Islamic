@@ -18,10 +18,12 @@ class RewardModel {
     final rewardsForMonthJson = json['rewardsForMonth'] as List;
 
     return RewardModel(
-      rewardsForToday:
-          rewardsForTodayJson.map((e) => RewardDataModel.fromJson(e)).toList(),
-      rewardsForMonth:
-          rewardsForMonthJson.map((e) => RewardDataModel.fromJson(e)).toList(),
+      rewardsForToday: rewardsForTodayJson
+          .map((e) => RewardDataModel.fromJson(e))
+          .toList(),
+      rewardsForMonth: rewardsForMonthJson
+          .map((e) => RewardDataModel.fromJson(e))
+          .toList(),
       totalPointsForToday: json['totalPointsForToday'],
       totalPointsForMonth: json['totalPointsForMonth'],
       totalPointsAllTime: json['totalPointsAllTime'],
@@ -29,12 +31,12 @@ class RewardModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'rewardsForToday': rewardsForToday.map((e) => e.toJson()),
-        'rewardsForMonth': rewardsForMonth.map((e) => e.toJson()),
-        'totalPointsForToday': totalPointsForToday,
-        'totalPointsForMonth': totalPointsForMonth,
-        'totalPointsAllTime': totalPointsAllTime,
-      };
+    'rewardsForToday': rewardsForToday.map((e) => e.toJson()),
+    'rewardsForMonth': rewardsForMonth.map((e) => e.toJson()),
+    'totalPointsForToday': totalPointsForToday,
+    'totalPointsForMonth': totalPointsForMonth,
+    'totalPointsAllTime': totalPointsAllTime,
+  };
 }
 
 class RewardDataModel {
@@ -70,11 +72,11 @@ class RewardDataModel {
   }
 
   Map<String, dynamic> toJson() => {
-        '_id': id,
-        'userId': userId,
-        'action': action,
-        'point': point,
-        'completedDate': completedDate,
-        'createdAt': createdAt,
-      };
+    '_id': id,
+    'userId': userId,
+    'action': action,
+    'point': point,
+    'completedDate': completedDate,
+    'createdAt': createdAt,
+  };
 }

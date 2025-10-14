@@ -15,9 +15,7 @@ import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class AudioRecitorsWidget extends StatelessWidget {
-  const AudioRecitorsWidget({
-    super.key,
-  });
+  const AudioRecitorsWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +44,7 @@ class AudioRecitorsWidget extends StatelessWidget {
                 iconSize: 30,
                 color: Theme.of(context).textTheme.labelLarge!.color,
                 onPressed: () => Get.back(),
-              )
+              ),
             ],
           ),
         ),
@@ -77,7 +75,7 @@ class AudioRecitorsWidget extends StatelessWidget {
               ),
             ),
           ),
-        )
+        ),
       ],
     );
   }
@@ -126,10 +124,7 @@ class AudioRecitorsWidget extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
-                    child: Image.asset(
-                      img,
-                      fit: BoxFit.cover,
-                    ),
+                    child: Image.asset(img, fit: BoxFit.cover),
                   ),
                 ),
                 if (!recitorList.contains(identifier))
@@ -164,8 +159,11 @@ class AudioRecitorsWidget extends StatelessWidget {
                         alignment: Alignment.center,
                         children: [
                           KCircularLoading(),
-                          Iconify(AppIcons.close,
-                              color: AppColors.black, size: 20),
+                          Iconify(
+                            AppIcons.close,
+                            color: AppColors.black,
+                            size: 20,
+                          ),
                         ],
                       ),
                     ),
@@ -179,15 +177,13 @@ class AudioRecitorsWidget extends StatelessWidget {
                       padding: EdgeInsets.all(6),
                       bgColor: AppColors.white,
                     ),
-                  )
+                  ),
               ],
             ),
             vSpace8,
             Container(
               padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-              ),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
               width: w / 3,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -204,11 +200,10 @@ class AudioRecitorsWidget extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context)
-                            .textTheme
-                            .labelLarge!
-                            .color!
-                            .withValues(alpha: 0.6)),
+                      color: Theme.of(
+                        context,
+                      ).textTheme.labelLarge!.color!.withValues(alpha: 0.6),
+                    ),
                   ),
                 ],
               ),

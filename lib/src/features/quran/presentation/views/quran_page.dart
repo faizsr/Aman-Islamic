@@ -39,10 +39,8 @@ class QuranPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.surahs.length,
         separatorBuilder: (context, index) => separator,
-        itemBuilder: (context, index) => SurahJuzTile(
-          count: index + 1,
-          surah: quranCtlr.surahs[index],
-        ),
+        itemBuilder: (context, index) =>
+            SurahJuzTile(count: index + 1, surah: quranCtlr.surahs[index]),
       );
     });
   }
@@ -56,10 +54,8 @@ class QuranPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 2, 12, 2),
         itemCount: quranCtlr.juzs.length,
         separatorBuilder: (context, index) => separator,
-        itemBuilder: (context, index) => SurahJuzTile(
-          count: index + 1,
-          juz: quranCtlr.juzs[index],
-        ),
+        itemBuilder: (context, index) =>
+            SurahJuzTile(count: index + 1, juz: quranCtlr.juzs[index]),
       );
     });
   }

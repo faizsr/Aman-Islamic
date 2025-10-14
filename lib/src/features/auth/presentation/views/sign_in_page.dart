@@ -189,10 +189,9 @@ class _SignInPageState extends State<SignInPage> {
     return Center(
       child: Text(
         'OR',
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall
-            ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: AppColors.white.withValues(alpha: 0.8),
+        ),
       ),
     );
   }

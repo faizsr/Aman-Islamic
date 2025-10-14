@@ -6,10 +6,12 @@ import 'package:get/get_instance/get_instance.dart';
 class LocationBindings extends Bindings {
   @override
   void dependencies() {
-    Get.put(LocationController(
-      searchLocationUsecase: sl(),
-      getLocationUsecase: sl(),
-      getTimezoneUsecase: sl(),
-    ));
+    Get.put(
+      LocationController(
+        searchLocationUsecase: sl(),
+        getLocationUsecase: sl(),
+        getTimezoneUsecase: sl(),
+      ),
+    );
   }
 }

@@ -24,20 +24,20 @@ class CategoryModel {
       isActive: json['isActive'] ?? false,
       subcategories: json['subcategories'] != null
           ? (json['subcategories'] as List)
-              .map((e) => SubcategoryModel.fromJson(e))
-              .toList()
+                .map((e) => SubcategoryModel.fromJson(e))
+                .toList()
           : [],
     );
   }
 
   Map<String, dynamic> toJson() => {
-        '_id': id,
-        'name': name,
-        'description': description,
-        'image': image,
-        'isActive': isActive,
-        'subcategories': subcategories.map((e) => e.toJson()),
-      };
+    '_id': id,
+    'name': name,
+    'description': description,
+    'image': image,
+    'isActive': isActive,
+    'subcategories': subcategories.map((e) => e.toJson()),
+  };
 }
 
 class SubcategoryModel {
@@ -63,9 +63,9 @@ class SubcategoryModel {
   }
 
   Map<String, dynamic> toJson() => {
-        '_id': id,
-        'name': name,
-        'description': description,
-        'isActive': isActive,
-      };
+    '_id': id,
+    'name': name,
+    'description': description,
+    'isActive': isActive,
+  };
 }

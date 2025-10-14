@@ -57,10 +57,7 @@ class FastingPage extends StatelessWidget {
               vSpace12,
               Spacer(),
               const CalendarDateWidget(disableTitle: true),
-              if (!isAfter) ...[
-                vSpace16,
-                buildCheckInBtn(w, day),
-              ],
+              if (!isAfter) ...[vSpace16, buildCheckInBtn(w, day)],
               vSpace8,
               buildTotalDaysText(context),
               vSpace8,
@@ -91,15 +88,9 @@ class FastingPage extends StatelessWidget {
   Row buildFastingTimes(Timings? timings) {
     return Row(
       children: [
-        FastingTimeTile(
-          title: 'Fasting Time',
-          time: timings?.fajr ?? '',
-        ),
+        FastingTimeTile(title: 'Fasting Time', time: timings?.fajr ?? ''),
         hSpace12,
-        FastingTimeTile(
-          title: 'Iftar Time',
-          time: timings?.maghrib ?? '',
-        ),
+        FastingTimeTile(title: 'Iftar Time', time: timings?.maghrib ?? ''),
       ],
     );
   }
@@ -109,10 +100,9 @@ class FastingPage extends StatelessWidget {
 
     return Text(
       'Total Check-in: ${fastingCtlr.checkInDays.length}',
-      style: Theme.of(context)
-          .textTheme
-          .bodyMedium
-          ?.copyWith(color: AppColors.green),
+      style: Theme.of(
+        context,
+      ).textTheme.bodyMedium?.copyWith(color: AppColors.green),
     );
   }
 
@@ -128,8 +118,9 @@ class FastingPage extends StatelessWidget {
         String title = gregorian != null
             ? '${gregorian.month['en']}, ${gregorian.year}'
             : '';
-        String subTitle =
-            hijri != null ? "${hijri.month["en"]}, ${hijri.year}" : '';
+        String subTitle = hijri != null
+            ? "${hijri.month["en"]}, ${hijri.year}"
+            : '';
 
         return CustomAppbar(
           title: title,

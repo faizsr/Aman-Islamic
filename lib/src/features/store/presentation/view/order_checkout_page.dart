@@ -93,17 +93,17 @@ class _CheckoutPageState extends State<CheckoutPage> {
           children: [
             Text(
               'AMOUNT TO PAY',
-              style: Theme.of(context)
-                  .textTheme
-                  .labelLarge
-                  ?.copyWith(fontFamily: sfPro, color: AppColors.lightGreen),
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                fontFamily: sfPro,
+                color: AppColors.lightGreen,
+              ),
             ),
             Text(
               cartCtlr.checkoutItems.isNotEmpty
                   ? '${cartCtlr.checkoutItems[0].totalAmountOnCheckout} AED'
                   : '0 AED',
               style: AppTextstyles.subTitlemd,
-            )
+            ),
           ],
         ),
       ],
@@ -113,7 +113,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
   Widget buildBtn() {
     return Obx(() {
       final isAddressEmpty = cartCtlr.addresses.isEmpty;
-      final isNew = orderCtlr.name.isNotEmpty &&
+      final isNew =
+          orderCtlr.name.isNotEmpty &&
           orderCtlr.address.isNotEmpty &&
           orderCtlr.pincode.isNotEmpty &&
           orderCtlr.phone.isNotEmpty;
@@ -132,15 +133,15 @@ class _CheckoutPageState extends State<CheckoutPage> {
           bgColor: isNew
               ? AppColors.green
               : isAddressEmpty
-                  ? AppColors.teal
-                  : AppColors.green,
+              ? AppColors.teal
+              : AppColors.green,
           label: 'Confirm Order',
           isLoading: orderCtlr.isBtnLoading.value,
           onPressed: isNew
               ? () => onConfirmPressed(isNew, address)
               : isAddressEmpty
-                  ? null
-                  : () => onConfirmPressed(isNew),
+              ? null
+              : () => onConfirmPressed(isNew),
         ),
       );
     });
@@ -154,17 +155,21 @@ class _CheckoutPageState extends State<CheckoutPage> {
     }
     if (cartCtlr.addresses.isNotEmpty) {
       log('Here');
-      Get.bottomSheet(ConfirmOrderBottomsheet(
-        address: cartCtlr.addresses.first,
-        paymentMethod: 'Cash on Delivery',
-        totalAmount: '${cartCtlr.checkoutItems[0].totalAmountOnCheckout}',
-      ));
+      Get.bottomSheet(
+        ConfirmOrderBottomsheet(
+          address: cartCtlr.addresses.first,
+          paymentMethod: 'Cash on Delivery',
+          totalAmount: '${cartCtlr.checkoutItems[0].totalAmountOnCheckout}',
+        ),
+      );
     } else {
-      Get.bottomSheet(ConfirmOrderBottomsheet(
-        address: newAddress!,
-        paymentMethod: 'Cash on Delivery',
-        totalAmount: '${cartCtlr.checkoutItems[0].totalAmountOnCheckout}',
-      ));
+      Get.bottomSheet(
+        ConfirmOrderBottomsheet(
+          address: newAddress!,
+          paymentMethod: 'Cash on Delivery',
+          totalAmount: '${cartCtlr.checkoutItems[0].totalAmountOnCheckout}',
+        ),
+      );
     }
   }
 }

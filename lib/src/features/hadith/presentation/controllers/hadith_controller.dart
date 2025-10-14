@@ -40,7 +40,7 @@ class HadithController extends GetxController {
     AppAssets.sunanAnNasai,
     AppAssets.mishkatAlMasabih,
     AppAssets.musnadAhmad,
-    AppAssets.alSilsilaSahiha
+    AppAssets.alSilsilaSahiha,
   ];
 
   @override
@@ -81,10 +81,7 @@ class HadithController extends GetxController {
   void addToCalendar() async {
     final now = DateTime.now();
     final utc = DateTime.utc(now.year, now.month, now.day);
-    final requestData = {
-      'hadith': true,
-      'createdAt': '$utc',
-    };
+    final requestData = {'hadith': true, 'createdAt': '$utc'};
     await addToCalendarUsecase.call(requestData);
   }
 }

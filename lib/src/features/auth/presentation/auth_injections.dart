@@ -40,56 +40,38 @@ Future<void> initAuthInjections() async {
   );
 
   // Usecase
-  sl.registerLazySingleton(
-    () => SignInWithEmailUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => SignInWithGoogleUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => SignInWithPhoneUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => SignUpUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => VerifyOtpUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => ResendOtpUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => LogOutUsecase(authRepository: sl()),
-  );
+  sl.registerLazySingleton(() => SignInWithEmailUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => SignInWithGoogleUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => SignInWithPhoneUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => SignUpUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => VerifyOtpUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => ResendOtpUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => LogOutUsecase(authRepository: sl()));
   sl.registerLazySingleton(
     () => GetSignedInStatusUsecase(authRepository: sl()),
   );
   sl.registerLazySingleton(
     () => SaveSignedInStatusUsecase(authRepository: sl()),
   );
-  sl.registerLazySingleton(
-    () => SaveAccessTokenUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => SaveRefreshTokenUsecase(authRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => FetchCurrentUserUsecase(authRepository: sl()),
-  );
+  sl.registerLazySingleton(() => SaveAccessTokenUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => SaveRefreshTokenUsecase(authRepository: sl()));
+  sl.registerLazySingleton(() => FetchCurrentUserUsecase(authRepository: sl()));
 
   // Controller
-  Get.put(AuthController(
-    logOutUsecase: sl(),
-    resendOtpUsecase: sl(),
-    signInWithEmailUsecase: sl(),
-    signInWithGoogleUsecase: sl(),
-    signInWithPhoneUsecase: sl(),
-    signUpUsecase: sl(),
-    verifyOtpUsecase: sl(),
-    getSignedInStatusUsecase: sl(),
-    saveSignedInStatusUsecase: sl(),
-    saveAccessTokenUsecase: sl(),
-    saveRefreshTokenUsecase: sl(),
-    fetchCurrentUserUsecase: sl(),
-  ));
+  Get.put(
+    AuthController(
+      logOutUsecase: sl(),
+      resendOtpUsecase: sl(),
+      signInWithEmailUsecase: sl(),
+      signInWithGoogleUsecase: sl(),
+      signInWithPhoneUsecase: sl(),
+      signUpUsecase: sl(),
+      verifyOtpUsecase: sl(),
+      getSignedInStatusUsecase: sl(),
+      saveSignedInStatusUsecase: sl(),
+      saveAccessTokenUsecase: sl(),
+      saveRefreshTokenUsecase: sl(),
+      fetchCurrentUserUsecase: sl(),
+    ),
+  );
 }

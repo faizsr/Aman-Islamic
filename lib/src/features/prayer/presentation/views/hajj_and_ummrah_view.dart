@@ -19,15 +19,9 @@ class HajjAndUmmrahView extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         children: [
           vSpace16,
-          YoutubeVideoPreview(
-            title: 'Makkah Live',
-            videoId: 'pnf7icrlXjc',
-          ),
+          YoutubeVideoPreview(title: 'Makkah Live', videoId: 'pnf7icrlXjc'),
           vSpace16,
-          YoutubeVideoPreview(
-            title: 'Madina Live',
-            videoId: 'rHWSRMcGGBQ',
-          ),
+          YoutubeVideoPreview(title: 'Madina Live', videoId: 'rHWSRMcGGBQ'),
           vSpace16,
           buildListTile(
             context: context,
@@ -74,10 +68,9 @@ class HajjAndUmmrahView extends StatelessWidget {
           children: [
             Text(
               title,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontFamily: sfPro),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontFamily: sfPro),
             ),
             Iconify(AppIcons.arrowRightIos, color: AppColors.black),
           ],

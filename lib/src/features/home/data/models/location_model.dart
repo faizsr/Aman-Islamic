@@ -57,19 +57,23 @@ class LocationModel {
       neighborhood: context['neighborhood'] != null
           ? context['neighborhood']['name'] ?? ''
           : '',
-      postcode:
-          context['postcode'] != null ? context['postcode']['name'] ?? '' : '',
-      locality:
-          context['locality'] != null ? context['locality']['name'] ?? '' : '',
+      postcode: context['postcode'] != null
+          ? context['postcode']['name'] ?? ''
+          : '',
+      locality: context['locality'] != null
+          ? context['locality']['name'] ?? ''
+          : '',
       place: context['place'] != null ? context['place']['name'] ?? '' : '',
-      district:
-          context['district'] != null ? context['district']['name'] ?? '' : '',
+      district: context['district'] != null
+          ? context['district']['name'] ?? ''
+          : '',
       region: context['region'] != null ? context['region']['name'] ?? '' : '',
       regionCode: context['region'] != null
           ? context['region']['region_code'] ?? ''
           : '',
-      country:
-          context['country'] != null ? context['country']['name'] ?? '' : '',
+      country: context['country'] != null
+          ? context['country']['name'] ?? ''
+          : '',
       countryCode: context['country'] != null
           ? context['country']['country_code'] ?? ''
           : '',
@@ -79,18 +83,18 @@ class LocationModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'full_address': fullAddress,
-        'street': street,
-        'neighborhood': neighborhood,
-        'postcode': postcode,
-        'locality': locality,
-        'place': place,
-        'district': district,
-        'region': region,
-        'region_code': regionCode,
-        'country': country,
-        'country_code': countryCode,
-        'latitude': latitude,
-        'longitude': longitude,
-      };
+    'full_address': fullAddress,
+    'street': street,
+    'neighborhood': neighborhood,
+    'postcode': postcode,
+    'locality': locality,
+    'place': place,
+    'district': district,
+    'region': region,
+    'region_code': regionCode,
+    'country': country,
+    'country_code': countryCode,
+    'latitude': latitude,
+    'longitude': longitude,
+  };
 }
