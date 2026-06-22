@@ -86,7 +86,7 @@ class _YoutubeVideoCardState extends State<YoutubeVideoCard> {
                   if (!hideCtlr) ...[
                     buildBottomShadow(hideCtlr),
                     buildController(context, isPlaying),
-                  ]
+                  ],
                 ],
               ),
               Container(
@@ -99,7 +99,9 @@ class _YoutubeVideoCardState extends State<YoutubeVideoCard> {
                     Text(
                       widget.title,
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          color: AppColors.white, fontWeight: FontWeight.w600),
+                        color: AppColors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     KIconButton(
                       icon: AppIcons.close,
@@ -107,10 +109,10 @@ class _YoutubeVideoCardState extends State<YoutubeVideoCard> {
                       padding: EdgeInsets.zero,
                       iconSize: 26,
                       onPressed: () => Get.back(),
-                    )
+                    ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         );

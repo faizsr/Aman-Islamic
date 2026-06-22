@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class JuzListView extends StatelessWidget {
-  const JuzListView({
-    super.key,
-    required this.currentLastIndex,
-  });
+  const JuzListView({super.key, required this.currentLastIndex});
 
   final int currentLastIndex;
 
@@ -105,9 +102,7 @@ class JuzListView extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: AppColors.lightGreen.withValues(alpha: 0.4),
-        ),
+        border: Border.all(color: AppColors.lightGreen.withValues(alpha: 0.4)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -123,10 +118,9 @@ class JuzListView extends StatelessWidget {
               vSpace2,
               Text(
                 '${juzSurah.enNameTranslation} (${juzSurah.number})',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: AppColors.lightGreen),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppColors.lightGreen),
               ),
             ],
           ),

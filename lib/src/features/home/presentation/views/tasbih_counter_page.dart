@@ -66,7 +66,7 @@ class TasbihCounterPage extends StatelessWidget {
               });
             },
           ),
-          hSpace4
+          hSpace4,
         ],
       ),
     );
@@ -77,10 +77,7 @@ class TasbihCounterPage extends StatelessWidget {
       height: h / 0.9,
       left: 0,
       right: 0,
-      child: Opacity(
-        opacity: 0.6,
-        child: Image.asset(AppAssets.mosque2),
-      ),
+      child: Opacity(opacity: 0.6, child: Image.asset(AppAssets.mosque2)),
     );
   }
 

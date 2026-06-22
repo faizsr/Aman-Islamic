@@ -19,8 +19,9 @@ class NamesOfAllahListPage extends StatefulWidget {
 }
 
 class _NamesOfAllahListPageState extends State<NamesOfAllahListPage> {
-  final nameCtlr =
-      Get.put(NamesController(fetchAll99NamesOfAllahUsecase: sl()));
+  final nameCtlr = Get.put(
+    NamesController(fetchAll99NamesOfAllahUsecase: sl()),
+  );
 
   @override
   void initState() {
@@ -105,10 +106,9 @@ class _NamesOfAllahListPageState extends State<NamesOfAllahListPage> {
               ),
               Text(
                 name.meaning,
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: AppColors.lightGreen),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppColors.lightGreen),
               ),
             ],
           ),

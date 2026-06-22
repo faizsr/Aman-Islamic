@@ -15,9 +15,7 @@ import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HomeNearestMasjidCard extends StatelessWidget {
-  const HomeNearestMasjidCard({
-    super.key,
-  });
+  const HomeNearestMasjidCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -53,17 +51,18 @@ class HomeNearestMasjidCard extends StatelessWidget {
                   Text(
                     'Nearest Masjid',
                     style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.6),
-                        decoration: TextDecoration.underline),
+                      color: AppColors.white.withValues(alpha: 0.6),
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                   vSpace8,
                   buildLocationTile(context),
                   vSpace12,
-                  buildMoreTile()
+                  buildMoreTile(),
                 ],
               ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -94,28 +93,24 @@ class HomeNearestMasjidCard extends StatelessWidget {
       }
 
       final mosque = homeCtlr.nearestMosque.value;
-      final distance = calculateDistance(
-        mosque.latitude,
-        mosque.longitude,
-      );
+      final distance = calculateDistance(mosque.latitude, mosque.longitude);
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             mosque.name,
-            style: Theme.of(context)
-                .textTheme
-                .bodyLarge
-                ?.copyWith(color: AppColors.white, fontWeight: FontWeight.w500),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              color: AppColors.white,
+              fontWeight: FontWeight.w500,
+            ),
           ),
           vSpace2,
           Text(
             '$distance KM Away',
-            style: Theme.of(context)
-                .textTheme
-                .labelLarge
-                ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+              color: AppColors.white.withValues(alpha: 0.8),
+            ),
           ),
         ],
       );
@@ -130,11 +125,7 @@ class HomeNearestMasjidCard extends StatelessWidget {
           'Click to view more near by Masjids',
           style: TextStyle(color: AppColors.white),
         ),
-        Iconify(
-          AppIcons.arrowRight,
-          size: 14,
-          color: AppColors.white,
-        )
+        Iconify(AppIcons.arrowRight, size: 14, color: AppColors.white),
       ],
     );
   }
@@ -149,10 +140,7 @@ class HomeNearestMasjidCard extends StatelessWidget {
           angle: pi / 40,
           child: Opacity(
             opacity: 0.3,
-            child: Image.asset(
-              AppAssets.artBoard,
-              fit: BoxFit.cover,
-            ),
+            child: Image.asset(AppAssets.artBoard, fit: BoxFit.cover),
           ),
         ),
       ),

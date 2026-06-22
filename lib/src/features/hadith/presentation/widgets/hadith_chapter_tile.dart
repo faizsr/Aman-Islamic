@@ -8,10 +8,7 @@ import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HadithChapterTile extends StatelessWidget {
-  const HadithChapterTile({
-    super.key,
-    required this.chapter,
-  });
+  const HadithChapterTile({super.key, required this.chapter});
 
   final HadithChapterModel chapter;
 
@@ -43,10 +40,7 @@ class HadithChapterTile extends StatelessWidget {
             hSpace12,
             Expanded(child: Text(chapter.chapterEn)),
             hSpace12,
-            Iconify(
-              AppIcons.arrowRightIos,
-              color: Colors.black,
-            )
+            Iconify(AppIcons.arrowRightIos, color: Colors.black),
           ],
         ),
       ),

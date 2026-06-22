@@ -34,9 +34,7 @@ class ProductSearchListPage extends StatelessWidget {
             children: [
               KSearchField(
                 onChanged: (val) {
-                  debouncer.call(
-                    () => productCtlr.searchProducts(val),
-                  );
+                  debouncer.call(() => productCtlr.searchProducts(val));
                 },
               ),
               Expanded(
@@ -54,7 +52,7 @@ class ProductSearchListPage extends StatelessWidget {
                     },
                   );
                 }),
-              )
+              ),
             ],
           ),
         ),
@@ -97,7 +95,7 @@ class ProductSearchListPage extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-            )
+            ),
           ],
         ),
       ),

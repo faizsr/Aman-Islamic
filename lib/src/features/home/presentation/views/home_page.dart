@@ -94,15 +94,9 @@ class HomePage extends StatelessWidget {
             ),
           ),
           vSpace8,
-          YoutubeVideoPreview(
-            title: 'Makkah Live',
-            videoId: 'pnf7icrlXjc',
-          ),
+          YoutubeVideoPreview(title: 'Makkah Live', videoId: 'pnf7icrlXjc'),
           vSpace16,
-          YoutubeVideoPreview(
-            title: 'Madina Live',
-            videoId: 'rHWSRMcGGBQ',
-          ),
+          YoutubeVideoPreview(title: 'Madina Live', videoId: 'rHWSRMcGGBQ'),
         ],
       ),
     );

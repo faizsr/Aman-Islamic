@@ -54,10 +54,7 @@ final class _ExpandablePageViewState extends State<ExpandablePageView>
         begin: _reportedChildrenHeights[0],
         end: _currentHeight,
       ),
-      builder: (context, value, child) => SizedBox(
-        height: value,
-        child: child,
-      ),
+      builder: (context, value, child) => SizedBox(height: value, child: child),
       child: PageView(
         controller: _pageController,
         onPageChanged: widget.onPageChanged,

@@ -7,9 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeDailyHadithCard extends StatelessWidget {
-  const HomeDailyHadithCard({
-    super.key,
-  });
+  const HomeDailyHadithCard({super.key});
 
   @override
   Widget build(BuildContext context) {

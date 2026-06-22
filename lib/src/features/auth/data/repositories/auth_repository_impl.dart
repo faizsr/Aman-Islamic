@@ -48,8 +48,10 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<AuthResponseModel> verfiyOtp(
-      {required UserModel user, required String type}) async {
+  Future<AuthResponseModel> verfiyOtp({
+    required UserModel user,
+    required String type,
+  }) async {
     return await authRemoteDataSource.verfiyOtp(user: user, type: type);
   }
 

@@ -44,8 +44,9 @@ class OrderModel {
       grandTotal: json['grandTotal'] ?? 0,
       deliveryCharge: json['deliveryCharge'] ?? 0,
       paymentStatus: json['paymentStatus'] ?? '',
-        createdAt:
-            DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
+      createdAt: DateTime.parse(
+        json['createdAt'] ?? DateTime.now().toIso8601String(),
+      ),
       orderStatus: OrderStatus.fromJson(json['orderStatus'] ?? {}),
       userOrderId: json['userOrderId'] ?? '',
       productId: json['productId'] ?? '',
@@ -127,10 +128,12 @@ class OrderStatus {
       cancelled: CancelledStatus.fromJson(json['cancelled'] ?? {}),
       return_: ReturnRefundStatus.fromJson(json['return'] ?? {}),
       refund: ReturnRefundStatus.fromJson(json['refund'] ?? {}),
-      createdAt:
-          DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
-      updatedAt:
-          DateTime.parse(json['updatedAt'] ?? DateTime.now().toIso8601String()),
+      createdAt: DateTime.parse(
+        json['createdAt'] ?? DateTime.now().toIso8601String(),
+      ),
+      updatedAt: DateTime.parse(
+        json['updatedAt'] ?? DateTime.now().toIso8601String(),
+      ),
       v: json['__v'] ?? 0,
     );
   }
@@ -159,10 +162,7 @@ class OrderStatusDetail {
   final bool isStatus;
   final DateTime time;
 
-  OrderStatusDetail({
-    required this.isStatus,
-    required this.time,
-  });
+  OrderStatusDetail({required this.isStatus, required this.time});
 
   factory OrderStatusDetail.fromJson(Map<String, dynamic> json) {
     String statusKey = json.keys.firstWhere(
@@ -177,10 +177,7 @@ class OrderStatusDetail {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'isStatus': isStatus,
-      'time': time.toIso8601String(),
-    };
+    return {'isStatus': isStatus, 'time': time.toIso8601String()};
   }
 }
 
@@ -236,7 +233,8 @@ class ReturnRefundStatus {
       status: json['status'] ?? 'none',
       time: DateTime.parse(json['time'] ?? DateTime.now().toIso8601String()),
       updateTime: DateTime.parse(
-          json['updateTime'] ?? DateTime.now().toIso8601String()),
+        json['updateTime'] ?? DateTime.now().toIso8601String(),
+      ),
     );
   }
 

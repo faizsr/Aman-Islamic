@@ -24,8 +24,10 @@ class CalendarModel {
   }
 
   Map<String, dynamic> toJson() {
-    return monthlyPrayers.map((key, value) =>
-        MapEntry(key, value.map((prayer) => prayer.toJson()).toList()));
+    return monthlyPrayers.map(
+      (key, value) =>
+          MapEntry(key, value.map((prayer) => prayer.toJson()).toList()),
+    );
   }
 }
 
@@ -38,11 +40,7 @@ class DailyPrayer {
   @HiveField(2)
   final Meta? meta;
 
-  DailyPrayer({
-    this.timings,
-    this.date,
-    this.meta,
-  });
+  DailyPrayer({this.timings, this.date, this.meta});
 
   factory DailyPrayer.fromJson(Map<String, dynamic> json) {
     return DailyPrayer(

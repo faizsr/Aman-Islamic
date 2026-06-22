@@ -50,8 +50,10 @@ class PrayerTimesController extends GetxController {
     log('Total Days: $totalDays, Current Day Index: $currentDayIndex');
   }
 
-  Future<void> fetchCurrentYearPrayerTimes(
-      [bool today = false, bool loading = true]) async {
+  Future<void> fetchCurrentYearPrayerTimes([
+    bool today = false,
+    bool loading = true,
+  ]) async {
     List<DailyPrayer> days = [];
     if (loading) isLoading(true);
     final result = await fetchCalendarByYearUsecase.call('2025');
@@ -155,10 +157,14 @@ class PrayerTimesController extends GetxController {
 
     // Format the duration as HH:mm:ss
     final hours = difference.inHours.toString().padLeft(2, '0');
-    final minutes =
-        difference.inMinutes.remainder(60).toString().padLeft(2, '0');
-    final seconds =
-        difference.inSeconds.remainder(60).toString().padLeft(2, '0');
+    final minutes = difference.inMinutes
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
+    final seconds = difference.inSeconds
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
 
     timeUntilNextPrayer.value = '$hours:$minutes:$seconds';
   }
@@ -173,7 +179,7 @@ class PrayerTimesController extends GetxController {
       timings?.dhuhr ?? '',
       timings?.asr ?? '',
       timings?.maghrib ?? '',
-      timings?.isha ?? ''
+      timings?.isha ?? '',
     ];
     final timezone = todaysCalendar.value.meta!.timezone;
 

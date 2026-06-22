@@ -37,9 +37,7 @@ class IntroductionPage extends StatelessWidget {
               config: MarkdownConfig(configs: buildConfigList(context)),
             );
           }
-          return Center(
-            child: Text('Not found ${snapshot.error}'),
-          );
+          return Center(child: Text('Not found ${snapshot.error}'));
         },
       ),
     );

@@ -18,7 +18,8 @@ class ProductRepositoryImpl implements ProductRepository {
 
   @override
   Future<List<ProductModel>> fetchAllProducts(
-      Map<String, dynamic> queries) async {
+    Map<String, dynamic> queries,
+  ) async {
     return await productRemoteDataSource.fetchAllProducts(queries);
   }
 

@@ -127,9 +127,7 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
     return Container(
       padding: EdgeInsets.fromLTRB(8, 0, 4, 0),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outline,
-        ),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListView.builder(
@@ -155,9 +153,7 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
     return Container(
       padding: EdgeInsets.fromLTRB(8, 0, 4, 0),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: Theme.of(context).colorScheme.outline,
-        ),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
         borderRadius: BorderRadius.circular(12),
       ),
       child: buildLangTile(
@@ -227,9 +223,9 @@ class _QuranSettingsPageState extends State<QuranSettingsPage> {
   Text buildTitle(String text, BuildContext context) {
     return Text(
       text,
-      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            fontFamily: sfPro,
-          ),
+      style: Theme.of(
+        context,
+      ).textTheme.labelSmall?.copyWith(fontFamily: sfPro),
     );
   }
 }

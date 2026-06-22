@@ -7,9 +7,7 @@ import 'package:aman_mobile/src/features/hadith/domain/repositories/hadith_repos
 class HadithRepositoryImpl implements HadithRepository {
   final HadithRemoteDataSource hadithRemoteDataSource;
 
-  HadithRepositoryImpl({
-    required this.hadithRemoteDataSource,
-  });
+  HadithRepositoryImpl({required this.hadithRemoteDataSource});
 
   @override
   Future<List<HadithBookModel>> fetchAllBooks() async {

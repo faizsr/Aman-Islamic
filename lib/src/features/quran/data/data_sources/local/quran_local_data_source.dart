@@ -5,7 +5,10 @@ abstract class QuranLocalDataSource {
   List<dynamic> fetchAllSurahAndJuz();
 
   Future<void> saveWholeQuran(
-      String type, String recitor, List<SurahModel> quran);
+    String type,
+    String recitor,
+    List<SurahModel> quran,
+  );
 
   Future<List<SurahModel>> fetchWholeQuran(String type, String recitor);
 

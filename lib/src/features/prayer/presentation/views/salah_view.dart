@@ -4,9 +4,7 @@ import 'package:aman_mobile/src/features/prayer/presentation/widgets/salah/step_
 import 'package:flutter/material.dart';
 
 class SalahView extends StatelessWidget {
-  const SalahView({
-    super.key,
-  });
+  const SalahView({super.key});
 
   @override
   Widget build(BuildContext context) {

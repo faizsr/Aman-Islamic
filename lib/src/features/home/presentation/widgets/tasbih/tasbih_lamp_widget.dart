@@ -15,10 +15,7 @@ class TasbihLampWidget extends StatelessWidget {
         children: [
           Positioned(
             left: 0,
-            child: Image.asset(
-              AppAssets.lightLamp,
-              width: h * 0.12,
-            ),
+            child: Image.asset(AppAssets.lightLamp, width: h * 0.12),
           ),
           Positioned(
             top: -80,
@@ -35,10 +32,7 @@ class TasbihLampWidget extends StatelessWidget {
           Positioned(
             right: 0,
             top: -20,
-            child: Image.asset(
-              AppAssets.lightLamp,
-              width: h * 0.12,
-            ),
+            child: Image.asset(AppAssets.lightLamp, width: h * 0.12),
           ),
         ],
       ),

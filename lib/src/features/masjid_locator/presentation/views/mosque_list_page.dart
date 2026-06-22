@@ -35,29 +35,24 @@ class _MosquesListPageState extends State<MosquesListPage> {
         borderLight: true,
         bgColor: Theme.of(context).primaryColor,
       ),
-      body: Obx(
-        () {
-          if (masjidLocatorCtlr.isLoading.value) {
-            return KCircularLoading();
-          }
-          if (masjidLocatorCtlr.mosques.isEmpty) {
-            return Center(
-              child: Text('No nearby mosques found'),
-            );
-          }
-          return ListView.separated(
-            padding: EdgeInsets.all(16),
-            itemCount: masjidLocatorCtlr.mosques.length,
-            separatorBuilder: (context, index) => Column(
-              children: [vSpace12, vSpace12],
-            ),
-            itemBuilder: (context, index) {
-              final mosque = masjidLocatorCtlr.mosques[index];
-              return MasjidLocationTile(mosque: mosque);
-            },
-          );
-        },
-      ),
+      body: Obx(() {
+        if (masjidLocatorCtlr.isLoading.value) {
+          return KCircularLoading();
+        }
+        if (masjidLocatorCtlr.mosques.isEmpty) {
+          return Center(child: Text('No nearby mosques found'));
+        }
+        return ListView.separated(
+          padding: EdgeInsets.all(16),
+          itemCount: masjidLocatorCtlr.mosques.length,
+          separatorBuilder: (context, index) =>
+              Column(children: [vSpace12, vSpace12]),
+          itemBuilder: (context, index) {
+            final mosque = masjidLocatorCtlr.mosques[index];
+            return MasjidLocationTile(mosque: mosque);
+          },
+        );
+      }),
     );
   }
 }

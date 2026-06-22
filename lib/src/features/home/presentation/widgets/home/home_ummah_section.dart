@@ -10,9 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class HomeUmmahSection extends StatelessWidget {
-  const HomeUmmahSection({
-    super.key,
-  });
+  const HomeUmmahSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +25,11 @@ class HomeUmmahSection extends StatelessWidget {
           child: Wrap(
             spacing: 10,
             runSpacing: 10,
-            children: List.generate(
-              4,
-              (index) {
-                return buildUmmahCard(w, index, context);
-              },
-            ),
+            children: List.generate(4, (index) {
+              return buildUmmahCard(w, index, context);
+            }),
           ),
-        )
+        ),
       ],
     );
   }
@@ -49,10 +44,7 @@ class HomeUmmahSection extends StatelessWidget {
           child: Stack(
             children: [
               Positioned.fill(
-                child: Image.asset(
-                  ummahImageList[index],
-                  fit: BoxFit.cover,
-                ),
+                child: Image.asset(ummahImageList[index], fit: BoxFit.cover),
               ),
               Positioned(
                 bottom: 0,
@@ -69,12 +61,11 @@ class HomeUmmahSection extends StatelessWidget {
                         children: [
                           Text(
                             'Lorem Ipsum dolor sit amet, consectetuer.',
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
+                            style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.white),
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.white,
+                                ),
                           ),
                           Row(
                             children: [
@@ -85,10 +76,7 @@ class HomeUmmahSection extends StatelessWidget {
                                 ),
                               ),
                               const Spacer(),
-                              Iconify(
-                                AppIcons.thumbLike,
-                                size: 8,
-                              ),
+                              Iconify(AppIcons.thumbLike, size: 8),
                               hSpace4,
                               Text(
                                 '10',
@@ -96,7 +84,7 @@ class HomeUmmahSection extends StatelessWidget {
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.white.withValues(alpha: 0.8),
                                 ),
-                              )
+                              ),
                             ],
                           ),
                         ],
@@ -104,7 +92,7 @@ class HomeUmmahSection extends StatelessWidget {
                     ),
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -115,20 +103,17 @@ class HomeUmmahSection extends StatelessWidget {
   Row buildSubTitle(BuildContext context) {
     return Row(
       children: [
-        Text(
-          'Ummah',
-          style: AppTextstyles.subTitleLg,
-        ),
+        Text('Ummah', style: AppTextstyles.subTitleLg),
         const Spacer(),
         Text(
           'More',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: AppColors.green,
-                fontWeight: FontWeight.w600,
-                decoration: TextDecoration.underline,
-                decorationColor: AppColors.green,
-              ),
-        )
+            color: AppColors.green,
+            fontWeight: FontWeight.w600,
+            decoration: TextDecoration.underline,
+            decorationColor: AppColors.green,
+          ),
+        ),
       ],
     );
   }

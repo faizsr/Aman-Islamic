@@ -5,15 +5,12 @@ import 'package:flutter/material.dart';
 class BulletText extends StatelessWidget {
   final String text;
   final TextStyle? style;
-  const BulletText(
-    this.text, {
-    super.key,
-    this.style,
-  });
+  const BulletText(this.text, {super.key, this.style});
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = style ??
+    final textStyle =
+        style ??
         Theme.of(context).textTheme.bodyMedium?.copyWith(fontFamily: sfPro);
 
     return Row(

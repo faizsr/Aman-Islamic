@@ -15,9 +15,7 @@ Future<void> initHadithInjections() async {
 
   // Repository
   sl.registerLazySingleton<HadithRepository>(
-    () => HadithRepositoryImpl(
-      hadithRemoteDataSource: sl(),
-    ),
+    () => HadithRepositoryImpl(hadithRemoteDataSource: sl()),
   );
 
   // Usecase

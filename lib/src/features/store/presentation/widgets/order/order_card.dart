@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderCard extends StatelessWidget {
-  const OrderCard({
-    super.key,
-    required this.order,
-  });
+  const OrderCard({super.key, required this.order});
 
   final OrderModel order;
 
@@ -59,16 +56,15 @@ class OrderCard extends StatelessWidget {
                   Text(
                     order.productName,
                     maxLines: 1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(color: AppColors.lightGreen),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.lightGreen,
+                    ),
                   ),
                 ],
               ),
             ),
             hSpace24,
-            Center(child: Text(_getString(order.orderStatus!)))
+            Center(child: Text(_getString(order.orderStatus!))),
           ],
         ),
       ),

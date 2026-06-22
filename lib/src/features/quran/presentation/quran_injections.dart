@@ -39,18 +39,10 @@ Future<void> initQuranInjections() async {
   );
 
   // Usecase
-  sl.registerLazySingleton(
-    () => FetchAllSurahUsecase(quranRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => FetchAllJuzUsecase(quranRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => FetchWholeQuranUsecase(quranRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => FetchSavedLangsUsecase(quranRepository: sl()),
-  );
+  sl.registerLazySingleton(() => FetchAllSurahUsecase(quranRepository: sl()));
+  sl.registerLazySingleton(() => FetchAllJuzUsecase(quranRepository: sl()));
+  sl.registerLazySingleton(() => FetchWholeQuranUsecase(quranRepository: sl()));
+  sl.registerLazySingleton(() => FetchSavedLangsUsecase(quranRepository: sl()));
   sl.registerLazySingleton(
     () => FetchQuranSettingsUsecase(quranRepository: sl()),
   );

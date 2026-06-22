@@ -9,9 +9,7 @@ import 'package:get/get.dart';
 ValueNotifier filterSelectedIndex = ValueNotifier<int>(0);
 
 class FilterByItemsList extends StatelessWidget {
-  const FilterByItemsList({
-    super.key,
-  });
+  const FilterByItemsList({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -62,9 +60,7 @@ class FilterByItemsList extends StatelessWidget {
 }
 
 class FilterItemValuesList extends StatelessWidget {
-  const FilterItemValuesList({
-    super.key,
-  });
+  const FilterItemValuesList({super.key});
 
   @override
   Widget build(BuildContext context) {

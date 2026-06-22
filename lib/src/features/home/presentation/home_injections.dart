@@ -111,24 +111,14 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton(
     () => FetchCalendarByYearUsecase(calendarRepository: sl()),
   );
-  sl.registerLazySingleton(
-    () => FetchAllDuasUsecase(duasRepository: sl()),
-  );
+  sl.registerLazySingleton(() => FetchAllDuasUsecase(duasRepository: sl()));
   sl.registerLazySingleton(
     () => FetchAll99NamesOfAllahUsecase(namesRepository: sl()),
   );
-  sl.registerLazySingleton(
-    () => GetLocationUsecase(locationRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => SaveLocationUsecase(locationRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => AddToCalendarUsecase(rewardRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => GetCalendarUsecase(rewardRepository: sl()),
-  );
+  sl.registerLazySingleton(() => GetLocationUsecase(locationRepository: sl()));
+  sl.registerLazySingleton(() => SaveLocationUsecase(locationRepository: sl()));
+  sl.registerLazySingleton(() => AddToCalendarUsecase(rewardRepository: sl()));
+  sl.registerLazySingleton(() => GetCalendarUsecase(rewardRepository: sl()));
   sl.registerLazySingleton(
     () => GetRewardHistoryUsecase(rewardRepository: sl()),
   );
@@ -144,9 +134,7 @@ Future<void> initHomeInjections() async {
   sl.registerLazySingleton(
     () => SearchLocationUsecase(locationRepository: sl()),
   );
-  sl.registerLazySingleton(
-    () => GetTimezoneUsecase(locationRepository: sl()),
-  );
+  sl.registerLazySingleton(() => GetTimezoneUsecase(locationRepository: sl()));
   sl.registerLazySingleton(
     () => FetchHadithByNumberUsecase(hadithRepository: sl()),
   );
@@ -155,25 +143,25 @@ Future<void> initHomeInjections() async {
   );
 
   // Controller
-  Get.put(CalendarController(
-    fetchCalendarByYearUsecase: sl(),
-  ));
-  Get.put(PrayerTimesController(
-    fetchCalendarByYearUsecase: sl(),
-  ));
-  Get.put(HomeController(
-    getLocationUsecase: sl(),
-    saveLocationUsecase: sl(),
-    fetchHadithByNumberUsecase: sl(),
-    fetchNearestMosqueUsecase: sl(),
-  ));
-  Get.put(RewardController(
-    addToCalendarUsecase: sl(),
-    getCalendarUsecase: sl(),
-    getRewardHistoryUsecase: sl(),
-    connectRewardSocketUsecase: sl(),
-    disconnectRewardSocketUsecase: sl(),
-    listenRewardStreamUsecase: sl(),
-    fetchCurrentUserUsecase: sl(),
-  ));
+  Get.put(CalendarController(fetchCalendarByYearUsecase: sl()));
+  Get.put(PrayerTimesController(fetchCalendarByYearUsecase: sl()));
+  Get.put(
+    HomeController(
+      getLocationUsecase: sl(),
+      saveLocationUsecase: sl(),
+      fetchHadithByNumberUsecase: sl(),
+      fetchNearestMosqueUsecase: sl(),
+    ),
+  );
+  Get.put(
+    RewardController(
+      addToCalendarUsecase: sl(),
+      getCalendarUsecase: sl(),
+      getRewardHistoryUsecase: sl(),
+      connectRewardSocketUsecase: sl(),
+      disconnectRewardSocketUsecase: sl(),
+      listenRewardStreamUsecase: sl(),
+      fetchCurrentUserUsecase: sl(),
+    ),
+  );
 }

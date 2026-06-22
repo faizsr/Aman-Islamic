@@ -20,10 +20,7 @@ class FastingController extends GetxController {
   void checkIn(DailyPrayer day) async {
     final dateTime = convertToDateTimeFromDayModel(day);
     checkInDays.add(dateTime);
-    final requestData = {
-      'isFasting': true,
-      'createdAt': '$dateTime',
-    };
+    final requestData = {'isFasting': true, 'createdAt': '$dateTime'};
     if (day.date!.hijri.month['en'] == 'Ramaḍān') {
       requestData.addAll({'isRamadan': true});
     }

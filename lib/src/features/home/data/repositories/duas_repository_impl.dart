@@ -5,9 +5,7 @@ import 'package:aman_mobile/src/features/home/domain/repositories/duas_repositor
 class DuasRepositoryImpl implements DuasRepository {
   final DuasLocalDataSource duasLocalDataSource;
 
-  DuasRepositoryImpl({
-    required this.duasLocalDataSource,
-  });
+  DuasRepositoryImpl({required this.duasLocalDataSource});
 
   @override
   List<DuaModel> fetchAllDuas(DuaType type) {

@@ -5,10 +5,7 @@ import 'package:aman_mobile/src/features/store/data/models/cart_model.dart';
 import 'package:flutter/material.dart';
 
 class CheckoutProductTile extends StatelessWidget {
-  const CheckoutProductTile({
-    super.key,
-    required this.item,
-  });
+  const CheckoutProductTile({super.key, required this.item});
 
   final CartModel item;
 
@@ -44,10 +41,9 @@ class CheckoutProductTile extends StatelessWidget {
                 Text(
                   item.productName,
                   maxLines: 1,
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge
-                      ?.copyWith(fontFamily: sfPro),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(fontFamily: sfPro),
                 ),
                 vSpace4,
                 Row(
@@ -56,20 +52,21 @@ class CheckoutProductTile extends StatelessWidget {
                     Text(
                       'Quantity: ${item.quantity}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontFamily: sfPro, color: AppColors.lightGreen),
+                        fontFamily: sfPro,
+                        color: AppColors.lightGreen,
+                      ),
                     ),
                     Text(
                       '${item.totalPrice} AED',
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelLarge
-                          ?.copyWith(color: AppColors.lightGreen),
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: AppColors.lightGreen,
+                      ),
                     ),
                   ],
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );

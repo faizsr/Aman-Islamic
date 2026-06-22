@@ -27,11 +27,11 @@ class HadithBookModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'bookName': bookName,
-        'writerName': writerName,
-        'bookSlug': bookSlug,
-        'hadiths_count': hadithsCount,
-        'chapters_count': chaptersCount,
-      };
+    'id': id,
+    'bookName': bookName,
+    'writerName': writerName,
+    'bookSlug': bookSlug,
+    'hadiths_count': hadithsCount,
+    'chapters_count': chaptersCount,
+  };
 }

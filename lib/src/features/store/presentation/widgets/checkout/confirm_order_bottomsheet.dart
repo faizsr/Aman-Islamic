@@ -26,12 +26,13 @@ class ConfirmOrderBottomsheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final orderCtlr = Get.find<OrderController>();
     final cartCtlr = Get.find<CartController>();
-    final subTitleTextStyle = Theme.of(context)
-        .textTheme
-        .bodyMedium
-        ?.copyWith(fontFamily: sfPro, color: AppColors.lightGreen);
-    final valueTextStyle =
-        Theme.of(context).textTheme.bodyMedium?.copyWith(fontFamily: sfPro);
+    final subTitleTextStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      fontFamily: sfPro,
+      color: AppColors.lightGreen,
+    );
+    final valueTextStyle = Theme.of(
+      context,
+    ).textTheme.bodyMedium?.copyWith(fontFamily: sfPro);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -49,29 +50,25 @@ class ConfirmOrderBottomsheet extends StatelessWidget {
           vSpace4,
           Text(
             'Confirm Order!',
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
-                ?.copyWith(fontWeight: FontWeight.w600),
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
           ),
           vSpace4,
           Text(
             'Please ensure the provided details are valid and confirm your order.',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontFamily: sfPro,
-                  color: Get.isDarkMode
-                      ? AppColors.white.withValues(alpha: 0.8)
-                      : AppColors.black.withValues(alpha: 0.6),
-                ),
+              fontFamily: sfPro,
+              color: Get.isDarkMode
+                  ? AppColors.white.withValues(alpha: 0.8)
+                  : AppColors.black.withValues(alpha: 0.6),
+            ),
           ),
           vSpace20,
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Delivery Address:',
-                style: subTitleTextStyle,
-              ),
+              Text('Delivery Address:', style: subTitleTextStyle),
               hSpace12,
               Expanded(
                 child: Text(
@@ -86,28 +83,16 @@ class ConfirmOrderBottomsheet extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Payment Method:',
-                style: subTitleTextStyle,
-              ),
-              Text(
-                paymentMethod,
-                style: valueTextStyle,
-              )
+              Text('Payment Method:', style: subTitleTextStyle),
+              Text(paymentMethod, style: valueTextStyle),
             ],
           ),
           vSpace12,
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Total Amount:',
-                style: subTitleTextStyle,
-              ),
-              Text(
-                '$totalAmount AED',
-                style: AppTextstyles.subTitlemd,
-              ),
+              Text('Total Amount:', style: subTitleTextStyle),
+              Text('$totalAmount AED', style: AppTextstyles.subTitlemd),
             ],
           ),
           vSpace20,

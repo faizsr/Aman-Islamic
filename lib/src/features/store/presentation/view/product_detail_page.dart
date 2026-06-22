@@ -72,7 +72,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                           vSpace16,
                           // buildQuantityTile(context),
                           // vSpace12,
-                          buildActionBtns(product)
+                          buildActionBtns(product),
                         ],
                       ),
                     ),
@@ -82,11 +82,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                       titleBold: true,
                       hPadding: 16,
                       trailingText: 'No Returns',
-                      titleClr: Theme.of(context)
-                          .textTheme
-                          .labelLarge!
-                          .color!
-                          .withValues(alpha: 0.7),
+                      titleClr: Theme.of(
+                        context,
+                      ).textTheme.labelLarge!.color!.withValues(alpha: 0.7),
                     ),
                     ActionTileWidget(
                       title: 'Est. delivery',
@@ -94,11 +92,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                       tBorder: true,
                       hPadding: 16,
                       trailingText: 'Min. 7 working days',
-                      titleClr: Theme.of(context)
-                          .textTheme
-                          .labelLarge!
-                          .color!
-                          .withValues(alpha: 0.7),
+                      titleClr: Theme.of(
+                        context,
+                      ).textTheme.labelLarge!.color!.withValues(alpha: 0.7),
                     ),
                     vSpace20,
                   ],
@@ -136,8 +132,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         hSpace12,
         Text(
           'AED ${product.price}',
-          style: AppTextstyles.subTitleLg
-              .copyWith(color: Theme.of(context).colorScheme.onPrimary),
+          style: AppTextstyles.subTitleLg.copyWith(
+            color: Theme.of(context).colorScheme.onPrimary,
+          ),
         ),
       ],
     );
@@ -176,7 +173,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 },
               ),
             ),
-          )
+          ),
         ],
       );
     });
@@ -187,10 +184,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       children: [
         Text(
           'Quantity',
-          style: Theme.of(context)
-              .textTheme
-              .titleSmall
-              ?.copyWith(fontFamily: sfPro),
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontFamily: sfPro),
         ),
         const Spacer(),
         KIconButton(

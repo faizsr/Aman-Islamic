@@ -43,10 +43,7 @@ class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
-                            colors: [
-                              AppColors.lightGreen,
-                              AppColors.darkGreen,
-                            ],
+                            colors: [AppColors.lightGreen, AppColors.darkGreen],
                           ),
                         ),
                         child: Column(
@@ -54,7 +51,7 @@ class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
                           children: [
                             buildCountText(context),
                             vSpace2,
-                            buildCountRoundText(context)
+                            buildCountRoundText(context),
                           ],
                         ),
                       ),
@@ -91,10 +88,9 @@ class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
   Text buildCountRoundText(BuildContext context) {
     return Text(
       'Round ${tasbihCtlr.round}',
-      style: Theme.of(context)
-          .textTheme
-          .bodyMedium
-          ?.copyWith(color: AppColors.white.withValues(alpha: 0.8)),
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+        color: AppColors.white.withValues(alpha: 0.8),
+      ),
     );
   }
 
@@ -105,15 +101,16 @@ class _TasbihCounterWidgetState extends State<TasbihCounterWidget> {
       children: [
         Text(
           '${tasbihCtlr.count}',
-          style: AppTextstyles.subTitleLg
-              .copyWith(color: AppColors.white, height: 1),
+          style: AppTextstyles.subTitleLg.copyWith(
+            color: AppColors.white,
+            height: 1,
+          ),
         ),
         Text(
           ' / ${tasbihCtlr.limit}',
-          style: Theme.of(context)
-              .textTheme
-              .labelLarge
-              ?.copyWith(color: AppColors.white, height: 0),
+          style: Theme.of(
+            context,
+          ).textTheme.labelLarge?.copyWith(color: AppColors.white, height: 0),
         ),
       ],
     );

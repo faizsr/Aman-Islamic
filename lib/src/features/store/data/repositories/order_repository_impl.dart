@@ -16,7 +16,9 @@ class OrderRepositoryImpl implements OrderRepository {
 
   @override
   Future<ResponseTypeStatus> saveAnOrder(
-      String addressId, String paymentMethod) async {
+    String addressId,
+    String paymentMethod,
+  ) async {
     return await orderRemoteDataSource.saveAnOrder(addressId, paymentMethod);
   }
 

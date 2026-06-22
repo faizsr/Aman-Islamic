@@ -95,7 +95,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
                       ),
                     ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -159,18 +159,13 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
           : null,
       child: Row(
         children: [
-          SizedBox(
-            width: 20,
-            height: 20,
-            child: Iconify(prayer.icon),
-          ),
+          SizedBox(width: 20, height: 20, child: Iconify(prayer.icon)),
           hSpace12,
           Text(
             prayer.name.name.capitalize!,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(color: AppColors.white),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.white),
           ),
           const Spacer(),
           Text(
@@ -182,8 +177,8 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
             check: isDone,
             onPress: _authCtlr.loggedInStatus.value
                 ? () => day != null
-                    ? _rewardCtlr.recordPrayer(prayer.name, day, time)
-                    : null
+                      ? _rewardCtlr.recordPrayer(prayer.name, day, time)
+                      : null
                 : () => Get.toNamed(AppRouterConstants.signInEmail),
           ),
         ],
@@ -203,10 +198,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
             angle: pi / 40,
             child: Opacity(
               opacity: 0.5,
-              child: Image.asset(
-                AppAssets.artBoard,
-                fit: BoxFit.cover,
-              ),
+              child: Image.asset(AppAssets.artBoard, fit: BoxFit.cover),
             ),
           ),
         ),
@@ -221,7 +213,7 @@ class _HomeAllPrayerTimeCardState extends State<HomeAllPrayerTimeCard> {
       timings?.dhuhr ?? '',
       timings?.asr ?? '',
       timings?.maghrib ?? '',
-      timings?.isha ?? ''
+      timings?.isha ?? '',
     ];
     return convertToLocalTime(prayerTimes[index], day.meta!.timezone);
   }

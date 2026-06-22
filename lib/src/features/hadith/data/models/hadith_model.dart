@@ -60,21 +60,21 @@ class HadithModel {
   }
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-        "hadithNumber": hadithNo,
-        "englishNarrator": enNarrator,
-        "urduNarrator": urNarrator,
-        "hadithEnglish": hadithEn,
-        "hadithUrdu": hadithUr,
-        "hadithArabic": hadithAr,
-        "headingEnglish": headingEn,
-        "headingUrdu": headingUr,
-        "headingArabic": headingAr,
-        "chapterId": chapterId,
-        "bookSlug": bookSlug,
-        "volume": volume,
-        "status": status,
-        "book": hadithBook?.toJson() ?? {},
-        "chapter": hadithChapter?.toJson() ?? {},
-      };
+    "id": id,
+    "hadithNumber": hadithNo,
+    "englishNarrator": enNarrator,
+    "urduNarrator": urNarrator,
+    "hadithEnglish": hadithEn,
+    "hadithUrdu": hadithUr,
+    "hadithArabic": hadithAr,
+    "headingEnglish": headingEn,
+    "headingUrdu": headingUr,
+    "headingArabic": headingAr,
+    "chapterId": chapterId,
+    "bookSlug": bookSlug,
+    "volume": volume,
+    "status": status,
+    "book": hadithBook?.toJson() ?? {},
+    "chapter": hadithChapter?.toJson() ?? {},
+  };
 }

@@ -8,5 +8,5 @@ enum ResponseTypeStatus {
   invalidOtp,
   googleUserNotAuthorized,
   emailPassNotMatch,
-  alreadyExist; // 409
+  alreadyExist, // 409
 }

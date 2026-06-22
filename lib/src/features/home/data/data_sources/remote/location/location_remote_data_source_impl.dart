@@ -27,7 +27,9 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       if (response.statusCode == 200) {
         final data = response.data['features'][0];
         log('Location API latitude: $latitude, longitude: $longitude');
-        log('Location Data From API: ${data['properties']['context']['region']}');
+        log(
+          'Location Data From API: ${data['properties']['context']['region']}',
+        );
         final location = LocationModel.fromJson(data);
         location.latitude = latitude;
         location.longitude = longitude;
@@ -50,13 +52,13 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
   }
 
   @override
-  Future<List<LocationModel>?> searchLocation(String query,
-      [double? latitude, double? longitude]) async {
+  Future<List<LocationModel>?> searchLocation(
+    String query, [
+    double? latitude,
+    double? longitude,
+  ]) async {
     final baseUrl = ApiConstants.mapboxBaseUrl;
-    final queryParams = {
-      'q': query,
-      'access_token': ApiConstants.mapboxApiKey,
-    };
+    final queryParams = {'q': query, 'access_token': ApiConstants.mapboxApiKey};
     if (latitude != null && longitude != null) {
       queryParams.addAll({'proximity': '$longitude,$latitude'});
     }
@@ -86,9 +88,7 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       final url = '$baseUrl/v4/$tileId/tilequery/$longitude,$latitude.json';
       final response = await dio.get(
         url,
-        queryParameters: {
-          'access_token': ApiConstants.mapboxApiKey,
-        },
+        queryParameters: {'access_token': ApiConstants.mapboxApiKey},
       );
 
       if (response.statusCode == 200) {
@@ -106,7 +106,9 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
 
   @override
   Future<MosqueModel?> fetchNearestMosque(
-      double longitude, double latitude) async {
+    double longitude,
+    double latitude,
+  ) async {
     final url =
         '${ApiConstants.mapboxBaseUrl}/search/searchbox/v1/category/mosque';
 

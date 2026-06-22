@@ -55,11 +55,11 @@ class SurahModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'number': number,
-        'name': arName,
-        'englishName': enName,
-        'englishNameTranslation': enNameTranslation,
-        'revelationType': revelationType,
-        // 'ayahs': ayahs.map((e) => e.toJson()).toList(),
-      };
+    'number': number,
+    'name': arName,
+    'englishName': enName,
+    'englishNameTranslation': enNameTranslation,
+    'revelationType': revelationType,
+    // 'ayahs': ayahs.map((e) => e.toJson()).toList(),
+  };
 }

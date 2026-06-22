@@ -10,8 +10,11 @@ class QuranRemoteDataSourceImpl implements QuranRemoteDataSource {
   CancelToken? cancelToken;
 
   @override
-  Future<List<SurahModel>> fetchWholeQuran(String type, String name,
-      {bool cancel = false}) async {
+  Future<List<SurahModel>> fetchWholeQuran(
+    String type,
+    String name, {
+    bool cancel = false,
+  }) async {
     // To cancel API call
     if (cancel && cancelToken != null && !cancelToken!.isCancelled) {
       cancelToken!.cancel('Manually canceled $name');

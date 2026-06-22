@@ -31,8 +31,11 @@ class QuranRepositoryImpl implements QuranRepository {
     final surahs = await quranLocalDataSource.fetchWholeQuran(type, recitor);
     // Checking if its empty and calling api and saving
     if (surahs.isEmpty) {
-      final quran = await quranRemoteDataSource.fetchWholeQuran(type, recitor,
-          cancel: cancel);
+      final quran = await quranRemoteDataSource.fetchWholeQuran(
+        type,
+        recitor,
+        cancel: cancel,
+      );
       if (!cancel && quran.isNotEmpty) {
         quranLocalDataSource.saveWholeQuran(type, recitor, quran);
       }

@@ -7,7 +7,7 @@ final dikrAfterSalah = [
     "notes": "Read 3x",
     "benefits":
         "When the Messenger of Allah, peace and blessings be upon him, finished his prayer, he would seek forgiveness three times and recite the dhikr above. Al-Auza'i stated that the recitation of istighfar is 'Astaghfirullah, Astaghfirullah.'",
-    "source": "HR. Muslim No. 591"
+    "source": "HR. Muslim No. 591",
   },
   {
     "title": "Allah, The Giver of Peace",
@@ -20,7 +20,7 @@ final dikrAfterSalah = [
     "notes": "Read 1x",
     "benefits":
         "When the Messenger of Allah, peace and blessings be upon him, finished his prayer, he would seek forgiveness three times and recite the dhikr above. Al-Auza'i stated that the recitation of istighfar is 'Astaghfirullah, Astaghfirullah.'",
-    "source": "HR. Muslim No. 591"
+    "source": "HR. Muslim No. 591",
   },
   {
     "title": "Allah, The Preventer and The Giver of All Things",
@@ -32,7 +32,7 @@ final dikrAfterSalah = [
         "There is no deity worthy of worship except Allah alone, He has no partner. To Him belongs dominion and praise, and He is over all things competent. O Allah, there is no preventer of what You give, and no giver of what You withhold, and wealth and honor do not benefit their possessor (except faith and righteous deeds that save from punishment). Only from You is wealth and honor.",
     "notes": "Read 1x",
     "benefits": null,
-    "source": "HR. Bukhari No. 844 and Muslim No. 593"
+    "source": "HR. Bukhari No. 844 and Muslim No. 593",
   },
   {
     "title": "Allah, The Possessor of All and The Only One Worthy of Worship",
@@ -45,7 +45,7 @@ final dikrAfterSalah = [
     "notes": "Read 1x",
     "benefits":
         "'Abdullah bin Zubair said, \"The Prophet, peace and blessings be upon him, used to recite the tahlil (laa ilaha illallah) at the end of the prayer.\"",
-    "source": "HR. Muslim No. 594"
+    "source": "HR. Muslim No. 594",
   },
   {
     "title": "Tasbih",
@@ -54,7 +54,7 @@ final dikrAfterSalah = [
     "translation": "Glory be to Allah",
     "notes": "Read 33x",
     "benefits": null,
-    "source": null
+    "source": null,
   },
   {
     "title": "Tahmid",
@@ -63,7 +63,7 @@ final dikrAfterSalah = [
     "translation": "All praise is for Allah",
     "notes": "Read 33x",
     "benefits": null,
-    "source": null
+    "source": null,
   },
   {
     "title": "Takbir",
@@ -72,7 +72,7 @@ final dikrAfterSalah = [
     "translation": "Allah is the Greatest",
     "notes": "Read 33x",
     "benefits": null,
-    "source": null
+    "source": null,
   },
   {
     "title": "There is No Partner for Allah, and To Him Belongs All Things",
@@ -85,7 +85,7 @@ final dikrAfterSalah = [
     "notes": "Read 1x",
     "benefits":
         "Whoever recites the dhikr above, his sins will be forgiven, even if they are as numerous as the foam on the ocean. Imam Nawawi, may Allah have mercy on him, said that the text of the hadith indicates that 'Subhanallah', 'Alhamdulillah', and 'Allahu akbar' are each recited 33 times separately.",
-    "source": "Syarh Shahih Muslim, 5: 84"
+    "source": "Syarh Shahih Muslim, 5: 84",
   },
   {
     "title": "Ayat al-Kursi",
@@ -99,7 +99,7 @@ final dikrAfterSalah = [
     "benefits":
         "Whoever recites Ayat al-Kursi after finishing the prayer, nothing will prevent him from entering Paradise except death.",
     "source":
-        "HR. an-Nasai in Al-Kubro 9: 44. This hadith is declared sahih by Ibn Hibban, as mentioned by Ibn Hajar in Bulughul Maram"
+        "HR. an-Nasai in Al-Kubro 9: 44. This hadith is declared sahih by Ibn Hibban, as mentioned by Ibn Hajar in Bulughul Maram",
   },
   {
     "title": "Al-Ikhlas",
@@ -113,7 +113,7 @@ final dikrAfterSalah = [
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said: Recite Qul huwallahu ahad, and Al-Mu'awwidhatayn (Al-Falaq and An-Nas) in the evening and morning three times, and it will suffice you (protect you) from everything.",
     "source":
-        "HR. Abu Dawud No. 1523 and an-Nasa'i No. 1337. Al Hafizh Abu Thohir said that the chain of this hadith is hasan"
+        "HR. Abu Dawud No. 1523 and an-Nasa'i No. 1337. Al Hafizh Abu Thohir said that the chain of this hadith is hasan",
   },
   {
     "title": "Al-Falaq",
@@ -127,7 +127,7 @@ final dikrAfterSalah = [
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said: Recite Qul huwallahu ahad, and Al-Mu'awwidhatayn (Al-Falaq and An-Nas) in the evening and morning three times, and it will suffice you (protect you) from everything.",
     "source":
-        "HR. Abu Dawud No. 1523 and an-Nasa'i No. 1337. Al Hafizh Abu Thohir said that the chain of this hadith is hasan"
+        "HR. Abu Dawud No. 1523 and an-Nasa'i No. 1337. Al Hafizh Abu Thohir said that the chain of this hadith is hasan",
   },
   {
     "title": "An-Naas",
@@ -141,7 +141,7 @@ final dikrAfterSalah = [
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said: Recite Qul huwallahu ahad, and Al-Mu'awwidhatayn (Al-Falaq and An-Nas) in the evening and morning three times, and it will suffice you (protect you) from everything.",
     "source":
-        "HR. Abu Dawud No. 1523 and an-Nasa'i No. 1337. Al Hafizh Abu Thohir said that the chain of this hadith is hasan"
+        "HR. Abu Dawud No. 1523 and an-Nasa'i No. 1337. Al Hafizh Abu Thohir said that the chain of this hadith is hasan",
   },
   {
     "title":
@@ -156,6 +156,6 @@ final dikrAfterSalah = [
     "benefits":
         "Beneficial knowledge is a provision that makes life easier, obtaining good provision is a person's goal in working, and accepted deeds are the hope of every person who performs good deeds. Therefore, a servant should always ask for these 3 things every morning before starting their various activities.",
     "source":
-        "HR. Ibn Majah No. 925 and Ahmad 6: 305, 322. Al-Hafizh Abu Thohir said that this hadith is sahih"
-  }
+        "HR. Ibn Majah No. 925 and Ahmad 6: 305, 322. Al-Hafizh Abu Thohir said that this hadith is sahih",
+  },
 ];

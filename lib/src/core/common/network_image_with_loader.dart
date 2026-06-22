@@ -3,11 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class NetworkImageWithLoader extends StatelessWidget {
-  const NetworkImageWithLoader(
-    this.src, {
-    super.key,
-    this.fit = BoxFit.cover,
-  });
+  const NetworkImageWithLoader(this.src, {super.key, this.fit = BoxFit.cover});
 
   final String src;
   final BoxFit fit;

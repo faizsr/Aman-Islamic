@@ -7,10 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CalendarDateWidget extends StatelessWidget {
-  const CalendarDateWidget({
-    super.key,
-    this.disableTitle = false,
-  });
+  const CalendarDateWidget({super.key, this.disableTitle = false});
 
   final bool disableTitle;
 
@@ -68,18 +65,17 @@ class CalendarDateWidget extends StatelessWidget {
         children: [
           Text(
             'Holidays',
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(fontFamily: lexendDeca, color: AppColors.lightGreen),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontFamily: lexendDeca,
+              color: AppColors.lightGreen,
+            ),
           ),
           vSpace4,
           Text(
             hijri.holidays.isNotEmpty ? hijri.holidays[0] : '',
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(fontFamily: lexendDeca),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontFamily: lexendDeca),
           ),
         ],
       ),
@@ -104,15 +100,16 @@ class CalendarDateWidget extends StatelessWidget {
             Text(
               title,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontFamily: lexendDeca, color: AppColors.lightGreen),
+                fontFamily: lexendDeca,
+                color: AppColors.lightGreen,
+              ),
             ),
             vSpace4,
             Text(
               date,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontFamily: lexendDeca),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontFamily: lexendDeca),
             ),
           ],
         ),
@@ -123,10 +120,7 @@ class CalendarDateWidget extends StatelessWidget {
   Widget buildTitle(BuildContext context) {
     return Opacity(
       opacity: 0.6,
-      child: Text(
-        'Date',
-        style: Theme.of(context).textTheme.labelLarge,
-      ),
+      child: Text('Date', style: Theme.of(context).textTheme.labelLarge),
     );
   }
 }

@@ -3,10 +3,7 @@ import 'package:aman_mobile/src/features/store/data/models/product_model.dart';
 import 'package:flutter/material.dart';
 
 class ProductDescriptionText extends StatefulWidget {
-  const ProductDescriptionText({
-    super.key,
-    required this.product,
-  });
+  const ProductDescriptionText({super.key, required this.product});
 
   final ProductModel product;
 
@@ -25,23 +22,20 @@ class _ProductDescriptionTextState extends State<ProductDescriptionText> {
         Text(
           'Item description',
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                color: Theme.of(context)
-                    .textTheme
-                    .labelLarge!
-                    .color!
-                    .withValues(alpha: 0.7),
-                fontFamily: sfPro,
-              ),
+            color: Theme.of(
+              context,
+            ).textTheme.labelLarge!.color!.withValues(alpha: 0.7),
+            fontFamily: sfPro,
+          ),
         ),
         const SizedBox(height: 8),
         Text(
           _isExpanded || widget.product.description.length <= 150
               ? widget.product.description
               : "${widget.product.description.substring(0, 150)}...",
-          style: Theme.of(context)
-              .textTheme
-              .bodySmall
-              ?.copyWith(fontFamily: sfPro),
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(fontFamily: sfPro),
         ),
         const SizedBox(height: 8),
         if (widget.product.description.length > 150)
@@ -54,19 +48,15 @@ class _ProductDescriptionTextState extends State<ProductDescriptionText> {
             child: Text(
               _isExpanded ? 'View Less' : 'View More',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context)
-                        .textTheme
-                        .labelLarge!
-                        .color!
-                        .withValues(alpha: 0.5),
-                    decoration: TextDecoration.underline,
-                    decorationColor: Theme.of(context)
-                        .textTheme
-                        .labelLarge!
-                        .color!
-                        .withValues(alpha: 0.4),
-                    fontFamily: sfPro,
-                  ),
+                color: Theme.of(
+                  context,
+                ).textTheme.labelLarge!.color!.withValues(alpha: 0.5),
+                decoration: TextDecoration.underline,
+                decorationColor: Theme.of(
+                  context,
+                ).textTheme.labelLarge!.color!.withValues(alpha: 0.4),
+                fontFamily: sfPro,
+              ),
             ),
           ),
       ],

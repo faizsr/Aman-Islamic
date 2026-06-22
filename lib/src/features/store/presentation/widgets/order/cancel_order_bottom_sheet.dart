@@ -9,10 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CancelOrderBottomSheet extends StatelessWidget {
-  const CancelOrderBottomSheet({
-    super.key,
-    required this.order,
-  });
+  const CancelOrderBottomSheet({super.key, required this.order});
 
   final OrderModel order;
 
@@ -61,7 +58,7 @@ class CancelOrderBottomSheet extends StatelessWidget {
                   },
                 );
               }),
-            )
+            ),
           ],
         ),
       ),

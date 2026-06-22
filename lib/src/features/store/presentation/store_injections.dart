@@ -44,52 +44,32 @@ Future<void> initStoreInjections() async {
     ),
   );
   sl.registerLazySingleton<OrderRepository>(
-    () => OrderRepositoryImpl(
-      orderRemoteDataSource: sl(),
-    ),
+    () => OrderRepositoryImpl(orderRemoteDataSource: sl()),
   );
 
   // Usecase
   sl.registerLazySingleton(
     () => FetchAllProductsUsecase(productRepository: sl()),
   );
-  sl.registerLazySingleton(
-    () => FetchProductUsecase(productRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => AddToCartUsecase(productRepository: sl()),
-  );
+  sl.registerLazySingleton(() => FetchProductUsecase(productRepository: sl()));
+  sl.registerLazySingleton(() => AddToCartUsecase(productRepository: sl()));
   sl.registerLazySingleton(
     () => FetchAllCartItemsUsecase(productRepository: sl()),
   );
   sl.registerLazySingleton(
     () => UpdateQuantityUsecase(productRepository: sl()),
   );
-  sl.registerLazySingleton(
-    () => FetchAllAddressUsecase(orderRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => SaveAnOrderUsecase(orderRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => CartCheckoutUsecase(productRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => FetchAllOrdersUsecase(orderRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => FetchOrderByIdUsecase(orderRepository: sl()),
-  );
-  sl.registerLazySingleton(
-    () => CancelOrderUsecase(orderRepository: sl()),
-  );
+  sl.registerLazySingleton(() => FetchAllAddressUsecase(orderRepository: sl()));
+  sl.registerLazySingleton(() => SaveAnOrderUsecase(orderRepository: sl()));
+  sl.registerLazySingleton(() => CartCheckoutUsecase(productRepository: sl()));
+  sl.registerLazySingleton(() => FetchAllOrdersUsecase(orderRepository: sl()));
+  sl.registerLazySingleton(() => FetchOrderByIdUsecase(orderRepository: sl()));
+  sl.registerLazySingleton(() => CancelOrderUsecase(orderRepository: sl()));
   sl.registerLazySingleton(
     () => DeleteCartItemUsecase(productRepository: sl()),
   );
   sl.registerLazySingleton(
     () => FetchAllCategoriesUsecase(productRepository: sl()),
   );
-  sl.registerLazySingleton(
-    () => AddAddressUsecase(orderRepository: sl()),
-  );
+  sl.registerLazySingleton(() => AddAddressUsecase(orderRepository: sl()));
 }

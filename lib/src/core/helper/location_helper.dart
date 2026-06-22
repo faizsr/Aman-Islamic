@@ -16,7 +16,8 @@ String calculateDistance(double lat2, double lon2) {
 
   var dLat = _toRadians(lat2 - lat1);
   var dLon = _toRadians(lon2 - lon1);
-  var a = sin(dLat / 2) * sin(dLat / 2) +
+  var a =
+      sin(dLat / 2) * sin(dLat / 2) +
       cos(_toRadians(lat1)) *
           cos(_toRadians(lat2)) *
           sin(dLon / 2) *

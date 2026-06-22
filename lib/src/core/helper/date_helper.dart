@@ -5,8 +5,11 @@ import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz;
 
-String convertToLocalTime(String time, String sourceTimezone,
-    [String localTimezone = '']) {
+String convertToLocalTime(
+  String time,
+  String sourceTimezone, [
+  String localTimezone = '',
+]) {
   String timeStr = time.split(' ')[0];
 
   // Get local timezone
@@ -79,8 +82,13 @@ DateTime convertToDateTime(String prayerTime, [DailyPrayer? calendar]) {
 
 int getNextPrayerIndex(List<String> prayerTimes) {
   final now = DateTime.now();
-  final currentTime =
-      DateTime(now.year, now.month, now.day, now.hour, now.minute);
+  final currentTime = DateTime(
+    now.year,
+    now.month,
+    now.day,
+    now.hour,
+    now.minute,
+  );
 
   for (int i = 0; i < prayerTimes.length; i++) {
     if (prayerTimes[i].isEmpty) continue;

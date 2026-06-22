@@ -65,8 +65,8 @@ class ProductModel {
       sold: json['sold'] ?? 0,
       attributes: json['attributes'] != null
           ? (json['attributes'] as List)
-              .map((e) => AttributeModel.fromJson(e))
-              .toList()
+                .map((e) => AttributeModel.fromJson(e))
+                .toList()
           : [],
       category: CategoryModel.fromJson(json['category'] ?? {}),
       subcategory: json['subcategory'] is! String
@@ -82,38 +82,35 @@ class ProductModel {
   }
 
   Map<String, dynamic> toJson() => {
-        '_id': id,
-        'name': name,
-        'description': description,
-        'price': price,
-        'isOfferActive': isOfferActive,
-        'images': images,
-        'thumbnail': thumbnail,
-        'stock': stock,
-        'returnPolicy': returnPolicy,
-        'categoryId': categoryId,
-        'isActive': isActive,
-        'sold': sold,
-        'attributes': attributes.map((e) => e.toJson()).toList(),
-        'category': category?.toJson() ?? {},
-        'subcategory': subcategory?.toJson() ?? {},
-        'averageRating': averageRating,
-        'oneStar': oneStar,
-        'twoStar': twoStar,
-        'threeStar': threeStar,
-        'fourStar': fourStar,
-        'fiveStar': fiveStar,
-      };
+    '_id': id,
+    'name': name,
+    'description': description,
+    'price': price,
+    'isOfferActive': isOfferActive,
+    'images': images,
+    'thumbnail': thumbnail,
+    'stock': stock,
+    'returnPolicy': returnPolicy,
+    'categoryId': categoryId,
+    'isActive': isActive,
+    'sold': sold,
+    'attributes': attributes.map((e) => e.toJson()).toList(),
+    'category': category?.toJson() ?? {},
+    'subcategory': subcategory?.toJson() ?? {},
+    'averageRating': averageRating,
+    'oneStar': oneStar,
+    'twoStar': twoStar,
+    'threeStar': threeStar,
+    'fourStar': fourStar,
+    'fiveStar': fiveStar,
+  };
 }
 
 class AttributeModel {
   final String name;
   final List<String> values;
 
-  AttributeModel({
-    required this.name,
-    required this.values,
-  });
+  AttributeModel({required this.name, required this.values});
 
   factory AttributeModel.fromJson(Map<String, dynamic> json) {
     return AttributeModel(
@@ -122,8 +119,5 @@ class AttributeModel {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'name': name,
-        'values': values,
-      };
+  Map<String, dynamic> toJson() => {'name': name, 'values': values};
 }

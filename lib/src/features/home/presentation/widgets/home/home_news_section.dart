@@ -16,10 +16,7 @@ class HomeNewsSection extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
       children: [
-        Text(
-          'News and Updates',
-          style: AppTextstyles.subTitleLg,
-        ),
+        Text('News and Updates', style: AppTextstyles.subTitleLg),
         vSpace4,
         buildNewsMainTile(context),
         vSpace12,
@@ -61,30 +58,32 @@ class HomeNewsSection extends StatelessWidget {
             children: [
               Text(
                 'Lorem Ipsum dolor sit amet consectetuer Duis tellus.',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(fontFamily: sfPro),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(fontFamily: sfPro),
               ),
               vSpace4,
               Text(
                 'Lorem Ipsum dolor sit amet, conse...',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontFamily: sfPro,
-                    color: AppColors.darkGreen.withValues(alpha: 0.6)),
+                  fontFamily: sfPro,
+                  color: AppColors.darkGreen.withValues(alpha: 0.6),
+                ),
               ),
               vSpace4,
               Align(
                 alignment: Alignment.bottomRight,
                 child: Text(
                   '7 hours ago',
-                  style: AppTextstyles.extraSmall
-                      .copyWith(color: AppColors.darkGreen, fontFamily: sfPro),
+                  style: AppTextstyles.extraSmall.copyWith(
+                    color: AppColors.darkGreen,
+                    fontFamily: sfPro,
+                  ),
                 ),
-              )
+              ),
             ],
           ),
-        )
+        ),
       ],
     );
   }
@@ -106,10 +105,9 @@ class HomeNewsSection extends StatelessWidget {
           'Lorem Ipsum dolor sit amet, consectetuer adipiscingelit. Duis tellus.',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: Theme.of(context)
-              .textTheme
-              .titleMedium
-              ?.copyWith(fontFamily: sfPro),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontFamily: sfPro),
         ),
         vSpace2,
         Text(
@@ -117,9 +115,9 @@ class HomeNewsSection extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                fontFamily: sfPro,
-                color: AppColors.darkGreen.withValues(alpha: 0.6),
-              ),
+            fontFamily: sfPro,
+            color: AppColors.darkGreen.withValues(alpha: 0.6),
+          ),
         ),
       ],
     );

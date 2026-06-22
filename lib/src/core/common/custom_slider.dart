@@ -5,11 +5,7 @@ class CustomSlider extends StatefulWidget {
   final double value;
   final void Function(double)? onChanged;
 
-  const CustomSlider({
-    super.key,
-    required this.value,
-    required this.onChanged,
-  });
+  const CustomSlider({super.key, required this.value, required this.onChanged});
 
   @override
   State<CustomSlider> createState() => _CustomSliderState();
@@ -24,8 +20,9 @@ class _CustomSliderState extends State<CustomSlider> {
         padding: EdgeInsets.zero,
         activeTrackColor: AppColors.green,
         thumbColor: AppColors.green,
-        inactiveTrackColor:
-            Theme.of(context).colorScheme.outline.withValues(alpha: 0.1),
+        inactiveTrackColor: Theme.of(
+          context,
+        ).colorScheme.outline.withValues(alpha: 0.1),
         trackShape: RectangularSliderTrackShape(),
         thumbShape: RoundSliderThumbShape(enabledThumbRadius: 8),
         tickMarkShape: RoundSliderTickMarkShape(tickMarkRadius: 2),

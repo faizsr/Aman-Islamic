@@ -19,10 +19,9 @@ class HadithBookTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Get.toNamed(
-        AppRouterConstants.hadithChapters,
-        arguments: hadithBook,
-      ),
+      onTap: () {
+        Get.toNamed(AppRouterConstants.hadithChapters, arguments: hadithBook);
+      },
       child: Stack(
         children: [
           Positioned(
@@ -72,27 +71,24 @@ class HadithBookTile extends StatelessWidget {
                         'Written By: ${hadithBook.writerName}',
                         style: TextStyle(
                           fontSize: 12,
-                          color: Theme.of(context)
-                              .textTheme
-                              .labelLarge!
-                              .color!
-                              .withValues(alpha: 0.7),
+                          color: Theme.of(
+                            context,
+                          ).textTheme.labelLarge!.color!.withValues(alpha: 0.7),
                         ),
                       ),
                       const Spacer(),
                       Text(
                         'Chapters: ${hadithBook.chaptersCount}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontFamily: sfPro,
-                            color: Theme.of(context)
-                                .textTheme
-                                .labelLarge!
-                                .color!
-                                .withValues(alpha: 0.5)),
-                      )
+                          fontFamily: sfPro,
+                          color: Theme.of(
+                            context,
+                          ).textTheme.labelLarge!.color!.withValues(alpha: 0.5),
+                        ),
+                      ),
                     ],
                   ),
-                )
+                ),
               ],
             ),
           ),

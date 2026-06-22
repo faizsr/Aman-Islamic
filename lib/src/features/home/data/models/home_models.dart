@@ -5,47 +5,23 @@ class PrayerTestModel {
   final String icon;
   final PrayerNamesEnum name;
 
-  PrayerTestModel({
-    required this.icon,
-    required this.name,
-  });
+  PrayerTestModel({required this.icon, required this.name});
 }
 
 class ImanTestPointModel {
   final String icon;
   final String title;
 
-  ImanTestPointModel({
-    required this.icon,
-    required this.title,
-  });
+  ImanTestPointModel({required this.icon, required this.title});
 }
 
 List<PrayerTestModel> prayerDummyData = [
-  PrayerTestModel(
-    icon: AppIcons.fajr,
-    name: PrayerNamesEnum.fajr,
-  ),
-  PrayerTestModel(
-    icon: AppIcons.sunrise,
-    name: PrayerNamesEnum.sunrise,
-  ),
-  PrayerTestModel(
-    icon: AppIcons.dhuhr,
-    name: PrayerNamesEnum.dhuhr,
-  ),
-  PrayerTestModel(
-    icon: AppIcons.asr,
-    name: PrayerNamesEnum.asr,
-  ),
-  PrayerTestModel(
-    icon: AppIcons.maghrib,
-    name: PrayerNamesEnum.maghrib,
-  ),
-  PrayerTestModel(
-    icon: AppIcons.isha,
-    name: PrayerNamesEnum.isha,
-  ),
+  PrayerTestModel(icon: AppIcons.fajr, name: PrayerNamesEnum.fajr),
+  PrayerTestModel(icon: AppIcons.sunrise, name: PrayerNamesEnum.sunrise),
+  PrayerTestModel(icon: AppIcons.dhuhr, name: PrayerNamesEnum.dhuhr),
+  PrayerTestModel(icon: AppIcons.asr, name: PrayerNamesEnum.asr),
+  PrayerTestModel(icon: AppIcons.maghrib, name: PrayerNamesEnum.maghrib),
+  PrayerTestModel(icon: AppIcons.isha, name: PrayerNamesEnum.isha),
 ];
 
 List<ImanTestPointModel> imanPointDummyData = [
@@ -53,10 +29,7 @@ List<ImanTestPointModel> imanPointDummyData = [
     icon: AppIcons.prayerFilled2,
     title: 'Peforming \nprayers on time',
   ),
-  ImanTestPointModel(
-    icon: AppIcons.quranFilled2,
-    title: 'Reading the \nQuran',
-  ),
+  ImanTestPointModel(icon: AppIcons.quranFilled2, title: 'Reading the \nQuran'),
   ImanTestPointModel(
     icon: AppIcons.tasbih,
     title: 'Using the \nTasbih counters',

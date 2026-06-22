@@ -100,10 +100,7 @@ class AuthController extends GetxController {
     switch (result.message) {
       case ResponseTypeStatus.success:
         Get.offAllNamed(AppRouterConstants.main);
-        showCustomSnackbar(
-          content: 'Account Created',
-          type: SnackType.success,
-        );
+        showCustomSnackbar(content: 'Account Created', type: SnackType.success);
         loggedInStatus(true);
         String token = result.token;
         String refreshToken = result.refreshToken;
@@ -203,10 +200,10 @@ class AuthController extends GetxController {
 
       case ResponseTypeStatus.notVerified:
         user.token = result.token;
-        Get.toNamed(AppRouterConstants.verifyOtp, arguments: {
-          'user': user,
-          'otpType': OtpType.signIn,
-        });
+        Get.toNamed(
+          AppRouterConstants.verifyOtp,
+          arguments: {'user': user, 'otpType': OtpType.signIn},
+        );
         showCustomSnackbar(
           content: 'Please Verify to Continue',
           type: SnackType.failure,
@@ -222,10 +219,7 @@ class AuthController extends GetxController {
           type: SnackType.failure,
         );
       case ResponseTypeStatus.notExist:
-        showCustomSnackbar(
-          content: 'User Not Found',
-          type: SnackType.failure,
-        );
+        showCustomSnackbar(content: 'User Not Found', type: SnackType.failure);
       case ResponseTypeStatus.emailPassNotMatch:
         showCustomSnackbar(
           content: 'Invalid Credentials',
@@ -259,10 +253,7 @@ class AuthController extends GetxController {
         );
         fetchCurrentUser();
       case ResponseTypeStatus.notExist:
-        showCustomSnackbar(
-          content: 'User not found',
-          type: SnackType.failure,
-        );
+        showCustomSnackbar(content: 'User not found', type: SnackType.failure);
       case ResponseTypeStatus.error:
         showCustomSnackbar(
           content: 'Something went wrong. Please try again later',

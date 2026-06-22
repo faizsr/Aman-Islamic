@@ -27,14 +27,14 @@ class DuaModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'title': title,
-        'arabic': arabic,
-        'latin': latin,
-        'translation': translation,
-        'benefits': benefits,
-        'fawaid': benefits,
-        'source': source,
-      };
+    'title': title,
+    'arabic': arabic,
+    'latin': latin,
+    'translation': translation,
+    'benefits': benefits,
+    'fawaid': benefits,
+    'source': source,
+  };
 }
 
 enum DuaType {

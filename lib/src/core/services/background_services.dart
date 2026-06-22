@@ -13,11 +13,10 @@ Future<void> schedulePrayerNotifications() async {
   int id = 1;
   final localTimezone = sl<TimezoneHelper>().getTimezone();
 
-  final schedules = await compute(
-    _computeNotificationData,
-    {'calendar': calendar, 'timezone': localTimezone},
-    debugLabel: 'Schedule Noti Thread',
-  );
+  final schedules = await compute(_computeNotificationData, {
+    'calendar': calendar,
+    'timezone': localTimezone,
+  }, debugLabel: 'Schedule Noti Thread');
 
   for (var schedule in schedules) {
     notiService.scheduleNoti(
@@ -33,7 +32,8 @@ Future<void> schedulePrayerNotifications() async {
 }
 
 List<_ScheduleNotiData> _computeNotificationData(
-    Map<String, dynamic> inputData) {
+  Map<String, dynamic> inputData,
+) {
   final calendar = inputData['calendar'] as List<DailyPrayer>;
   final localTimezone = inputData['timezone'] as String;
   List<_ScheduleNotiData> schedules = [];
@@ -51,13 +51,15 @@ List<_ScheduleNotiData> _computeNotificationData(
       final localTime = convertToLocalTime(time, timezone, localTimezone);
       final dateTime = convertToDateTime(localTime, dailyPrayer);
       if (dateTime.isAfter(now)) {
-        schedules.add(_ScheduleNotiData(
-          id: schedules.length + 1,
-          title: 'Pray $key now! $localTime',
-          body: 'Perform Salah and record to earn rewards',
-          dateTime: dateTime,
-          fajr: key.toLowerCase() == 'fajr',
-        ));
+        schedules.add(
+          _ScheduleNotiData(
+            id: schedules.length + 1,
+            title: 'Pray $key now! $localTime',
+            body: 'Perform Salah and record to earn rewards',
+            dateTime: dateTime,
+            fajr: key.toLowerCase() == 'fajr',
+          ),
+        );
       }
     }
   }

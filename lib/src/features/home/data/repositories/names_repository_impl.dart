@@ -5,9 +5,7 @@ import 'package:aman_mobile/src/features/home/domain/repositories/names_reposito
 class NamesRepositoryImpl implements NamesRepository {
   final NamesLocalDataSource namesLocalDataSource;
 
-  NamesRepositoryImpl({
-    required this.namesLocalDataSource,
-  });
+  NamesRepositoryImpl({required this.namesLocalDataSource});
 
   @override
   List<NamesModel> fetchAll99NamesOfAllah() {

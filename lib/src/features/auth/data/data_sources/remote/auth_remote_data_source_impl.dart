@@ -33,10 +33,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final String url = '$baseUrl$register';
 
     try {
-      final response = await dio.post(
-        url,
-        data: user.toMap(),
-      );
+      final response = await dio.post(url, data: user.toMap());
 
       // ----- register success (sending otp) -----
       if (response.statusCode == 200) {
@@ -71,10 +68,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<AuthResponseModel> emailLogin({required UserModel user}) async {
     final String url = '$baseUrl$passwordLogin';
-    final body = {
-      'email': user.email,
-      'password': user.password,
-    };
+    final body = {'email': user.email, 'password': user.password};
 
     try {
       final response = await dio.post(url, data: body);
@@ -179,7 +173,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       final user = await googleSignIn.signIn();
       log('User: $user');
       if (user != null) {
-        log('Google Sign In Successfull $user ${await googleSignIn.isSignedIn()}');
+        log(
+          'Google Sign In Successfull $user ${await googleSignIn.isSignedIn()}',
+        );
 
         UserModel userModel = UserModel(
           name: user.displayName ?? '',
@@ -232,8 +228,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<AuthResponseModel> verfiyOtp(
-      {required UserModel user, required String type}) async {
+  Future<AuthResponseModel> verfiyOtp({
+    required UserModel user,
+    required String type,
+  }) async {
     final String url = '$baseUrl$otpPath';
     final body = {
       'otp': user.otp,
@@ -324,10 +322,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final body = {'email': user.email};
 
     try {
-      final response = await dio.post(
-        url,
-        data: body,
-      );
+      final response = await dio.post(url, data: body);
 
       // ----- verify success -----
       if (response.statusCode == 200) {
@@ -360,7 +355,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final String url = '$baseUrl$resetPass';
     final body = {
       'oldPassword': user.password,
-      'newPassword': user.newPassword
+      'newPassword': user.newPassword,
     };
 
     final token = await authLocalDataSource.getAccessToken();
@@ -379,7 +374,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
       // ----- change password success -----
       if (response.statusCode == 200) {
-        log('(if) Password changed successfully: ${response.statusCode} ${response.data}');
+        log(
+          '(if) Password changed successfully: ${response.statusCode} ${response.data}',
+        );
         return AuthResponseModel(message: ResponseTypeStatus.success);
       }
     } on DioException catch (e) {
@@ -431,7 +428,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         return user;
       }
     } on DioException catch (e) {
-      log('Dio exception on fetching current user data: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on fetching current user data: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on fetching current user data: $e');
     }

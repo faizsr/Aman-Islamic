@@ -16,9 +16,6 @@ class JuzModel {
   });
 
   factory JuzModel.fromJson(Map<String, dynamic> json) {
-    return JuzModel(
-      surah: json['surah'],
-      ayah: json['ayah'],
-    );
+    return JuzModel(surah: json['surah'], ayah: json['ayah']);
   }
 }

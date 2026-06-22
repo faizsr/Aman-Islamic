@@ -47,10 +47,9 @@ class AuthTextField extends StatelessWidget {
           if (label.isNotEmpty) ...[
             Text(
               label,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: labelColor ?? AppColors.white),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: labelColor ?? AppColors.white,
+              ),
             ),
             vSpace8,
           ],
@@ -61,17 +60,15 @@ class AuthTextField extends StatelessWidget {
             controller: controller,
             onTapOutside: (event) =>
                 FocusManager.instance.primaryFocus?.unfocus(),
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(color: labelColor ?? AppColors.white),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: labelColor ?? AppColors.white,
+            ),
             maxLines: maxLines,
             decoration: InputDecoration(
               hintText: hintText,
-              hintStyle: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColors.lightGreen),
+              hintStyle: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.lightGreen),
               errorStyle: Theme.of(context).textTheme.bodySmall,
               suffixIcon: enableSuffix
                   ? KTextButton(

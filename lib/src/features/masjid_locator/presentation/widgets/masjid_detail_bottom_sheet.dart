@@ -11,10 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MasjidDetailBottomSheet extends StatelessWidget {
-  const MasjidDetailBottomSheet({
-    super.key,
-    required this.mosque,
-  });
+  const MasjidDetailBottomSheet({super.key, required this.mosque});
 
   final MosqueModel mosque;
 
@@ -46,7 +43,7 @@ class MasjidDetailBottomSheet extends StatelessWidget {
                   title: 'Road Distance',
                   distance: '${masjidCtlr.roadDistance.value} km',
                 );
-              })
+              }),
             ],
           ),
           vSpace16,
@@ -62,7 +59,7 @@ class MasjidDetailBottomSheet extends StatelessWidget {
                 masjidCtlr.openGoogleMaps(mosque);
               },
             ),
-          )
+          ),
         ],
       ),
     );
@@ -83,19 +80,15 @@ class MasjidDetailBottomSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
             vSpace2,
             Text(
               distance,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context)
-                      .textTheme
-                      .labelLarge!
-                      .color!
-                      .withValues(alpha: 0.6)),
+                color: Theme.of(
+                  context,
+                ).textTheme.labelLarge!.color!.withValues(alpha: 0.6),
+              ),
             ),
           ],
         ),

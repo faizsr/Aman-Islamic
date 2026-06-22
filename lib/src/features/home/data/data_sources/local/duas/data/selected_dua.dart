@@ -10,7 +10,7 @@ final essentialDuas = [
     "notes": null,
     "fawaid":
         "This dua is the dua most often said by the Prophet shallallahu 'alaihi wa sallam, as told by sahaba Anas bin Malik radhiallahu anhu.",
-    "source": "QS. Al-Baqarah: 201, al-Bukhari: 6389, HR. Muslim: 2690"
+    "source": "QS. Al-Baqarah: 201, al-Bukhari: 6389, HR. Muslim: 2690",
   },
   {
     "title": "Dua To Make Heart Firm Upon Deen #1",
@@ -21,7 +21,7 @@ final essentialDuas = [
     "notes": null,
     "fawaid":
         "A person's heart is between the fingers of Allah ta'ala, and He turns it back and forth according to his will. So, it is appropriate for someone to always ask that Allah will set their heart on goodness, and always be istiqamah in the truth.",
-    "source": "HR. at-Tirmidzi, No. 3522 and Ahmad, 6: 315"
+    "source": "HR. at-Tirmidzi, No. 3522 and Ahmad, 6: 315",
   },
   {
     "title": "Dua To Make Heart Firm Upon Deen #2",
@@ -33,7 +33,7 @@ final essentialDuas = [
     "notes": null,
     "fawaid":
         "A person's heart is between the fingers of Allah ta'ala, and He turns it back and forth according to his will. So, it is appropriate for someone to always ask that Allah will set their heart on goodness, and always be istiqamah in the truth.",
-    "source": "HR. Muslim No. 2654"
+    "source": "HR. Muslim No. 2654",
   },
   {
     "title": "Dua To Make Heart Firm Upon Deen #3",
@@ -44,7 +44,7 @@ final essentialDuas = [
     "notes": null,
     "fawaid":
         "A person's heart is between the fingers of Allah ta'ala, and He turns it back and forth according to his will. So, it is appropriate for someone to always ask that Allah will set their heart on goodness, and always be istiqamah in the truth.",
-    "source": "QS. Ali Imran: 8"
+    "source": "QS. Ali Imran: 8",
   },
   {
     "title": "Dua To Seek Refuge Against The Loss Of Pleasure",
@@ -57,7 +57,7 @@ final essentialDuas = [
     "notes": null,
     "fawaid":
         "The pleasures of being present at this time are very likely to be lost, the health of our souls and bodies in a blink of an eye can turn into illness, and only Allah can prevent that from happening.",
-    "source": "HR. Muslim No. 2739"
+    "source": "HR. Muslim No. 2739",
   },
   {
     "title": "Dua To Resist Affliction",
@@ -70,7 +70,7 @@ final essentialDuas = [
     "notes": null,
     "fawaid":
         "Taking refuge from the provisions of fate that have a bad impact, does not contradict the attitude of being pleased with the provisions of the destiny of Allah azza wa jalla. Because asking for protection from the provision of Allah's destiny. Allah azza wa jalla could have predestined a disaster for someone, but Allah azza wa jalla also predestined that if he prays, Allah will remove the disaster.",
-    "source": "HR. al-Bukhari: 6616, Muslim: 2707"
+    "source": "HR. al-Bukhari: 6616, Muslim: 2707",
   },
   {
     "title":
@@ -84,7 +84,7 @@ final essentialDuas = [
     "notes": null,
     "fawaid":
         "A noble sahaba, Abu Umamah, who narrated this hadith, said: after I practiced this prayer, Allah completely removed my confusion and gave me the ability to pay off debts.",
-    "source": "HR. Abu Dawud No. 1555"
+    "source": "HR. Abu Dawud No. 1555",
   },
   {
     "title": "Dua When Getting Good News",
@@ -95,6 +95,6 @@ final essentialDuas = [
     "fawaid":
         "Aisha radhiyallahu 'anha said, Rasulullah shallallahu 'alaihi wa sallam when he saw something he liked, he read the sentence above.",
     "source":
-        "HR. Ibnu Majah in the Sunnan, No. 3803 and al-Hakim in al-Mustadrak (1/499)"
-  }
+        "HR. Ibnu Majah in the Sunnan, No. 3803 and al-Hakim in al-Mustadrak (1/499)",
+  },
 ];

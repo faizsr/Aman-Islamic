@@ -10,10 +10,7 @@ import 'package:get/get.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
 class DuaListTile extends StatelessWidget {
-  const DuaListTile({
-    super.key,
-    required this.index,
-  });
+  const DuaListTile({super.key, required this.index});
 
   final int index;
 
@@ -59,15 +56,17 @@ class DuaListTile extends StatelessWidget {
                   children: [
                     Text(
                       duaTitles[index],
-                      style:
-                          AppTextstyles.subTitlemd.copyWith(fontFamily: sfPro),
+                      style: AppTextstyles.subTitlemd.copyWith(
+                        fontFamily: sfPro,
+                      ),
                     ),
                     const Spacer(),
                     Text(
                       '${duasLength[index]} chapters',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.black.withValues(alpha: 0.6),
-                          fontFamily: sfPro),
+                        color: AppColors.black.withValues(alpha: 0.6),
+                        fontFamily: sfPro,
+                      ),
                     ),
                   ],
                 ),

@@ -50,16 +50,19 @@ class CalendarDateSwitcher extends StatelessWidget {
       onTap: () => Get.toNamed(AppRouterConstants.calendar),
       child: Text(
         '${hijri.day} ${hijri.month['en'] ?? ''} ${hijri.year} ${hijri.designation['abbreviated'] ?? ''}',
-        style: Theme.of(context)
-            .textTheme
-            .labelLarge
-            ?.copyWith(color: AppColors.white, fontFamily: lexendDeca),
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          color: AppColors.white,
+          fontFamily: lexendDeca,
+        ),
       ),
     );
   }
 
-  GestureDetector buildTodayBtn(PrayerTimesController prayerTimesCtlr,
-      bool isToday, BuildContext context) {
+  GestureDetector buildTodayBtn(
+    PrayerTimesController prayerTimesCtlr,
+    bool isToday,
+    BuildContext context,
+  ) {
     return GestureDetector(
       onTap: !isToday ? () => prayerTimesCtlr.getTodaysCalendar(true) : null,
       child: AnimatedContainer(
@@ -72,11 +75,11 @@ class CalendarDateSwitcher extends StatelessWidget {
         child: Text(
           'Today',
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: !isToday
-                    ? AppColors.white.withValues(alpha: 0.8)
-                    : AppColors.black,
-                fontFamily: lexendDeca,
-              ),
+            color: !isToday
+                ? AppColors.white.withValues(alpha: 0.8)
+                : AppColors.black,
+            fontFamily: lexendDeca,
+          ),
         ),
       ),
     );

@@ -7,13 +7,13 @@ final hajjAndUmrahData = {
       "Wuquf at Arafah - Standing at Arafat",
       "Tawaf Al-Ifadah - Circumambulation of the Kaaba",
       "Sa'i - Walking between Safa and Marwah",
-      "Rami al-Jamarat - Stoning of the devil"
+      "Rami al-Jamarat - Stoning of the devil",
     ],
     "types_of_hajj": {
       "Hajj al-Ifrad": "Performing only Hajj without Umrah.",
       "Hajj al-Qiran": "Combining Hajj and Umrah together with one Ihram.",
       "Hajj al-Tamattu":
-          "Performing Umrah first, then exiting Ihram and re-entering for Hajj."
+          "Performing Umrah first, then exiting Ihram and re-entering for Hajj.",
     },
     "important_locations": {
       "Kaaba": "The sacred house of Allah in Masjid al-Haram, Mecca.",
@@ -21,7 +21,7 @@ final hajjAndUmrahData = {
       "Arafat":
           "The place of standing, a crucial Hajj ritual on the 9th of Dhul-Hijjah.",
       "Muzdalifah":
-          "Where pilgrims stay the night and collect pebbles for Jamarat."
+          "Where pilgrims stay the night and collect pebbles for Jamarat.",
     },
     "step_by_step_guide": [
       "Enter Ihram and make intention for Hajj.",
@@ -35,8 +35,8 @@ final hajjAndUmrahData = {
       "Shave or trim hair.",
       "Perform Tawaf Al-Ifadah.",
       "Stay in Mina for three days and complete stoning.",
-      "Perform the farewell Tawaf before leaving Mecca."
-    ]
+      "Perform the farewell Tawaf before leaving Mecca.",
+    ],
   },
   "umrah_knowledge": {
     "introduction":
@@ -45,7 +45,7 @@ final hajjAndUmrahData = {
       "Ihram - Entering the sacred state of purity",
       "Tawaf - Circumambulation of the Kaaba",
       "Sa'i - Walking between Safa and Marwah",
-      "Halq or Taqsir - Shaving or trimming the hair"
+      "Halq or Taqsir - Shaving or trimming the hair",
     ],
     "step_by_step_guide": [
       "Enter Ihram and make intention for Umrah.",
@@ -55,7 +55,7 @@ final hajjAndUmrahData = {
       "Drink Zamzam water.",
       "Perform Sa'i between Safa and Marwah.",
       "Shave or trim hair to exit Ihram.",
-      "Umrah is now complete."
-    ]
-  }
+      "Umrah is now complete.",
+    ],
+  },
 };

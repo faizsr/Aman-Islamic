@@ -10,7 +10,7 @@ class KRadioListTile<T> extends StatelessWidget {
     required this.value,
     required this.groupValue,
     this.border = false,
-    this.onChanged,
+    required this.onChanged,
   });
 
   final String title;
@@ -18,7 +18,7 @@ class KRadioListTile<T> extends StatelessWidget {
   final dynamic value;
   final dynamic groupValue;
   final bool border;
-  final void Function(T?)? onChanged;
+  final void Function(T?) onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -35,35 +35,39 @@ class KRadioListTile<T> extends StatelessWidget {
           splashColor: AppColors.transparent,
           highlightColor: AppColors.transparent,
         ),
-        child: RadioListTile<T>(
-          activeColor: AppColors.green,
-          contentPadding: EdgeInsets.zero,
-          controlAffinity: ListTileControlAffinity.leading,
-          title: Text(
-            title,
-            style: Theme.of(context)
-                .textTheme
-                .bodyMedium
-                ?.copyWith(fontFamily: sfPro),
-          ),
-          subtitle: subTitle.isNotEmpty
-              ? Text(
-                  subTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontFamily: sfPro, color: AppColors.lightGreen),
-                )
-              : null,
-          value: value,
+        child: RadioGroup<T>(
           groupValue: groupValue,
           onChanged: onChanged,
-          splashRadius: 0,
-          visualDensity: const VisualDensity(
-            horizontal: VisualDensity.minimumDensity,
-            vertical: VisualDensity.minimumDensity,
+          child: RadioListTile<T>(
+            activeColor: AppColors.green,
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            title: Text(
+              title,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontFamily: sfPro),
+            ),
+            subtitle: subTitle.isNotEmpty
+                ? Text(
+                    subTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontFamily: sfPro,
+                      color: AppColors.lightGreen,
+                    ),
+                  )
+                : null,
+            value: value,
+
+            splashRadius: 0,
+            visualDensity: const VisualDensity(
+              horizontal: VisualDensity.minimumDensity,
+              vertical: VisualDensity.minimumDensity,
+            ),
+            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
       ),
     );

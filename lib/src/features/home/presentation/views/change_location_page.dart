@@ -56,10 +56,7 @@ class _ChangeLocationPageState extends State<ChangeLocationPage> {
                     child: Column(
                       spacing: 16,
                       children: [
-                        KSearchField(
-                          autofocus: false,
-                          onChanged: onSearch,
-                        ),
+                        KSearchField(autofocus: false, onChanged: onSearch),
                         buildCurrentLocationTile(context),
                       ],
                     ),
@@ -117,10 +114,9 @@ class _ChangeLocationPageState extends State<ChangeLocationPage> {
       padding: const EdgeInsets.fromLTRB(12, 8, 0, 8),
       child: Text(
         'Search Results',
-        style: Theme.of(context)
-            .textTheme
-            .bodyMedium
-            ?.copyWith(color: AppColors.lightGreen),
+        style: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.copyWith(color: AppColors.lightGreen),
       ),
     );
   }
@@ -147,7 +143,7 @@ class _ChangeLocationPageState extends State<ChangeLocationPage> {
             location.locality,
             location.district,
             location.region,
-            location.country
+            location.country,
           ].where((e) => e.isNotEmpty).join(', ');
 
           return buildResultTile(title, subtitle, context, location);
@@ -173,18 +169,14 @@ class _ChangeLocationPageState extends State<ChangeLocationPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
+            Text(title, style: Theme.of(context).textTheme.labelLarge),
             vSpace2,
             Text(
               subtitle,
               maxLines: 1,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: AppColors.lightGreen),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.lightGreen),
             ),
           ],
         ),

@@ -16,10 +16,7 @@ import 'package:get/get.dart';
 class CartTile extends StatelessWidget {
   final CartModel product;
 
-  const CartTile({
-    super.key,
-    required this.product,
-  });
+  const CartTile({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
@@ -64,10 +61,9 @@ class CartTile extends StatelessWidget {
               product.productName,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelLarge
-                  ?.copyWith(fontFamily: sfPro),
+              style: Theme.of(
+                context,
+              ).textTheme.labelLarge?.copyWith(fontFamily: sfPro),
             ),
           ),
           vSpace20,

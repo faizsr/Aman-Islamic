@@ -96,11 +96,12 @@ class HomeController extends GetxController {
       distanceFilter: _significantDistanceThreshold,
     );
 
-    _positionStreamSubscription = Geolocator.getPositionStream(
-      locationSettings: locationSettings,
-    ).listen((Position position) {
-      _handleLocationUpdate(position);
-    });
+    _positionStreamSubscription =
+        Geolocator.getPositionStream(locationSettings: locationSettings).listen(
+          (Position position) {
+            _handleLocationUpdate(position);
+          },
+        );
   }
 
   void _handleLocationUpdate(Position newPosition) {
@@ -234,8 +235,10 @@ class HomeController extends GetxController {
   Future<void> fetchNearestMosque() async {
     log('Fetching nearby: ${longitude.value} ${latitude.value}');
     mosqueLoading(true);
-    final result =
-        await fetchNearestMosqueUsecase.call(longitude.value, latitude.value);
+    final result = await fetchNearestMosqueUsecase.call(
+      longitude.value,
+      latitude.value,
+    );
     if (result != null) nearestMosque.value = result;
     mosqueLoading(false);
   }

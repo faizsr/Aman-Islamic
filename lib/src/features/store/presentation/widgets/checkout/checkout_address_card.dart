@@ -72,9 +72,9 @@ class _CheckoutAddressCardState extends State<CheckoutAddressCard> {
                     validator: InputValidator.phone,
                     borderColor: AppColors.green.withValues(alpha: 0.2),
                   ),
-                )
+                ),
               ],
-            )
+            ),
           ],
         );
       }
@@ -111,8 +111,9 @@ class _CheckoutAddressCardState extends State<CheckoutAddressCard> {
   Widget buildTitle(bool isEmtpy) {
     return Text(
       'DELIVERY ADDRESS',
-      style:
-          Theme.of(context).textTheme.labelMedium?.copyWith(fontFamily: sfPro),
+      style: Theme.of(
+        context,
+      ).textTheme.labelMedium?.copyWith(fontFamily: sfPro),
     );
   }
 }

@@ -120,7 +120,7 @@ class _QuranSurahPageState extends State<QuranSurahPage> {
           icon: AppIcons.settings,
           color: Theme.of(context).textTheme.labelLarge!.color,
           onPressed: () => Get.toNamed(AppRouterConstants.quranSettings),
-        )
+        ),
       ],
     );
   }
