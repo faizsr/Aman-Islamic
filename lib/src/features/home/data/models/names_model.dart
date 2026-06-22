@@ -24,10 +24,10 @@ class NamesModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'transliteration': transliteration,
-        'number': number,
-        'meaning': meaning,
-        'desc': desc,
-      };
+    'name': name,
+    'transliteration': transliteration,
+    'number': number,
+    'meaning': meaning,
+    'desc': desc,
+  };
 }

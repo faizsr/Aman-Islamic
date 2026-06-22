@@ -57,20 +57,20 @@ class RewardCalendarModel {
   }
 
   Map<String, dynamic> toJson() => {
-        'isFasting': isFasting,
-        'isRamadan': isRamadan,
-        'sunnah': sunnah,
-        'quran': quran,
-        'hadith': hadith,
-        'hajj': hajj,
-        'tasbih': tasbih,
-        'fajr': fajr,
-        'dhuhr': dhuhr,
-        'asr': asr,
-        'maghrib': maghrib,
-        'isha': isha,
-        'startDate': startDate,
-        'endDate': endDate,
-        'createdAt': createdAt,
-      };
+    'isFasting': isFasting,
+    'isRamadan': isRamadan,
+    'sunnah': sunnah,
+    'quran': quran,
+    'hadith': hadith,
+    'hajj': hajj,
+    'tasbih': tasbih,
+    'fajr': fajr,
+    'dhuhr': dhuhr,
+    'asr': asr,
+    'maghrib': maghrib,
+    'isha': isha,
+    'startDate': startDate,
+    'endDate': endDate,
+    'createdAt': createdAt,
+  };
 }

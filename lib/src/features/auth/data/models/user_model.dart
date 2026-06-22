@@ -34,8 +34,9 @@ class UserModel {
       email: json['email'],
       phone: json['phone'] ?? '',
       profileUrl: json['photo'] ?? '',
-      createdAt:
-          DateTime.parse(json['createdAt'] ?? DateTime.now().toIso8601String()),
+      createdAt: DateTime.parse(
+        json['createdAt'] ?? DateTime.now().toIso8601String(),
+      ),
     );
   }
 

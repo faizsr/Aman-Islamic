@@ -54,9 +54,7 @@ class KTextButton extends StatelessWidget {
         backgroundColor: bgColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius),
-          side: BorderSide(
-            color: borderColor ?? AppColors.transparent,
-          ),
+          side: BorderSide(color: borderColor ?? AppColors.transparent),
         ),
         alignment: alignment,
         iconAlignment: iconAlignment,
@@ -67,15 +65,15 @@ class KTextButton extends StatelessWidget {
       onPressed: onPressed,
       label: isLoading
           ? Platform.isAndroid
-              ? SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    color: AppColors.white,
-                    strokeWidth: 1,
-                  ),
-                )
-              : CupertinoActivityIndicator(color: AppColors.white)
+                ? SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(
+                      color: AppColors.white,
+                      strokeWidth: 1,
+                    ),
+                  )
+                : CupertinoActivityIndicator(color: AppColors.white)
           : Text(
               label,
               maxLines: 1,
@@ -85,19 +83,22 @@ class KTextButton extends StatelessWidget {
                       fontFamily: sfPro,
                       color: iconColor ?? AppColors.white,
                       decorationColor: iconColor ?? AppColors.white,
-                      decoration: decoration)
+                      decoration: decoration,
+                    )
                   : labelSmall
-                      ? Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontFamily: sfPro,
-                          color: iconColor ?? AppColors.white,
-                          decorationColor: iconColor ?? AppColors.white,
-                          decoration: decoration)
-                      : Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontFamily: sfPro,
-                          color: iconColor ?? AppColors.white,
-                          decorationColor: iconColor ?? AppColors.white,
-                          fontWeight: labelWeight,
-                          decoration: decoration),
+                  ? Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontFamily: sfPro,
+                      color: iconColor ?? AppColors.white,
+                      decorationColor: iconColor ?? AppColors.white,
+                      decoration: decoration,
+                    )
+                  : Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontFamily: sfPro,
+                      color: iconColor ?? AppColors.white,
+                      decorationColor: iconColor ?? AppColors.white,
+                      fontWeight: labelWeight,
+                      decoration: decoration,
+                    ),
             ),
     );
   }

@@ -43,8 +43,9 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
 
       if (response.statusCode == 200) {
         final data = response.data['chapters'] as List;
-        final chapters =
-            data.map((e) => HadithChapterModel.fromJson(e)).toList();
+        final chapters = data
+            .map((e) => HadithChapterModel.fromJson(e))
+            .toList();
         return chapters;
       }
     } catch (e) {
@@ -63,7 +64,7 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
         queryParameters: {
           'book': book,
           'chapter': chapter,
-          'apiKey': ApiConstants.hadithApiKey
+          'apiKey': ApiConstants.hadithApiKey,
         },
       );
 
@@ -87,19 +88,21 @@ class HadithRemoteDataSourceImpl implements HadithRemoteDataSource {
         url,
         queryParameters: {
           'hadithNumber': number,
-          'apiKey': ApiConstants.hadithApiKey
+          'apiKey': ApiConstants.hadithApiKey,
         },
       );
 
       if (response.statusCode == 200) {
         final data = response.data['hadiths']['data'] as List;
         final hadiths = data.map((e) => HadithModel.fromJson(e)).toList();
-        final filtered =
-            hadiths.where((h) => h.hadithEn.trim().isNotEmpty).toList();
+        final filtered = hadiths
+            .where((h) => h.hadithEn.trim().isNotEmpty)
+            .toList();
 
         if (filtered.isNotEmpty) {
-          filtered
-              .sort((a, b) => a.hadithEn.length.compareTo(b.hadithEn.length));
+          filtered.sort(
+            (a, b) => a.hadithEn.length.compareTo(b.hadithEn.length),
+          );
           return filtered.first;
         }
       }

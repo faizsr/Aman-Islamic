@@ -6,7 +6,7 @@ class AddToCalendarUsecase {
 
   AddToCalendarUsecase({required this.rewardRepository});
 
-  Future<RewardCalendarModel?> call(Map<String,dynamic> requestData) {
+  Future<RewardCalendarModel?> call(Map<String, dynamic> requestData) {
     return rewardRepository.addToCalendar(requestData);
   }
 }

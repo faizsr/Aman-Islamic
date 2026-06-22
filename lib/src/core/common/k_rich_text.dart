@@ -54,8 +54,9 @@ class KRichText extends StatelessWidget {
                 recognizer: TapGestureRecognizer()..onTap = onTap,
                 style: TextStyle(
                   color: text2Color ?? AppColors.white,
-                  decoration:
-                      disableUnderline ? null : TextDecoration.underline,
+                  decoration: disableUnderline
+                      ? null
+                      : TextDecoration.underline,
                   decorationColor: text2Color ?? AppColors.white,
                 ),
               ),

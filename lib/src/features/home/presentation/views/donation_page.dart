@@ -27,7 +27,7 @@ class DonationPage extends StatelessWidget {
                 vSpace40,
                 vSpace20,
                 buildMessageCard(context),
-                buildAccountDetailsCard(w, context)
+                buildAccountDetailsCard(w, context),
               ],
             ),
           ),
@@ -92,10 +92,7 @@ class DonationPage extends StatelessWidget {
           vSpace4,
           const Text(
             "ظِلُّ الْمُؤْمِنِ يَوْمَ الْقِيَامَةِ صَدَقَتُهُ. مُحَمَّدﷺ",
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
           ),
           vSpace2,
           Text(
@@ -112,10 +109,7 @@ class DonationPage extends StatelessWidget {
   SizedBox buildAppbar() {
     return SizedBox(
       height: kToolbarHeight,
-      child: CustomAppbar(
-        title: 'Donate',
-        bgColor: AppColors.transparent,
-      ),
+      child: CustomAppbar(title: 'Donate', bgColor: AppColors.transparent),
     );
   }
 

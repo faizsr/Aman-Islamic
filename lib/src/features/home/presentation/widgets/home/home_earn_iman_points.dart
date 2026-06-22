@@ -35,7 +35,8 @@ class HomeEarnImanPoints extends StatelessWidget {
             subTitleStyle != null
                 ? 'How to Earn Iman Points?'
                 : 'Earn Iman Points',
-            style: subTitleStyle ??
+            style:
+                subTitleStyle ??
                 AppTextstyles.subTitlemd.copyWith(
                   color: Theme.of(context).colorScheme.onPrimary,
                   height: 1,
@@ -49,15 +50,12 @@ class HomeEarnImanPoints extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           child: Wrap(
             spacing: 8,
-            children: List.generate(
-              5,
-              (index) {
-                var imanPointModel = imanPointDummyData[index];
-                return buildCard(w, imanPointModel, context);
-              },
-            ),
+            children: List.generate(5, (index) {
+              var imanPointModel = imanPointDummyData[index];
+              return buildCard(w, imanPointModel, context);
+            }),
           ),
-        )
+        ),
       ],
     );
   }
@@ -84,10 +82,7 @@ class HomeEarnImanPoints extends StatelessWidget {
                 angle: 2.0,
                 child: Opacity(
                   opacity: 0.5,
-                  child: Image.asset(
-                    AppAssets.artBoard,
-                    fit: BoxFit.cover,
-                  ),
+                  child: Image.asset(AppAssets.artBoard, fit: BoxFit.cover),
                 ),
               ),
             ),
@@ -104,10 +99,9 @@ class HomeEarnImanPoints extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodySmall
-                      ?.copyWith(color: AppColors.white),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: AppColors.white),
                 ),
                 vSpace12,
                 SizedBox(
@@ -121,7 +115,7 @@ class HomeEarnImanPoints extends StatelessWidget {
                       Get.toNamed(AppRouterConstants.dailyChecklist);
                     },
                   ),
-                )
+                ),
               ],
             ),
           ),

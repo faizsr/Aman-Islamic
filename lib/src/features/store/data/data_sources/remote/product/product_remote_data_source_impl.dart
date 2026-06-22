@@ -20,7 +20,8 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
 
   @override
   Future<List<ProductModel>> fetchAllProducts(
-      Map<String, dynamic> queries) async {
+    Map<String, dynamic> queries,
+  ) async {
     final url = '$baseUrl$products';
     Map<String, dynamic> query = {'limit': 6};
 
@@ -47,7 +48,9 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
         return products;
       }
     } on DioException catch (e) {
-      log('Error in products fetching: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Error in products fetching: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Error in products fetching: $e');
     }
@@ -66,7 +69,9 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
         return product;
       }
     } on DioException catch (e) {
-      log('Error in product fetching: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Error in product fetching: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Error in product fetching: $e');
     }
@@ -90,15 +95,13 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       final response = await dio.get(url);
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'] as List;
-        final categories = data
-            .map(
-              (e) => CategoryModel.fromJson(e),
-            )
-            .toList();
+        final categories = data.map((e) => CategoryModel.fromJson(e)).toList();
         return categories;
       }
     } on DioException catch (e) {
-      log('Dio exception on getting categories: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on getting categories: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on getting categories: $e');
     }

@@ -120,19 +120,15 @@ class _OrderDetailPageState extends State<OrderDetailPage>
           Text(
             'DELIVERY ADDRESS:',
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: Get.isDarkMode
-                      ? AppColors.white.withValues(alpha: 0.8)
-                      : AppColors.black.withValues(alpha: 0.6),
-                ),
+              color: Get.isDarkMode
+                  ? AppColors.white.withValues(alpha: 0.8)
+                  : AppColors.black.withValues(alpha: 0.6),
+            ),
           ),
           vSpace8,
-          Text(
-            '${newOrder?.address?.name}, ${newOrder?.address?.phone}',
-          ),
+          Text('${newOrder?.address?.name}, ${newOrder?.address?.phone}'),
           vSpace2,
-          Text(
-            '${newOrder?.address?.address}, ${newOrder?.address?.pin}',
-          ),
+          Text('${newOrder?.address?.address}, ${newOrder?.address?.pin}'),
         ],
       ),
     );

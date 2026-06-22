@@ -7,7 +7,9 @@ class SaveAnOrderUsecase {
   SaveAnOrderUsecase({required this.orderRepository});
 
   Future<ResponseTypeStatus> call(
-      String addressId, String paymentMethod) async {
+    String addressId,
+    String paymentMethod,
+  ) async {
     return await orderRepository.saveAnOrder(addressId, paymentMethod);
   }
 }

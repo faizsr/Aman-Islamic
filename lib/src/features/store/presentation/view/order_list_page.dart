@@ -46,45 +46,43 @@ class _OrderListPageState extends State<OrderListPage> {
         body: isLoading
             ? KCircularLoading()
             : orderCtlr.orders.isEmpty
-                ? Center(child: Text('No orders found'))
-                : ListView.separated(
-                    itemCount: orderCtlr.orders.length,
-                    separatorBuilder: (context, index) => vSpace20,
-                    padding: EdgeInsets.only(bottom: 16),
-                    itemBuilder: (context, index) {
-                      bool isSameDate = true;
-                      final order = orderCtlr.orders[index];
-                      final now = DateTime.now();
-                      final DateTime date = order.createdAt ?? now;
-                      if (index == 0) {
-                        isSameDate = false;
-                      } else {
-                        final DateTime prevDate =
-                            orderCtlr.orders[index - 1].createdAt ?? now;
-                        isSameDate = date.isAtSameMomentAs(prevDate);
-                      }
-                      if (index == 0 || !(isSameDate)) {
-                        return Column(
-                          children: [
-                            Container(
-                              padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                color:
-                                    AppColors.lightGreen.withValues(alpha: 0.1),
-                              ),
-                              child:
-                                  Text(DateFormat('dd-MM-yyyy').format(date)),
-                            ),
-                            vSpace16,
-                            OrderCard(order: order),
-                          ],
-                        );
-                      } else {
-                        return OrderCard(order: order);
-                      }
-                    },
-                  ),
+            ? Center(child: Text('No orders found'))
+            : ListView.separated(
+                itemCount: orderCtlr.orders.length,
+                separatorBuilder: (context, index) => vSpace20,
+                padding: EdgeInsets.only(bottom: 16),
+                itemBuilder: (context, index) {
+                  bool isSameDate = true;
+                  final order = orderCtlr.orders[index];
+                  final now = DateTime.now();
+                  final DateTime date = order.createdAt ?? now;
+                  if (index == 0) {
+                    isSameDate = false;
+                  } else {
+                    final DateTime prevDate =
+                        orderCtlr.orders[index - 1].createdAt ?? now;
+                    isSameDate = date.isAtSameMomentAs(prevDate);
+                  }
+                  if (index == 0 || !(isSameDate)) {
+                    return Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: AppColors.lightGreen.withValues(alpha: 0.1),
+                          ),
+                          child: Text(DateFormat('dd-MM-yyyy').format(date)),
+                        ),
+                        vSpace16,
+                        OrderCard(order: order),
+                      ],
+                    );
+                  } else {
+                    return OrderCard(order: order);
+                  }
+                },
+              ),
       );
     });
   }

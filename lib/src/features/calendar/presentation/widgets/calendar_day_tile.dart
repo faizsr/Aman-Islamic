@@ -61,8 +61,8 @@ class _CalendarDayTileState extends State<CalendarDayTile> {
               color: widget.isSelected && widget.isToday
                   ? AppColors.lightGreen.withValues(alpha: 0.2)
                   : widget.isSelected
-                      ? AppColors.lightGreen.withValues(alpha: 0.2)
-                      : null,
+                  ? AppColors.lightGreen.withValues(alpha: 0.2)
+                  : null,
               border: widget.isToday ? Border.all(color: AppColors.teal) : null,
             ),
             child: Column(
@@ -71,18 +71,18 @@ class _CalendarDayTileState extends State<CalendarDayTile> {
                 Text(
                   widget.day.date!.gregorian.day,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: widget.isBgDark ? AppColors.white : null),
+                    color: widget.isBgDark ? AppColors.white : null,
+                  ),
                 ),
                 Text(
                   widget.day.date!.hijri.day,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: widget.isBgDark
-                          ? AppColors.white.withValues(alpha: 0.8)
-                          : Theme.of(context)
-                              .textTheme
-                              .labelLarge!
-                              .color!
-                              .withValues(alpha: 0.6)),
+                    color: widget.isBgDark
+                        ? AppColors.white.withValues(alpha: 0.8)
+                        : Theme.of(
+                            context,
+                          ).textTheme.labelLarge!.color!.withValues(alpha: 0.6),
+                  ),
                 ),
               ],
             ),

@@ -30,11 +30,7 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
       ),
       leading: IconButton(
         onPressed: () => Get.back(),
-        icon: Iconify(
-          AppIcons.arrowLeft,
-          size: 14,
-          color: foregroundColor,
-        ),
+        icon: Iconify(AppIcons.arrowLeft, size: 14, color: foregroundColor),
       ),
       centerTitle: true,
       actions: [
@@ -79,10 +75,9 @@ class StorePageAppbar extends StatelessWidget implements PreferredSizeWidget {
                 children: [
                   Text(
                     'Islamic Essentials',
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelLarge
-                        ?.copyWith(fontFamily: sfPro),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelLarge?.copyWith(fontFamily: sfPro),
                   ),
                   Spacer(),
                   KTextButton(

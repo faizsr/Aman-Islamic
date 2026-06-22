@@ -28,8 +28,8 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
     return Obx(() {
       int currentPosition = audioCtlr.currentPosition.value;
       final currentAyahText =
-          audioCtlr.player.sequenceState?.currentSource?.tag[0];
-      final currentAyah = audioCtlr.player.sequenceState?.currentSource?.tag[1];
+          audioCtlr.player.sequenceState.currentSource?.tag[0];
+      final currentAyah = audioCtlr.player.sequenceState.currentSource?.tag[1];
       final isPlaying = audioCtlr.isPlaying.value;
       String icon = isPlaying ? AppIcons.pause : AppIcons.play;
 
@@ -63,8 +63,12 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                         onPressed: () {
                           log('Current Position: $currentPosition');
                           if (currentPosition == -1) {
-                            audioCtlr.playAudio(currentAyahText, currentAyah,
-                                currentPosition, true);
+                            audioCtlr.playAudio(
+                              currentAyahText,
+                              currentAyah,
+                              currentPosition,
+                              true,
+                            );
                           }
                           audioCtlr.playPreviousAudio();
                         },
@@ -77,8 +81,12 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                         color: AppColors.white,
                         onPressed: () {
                           log('Current Position: $currentPosition');
-                          audioCtlr.playAudio(currentAyahText, currentAyah,
-                              currentPosition, true);
+                          audioCtlr.playAudio(
+                            currentAyahText,
+                            currentAyah,
+                            currentPosition,
+                            true,
+                          );
                         },
                       ),
                       hSpace12,
@@ -88,8 +96,12 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                         onPressed: () {
                           log('Current Position: $currentPosition');
                           if (currentPosition == -1) {
-                            audioCtlr.playAudio(currentAyahText, currentAyah,
-                                currentPosition, true);
+                            audioCtlr.playAudio(
+                              currentAyahText,
+                              currentAyah,
+                              currentPosition,
+                              true,
+                            );
                           }
                           audioCtlr.playNextAudio();
                         },
@@ -98,7 +110,7 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                   ),
                   vSpace8,
                   Text(
-                    quranCtlr .selectedAudioRecitorName.value,
+                    quranCtlr.selectedAudioRecitorName.value,
                     style: AppTextstyles.extraSmall,
                   ),
                 ],
@@ -119,7 +131,7 @@ class _SurahJuzAudioControllerState extends State<SurahJuzAudioController> {
                   icon: AppIcons.audio,
                   color: Theme.of(context).textTheme.labelLarge!.color,
                 ),
-              )
+              ),
             ],
           ),
         ),

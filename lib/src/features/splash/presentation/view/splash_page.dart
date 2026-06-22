@@ -31,10 +31,7 @@ class _SplashPageState extends State<SplashPage> {
 
     return Scaffold(
       backgroundColor: AppColors.green,
-      appBar: AppBar(
-        backgroundColor: AppColors.green,
-        toolbarHeight: 0,
-      ),
+      appBar: AppBar(backgroundColor: AppColors.green, toolbarHeight: 0),
       body: Stack(
         children: [
           Align(
@@ -42,15 +39,13 @@ class _SplashPageState extends State<SplashPage> {
               angle: 0.8,
               child: Transform.scale(
                 scale: 2.4,
-                child: Image.asset(
-                  AppAssets.artBoard3,
-                  fit: BoxFit.fitHeight,
-                ),
+                child: Image.asset(AppAssets.artBoard3, fit: BoxFit.fitHeight),
               ),
             ),
           ).animate().rotate(
-              delay: Duration(milliseconds: 800),
-              duration: Duration(seconds: 20)),
+            delay: Duration(milliseconds: 800),
+            duration: Duration(seconds: 20),
+          ),
           Center(
             child: SizedBox(
               width: w / 4.5,
@@ -60,8 +55,9 @@ class _SplashPageState extends State<SplashPage> {
               ),
             ),
           ).animate().fadeIn(
-              delay: Duration(milliseconds: 200),
-              duration: Duration(milliseconds: 600)),
+            delay: Duration(milliseconds: 200),
+            duration: Duration(milliseconds: 600),
+          ),
           Center(
             child: Container(
               padding: EdgeInsets.only(top: 5, left: 2),
@@ -73,8 +69,9 @@ class _SplashPageState extends State<SplashPage> {
               ),
             ),
           ).animate().fadeIn(
-              delay: Duration(milliseconds: 300),
-              duration: Duration(milliseconds: 600)),
+            delay: Duration(milliseconds: 300),
+            duration: Duration(milliseconds: 600),
+          ),
         ],
       ),
     );

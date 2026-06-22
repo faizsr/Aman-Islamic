@@ -15,7 +15,8 @@ class RewardRepositoryImpl implements RewardRepository {
 
   @override
   Future<RewardCalendarModel?> addToCalendar(
-      Map<String, dynamic> requestData) async {
+    Map<String, dynamic> requestData,
+  ) async {
     return await rewardRemoteDataSource.addToCalendar(requestData);
   }
 

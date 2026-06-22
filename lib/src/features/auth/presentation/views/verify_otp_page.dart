@@ -94,10 +94,9 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
       alignment: Alignment.centerRight,
       child: Text(
         '00:59',
-        style: Theme.of(context)
-            .textTheme
-            .bodySmall
-            ?.copyWith(color: AppColors.white),
+        style: Theme.of(
+          context,
+        ).textTheme.bodySmall?.copyWith(color: AppColors.white),
       ),
     );
   }
@@ -131,11 +130,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
 
   Widget buildResentBtn(BuildContext context) {
     return Center(
-      child: KRichText(
-        text2: 'Request new code',
-        text2Opc: 0.8,
-        onTap: () {},
-      ),
+      child: KRichText(text2: 'Request new code', text2Opc: 0.8, onTap: () {}),
     );
   }
 

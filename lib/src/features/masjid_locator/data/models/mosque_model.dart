@@ -47,11 +47,13 @@ class MosqueModel {
       place: context['place'] != null ? context['place']['name'] : '',
       district: context['district'] != null ? context['district']['name'] : '',
       region: context['region'] != null ? context['region']['name'] : '',
-      regionCode:
-          context['region'] != null ? context['region']['region_code'] : '',
+      regionCode: context['region'] != null
+          ? context['region']['region_code']
+          : '',
       country: context['country'] != null ? context['country']['name'] : '',
-      countryCode:
-          context['country'] != null ? context['country']['country_code'] : '',
+      countryCode: context['country'] != null
+          ? context['country']['country_code']
+          : '',
       latitude: coordinates['latitude'],
       longitude: coordinates['longitude'],
     );

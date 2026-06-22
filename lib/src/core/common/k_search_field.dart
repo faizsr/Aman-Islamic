@@ -40,12 +40,13 @@ class KSearchField extends StatelessWidget {
       ),
       autofocus: autofocus,
       placeholder: placeholder,
-      placeholderStyle: Theme.of(context)
-          .textTheme
-          .bodyMedium
-          ?.copyWith(fontFamily: sfPro, color: AppColors.lightGreen),
-      style:
-          Theme.of(context).textTheme.bodyMedium?.copyWith(fontFamily: sfPro),
+      placeholderStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+        fontFamily: sfPro,
+        color: AppColors.lightGreen,
+      ),
+      style: Theme.of(
+        context,
+      ).textTheme.bodyMedium?.copyWith(fontFamily: sfPro),
       onChanged: onChanged,
     );
   }

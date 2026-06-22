@@ -23,8 +23,9 @@ class SurahModelAdapter extends TypeAdapter<SurahModel> {
       enNameTranslation: fields[3] == null ? '' : fields[3] as String,
       numberOfAyahs: fields[4] == null ? 0 : (fields[4] as num).toInt(),
       revelationType: fields[5] == null ? '' : fields[5] as String,
-      ayahs:
-          fields[6] == null ? const [] : (fields[6] as List).cast<AyahModel>(),
+      ayahs: fields[6] == null
+          ? const []
+          : (fields[6] as List).cast<AyahModel>(),
     );
   }
 

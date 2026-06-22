@@ -14,8 +14,11 @@ class YoutubeVideoController extends GetxController {
     hideCtlr.value = true;
   }
 
-  void pause(String videoId, YoutubePlayerController playerCtlr,
-      [bool pause = false]) {
+  void pause(
+    String videoId,
+    YoutubePlayerController playerCtlr, [
+    bool pause = false,
+  ]) {
     if (pause) {
       playerCtlr.pause();
       isPlaying.value = false;

@@ -3,11 +3,7 @@ import 'package:aman_mobile/src/core/styles/app_textstyles.dart';
 import 'package:flutter/material.dart';
 
 class FastingTimeTile extends StatelessWidget {
-  const FastingTimeTile({
-    super.key,
-    required this.time,
-    required this.title,
-  });
+  const FastingTimeTile({super.key, required this.time, required this.title});
 
   final String time;
   final String title;
@@ -23,18 +19,14 @@ class FastingTimeTile extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(
-              time,
-              style: AppTextstyles.subTitlemd,
-            ),
+            Text(time, style: AppTextstyles.subTitlemd),
             Text(
               title,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context)
-                      .textTheme
-                      .labelLarge!
-                      .color!
-                      .withValues(alpha: 0.7)),
+                color: Theme.of(
+                  context,
+                ).textTheme.labelLarge!.color!.withValues(alpha: 0.7),
+              ),
             ),
           ],
         ),

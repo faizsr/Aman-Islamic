@@ -6,8 +6,11 @@ class SearchLocationUsecase {
 
   SearchLocationUsecase({required this.locationRepository});
 
-  Future<List<LocationModel>?> call(String query,
-      [double? latitude, double? longitude]) async {
+  Future<List<LocationModel>?> call(
+    String query, [
+    double? latitude,
+    double? longitude,
+  ]) async {
     return await locationRepository.searchLocation(query, latitude, longitude);
   }
 }

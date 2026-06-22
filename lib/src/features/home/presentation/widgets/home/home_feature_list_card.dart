@@ -9,9 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeFeatureListCard extends StatefulWidget {
-  const HomeFeatureListCard({
-    super.key,
-  });
+  const HomeFeatureListCard({super.key});
 
   @override
   State<HomeFeatureListCard> createState() => _HomeFeatureListCardState();
@@ -215,12 +213,7 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (image.isNotEmpty)
-              Image.asset(
-                image,
-                fit: BoxFit.cover,
-                width: 38,
-                height: 38,
-              ),
+              Image.asset(image, fit: BoxFit.cover, width: 38, height: 38),
             if (svg.isNotEmpty)
               Container(
                 width: 38,
@@ -235,11 +228,10 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
               maxLines: title.length < 10 ? 1 : 2,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .labelMedium
-                  ?.copyWith(color: AppColors.white),
-            )
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(color: AppColors.white),
+            ),
           ],
         ),
       ),
@@ -250,20 +242,17 @@ class _HomeFeatureListCardState extends State<HomeFeatureListCard> {
     return Row(
       spacing: 4,
       mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(
-        2,
-        (index) {
-          return AnimatedContainer(
-            height: 2,
-            width: 15,
-            curve: Curves.easeInOut,
-            duration: const Duration(microseconds: 400),
-            color: currentPage == index
-                ? AppColors.white
-                : AppColors.white.withValues(alpha: 0.5),
-          );
-        },
-      ),
+      children: List.generate(2, (index) {
+        return AnimatedContainer(
+          height: 2,
+          width: 15,
+          curve: Curves.easeInOut,
+          duration: const Duration(microseconds: 400),
+          color: currentPage == index
+              ? AppColors.white
+              : AppColors.white.withValues(alpha: 0.5),
+        );
+      }),
     );
   }
 }

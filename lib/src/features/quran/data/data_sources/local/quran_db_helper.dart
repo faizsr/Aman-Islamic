@@ -62,7 +62,9 @@ class QuranDbHelper {
         if (data is List) return data.cast<SurahModel>();
       }
     } catch (e) {
-      log('Error in retrieving quran type $type of recitor $recitor from db: $e');
+      log(
+        'Error in retrieving quran type $type of recitor $recitor from db: $e',
+      );
     }
     return [];
   }
@@ -91,7 +93,7 @@ class QuranDbHelper {
     try {
       if (_quranSettings.isOpen && _quranSettings.isNotEmpty) {
         final data = _quranSettings.get(_quranSettingsKey);
-        return QuranSettings.fromJson(Map<String,dynamic>.from(data));
+        return QuranSettings.fromJson(Map<String, dynamic>.from(data));
       }
     } catch (e) {
       log('Error in retrieving saved settings: $e');

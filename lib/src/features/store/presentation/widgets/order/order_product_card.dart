@@ -5,10 +5,7 @@ import 'package:aman_mobile/src/features/store/data/models/order_model.dart';
 import 'package:flutter/material.dart';
 
 class OrderProductCard extends StatelessWidget {
-  const OrderProductCard({
-    super.key,
-    required this.order,
-  });
+  const OrderProductCard({super.key, required this.order});
 
   final OrderModel order;
 
@@ -55,10 +52,9 @@ class OrderProductCard extends StatelessWidget {
                   Text(
                     'Quantity: ${order.quantity}',
                     maxLines: 1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(color: AppColors.lightGreen),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.lightGreen,
+                    ),
                   ),
                 ],
               ),
@@ -67,7 +63,7 @@ class OrderProductCard extends StatelessWidget {
             Text(
               '${order.totalListPrice} AED',
               style: Theme.of(context).textTheme.titleMedium,
-            )
+            ),
           ],
         ),
       ),

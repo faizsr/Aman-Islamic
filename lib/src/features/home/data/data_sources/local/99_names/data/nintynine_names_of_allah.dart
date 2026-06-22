@@ -6,8 +6,8 @@ final nintyNineNamesOfAllah = [
     "found": "(1:3) (17:110)",
     "en": {
       "meaning": "The Beneficent",
-      "desc": "He who wills goodness and mercy for all His creatures"
-    }
+      "desc": "He who wills goodness and mercy for all His creatures",
+    },
   },
   {
     "name": "الرَّحِيمُ",
@@ -16,8 +16,8 @@ final nintyNineNamesOfAllah = [
     "found": "(2:163) (3: 31) (4:100) (5:3)",
     "en": {
       "meaning": "The Merciful",
-      "desc": "He who acts with extreme kindness "
-    }
+      "desc": "He who acts with extreme kindness ",
+    },
   },
   {
     "name": "الْمَلِكُ",
@@ -27,8 +27,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The King / Eternal Lord",
       "desc":
-          "The Sovereign Lord, The One with the complete Dominion, the One Whose Dominion is clear from imperfection "
-    }
+          "The Sovereign Lord, The One with the complete Dominion, the One Whose Dominion is clear from imperfection ",
+    },
   },
   {
     "name": "الْقُدُّوسُ",
@@ -38,8 +38,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Purest",
       "desc":
-          "The One who is pure from any imperfection and clear from children and adversaries"
-    }
+          "The One who is pure from any imperfection and clear from children and adversaries",
+    },
   },
   {
     "name": "السَّلاَمُ",
@@ -49,8 +49,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Source of Peace",
       "desc":
-          "The one who provides peace, calm and serenity. By citing this name, we declare peace for ourselves and for those around us."
-    }
+          "The one who provides peace, calm and serenity. By citing this name, we declare peace for ourselves and for those around us.",
+    },
   },
   {
     "name": "الْمُؤْمِنُ",
@@ -60,8 +60,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The inspirer of faith",
       "desc":
-          "This name is mysterious even for Muslims because \\\"Al-Mu'min\\\" comes from the name \\\"Al-iman\\\" which means to believe, from where comes the name \\\"Al-Mu'minoune\\\" which means believers, it is is the name of the Koran for people who believe in 6 things: the oneness of God, the existence of angels, holy books (Torah, Gospel and Psalms (Zabor) unmodified and the Koran), the prophets, the last day (the day of judgment) and fate its evil and its good. The exact meaning of this name is very difficult to pin down in its original meaning but can be understood from a deeper and more mystical point of view."
-    }
+          "This name is mysterious even for Muslims because \\\"Al-Mu'min\\\" comes from the name \\\"Al-iman\\\" which means to believe, from where comes the name \\\"Al-Mu'minoune\\\" which means believers, it is is the name of the Koran for people who believe in 6 things: the oneness of God, the existence of angels, holy books (Torah, Gospel and Psalms (Zabor) unmodified and the Koran), the prophets, the last day (the day of judgment) and fate its evil and its good. The exact meaning of this name is very difficult to pin down in its original meaning but can be understood from a deeper and more mystical point of view.",
+    },
   },
   {
     "name": "الْمُهَيْمِنُ",
@@ -71,8 +71,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Guardian",
       "desc":
-          "Whoever dominates His creation and by His omnipotence in all aspects, no state or aspect in this world or the other escapes His will."
-    }
+          "Whoever dominates His creation and by His omnipotence in all aspects, no state or aspect in this world or the other escapes His will.",
+    },
   },
   {
     "name": "الْعَزِيزُ",
@@ -82,8 +82,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Precious / The Most Mighty",
       "desc":
-          "The Glorious by His supremacy and His greatness, El-Aziz means in a sense the one who is dear and precious in the eyes of His creatures. He is not the servant of any creature, and no creature dictates to him what to do."
-    }
+          "The Glorious by His supremacy and His greatness, El-Aziz means in a sense the one who is dear and precious in the eyes of His creatures. He is not the servant of any creature, and no creature dictates to him what to do.",
+    },
   },
   {
     "name": "الْجَبَّارُ",
@@ -93,8 +93,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Compeller",
       "desc":
-          "The grandiose, the ultimate powerful by His greatness and His unlimited strength. When He destroys the oppressors (unjust and sinners) He applies His sentence with righteousness."
-    }
+          "The grandiose, the ultimate powerful by His greatness and His unlimited strength. When He destroys the oppressors (unjust and sinners) He applies His sentence with righteousness.",
+    },
   },
   {
     "name": "الْمُتَكَبِّرُ",
@@ -104,8 +104,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Greatest",
       "desc":
-          "He who is superior to His creatures, no creature has the right to claim greatness."
-    }
+          "He who is superior to His creatures, no creature has the right to claim greatness.",
+    },
   },
   {
     "name": "الْخَالِقُ",
@@ -114,8 +114,9 @@ final nintyNineNamesOfAllah = [
     "found": "(6:102)(13:16)(39:62)(40:62)(59:24)",
     "en": {
       "meaning": "The Creator",
-      "desc": "The Creator of all existences, living or dead, mobile or frozen."
-    }
+      "desc":
+          "The Creator of all existences, living or dead, mobile or frozen.",
+    },
   },
   {
     "name": "الْبَارِئُ",
@@ -124,8 +125,8 @@ final nintyNineNamesOfAllah = [
     "found": "(59:24)",
     "en": {
       "meaning": "The Maker of Order",
-      "desc": "He who lifts His creation above all faults or imperfections."
-    }
+      "desc": "He who lifts His creation above all faults or imperfections.",
+    },
   },
   {
     "name": "الْمُصَوِّرُ",
@@ -135,8 +136,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Shaper of Beauty",
       "desc":
-          "The one who gives the look and the appearance to each creation from the inside as well as from the outside. In lost Arabic, literally, this word means sculptor and, in modern Arabic, literally means designer."
-    }
+          "The one who gives the look and the appearance to each creation from the inside as well as from the outside. In lost Arabic, literally, this word means sculptor and, in modern Arabic, literally means designer.",
+    },
   },
   {
     "name": "الْغَفَّارُ",
@@ -145,8 +146,8 @@ final nintyNineNamesOfAllah = [
     "found": "(20:82)(38:66)(39:5)(40:42)(71:10)",
     "en": {
       "meaning": "The Forgiving",
-      "desc": "Is the One who forgives what He wants to whom He wants."
-    }
+      "desc": "Is the One who forgives what He wants to whom He wants.",
+    },
   },
   {
     "name": "الْقَهَّارُ",
@@ -155,8 +156,8 @@ final nintyNineNamesOfAllah = [
     "found": "(13:16)(14:48)(38:65)(39:4)(40:16)",
     "en": {
       "meaning": "The Subduer",
-      "desc": "Is the One who is almighty to submit all creation to His will."
-    }
+      "desc": "Is the One who is almighty to submit all creation to His will.",
+    },
   },
   {
     "name": "الْوَهَّابُ",
@@ -166,8 +167,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Giver of All",
       "desc":
-          "Is the One who gives immensely without receiving anything in return"
-    }
+          "Is the One who gives immensely without receiving anything in return",
+    },
   },
   {
     "name": "الرَّزَّاقُ",
@@ -176,8 +177,9 @@ final nintyNineNamesOfAllah = [
     "found": "(51:58)",
     "en": {
       "meaning": "The Sustainer",
-      "desc": "Is the One who makes distribute to every creature what it needs."
-    }
+      "desc":
+          "Is the One who makes distribute to every creature what it needs.",
+    },
   },
   {
     "name": "الْفَتَّاحُ",
@@ -187,8 +189,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Opener",
       "desc":
-          "Is He Who alone knows the keys to the future and the unknown, by His knowledge and by His wisdom. This name is often associated with the following name \"Al-‘Alīm\"."
-    }
+          "Is He Who alone knows the keys to the future and the unknown, by His knowledge and by His wisdom. This name is often associated with the following name \"Al-‘Alīm\".",
+    },
   },
   {
     "name": "اَلْعَلِيْمُ",
@@ -198,8 +200,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Knower of all",
       "desc":
-          "The one from whom nothing can hide, for He knows everything and is aware of everything."
-    }
+          "The one from whom nothing can hide, for He knows everything and is aware of everything.",
+    },
   },
   {
     "name": "الْقَابِضُ",
@@ -208,8 +210,8 @@ final nintyNineNamesOfAllah = [
     "found": "(2:245)",
     "en": {
       "meaning": "The Constrictor",
-      "desc": "Is the One who restricts His good according to wisdom."
-    }
+      "desc": "Is the One who restricts His good according to wisdom.",
+    },
   },
   {
     "name": "الْبَاسِطُ",
@@ -219,8 +221,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Reliever",
       "desc":
-          "Is the One who frees, increases and multiplies his good according to wisdom."
-    }
+          "Is the One who frees, increases and multiplies his good according to wisdom.",
+    },
   },
   {
     "name": "الْخَافِضُ",
@@ -230,8 +232,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Abaser",
       "desc":
-          "Is the One who destines the oppressors and the proud to demeanor and chastisement."
-    }
+          "Is the One who destines the oppressors and the proud to demeanor and chastisement.",
+    },
   },
   {
     "name": "الرَّافِعُ",
@@ -241,8 +243,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Exalter",
       "desc":
-          "The Breeder in the sense of raising, the one who elevates the honor, the status and the prestige of a being in this lower world and in the hereafter."
-    }
+          "The Breeder in the sense of raising, the one who elevates the honor, the status and the prestige of a being in this lower world and in the hereafter.",
+    },
   },
   {
     "name": "الْمُعِزُّ",
@@ -251,8 +253,8 @@ final nintyNineNamesOfAllah = [
     "found": "(3:26)",
     "en": {
       "meaning": "The Bestower of Honour",
-      "desc": "One who offers honor and precious value."
-    }
+      "desc": "One who offers honor and precious value.",
+    },
   },
   {
     "name": "المُذِلُّ",
@@ -261,8 +263,8 @@ final nintyNineNamesOfAllah = [
     "found": "(3:26)",
     "en": {
       "meaning": "The Humiliator",
-      "desc": "Is the One who can humiliate and devalue any valiant."
-    }
+      "desc": "Is the One who can humiliate and devalue any valiant.",
+    },
   },
   {
     "name": "السَّمِيعُ",
@@ -272,8 +274,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Hearer of all",
       "desc":
-          "One who hears any noise or sound in His kingdom emanating from any creature and also One who listens to the invocations of His creatures to respond to their invocations."
-    }
+          "One who hears any noise or sound in His kingdom emanating from any creature and also One who listens to the invocations of His creatures to respond to their invocations.",
+    },
   },
   {
     "name": "الْبَصِيرُ",
@@ -283,8 +285,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Seer of all",
       "desc":
-          "Is the One from whom nothing that exists or comes into existence can escape without the slightest use of an eye, instrument or organ."
-    }
+          "Is the One from whom nothing that exists or comes into existence can escape without the slightest use of an eye, instrument or organ.",
+    },
   },
   {
     "name": "الْحَكَمُ",
@@ -294,8 +296,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Judge",
       "desc":
-          "He is the One who judges and decides between creatures here below and in the hereafter and He who ensures equity between the creatures and no one else will and will not be able to decide between them and judge them; and the Judgment in the hereafter will be perfectly just and appropriate."
-    }
+          "He is the One who judges and decides between creatures here below and in the hereafter and He who ensures equity between the creatures and no one else will and will not be able to decide between them and judge them; and the Judgment in the hereafter will be perfectly just and appropriate.",
+    },
   },
   {
     "name": "الْعَدْلُ",
@@ -305,8 +307,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Just",
       "desc":
-          "Is the One who is free from all forms of injustice and / or oppression."
-    }
+          "Is the One who is free from all forms of injustice and / or oppression.",
+    },
   },
   {
     "name": "اللَّطِيفُ",
@@ -316,8 +318,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Subtle One",
       "desc":
-          "Is the One who grants his creatures His gentleness and His benevolence."
-    }
+          "Is the One who grants his creatures His gentleness and His benevolence.",
+    },
   },
   {
     "name": "الْخَبِيرُ",
@@ -327,8 +329,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The All Aware",
       "desc":
-          "He is the One from whom cannot be hidden the reality of everything that exists, that is to say the truth of things; no detail escapes Him, neither the thing as a whole, nor each of its parts; and to claim to be able to hide things from the One who creates everything is a delusion and a disbelief."
-    }
+          "He is the One from whom cannot be hidden the reality of everything that exists, that is to say the truth of things; no detail escapes Him, neither the thing as a whole, nor each of its parts; and to claim to be able to hide things from the One who creates everything is a delusion and a disbelief.",
+    },
   },
   {
     "name": "الْحَلِيمُ",
@@ -338,8 +340,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Forebearing",
       "desc":
-          "Is the One whose patience towards the disbeliefs of sinners exceeds all imagination (it is possible that forgiveness will be granted to them)."
-    }
+          "Is the One whose patience towards the disbeliefs of sinners exceeds all imagination (it is possible that forgiveness will be granted to them).",
+    },
   },
   {
     "name": "الْعَظِيمُ",
@@ -349,8 +351,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Maginificent",
       "desc":
-          "This name is difficult to translate because it includes several French words that do not share the same spiritual meaning, but it can be approached as follows: \"Al-Adhīm\" He who is Gigantic Majestic and Fantastically Grandiose far from any bodily or material imperfection"
-    }
+          "This name is difficult to translate because it includes several French words that do not share the same spiritual meaning, but it can be approached as follows: \"Al-Adhīm\" He who is Gigantic Majestic and Fantastically Grandiose far from any bodily or material imperfection",
+    },
   },
   {
     "name": "الْغَفُورُ",
@@ -359,8 +361,8 @@ final nintyNineNamesOfAllah = [
     "found": "(2:173)(8:69)(16:110)(41:32)",
     "en": {
       "meaning": "The Great Forgiver",
-      "desc": "Is the One who forgives immensely over and over again."
-    }
+      "desc": "Is the One who forgives immensely over and over again.",
+    },
   },
   {
     "name": "الشَّكُورُ",
@@ -370,8 +372,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Rewarder of Thankfulness",
       "desc":
-          "Is the One who shows His gratitude for worshipers, however incredibly easy to perform."
-    }
+          "Is the One who shows His gratitude for worshipers, however incredibly easy to perform.",
+    },
   },
   {
     "name": "الْعَلِيُّ",
@@ -381,8 +383,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Highest",
       "desc":
-          "Is the One who is above all that He created perfectly and unimaginably."
-    }
+          "Is the One who is above all that He created perfectly and unimaginably.",
+    },
   },
   {
     "name": "الْكَبِيرُ",
@@ -392,8 +394,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Greatest",
       "desc":
-          "The Great: One who is greater than His creation, a greatness that only He knows."
-    }
+          "The Great: One who is greater than His creation, a greatness that only He knows.",
+    },
   },
   {
     "name": "الْحَفِيظُ",
@@ -402,8 +404,8 @@ final nintyNineNamesOfAllah = [
     "found": "(11:57)(34:21)(42:6)",
     "en": {
       "meaning": "The Preserver",
-      "desc": "Is the One who protects and preserves His good."
-    }
+      "desc": "Is the One who protects and preserves His good.",
+    },
   },
   {
     "name": "المُقيِت",
@@ -413,8 +415,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Sustainer",
       "desc":
-          "this word is among the lost words of the ancient Arabic language; very difficult to translate even in modern Arabic}. It would mean: Is the One who leaves no detail when He judges, even the most trivial."
-    }
+          "this word is among the lost words of the ancient Arabic language; very difficult to translate even in modern Arabic}. It would mean: Is the One who leaves no detail when He judges, even the most trivial.",
+    },
   },
   {
     "name": "الْحسِيبُ",
@@ -424,8 +426,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Reckoner, The Sufficient",
       "desc":
-          "He is the One who will count all the facts of His creatures without forgetting or error."
-    }
+          "He is the One who will count all the facts of His creatures without forgetting or error.",
+    },
   },
   {
     "name": "الْجَلِيلُ",
@@ -435,8 +437,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Majestic",
       "desc":
-          "Is the One who is perfectly exempt from being compared to His creatures or from being like Him."
-    }
+          "Is the One who is perfectly exempt from being compared to His creatures or from being like Him.",
+    },
   },
   {
     "name": "الْكَرِيمُ",
@@ -445,8 +447,8 @@ final nintyNineNamesOfAllah = [
     "found": "(27:40)(82:6)",
     "en": {
       "meaning": "The Most Generous, The Most Esteemed",
-      "desc": "Is the One who flooded His creation with His generosity."
-    }
+      "desc": "Is the One who flooded His creation with His generosity.",
+    },
   },
   {
     "name": "الرَّقِيبُ",
@@ -456,8 +458,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Watchful One",
       "desc":
-          "Is the One who observes and beholds all that He has created (and the actions of creatures are also creations)."
-    }
+          "Is the One who observes and beholds all that He has created (and the actions of creatures are also creations).",
+    },
   },
   {
     "name": "الْمُجِيبُ",
@@ -467,8 +469,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Responder to Prayer",
       "desc":
-          "Is the One who answers the invocations of His creatures if He wills and to whom He wills."
-    }
+          "Is the One who answers the invocations of His creatures if He wills and to whom He wills.",
+    },
   },
   {
     "name": "الْوَاسِعُ",
@@ -478,8 +480,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The All-Encompassing, the Boundless",
       "desc":
-          "This name in Arabic means: immensely wide, but to qualify God it is understood that He has filled every void and has contained all things in a way that only He knows."
-    }
+          "This name in Arabic means: immensely wide, but to qualify God it is understood that He has filled every void and has contained all things in a way that only He knows.",
+    },
   },
   {
     "name": "الْحَكِيمُ",
@@ -489,8 +491,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Perfectly Wise",
       "desc":
-          "He whose Wisdom has dazzled, dazzled and will dazzle any conscious and intelligent mind."
-    }
+          "He whose Wisdom has dazzled, dazzled and will dazzle any conscious and intelligent mind.",
+    },
   },
   {
     "name": "الْوَدُودُ",
@@ -500,8 +502,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Most Loving",
       "desc":
-          "This word in Arabic means: The one who draws near to his beloved by mercy, pity and beneficence, but when one reads this name in the \"Koran\", one feels each time different meanings which are difficult to translate into words}. We can try to translate it: The one who draws near to His servants out of pity although they move away from Him and do not glorify Him."
-    }
+          "This word in Arabic means: The one who draws near to his beloved by mercy, pity and beneficence, but when one reads this name in the \"Koran\", one feels each time different meanings which are difficult to translate into words}. We can try to translate it: The one who draws near to His servants out of pity although they move away from Him and do not glorify Him.",
+    },
   },
   {
     "name": "الْمَجِيدُ",
@@ -511,8 +513,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Glorious One, The Most Honorable",
       "desc":
-          "Is the One who is glorified in the infinitely past, present and eternal."
-    }
+          "Is the One who is glorified in the infinitely past, present and eternal.",
+    },
   },
   {
     "name": "الْبَاعِثُ",
@@ -522,8 +524,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Resurrector",
       "desc":
-          "Is the One who raises the dead and deploys life in whatever He wants, be they men, animals or simply earth."
-    }
+          "Is the One who raises the dead and deploys life in whatever He wants, be they men, animals or simply earth.",
+    },
   },
   {
     "name": "الشَّهِيدُ",
@@ -533,8 +535,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Witness",
       "desc":
-          "Le T\\u00E9moin : Allah est l'ultime et parfait t\\u00E9moin de tout ce qui s'est pass\\u00E9 dans Son royaume, avec des preuves claires et flagrantes, parfaitement irr\\u00E9prochables."
-    }
+          "Le T\\u00E9moin : Allah est l'ultime et parfait t\\u00E9moin de tout ce qui s'est pass\\u00E9 dans Son royaume, avec des preuves claires et flagrantes, parfaitement irr\\u00E9prochables.",
+    },
   },
   {
     "name": "الْحَقُّ",
@@ -543,8 +545,8 @@ final nintyNineNamesOfAllah = [
     "found": "(6:62)(22:6)(23:116)(24:25)",
     "en": {
       "meaning": "The Truth",
-      "desc": "Is the One who holds the absolute Truth."
-    }
+      "desc": "Is the One who holds the absolute Truth.",
+    },
   },
   {
     "name": "الْوَكِيلُ",
@@ -554,8 +556,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Trustee",
       "desc":
-          "Is the One who guarantees the sustenance of creatures and the One from whom nothing of their every state can be concealed"
-    }
+          "Is the One who guarantees the sustenance of creatures and the One from whom nothing of their every state can be concealed",
+    },
   },
   {
     "name": "الْقَوِيُّ",
@@ -565,8 +567,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Possessor of all strength",
       "desc":
-          "The Mighty: Allah is the most powerful, the strongest, his strength has no limit and is not described with definitions of physical strength."
-    }
+          "The Mighty: Allah is the most powerful, the strongest, his strength has no limit and is not described with definitions of physical strength.",
+    },
   },
   {
     "name": "الْمَتِينُ",
@@ -576,8 +578,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Forceful",
       "desc":
-          "The Enduring: An endurance worthy of Him, unlimited, indefatigable, and which is not marred by any weakness, without pause, without interruption and which no factor can attenuate."
-    }
+          "The Enduring: An endurance worthy of Him, unlimited, indefatigable, and which is not marred by any weakness, without pause, without interruption and which no factor can attenuate.",
+    },
   },
   {
     "name": "الْوَلِيُّ",
@@ -587,8 +589,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Protector",
       "desc":
-          "Is the One who preserves the believing servants, so the prophets and those who follow them are those who are the \"preserved people\" in the sense that they have been guided to the obligatory thanks to Him who makes them exist, that is, that is to say with regard to Allah"
-    }
+          "Is the One who preserves the believing servants, so the prophets and those who follow them are those who are the \"preserved people\" in the sense that they have been guided to the obligatory thanks to Him who makes them exist, that is, that is to say with regard to Allah",
+    },
   },
   {
     "name": "الْحَمِيدُ",
@@ -598,8 +600,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Praised",
       "desc":
-          "Is the One who deserves the thanksgiving, the glorification and the song of praise more than any other"
-    }
+          "Is the One who deserves the thanksgiving, the glorification and the song of praise more than any other",
+    },
   },
   {
     "name": "الْمُحْصِي",
@@ -609,8 +611,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The All-Enumerating, The Counter",
       "desc":
-          "Literally translated as the counter but means the One who counts every creature, every act, every speck of dust in his kingdom and of whom nothing escapes his knowledge"
-    }
+          "Literally translated as the counter but means the One who counts every creature, every act, every speck of dust in his kingdom and of whom nothing escapes his knowledge",
+    },
   },
   {
     "name": "الْمُبْدِئُ",
@@ -620,8 +622,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Originator",
       "desc":
-          "Is the One who gives a beginning to what does not exist without a beginning, without a model, that is to say, the One who creates creatures"
-    }
+          "Is the One who gives a beginning to what does not exist without a beginning, without a model, that is to say, the One who creates creatures",
+    },
   },
   {
     "name": "الْمُعِيدُ",
@@ -631,8 +633,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Restorer",
       "desc":
-          "Is the One who brings the living back to death after life and the One who brings the dead back to life after death"
-    }
+          "Is the One who brings the living back to death after life and the One who brings the dead back to life after death",
+    },
   },
   {
     "name": "الْمُحْيِي",
@@ -642,8 +644,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Giver of life",
       "desc":
-          "Is the One who gives life to a mixture of maniyy, that is to say of seminal liquid, devoid of soul and makes him a living being and the One who gives life to the bodies of humans, jinns and angels by reuniting them with their souls during the resurrection"
-    }
+          "Is the One who gives life to a mixture of maniyy, that is to say of seminal liquid, devoid of soul and makes him a living being and the One who gives life to the bodies of humans, jinns and angels by reuniting them with their souls during the resurrection",
+    },
   },
   {
     "name": "اَلْمُمِيتُ",
@@ -653,8 +655,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Taker of life",
       "desc":
-          "He is the One who kills living beings and the One who cancels out the power of the powerful of this world by death"
-    }
+          "He is the One who kills living beings and the One who cancels out the power of the powerful of this world by death",
+    },
   },
   {
     "name": "الْحَيُّ",
@@ -664,8 +666,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Ever Living",
       "desc":
-          "The Living One: Is the One who does not come into existence and yet exists, and the One who possesses a hayah and this attribute is not a life as is the hayah of creatures made up of a combination of soul, flesh and of blood Imam At-Tahawiyy said in his treatise on belief that \"he who attributes to Allah an attribute in a sense which is among those which can be attributed to human beings is disbeliever\""
-    }
+          "The Living One: Is the One who does not come into existence and yet exists, and the One who possesses a hayah and this attribute is not a life as is the hayah of creatures made up of a combination of soul, flesh and of blood Imam At-Tahawiyy said in his treatise on belief that \"he who attributes to Allah an attribute in a sense which is among those which can be attributed to human beings is disbeliever\"",
+    },
   },
   {
     "name": "الْقَيُّومُ",
@@ -675,8 +677,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Self Existing",
       "desc":
-          "Is the One who exists, is eternal and does not change and the One who is not affected by non-existence or annihilation and is in no way affected by controlling and creating the acts of human beings"
-    }
+          "Is the One who exists, is eternal and does not change and the One who is not affected by non-existence or annihilation and is in no way affected by controlling and creating the acts of human beings",
+    },
   },
   {
     "name": "الْوَاجِدُ",
@@ -686,8 +688,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Perceiver",
       "desc":
-          "Is the One who does not need anything and is not reached or concerned with want, lack or need"
-    }
+          "Is the One who does not need anything and is not reached or concerned with want, lack or need",
+    },
   },
   {
     "name": "الْمَاجِدُ",
@@ -697,8 +699,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Glorious",
       "desc":
-          "Is the One who is better than any other and the One who bestows innumerable benefits very widely and without compensation"
-    }
+          "Is the One who is better than any other and the One who bestows innumerable benefits very widely and without compensation",
+    },
   },
   {
     "name": "الْواحِدُ",
@@ -708,8 +710,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Only One",
       "desc":
-          "The Unique: Is the One who has no alter ego, whether in His Being, in His Act, or in His Attributes. Nothing is like him"
-    }
+          "The Unique: Is the One who has no alter ego, whether in His Being, in His Act, or in His Attributes. Nothing is like him",
+    },
   },
   {
     "name": "اَلاَحَدُ",
@@ -718,8 +720,8 @@ final nintyNineNamesOfAllah = [
     "found": "(112:1)",
     "en": {
       "meaning": "The One",
-      "desc": "The One: Is He Who has uniqueness as an attribute"
-    }
+      "desc": "The One: Is He Who has uniqueness as an attribute",
+    },
   },
   {
     "name": "الصَّمَدُ",
@@ -729,8 +731,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Supreme Provider",
       "desc":
-          "Is the One to whom we can rely for any business and who can be called upon for all our needs; One who has no children or parents, neither like nor equivalent, according to Al-Hakim's explanation; The One who needs nothing and the One who everything needs, in order to exist, etc."
-    }
+          "Is the One to whom we can rely for any business and who can be called upon for all our needs; One who has no children or parents, neither like nor equivalent, according to Al-Hakim's explanation; The One who needs nothing and the One who everything needs, in order to exist, etc.",
+    },
   },
   {
     "name": "الْقَادِرُ",
@@ -740,8 +742,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Powerful",
       "desc":
-          "Is the One who is unaffected by weakness, the One whose power is absolute and dominates all creatures and the One whom absolutely nothing can weaken"
-    }
+          "Is the One who is unaffected by weakness, the One whose power is absolute and dominates all creatures and the One whom absolutely nothing can weaken",
+    },
   },
   {
     "name": "الْمُقْتَدِرُ",
@@ -751,8 +753,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Creator of all power",
       "desc":
-          "Is the One who is mighty over all things and the One whose capacities are absolutely limitless"
-    }
+          "Is the One who is mighty over all things and the One whose capacities are absolutely limitless",
+    },
   },
   {
     "name": "الْمُقَدِّمُ",
@@ -762,8 +764,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Expediter",
       "desc":
-          "Is He who is free from the characteristics of creatures and better than any creature; He who fixes the speed of events, accelerates certain things in the eyes of people according to a destiny and grants each thing a value, a rank, a time and characteristics which suit Him according to wisdom"
-    }
+          "Is He who is free from the characteristics of creatures and better than any creature; He who fixes the speed of events, accelerates certain things in the eyes of people according to a destiny and grants each thing a value, a rank, a time and characteristics which suit Him according to wisdom",
+    },
   },
   {
     "name": "الْمُؤَخِّرُ",
@@ -773,8 +775,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Delayer",
       "desc":
-          "Is He who is free from the characteristics of creatures and better than any creature; The one who intends the slowness of events and slows down certain things in the eyes of people according to a destiny and grants each thing a value, a rank, a time and characteristics which suit it according to a wisdom (cf no 71)"
-    }
+          "Is He who is free from the characteristics of creatures and better than any creature; The one who intends the slowness of events and slows down certain things in the eyes of people according to a destiny and grants each thing a value, a rank, a time and characteristics which suit it according to a wisdom (cf no 71)",
+    },
   },
   {
     "name": "الأوَّلُ",
@@ -784,8 +786,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The First",
       "desc":
-          "The First: Is the One who exists without creatures, without beginning and without time; One who is exempt from being created, from the appearance of a new attribute and from change, One who exists without coming into existence"
-    }
+          "The First: Is the One who exists without creatures, without beginning and without time; One who is exempt from being created, from the appearance of a new attribute and from change, One who exists without coming into existence",
+    },
   },
   {
     "name": "الآخِرُ",
@@ -795,8 +797,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Last",
       "desc":
-          "The Last: Is the One who exists without interruption while the creatures are annihilated at every moment; He who is eternal, He who annihilates and is exempt from being annihilated and the disappearance of one or more attributes; The one that exists without being concerned by the notion of end and annihilation"
-    }
+          "The Last: Is the One who exists without interruption while the creatures are annihilated at every moment; He who is eternal, He who annihilates and is exempt from being annihilated and the disappearance of one or more attributes; The one that exists without being concerned by the notion of end and annihilation",
+    },
   },
   {
     "name": "الظَّاهِرُ",
@@ -806,8 +808,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Manifest",
       "desc":
-          "Is the One whose existence is manifested in everything by proofs, from the point of view of power and domination and not what would be present in any body from the point of view of place, image and how"
-    }
+          "Is the One whose existence is manifested in everything by proofs, from the point of view of power and domination and not what would be present in any body from the point of view of place, image and how",
+    },
   },
   {
     "name": "الْبَاطِنُ",
@@ -817,8 +819,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Hidden",
       "desc":
-          "Is the One who is preserved from the delusions of creatures attempting to attribute to the Creator human characteristics or characteristics of creatures and the One who creates the characteristics of creatures and their images"
-    }
+          "Is the One who is preserved from the delusions of creatures attempting to attribute to the Creator human characteristics or characteristics of creatures and the One who creates the characteristics of creatures and their images",
+    },
   },
   {
     "name": "الْوَالِي",
@@ -828,8 +830,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Governor",
       "desc":
-          "Is the One who owns, manages and controls all things and the One who creates everything according to wisdom"
-    }
+          "Is the One who owns, manages and controls all things and the One who creates everything according to wisdom",
+    },
   },
   {
     "name": "الْمُتَعَالِي",
@@ -839,8 +841,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Supreme One",
       "desc":
-          "Is the One who is free from the attributes of creatures and the One whose power over creatures is boundless"
-    }
+          "Is the One who is free from the attributes of creatures and the One whose power over creatures is boundless",
+    },
   },
   {
     "name": "الْبَرُّ",
@@ -850,8 +852,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Doer of Good",
       "desc":
-          "Is the One who has the ability to bestow faith and blessings on all creatures, and among them some are grateful and some are not: the former are called Muslims or believers and others are called non-Muslims or non-Muslims. -believers"
-    }
+          "Is the One who has the ability to bestow faith and blessings on all creatures, and among them some are grateful and some are not: the former are called Muslims or believers and others are called non-Muslims or non-Muslims. -believers",
+    },
   },
   {
     "name": "التَّوَابُ",
@@ -861,15 +863,15 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Guide to Repentence",
       "desc":
-          "Is the One who grants forgiveness to those who repent every time they repent"
-    }
+          "Is the One who grants forgiveness to those who repent every time they repent",
+    },
   },
   {
     "name": "الْمُنْتَقِمُ",
     "transliteration": "Al Muntaqim",
     "number": 81,
     "found": "(32:22)(43:41)(44:16)",
-    "en": {"meaning": "The Avenger", "desc": "Is the avenger"}
+    "en": {"meaning": "The Avenger", "desc": "Is the avenger"},
   },
   {
     "name": "العَفُوُّ",
@@ -879,8 +881,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Forgiver",
       "desc":
-          "Is the One who sets aside and forgives sin and the One who preserves in every seemingly hopeless situation a door to honor, maintenance and blessings or to immediate repentance"
-    }
+          "Is the One who sets aside and forgives sin and the One who preserves in every seemingly hopeless situation a door to honor, maintenance and blessings or to immediate repentance",
+    },
   },
   {
     "name": "الرَّؤُوفُ",
@@ -890,8 +892,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Most Kind",
       "desc":
-          "Is the One who can offer an immensity of benefits without counterpart and without necessity"
-    }
+          "Is the One who can offer an immensity of benefits without counterpart and without necessity",
+    },
   },
   {
     "name": "مَالِكُ الْمُلْكِ",
@@ -901,8 +903,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Owner / Soverign of All",
       "desc":
-          "Is the One who creates and attributes according to a destiny all sovereignty, domination, property and all broad power which are granted to certain creatures in this lower world"
-    }
+          "Is the One who creates and attributes according to a destiny all sovereignty, domination, property and all broad power which are granted to certain creatures in this lower world",
+    },
   },
   {
     "name": "ذُوالْجَلاَلِ وَالإكْرَامِ",
@@ -912,8 +914,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "Possessor of Majesty and Bounty",
       "desc":
-          "That is, Allah is the One who is better than any other in reality and all the evidence confirms this and denies the contrary so it is not valid to dispute this point, to deny it or to be hostile against this subject; is the One who fills with blessings those who will have understood this who will know the general holiness, will have success and will be well guided on the Day of Judgment"
-    }
+          "That is, Allah is the One who is better than any other in reality and all the evidence confirms this and denies the contrary so it is not valid to dispute this point, to deny it or to be hostile against this subject; is the One who fills with blessings those who will have understood this who will know the general holiness, will have success and will be well guided on the Day of Judgment",
+    },
   },
   {
     "name": "الْمُقْسِطُ",
@@ -923,8 +925,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Equitable One",
       "desc":
-          "Is the One who judges according to the greatest justice, the One who is free from all forms of injustice and tyranny, and the One who has absolutely no accountability"
-    }
+          "Is the One who judges according to the greatest justice, the One who is free from all forms of injustice and tyranny, and the One who has absolutely no accountability",
+    },
   },
   {
     "name": "الْجَامِعُ",
@@ -934,8 +936,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Gatherer",
       "desc":
-          "Is the One who gathers creatures together on a day of which there is no doubt, the Day of Judgment"
-    }
+          "Is the One who gathers creatures together on a day of which there is no doubt, the Day of Judgment",
+    },
   },
   {
     "name": "الْغَنِيُّ",
@@ -945,8 +947,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Rich One",
       "desc":
-          "Is the One who has no need of creatures and whose creatures cannot do without al-Ghaniyy [who is the One who makes them exist and keeps them in existence and constantly changes them]"
-    }
+          "Is the One who has no need of creatures and whose creatures cannot do without al-Ghaniyy [who is the One who makes them exist and keeps them in existence and constantly changes them]",
+    },
   },
   {
     "name": "الْمُغْنِي",
@@ -956,8 +958,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Enricher",
       "desc":
-          "Is the One who satisfies the needs of creatures and the One who brings them their sustenance"
-    }
+          "Is the One who satisfies the needs of creatures and the One who brings them their sustenance",
+    },
   },
   {
     "name": "اَلْمَانِعُ",
@@ -967,8 +969,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Preventer of harm",
       "desc":
-          "Is the One who intends for each creature his victories, his protections and the One from whom they must always be preserved according to a destiny"
-    }
+          "Is the One who intends for each creature his victories, his protections and the One from whom they must always be preserved according to a destiny",
+    },
   },
   {
     "name": "الضَّارَّ",
@@ -978,8 +980,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Creator of the harmful",
       "desc":
-          "Is the One who is almighty to bring inevitably the nuisance which must reach a creature according to a destiny"
-    }
+          "Is the One who is almighty to bring inevitably the nuisance which must reach a creature according to a destiny",
+    },
   },
   {
     "name": "النَّافِعُ",
@@ -989,8 +991,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Bestower of Benefits",
       "desc":
-          "Is the One who is almighty to bring inevitably the profit that a creature must receive according to a destiny"
-    }
+          "Is the One who is almighty to bring inevitably the profit that a creature must receive according to a destiny",
+    },
   },
   {
     "name": "النُّورُ",
@@ -1000,8 +1002,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Light",
       "desc":
-          "The Light: Is the One who guides to their goal those who are prey to temptation and puts them in the right direction according to a destiny; Allah is the One who guides believers to the light of faith, creates light and is not a light that is only a creature"
-    }
+          "The Light: Is the One who guides to their goal those who are prey to temptation and puts them in the right direction according to a destiny; Allah is the One who guides believers to the light of faith, creates light and is not a light that is only a creature",
+    },
   },
   {
     "name": "الْهَادِي",
@@ -1011,8 +1013,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Guider",
       "desc":
-          "Is the One who intends for certain creatures the benefit of being well guided and of knowing righteousness"
-    }
+          "Is the One who intends for certain creatures the benefit of being well guided and of knowing righteousness",
+    },
   },
   {
     "name": "الْبَدِيعُ",
@@ -1022,8 +1024,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Incomparable Originator",
       "desc":
-          "Is the One who brings creatures and this world into existence, not from pre-existing matter or in the image of an earlier model, but on the contrary without precursor, model and unprecedented"
-    }
+          "Is the One who brings creatures and this world into existence, not from pre-existing matter or in the image of an earlier model, but on the contrary without precursor, model and unprecedented",
+    },
   },
   {
     "name": "اَلْبَاقِي",
@@ -1033,8 +1035,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Everlasting One",
       "desc":
-          "Is the One whose existence free from annihilation and change is imposed on sound reason which cannot claim the contrary"
-    }
+          "Is the One whose existence free from annihilation and change is imposed on sound reason which cannot claim the contrary",
+    },
   },
   {
     "name": "الْوَارِثُ",
@@ -1044,8 +1046,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Inhertior",
       "desc":
-          "Is the One who exists and does not change as creatures are wiped out"
-    }
+          "Is the One who exists and does not change as creatures are wiped out",
+    },
   },
   {
     "name": "الرَّشِيدُ",
@@ -1055,8 +1057,8 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Most Righteous Guide",
       "desc":
-          "Is the One who guides creatures to what is in their best interests"
-    }
+          "Is the One who guides creatures to what is in their best interests",
+    },
   },
   {
     "name": "الصَّبُورُ",
@@ -1066,7 +1068,7 @@ final nintyNineNamesOfAllah = [
     "en": {
       "meaning": "The Patient One",
       "desc":
-          "Is the One who delays the punishment of sinners by adjusting the accounts of each until a definite day and gives them their ease and time until a time of which they all do not know the date."
-    }
-  }
+          "Is the One who delays the punishment of sinners by adjusting the accounts of each until a definite day and gives them their ease and time until a time of which they all do not know the date.",
+    },
+  },
 ];

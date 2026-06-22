@@ -27,7 +27,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
 
     try {
@@ -70,16 +70,13 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     if (token.isNotEmpty && refreshToken.isNotEmpty) {
       final headers = {
         'Authorization': 'Bearer $token',
-        'refreshToken': 'Bearer $refreshToken'
+        'refreshToken': 'Bearer $refreshToken',
       };
 
       log('Cart header: $headers');
 
       try {
-        final response = await dio.get(
-          url,
-          options: Options(headers: headers),
-        );
+        final response = await dio.get(url, options: Options(headers: headers));
 
         if (response.statusCode == 200) {
           var data = response.data;
@@ -109,7 +106,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
 
     try {
@@ -139,7 +136,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
 
     try {
@@ -175,12 +172,14 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
     final headers = {
       'Authorization': 'Bearer $token',
-      'refreshToken': 'Bearer $refreshToken'
+      'refreshToken': 'Bearer $refreshToken',
     };
 
     try {
-      final response =
-          await dio.delete(url, options: Options(headers: headers));
+      final response = await dio.delete(
+        url,
+        options: Options(headers: headers),
+      );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         log('Item removed from cart successfully: ${response.statusCode}');
@@ -188,7 +187,9 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
         return ResponseTypeStatus.success;
       }
     } on DioException catch (e) {
-      log('Dio exception on removing from cart: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on removing from cart: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on removing from cart: $e');
     }
@@ -209,8 +210,5 @@ class CartResponseModel {
   final dynamic data;
   final ResponseTypeStatus response;
 
-  CartResponseModel({
-    this.data,
-    required this.response,
-  });
+  CartResponseModel({this.data, required this.response});
 }

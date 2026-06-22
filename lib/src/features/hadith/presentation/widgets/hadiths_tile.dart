@@ -4,11 +4,7 @@ import 'package:aman_mobile/src/features/hadith/data/models/hadith_model.dart';
 import 'package:flutter/material.dart';
 
 class HadithsTile extends StatelessWidget {
-  const HadithsTile({
-    super.key,
-    required this.index,
-    required this.hadith,
-  });
+  const HadithsTile({super.key, required this.index, required this.hadith});
 
   final int index;
   final HadithModel hadith;
@@ -18,9 +14,7 @@ class HadithsTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.teal.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: AppColors.teal.withValues(alpha: 0.3)),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
@@ -44,10 +38,7 @@ class HadithsTile extends StatelessWidget {
             style: const TextStyle(fontSize: 18),
           ),
           vSpace16,
-          Text(
-            hadith.hadithEn,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
+          Text(hadith.hadithEn, style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
     );

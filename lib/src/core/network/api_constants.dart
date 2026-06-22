@@ -1,7 +1,8 @@
 class ApiConstants {
   static String calendarBaseUrl = 'https://api.aladhan.com/v1/calendar';
   static String quranBaseUrl = 'http://api.alquran.cloud/v1';
-  static String quranTransliterationUrl = 'https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran_transliteration.json';
+  static String quranTransliterationUrl =
+      'https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran_transliteration.json';
   static String qiblaBaseUrl = 'https://api.aladhan.com/v1/qibla';
   static String hadithBaseUrl = 'https://hadithapi.com/api';
   static String mapboxBaseUrl = 'https://api.mapbox.com';
@@ -12,7 +13,7 @@ class ApiConstants {
   static String mapboxApiKey =
       'pk.eyJ1IjoiMzY5ZGVncmVldWFlIiwiYSI6ImNtNmtkbHJ5czBheGMyaW9sc2FiajB2c3kifQ.Gap9GZIuX2IvLRlW1VWsRA';
 
-        // pk.eyJ1IjoiMzY5ZGVncmVldWFlIiwiYSI6ImNtNmtkbHJ5czBheGMyaW9sc2FiajB2c3kifQ.Gap9GZIuX2IvLRlW1VWsRA
+  // pk.eyJ1IjoiMzY5ZGVncmVldWFlIiwiYSI6ImNtNmtkbHJ5czBheGMyaW9sc2FiajB2c3kifQ.Gap9GZIuX2IvLRlW1VWsRA
 
   static String mapboxTileId = '369degreeuae.3g6un3yo';
 

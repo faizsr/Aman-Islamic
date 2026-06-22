@@ -46,10 +46,7 @@ class _BottomNavPageState extends State<BottomNavPage> {
               index: index,
               children: pages,
               transitionBuilder: (child, animation1, animation2) {
-                return FadeTransition(
-                  opacity: animation1,
-                  child: child,
-                );
+                return FadeTransition(opacity: animation1, child: child);
               },
             ),
 

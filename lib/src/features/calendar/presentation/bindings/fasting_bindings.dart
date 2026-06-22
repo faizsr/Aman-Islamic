@@ -6,10 +6,7 @@ class FastingBindings extends Bindings {
   @override
   void dependencies() {
     Get.put(
-      FastingController(
-        addToCalendarUsecase: sl(),
-        getCalendarUsecase: sl(),
-      ),
+      FastingController(addToCalendarUsecase: sl(), getCalendarUsecase: sl()),
     );
   }
 }

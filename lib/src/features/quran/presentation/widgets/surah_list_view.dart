@@ -8,10 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SurahListView extends StatelessWidget {
-  const SurahListView({
-    super.key,
-    this.audio = true,
-  });
+  const SurahListView({super.key, this.audio = true});
 
   final bool audio;
 

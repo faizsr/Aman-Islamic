@@ -21,7 +21,8 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
 
   @override
   Future<RewardCalendarModel?> addToCalendar(
-      Map<String, dynamic> requestData) async {
+    Map<String, dynamic> requestData,
+  ) async {
     final url = '$baseUrl$calendar';
     final token = await authLocalDataSource.getAccessToken();
     final refreshToken = await authLocalDataSource.getRefreshToken();
@@ -50,7 +51,9 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
         return responseCalendar;
       }
     } on DioException catch (e) {
-      log('Dio exception on adding to calendar: $e ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on adding to calendar: $e ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on adding to calendar: $e');
     }
@@ -76,8 +79,9 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data['data'] as List;
-        final calendars =
-            data.map((e) => RewardCalendarModel.fromJson(e)).toList();
+        final calendars = data
+            .map((e) => RewardCalendarModel.fromJson(e))
+            .toList();
         final accessToken = response.data['accessToken'];
         final refreshToken = response.data['refreshToken'];
         if (accessToken != null && refreshToken != null) {
@@ -87,7 +91,9 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
         return calendars;
       }
     } on DioException catch (e) {
-      log('Dio exception on getting calendar: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on getting calendar: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on getting calendar: $e');
     }
@@ -124,7 +130,9 @@ class RewardRemoteDataSourceImpl implements RewardRemoteDataSource {
         return reward;
       }
     } on DioException catch (e) {
-      log('Dio exception on getting reward: ${e.response?.statusCode} ${e.response?.data}');
+      log(
+        'Dio exception on getting reward: ${e.response?.statusCode} ${e.response?.data}',
+      );
     } catch (e) {
       log('Exception on getting reward: $e');
     }

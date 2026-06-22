@@ -15,8 +15,9 @@ class HowToPraySalah extends StatelessWidget {
       children: [
         Text(
           'How to Pray Salah?',
-          style: AppTextstyles.subTitlemd
-              .copyWith(color: Theme.of(context).colorScheme.onPrimary),
+          style: AppTextstyles.subTitlemd.copyWith(
+            color: Theme.of(context).colorScheme.onPrimary,
+          ),
         ),
         vSpace4,
         Container(
@@ -35,19 +36,13 @@ class HowToPraySalah extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(
-                child: Image.asset(
-                  AppAssets.salah2,
-                  scale: 4,
-                ),
-              ),
+              Center(child: Image.asset(AppAssets.salah2, scale: 4)),
               vSpace12,
               Text(
                 "To understand Salah, it's essential to know that each prayer consists of rakah (units of prayer). Each rakah follows these key steps:",
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(fontFamily: sfPro),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontFamily: sfPro),
               ),
               vSpace12,
               buildBulletText(
@@ -76,10 +71,9 @@ class HowToPraySalah extends StatelessWidget {
             children: [
               Text(
                 'Depending on which prayer you are performing there will be slight differences in how these rakah are performed. Here is how each of the five daily prayers differ from one another:',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(fontFamily: sfPro),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontFamily: sfPro),
               ),
               vSpace12,
               buildBulletText('Fajr (Dawn prayer) - two rakah'),

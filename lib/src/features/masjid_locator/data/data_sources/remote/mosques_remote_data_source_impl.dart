@@ -40,16 +40,18 @@ class MosquesRemoteDataSourceImpl implements MosquesRemoteDataSource {
 
   @override
   Future<String> fetchRoadDistance(
-      double lat1, double lon1, double lat2, double lon2) async {
+    double lat1,
+    double lon1,
+    double lat2,
+    double lon2,
+  ) async {
     final url =
         '${ApiConstants.mapboxBaseUrl}/directions/v5/mapbox/driving-traffic/$lon1,$lat1;$lon2,$lat2';
 
     try {
       final response = await dio.get(
         url,
-        queryParameters: {
-          'access_token': ApiConstants.mapboxApiKey,
-        },
+        queryParameters: {'access_token': ApiConstants.mapboxApiKey},
       );
 
       if (response.statusCode == 200) {

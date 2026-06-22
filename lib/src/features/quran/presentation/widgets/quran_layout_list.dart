@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class QuranLayoutList extends StatelessWidget {
-  const QuranLayoutList({
-    super.key,
-    this.translation = true,
-  });
+  const QuranLayoutList({super.key, this.translation = true});
 
   final bool translation;
 
@@ -19,13 +16,13 @@ class QuranLayoutList extends StatelessWidget {
       'with_translation',
       'with_transliteration',
       'all',
-      'without'
+      'without',
     ];
     List<String> layoutTitles = [
       'With Translation',
       'With Transliteration',
       'With Translation & Transliteration',
-      'Without Translation & Transliteration'
+      'Without Translation & Transliteration',
     ];
 
     return Padding(
@@ -34,20 +31,17 @@ class QuranLayoutList extends StatelessWidget {
         final translation = quranCtlr.quranSettings.value.layout;
         return Column(
           spacing: 12,
-          children: List.generate(
-            layouts.length,
-            (index) {
-              final String title = layoutTitles[index];
-              final String layout = layouts[index];
-              return KRadioListTile<String>(
-                title: title,
-                value: layout,
-                groupValue: translation,
-                border: true,
-                onChanged: (val) => quranCtlr.saveSettings(layout: layout),
-              );
-            },
-          ),
+          children: List.generate(layouts.length, (index) {
+            final String title = layoutTitles[index];
+            final String layout = layouts[index];
+            return KRadioListTile<String>(
+              title: title,
+              value: layout,
+              groupValue: translation,
+              border: true,
+              onChanged: (val) => quranCtlr.saveSettings(layout: layout),
+            );
+          }),
         );
       }),
     );

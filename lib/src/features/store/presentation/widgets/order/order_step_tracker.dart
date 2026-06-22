@@ -22,21 +22,18 @@ class OrderStepTracker extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: List.generate(
-          relevantSteps.length,
-          (index) {
-            bool isNextCompleted = index < relevantSteps.length - 1
-                ? relevantSteps[index + 1].isCompleted ?? false
-                : false;
-            return TrackingStep(
-              isNextCompleted: isNextCompleted,
-              disableBottomPadding: index == relevantSteps.length - 1,
-              trackingStep: relevantSteps[index],
-              drawNextLine: index != relevantSteps.length - 1,
-              animationController: animationController,
-            );
-          },
-        ),
+        children: List.generate(relevantSteps.length, (index) {
+          bool isNextCompleted = index < relevantSteps.length - 1
+              ? relevantSteps[index + 1].isCompleted ?? false
+              : false;
+          return TrackingStep(
+            isNextCompleted: isNextCompleted,
+            disableBottomPadding: index == relevantSteps.length - 1,
+            trackingStep: relevantSteps[index],
+            drawNextLine: index != relevantSteps.length - 1,
+            animationController: animationController,
+          );
+        }),
       ),
     );
   }
@@ -113,10 +110,9 @@ class TrackingStep extends StatelessWidget {
                   trackingStep.subtitle!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(color: AppColors.lightGreen),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: AppColors.lightGreen),
                 ),
               ],
             ),
@@ -164,8 +160,9 @@ class TrackingStepData {
         title: 'Out for Delivery',
         subtitle: 'Your order is out for delivery.',
         isCompleted: order.orderStatus?.outForDelivery.isStatus,
-        time: DateFormat(timeStyle)
-            .format(order.orderStatus!.outForDelivery.time),
+        time: DateFormat(
+          timeStyle,
+        ).format(order.orderStatus!.outForDelivery.time),
       ),
       TrackingStepData(
         icon: Icons.home,

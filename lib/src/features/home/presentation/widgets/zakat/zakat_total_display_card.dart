@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ZakatTotalDisplayCard extends StatelessWidget {
-  const ZakatTotalDisplayCard({
-    super.key,
-  });
+  const ZakatTotalDisplayCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +14,7 @@ class ZakatTotalDisplayCard extends StatelessWidget {
     return Obx(() {
       return Container(
         padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.green,
-        ),
+        decoration: BoxDecoration(color: AppColors.green),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -61,13 +57,15 @@ class ZakatTotalDisplayCard extends StatelessWidget {
       children: [
         Text(
           title,
-          style:
-              Theme.of(context).textTheme.titleMedium?.copyWith(color: textClr),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(color: textClr),
         ),
         Text(
           '$amount AED',
-          style:
-              Theme.of(context).textTheme.titleMedium?.copyWith(color: textClr),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(color: textClr),
         ),
       ],
     );

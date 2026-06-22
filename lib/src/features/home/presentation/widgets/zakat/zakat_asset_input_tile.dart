@@ -26,10 +26,7 @@ class ZakatAssetInputTile extends StatelessWidget {
         children: [
           Expanded(
             flex: 3,
-            child: Text(
-              title,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            child: Text(title, style: Theme.of(context).textTheme.titleMedium),
           ),
           Expanded(
             flex: 2,
@@ -47,18 +44,24 @@ class ZakatAssetInputTile extends StatelessWidget {
                   child: Text('AED'),
                 ),
                 border: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: AppColors.green.withValues(alpha: 0.2))),
+                  borderSide: BorderSide(
+                    color: AppColors.green.withValues(alpha: 0.2),
+                  ),
+                ),
                 focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: AppColors.green.withValues(alpha: 0.2))),
+                  borderSide: BorderSide(
+                    color: AppColors.green.withValues(alpha: 0.2),
+                  ),
+                ),
                 enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(
-                        color: AppColors.green.withValues(alpha: 0.2))),
+                  borderSide: BorderSide(
+                    color: AppColors.green.withValues(alpha: 0.2),
+                  ),
+                ),
                 suffixIconConstraints: BoxConstraints(),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

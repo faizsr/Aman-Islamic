@@ -307,6 +307,6 @@ class AppRouterConfig {
       name: AppRouterConstants.aiChatBot,
       page: () => AiChatBotPage(),
       transition: Transition.rightToLeft,
-    )
+    ),
   ];
 }

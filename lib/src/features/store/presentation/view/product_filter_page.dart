@@ -32,9 +32,7 @@ class ProductFilterPage extends StatelessWidget {
       ),
       body: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          buildFilterSection(),
-        ],
+        children: [buildFilterSection()],
       ),
       floatingActionButton: buildApplyButton(context),
     );
@@ -48,14 +46,8 @@ class ProductFilterPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.max,
           children: [
-            Expanded(
-              flex: 1,
-              child: FilterByItemsList(),
-            ),
-            Expanded(
-              flex: 2,
-              child: FilterItemValuesList(),
-            ),
+            Expanded(flex: 1, child: FilterByItemsList()),
+            Expanded(flex: 2, child: FilterItemValuesList()),
           ],
         ),
       ),

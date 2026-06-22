@@ -90,7 +90,7 @@ class _QuranFontsizeEditorPageState extends State<QuranFontsizeEditorPage> {
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
             child: buildTitle('Preview'),
           ),
-          Expanded(child: SurahListView(audio: false))
+          Expanded(child: SurahListView(audio: false)),
         ],
       ),
     );

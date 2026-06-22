@@ -43,9 +43,7 @@ class MenstrualGuideDetailPage extends StatelessWidget {
               ],
             );
           }
-          return Center(
-            child: Text('Not found ${snapshot.error}'),
-          );
+          return Center(child: Text('Not found ${snapshot.error}'));
         },
       ),
     );

@@ -6,9 +6,8 @@ import 'package:get/get_instance/get_instance.dart';
 class QiblaBindings extends Bindings {
   @override
   void dependencies() {
-    Get.put(QiblaController(
-      getQiblaDirectionUsecase: sl(),
-      getLocationUsecase: sl(),
-    ));
+    Get.put(
+      QiblaController(getQiblaDirectionUsecase: sl(), getLocationUsecase: sl()),
+    );
   }
 }

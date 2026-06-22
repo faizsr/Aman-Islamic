@@ -7,9 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeDailyChecklistStatusCard extends StatelessWidget {
-  const HomeDailyChecklistStatusCard({
-    super.key,
-  });
+  const HomeDailyChecklistStatusCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +29,12 @@ class HomeDailyChecklistStatusCard extends StatelessWidget {
               children: [
                 Text(
                   'Complete Daily Checklist',
-                  style: Theme.of(context)
-                      .textTheme
-                      .labelLarge
-                      ?.copyWith(color: AppColors.white),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelLarge?.copyWith(color: AppColors.white),
                 ),
                 Spacer(),
-                Iconify(
-                  AppIcons.arrowRight,
-                  size: 12,
-                  color: AppColors.white,
-                )
+                Iconify(AppIcons.arrowRight, size: 12, color: AppColors.white),
               ],
             ),
             vSpace12,
@@ -53,11 +46,10 @@ class HomeDailyChecklistStatusCard extends StatelessWidget {
             vSpace8,
             Text(
               '0 out of 7 Completed',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(color: AppColors.white.withValues(alpha: 0.6)),
-            )
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AppColors.white.withValues(alpha: 0.6),
+              ),
+            ),
           ],
         ),
       ),

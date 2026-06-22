@@ -17,8 +17,16 @@ class MosqueRepositoryImpl implements MosqueRepository {
 
   @override
   Future<String> fetchRoadDistance(
-      double lat1, double lon1, double lat2, double lon2) async {
+    double lat1,
+    double lon1,
+    double lat2,
+    double lon2,
+  ) async {
     return await mosquesRemoteDataSource.fetchRoadDistance(
-        lat1, lon1, lat2, lon2);
+      lat1,
+      lon1,
+      lat2,
+      lon2,
+    );
   }
 }

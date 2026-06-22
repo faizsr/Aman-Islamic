@@ -10,7 +10,7 @@ final eveningDikr = [
     "notes": "Read 1x",
     "benefits":
         "Whoever recites this verse in the morning will be protected until the evening. And whoever recites it in the evening will be protected until the morning.",
-    "source": "HR. at-Tirmidzi: 2879"
+    "source": "HR. at-Tirmidzi: 2879",
   },
   {
     "title": "Al-Ikhlas",
@@ -23,7 +23,7 @@ final eveningDikr = [
     "notes": "Read 3x",
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said: Recite Qul huwallahu ahad, and Al-Mu'awwidhatayn (Al-Falaq and An-Nas) in the evening and morning three times, and it will suffice you (protect you) from everything.",
-    "source": "HR. Abu Dawud No. 4241"
+    "source": "HR. Abu Dawud No. 4241",
   },
   {
     "title": "Al-Falaq",
@@ -36,7 +36,7 @@ final eveningDikr = [
     "notes": "Read 3x",
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said: Recite Qul huwallahu ahad, and Al-Mu'awwidhatayn (Al-Falaq and An-Nas) in the evening and morning three times, and it will suffice you (protect you) from everything.",
-    "source": "HR. Abu Dawud No. 4241"
+    "source": "HR. Abu Dawud No. 4241",
   },
   {
     "title": "An-Naas",
@@ -49,7 +49,7 @@ final eveningDikr = [
     "notes": "Read 3x",
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said: Recite Qul huwallahu ahad, and Al-Mu'awwidhatayn (Al-Falaq and An-Nas) in the evening and morning three times, and it will suffice you (protect you) from everything.",
-    "source": "HR. Abu Dawud No. 4241"
+    "source": "HR. Abu Dawud No. 4241",
   },
   {
     "title":
@@ -64,7 +64,7 @@ final eveningDikr = [
     "benefits":
         "Seeking protection from evil is prioritized, the principle that shows the importance of this is: \"Preventing harm is more important and prioritized than bringing about good.\"",
     "source":
-        "HR. Muslim No. 2723 (75), Abu Dawud No. 5071, and at-Tirmidzi 3390, sahih from Abdullah Ibn Mas'ud"
+        "HR. Muslim No. 2723 (75), Abu Dawud No. 5071, and at-Tirmidzi 3390, sahih from Abdullah Ibn Mas'ud",
   },
   {
     "title": "Entering the Evening by Seeking Allah's Mercy",
@@ -78,7 +78,7 @@ final eveningDikr = [
     "benefits":
         "Everything we do from morning to evening, from the beginning of our lives until we die, is all under Allah's control and to Him we return.",
     "source":
-        "HR. al-Bukhari in al-Abadul Mufrad No. 1199, this wording is the wording of al-Bukhari at-Tirmidzi No. 3391, Abu Dawud No. 5068, Ahmad 11/354, Ibn Majah No. 3868"
+        "HR. al-Bukhari in al-Abadul Mufrad No. 1199, this wording is the wording of al-Bukhari at-Tirmidzi No. 3391, Abu Dawud No. 5068, Ahmad 11/354, Ibn Majah No. 3868",
   },
   {
     "title": "The Master of Seeking Forgiveness",
@@ -92,7 +92,7 @@ final eveningDikr = [
     "benefits":
         "Whoever recites it with certainty in the evening, and then he dies, he will enter Paradise, and likewise if (recited) in the morning.",
     "source":
-        "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280"
+        "HR. al-Bukhari No. 6306, 6323, Ahmad IV/122-125, an-Nasa'i VIII/279-280",
   },
   {
     "title": "Prayer for Health and Protection",
@@ -106,7 +106,7 @@ final eveningDikr = [
     "benefits":
         "By asking Allah to grant us well-being in our bodies, we ask to be healed from all physical and spiritual illnesses, so that we have a healthy body and a pure heart, and therefore use this healthy body in a way that pleases Allah.",
     "source":
-        "HR. al-Bukhari in Shahiib al-Adabil Mufrad No. 701, Abu Dawud No. 5090, Ahmad V/42, hasan"
+        "HR. al-Bukhari in Shahiib al-Adabil Mufrad No. 701, Abu Dawud No. 5090, Ahmad V/42, hasan",
   },
   {
     "title": "Prayer for Safety in This World and the Hereafter",
@@ -120,7 +120,7 @@ final eveningDikr = [
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, never left this supplication in the morning and evening. It contains protection and safety for religion, the world, family, and wealth from various kinds of disturbances that come from all directions.",
     "source":
-        "HR. al-Bukhari in al-Abadul Mufrad No. 1200, Abu Dawud No. 5074, an-Nasa'i VII/282, Ibn Majah No. 3871, al-Hakim 1/517-518, and others from Ibn Umar radhiyallahu 'anhumaa"
+        "HR. al-Bukhari in al-Abadul Mufrad No. 1200, Abu Dawud No. 5074, an-Nasa'i VII/282, Ibn Majah No. 3871, al-Hakim 1/517-518, and others from Ibn Umar radhiyallahu 'anhumaa",
   },
   {
     "title": "Prayer for Seeking Protection from the Whispers of Satan",
@@ -134,7 +134,7 @@ final eveningDikr = [
     "benefits":
         "The Messenger of Allah, peace and blessings be upon him, said to Abu Bakr as-Siddiq, may Allah be pleased with him, \"Say it morning and evening and when you want to sleep.\"",
     "source":
-        "HR. al-Bukhari in al-Abadul Mufrad No. 1202, at-Tirmidzi No. 3392 and Abu Dawud No. 5067"
+        "HR. al-Bukhari in al-Abadul Mufrad No. 1202, at-Tirmidzi No. 3392 and Abu Dawud No. 5067",
   },
   {
     "title": "Remembrance to Be Protected from All Dangers",
@@ -148,7 +148,7 @@ final eveningDikr = [
     "benefits":
         "Whoever recites it three times in the morning and evening, nothing will harm him.",
     "source":
-        "HR. at-Tirmidzi No. 3388, Abu Dawud No. 5088, Ibn Majah No. 3869, al-Hakim 1/514, and Ahmad No. 446 and 474"
+        "HR. at-Tirmidzi No. 3388, Abu Dawud No. 5088, Ibn Majah No. 3869, al-Hakim 1/514, and Ahmad No. 446 and 474",
   },
   {
     "title":
@@ -163,7 +163,7 @@ final eveningDikr = [
     "benefits":
         "Whoever recites it three times in the morning and evening, Allah will grant His pleasure to him on the Day of Resurrection.",
     "source":
-        "HR. Ahmad IV/337, Abu Dawud No. 5072, at-Tirmidzi No. 3389, Ibn Majah No. 3870, an-Nasa'i in 'Amalul Yaum wal Lailah No. 4 and Ibnus Sunni No. 68"
+        "HR. Ahmad IV/337, Abu Dawud No. 5072, at-Tirmidzi No. 3389, Ibn Majah No. 3870, an-Nasa'i in 'Amalul Yaum wal Lailah No. 4 and Ibnus Sunni No. 68",
   },
   {
     "title": " Asking for Guidance from Allah",
@@ -177,7 +177,7 @@ final eveningDikr = [
     "benefits":
         "The meaning of this supplication is that humans are in dire need of Allah and pray that Allah does not abandon them even for a moment.",
     "source":
-        "HR. an-Nasa'i in 'Amalul Yaum wal Lailah No. 575, and al-Hakim 1/545, see Shahiih at-Targhiib wat Tarhiib 1/417 No. 661, Ash-shahiihah No. 227, hasan"
+        "HR. an-Nasa'i in 'Amalul Yaum wal Lailah No. 575, and al-Hakim 1/545, see Shahiih at-Targhiib wat Tarhiib 1/417 No. 661, Ash-shahiihah No. 227, hasan",
   },
   {
     "title": "Entering the Evening on the Natural Disposition of Islam",
@@ -191,7 +191,7 @@ final eveningDikr = [
     "benefits":
         "'Fitratil Islam' means upon the Sunnah, 'kalimatil ikhlas' means the testimony of faith, and 'hanifan' means a heart inclined towards the straight path and goodness.",
     "source":
-        "HR. Ahmad III/406, 407, ad-Darimi II/292 and Ibnus Sunni in Amalul Yaum wal Lailah No. 34, Misykaatul Mashaabiih No. 2415, Shahiihal-Jaami'ish Shaghiir No. 4674, sahih"
+        "HR. Ahmad III/406, 407, ad-Darimi II/292 and Ibnus Sunni in Amalul Yaum wal Lailah No. 34, Misykaatul Mashaabiih No. 2415, Shahiihal-Jaami'ish Shaghiir No. 4674, sahih",
   },
   {
     "title": "Remembrance of the Oneness of Allah",
@@ -205,7 +205,7 @@ final eveningDikr = [
     "benefits":
         "Whoever says this dhikr 100 times a day, it is like freeing 10 slaves, 100 good deeds are recorded for him, 100 mistakes are erased for him, he will be protected from the disturbances of Satan from morning until evening, and no one is better than what he does except someone who practices more than that.",
     "source":
-        "HR al-Bukhari No. 3293 and 6403, Muslim IV/2071 No. 2691 (28), at-Tirmidzi No. 3468, Ibn Majah No. 3798"
+        "HR al-Bukhari No. 3293 and 6403, Muslim IV/2071 No. 2691 (28), at-Tirmidzi No. 3468, Ibn Majah No. 3798",
   },
   {
     "title": "Reciting Praise to Allah",
@@ -219,7 +219,7 @@ final eveningDikr = [
     "benefits":
         "The Prophet, peace and blessings be upon him, told Juwairiyah that the dhikr above has surpassed the dhikr recited by Juwairiyah from after Fajr until Dhuha time.",
     "source":
-        "HR. Muslim No. 2726. Syarah Muslim XVII/44. From Juwairiyah bint al-Harith radhiyallahu 'anha"
+        "HR. Muslim No. 2726. Syarah Muslim XVII/44. From Juwairiyah bint al-Harith radhiyallahu 'anha",
   },
   {
     "title": "Daily Praise (Tasbih and Alhamdulillah)",
@@ -230,7 +230,7 @@ final eveningDikr = [
     "benefits":
         "Whoever says \"Subhanallah wa bihamdihi\" 100 times in the morning and evening, then nothing will come on the Day of Judgment better than what he has done except one who says the same or more than that.",
     "source":
-        "HR. Muslim No. 2691 and No. 2692, from Abu Hurairah radhiyallahu 'anhu Syarah Muslim XVII/17-18, Shahiih at-Targhiib wat Tarhiib 1/413 No. 653"
+        "HR. Muslim No. 2691 and No. 2692, from Abu Hurairah radhiyallahu 'anhu Syarah Muslim XVII/17-18, Shahiih at-Targhiib wat Tarhiib 1/413 No. 653",
   },
   {
     "title": "Seeking Forgiveness 100 Times a Day",
@@ -240,7 +240,7 @@ final eveningDikr = [
     "notes": "Read 100x daily",
     "benefits":
         "Ibn 'Umar said: The Messenger of Allah, peace and blessings be upon him, said: 'O people, repent to Allah, for indeed I repent to Him one hundred times a day.'",
-    "source": "HR. al-Bukhari/Fat-hul Baari XI/101 and Muslim No. 2702"
+    "source": "HR. al-Bukhari/Fat-hul Baari XI/101 and Muslim No. 2702",
   },
   {
     "title": "Prayer for Protection from the Evil of Allah's Creation",
@@ -252,6 +252,6 @@ final eveningDikr = [
     "benefits":
         "Whoever recites it three times in the evening, they will not be afflicted with fever that night.",
     "source":
-        "HR. Ahmad 11/290, an-Nasa'i in 'Amalul Yaum wal Lailah No. 596, Shahiih at-Targhiib wat Tarhiib 1/412 No. 652, Shahiih al-Jaami 'ish Shaghiir No. 6427"
-  }
+        "HR. Ahmad 11/290, an-Nasa'i in 'Amalul Yaum wal Lailah No. 596, Shahiih at-Targhiib wat Tarhiib 1/412 No. 652, Shahiih al-Jaami 'ish Shaghiir No. 6427",
+  },
 ];

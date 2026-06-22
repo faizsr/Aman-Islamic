@@ -53,43 +53,40 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
             title,
             maxLines: 1,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: titleWhite
-                    ? AppColors.white
-                    : Theme.of(context).appBarTheme.foregroundColor),
+              color: titleWhite
+                  ? AppColors.white
+                  : Theme.of(context).appBarTheme.foregroundColor,
+            ),
           ),
           if (subTitle.isNotEmpty)
             Text(
               subTitle,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: titleWhite
-                      ? AppColors.white.withValues(alpha: 0.8)
-                      : Theme.of(context)
-                          .textTheme
-                          .labelLarge!
-                          .color!
-                          .withValues(alpha: 0.7),
-                  fontFamily: lexendDeca),
-            )
+                color: titleWhite
+                    ? AppColors.white.withValues(alpha: 0.8)
+                    : Theme.of(
+                        context,
+                      ).textTheme.labelLarge!.color!.withValues(alpha: 0.7),
+                fontFamily: lexendDeca,
+              ),
+            ),
         ],
       ),
       actions: actions,
       bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(1),
-          child: border
-              ? Divider(
-                  height: 0,
-                  color: Theme.of(context).colorScheme.outline,
-                )
-              : SizedBox.shrink()
-          // child: border
-          //     ? titleWhite
-          //         ? separator4
-          //         : borderLight
-          //             // ? separator3
-          //             ? separator4
-          //             : separator2
-          //     : const SizedBox.shrink(),
-          ),
+        preferredSize: const Size.fromHeight(1),
+        child: border
+            ? Divider(height: 0, color: Theme.of(context).colorScheme.outline)
+            : SizedBox.shrink(),
+        // child: border
+        //     ? titleWhite
+        //         ? separator4
+        //         : borderLight
+        //             // ? separator3
+        //             ? separator4
+        //             : separator2
+        //     : const SizedBox.shrink(),
+      ),
     );
   }
 }

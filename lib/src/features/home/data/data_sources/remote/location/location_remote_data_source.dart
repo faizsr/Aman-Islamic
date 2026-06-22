@@ -3,8 +3,11 @@ import 'package:aman_mobile/src/features/masjid_locator/data/models/mosque_model
 
 abstract class LocationRemoteDataSource {
   Future<LocationModel?> getLocation(double longitude, double latitude);
-  Future<List<LocationModel>?> searchLocation(String query,
-      [double? latitude, double? longitude]);
+  Future<List<LocationModel>?> searchLocation(
+    String query, [
+    double? latitude,
+    double? longitude,
+  ]);
   Future<String?> getTimezone(double longitude, double latitude);
   Future<MosqueModel?> fetchNearestMosque(double longitude, double latitude);
 }

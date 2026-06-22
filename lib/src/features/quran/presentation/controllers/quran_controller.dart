@@ -140,7 +140,10 @@ class QuranController extends GetxController {
   Future<void> cancelDownload(String recitor) async {
     downloadingRecitor.remove(recitor);
     await fetchWholeQuranUsecase.call(
-        type: 'audio', recitor: recitor, cancel: true);
+      type: 'audio',
+      recitor: recitor,
+      cancel: true,
+    );
     if (quranRecitorList.contains(recitor)) {
       quranRecitorList.remove(recitor);
     }
@@ -303,10 +306,22 @@ class QuranController extends GetxController {
   void saveDuration(DateTime startTime, DateTime endTime) async {
     final now = DateTime.now();
     final createdAt = DateTime.utc(now.year, now.month, now.day, 0, 0, 0, 0, 0);
-    final startUtc = DateTime.utc(startTime.year, startTime.month,
-        startTime.day, startTime.hour, startTime.minute, startTime.second);
-    final endUtc = DateTime.utc(endTime.year, endTime.month, endTime.day,
-        endTime.hour, endTime.minute, endTime.second);
+    final startUtc = DateTime.utc(
+      startTime.year,
+      startTime.month,
+      startTime.day,
+      startTime.hour,
+      startTime.minute,
+      startTime.second,
+    );
+    final endUtc = DateTime.utc(
+      endTime.year,
+      endTime.month,
+      endTime.day,
+      endTime.hour,
+      endTime.minute,
+      endTime.second,
+    );
     final difference = endTime.difference(startTime);
     final seconds = difference.inSeconds;
 

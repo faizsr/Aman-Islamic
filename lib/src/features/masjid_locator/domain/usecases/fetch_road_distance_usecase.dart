@@ -6,7 +6,11 @@ class FetchRoadDistanceUsecase {
   FetchRoadDistanceUsecase({required this.mosqueRepository});
 
   Future<String> call(
-      double lat1, double lon1, double lat2, double lon2) async {
+    double lat1,
+    double lon1,
+    double lat2,
+    double lon2,
+  ) async {
     return await mosqueRepository.fetchRoadDistance(lat1, lon1, lat2, lon2);
   }
 }

@@ -25,8 +25,12 @@ class IndexedTransitionSwitcher extends StatefulWidget {
   /// When the index changes, the new child will animate in with the primary
   /// animation, and the old widget will animate out with the secondary
   /// animation.
-  final Widget Function(Widget child, Animation<double> primaryAnimation,
-      Animation<double> secondaryAnimation) transitionBuilder;
+  final Widget Function(
+    Widget child,
+    Animation<double> primaryAnimation,
+    Animation<double> secondaryAnimation,
+  )
+  transitionBuilder;
 
   /// The duration of the transition.
   final Duration duration;
@@ -63,10 +67,12 @@ class _IndexedTransitionSwitcherState extends State<IndexedTransitionSwitcher>
     super.didUpdateWidget(oldWidget);
     // Transition if the index has changed
     if (widget.index != oldWidget.index) {
-      _ChildEntry newChild =
-          _childEntries.where((entry) => entry.index == widget.index).first;
-      _ChildEntry oldChild =
-          _childEntries.where((entry) => entry.index == oldWidget.index).first;
+      _ChildEntry newChild = _childEntries
+          .where((entry) => entry.index == widget.index)
+          .first;
+      _ChildEntry oldChild = _childEntries
+          .where((entry) => entry.index == oldWidget.index)
+          .first;
       // Animate the children
       if (widget.reverse) {
         // Animate in the new child
@@ -76,28 +82,33 @@ class _IndexedTransitionSwitcherState extends State<IndexedTransitionSwitcher>
         oldChild.secondaryController.value = 0;
         oldChild.primaryController
             .reverse(from: 1)
-            .then((value) => setState(() {
-                  oldChild.onStage = false;
-                  oldChild.primaryController.reset();
-                  oldChild.secondaryController.reset();
-                }));
+            .then(
+              (value) => setState(() {
+                oldChild.onStage = false;
+                oldChild.primaryController.reset();
+                oldChild.secondaryController.reset();
+              }),
+            );
       } else {
         // Animate in the new child
         newChild.secondaryController.value = 0;
         newChild.primaryController.forward(from: 0);
         // Animate out the old child and unstage it when the animation is complete
         oldChild.primaryController.value = 1;
-        oldChild.secondaryController.forward().then((value) => setState(() {
-              oldChild.onStage = false;
-              oldChild.primaryController.reset();
-              oldChild.secondaryController.reset();
-            }));
+        oldChild.secondaryController.forward().then(
+          (value) => setState(() {
+            oldChild.onStage = false;
+            oldChild.primaryController.reset();
+            oldChild.secondaryController.reset();
+          }),
+        );
       }
       // Reorder the stack and set onStage to true for the new child
       _childEntries.remove(newChild);
       _childEntries.remove(oldChild);
-      _childEntries
-          .addAll(widget.reverse ? [newChild, oldChild] : [oldChild, newChild]);
+      _childEntries.addAll(
+        widget.reverse ? [newChild, oldChild] : [oldChild, newChild],
+      );
       newChild.onStage = true;
     }
   }
@@ -115,13 +126,17 @@ class _IndexedTransitionSwitcherState extends State<IndexedTransitionSwitcher>
     );
     // Create the page entry
     return _ChildEntry(
-        key: UniqueKey(),
-        index: index,
-        primaryController: primaryController,
-        secondaryController: secondaryController,
-        transitionChild: widget.transitionBuilder(
-            child, primaryController, secondaryController),
-        onStage: widget.index == index);
+      key: UniqueKey(),
+      index: index,
+      primaryController: primaryController,
+      secondaryController: secondaryController,
+      transitionChild: widget.transitionBuilder(
+        child,
+        primaryController,
+        secondaryController,
+      ),
+      onStage: widget.index == index,
+    );
   }
 
   @override
@@ -135,16 +150,18 @@ class _IndexedTransitionSwitcherState extends State<IndexedTransitionSwitcher>
 
   @override
   Widget build(BuildContext context) => Stack(
-        alignment: Alignment.center,
-        fit: StackFit.expand,
-        children: _childEntries
-            .map<Widget>((entry) => Offstage(
-                  key: entry.key,
-                  offstage: !entry.onStage,
-                  child: entry.transitionChild,
-                ))
-            .toList(),
-      );
+    alignment: Alignment.center,
+    fit: StackFit.expand,
+    children: _childEntries
+        .map<Widget>(
+          (entry) => Offstage(
+            key: entry.key,
+            offstage: !entry.onStage,
+            child: entry.transitionChild,
+          ),
+        )
+        .toList(),
+  );
 }
 
 /// Internal representation of a child.
